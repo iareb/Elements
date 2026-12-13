@@ -1,0 +1,452 @@
+# Elements — Design document
+
+Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
+
+> **Status (December 13, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 is in progress.
+
+## Overview and goals
+
+**Elements** is an app to study and explore geometry, with a strong visual character. The name recalls Euclid's *Elements*, the text the path starts from.
+
+What sets it apart:
+
+- **Lessons written by us, not tools to use.** GeoGebra is a tool in which you build; videos (3Blue1Brown) cannot be navigated. Elements is a guided lesson in which the learner sets the pace.
+- **Discrete steps, back and forth at any moment.** Every explanation with several stages is a sequence of states; one can move forward, back or jump.
+- **Colour has a meaning.** This is Oliver Byrne's idea (1847, an edition of the *Elements* with coloured figures instead of letters): equal elements share a colour, which helps to follow the proof. For the project it is a core feature, not decoration.
+- **Proof on request.** Statement and figure first, then a button opens the proof in steps.
+- **A learning path, not a catalogue.** The app must help to *reason* geometrically: why a theorem matters, which concrete problem it comes from, where it shows up in everyday life.
+- **A tool that fills real gaps** (December 13, 2026): the aim is to fill gaps that exist today in schools and reference textbooks, for learners of every age. So Euclid is respected but **not followed to the letter** when there is a better road (see [The study path](#the-study-path)); and before writing, the gaps that really exist are analysed, with sources.
+- **Non-Euclidean geometries in depth.** The maintainer never really studied them and wants to understand them: the section is part of the first release, not an appendix.
+
+**Fixed points**
+
+- **Only geometry** (for now). Other branches of mathematics may come later; the lesson format stays open enough not to exclude them, but nothing is generalised before a second real case.
+- **Audience: learners of every age** (decided December 13, 2026; before: high-school and university students). Since the levels of geometric thinking depend on instruction and not on age, the path is organised by **levels of competence**, not by school (see [the study path](#the-study-path)).
+- **Real didactic value is a first-rank goal** (decided December 13, 2026): the app is not a catalogue of animated figures; it must teach how to reason in geometry.
+- **Personal use and public open source.**
+- **Language:** prototype and personal use in Italian; the first release in Italian and English.
+- **Binding didactic principles** (decided December 13, 2026), in [principles.md](principles.md): start from **everyday reality** and go **from concrete to abstract** (concrete → pictorial → abstract); the gaps found in the curricula become **requirements**; no skipped steps; only checked facts; Euclid respected but not followed to the letter. Every principle has a "how it is checked", and there is an end-of-work checklist for every lesson: the principles must be respected **during development**, not only declared.
+- **Only true, checked facts** (decided December 13, 2026). The app contains only true, checked facts, with a source where needed: **nothing invented or written from memory**. For theorems and proofs **Heath is followed** (see [Sources and fact checking](#sources-and-fact-checking)).
+- **Reference texts:** Heath (English translation of the *Elements*, 1908, with his commentary) for statements and proofs, Byrne as the visual model. Both in the public domain. The maintainer keeps a local copy of Heath (volumes I and II, PDF and text) outside the repo. Lesson text is written in our own words: Italian translations of the *Elements* are under copyright and are not copied.
+
+## Requirements
+
+### Functional
+
+1. **Lesson in steps:** figure, caption, navigation forward/back/jump (arrows, swipe, step bar), animation between two steps.
+2. **Semantic colour** with non-colour redundancy (see [colour](#colour-as-meaning)).
+3. **Statement and proof on two levels,** the proof behind a button.
+4. **Draggable points:** "try with your own triangle". The figure is recomputed and the property stays true; it shows why a proof is not a measurement.
+5. **Clickable citations:** every step that uses an earlier result ("by I.4") opens it in a box. The dependency graph of the *Elements* becomes the map of the path.
+6. **Path and map by levels of competence**, with prerequisites to consult, a suggested next section and visited sections marked. Every lesson and every section opens directly, in any order.
+7. **Prediction questions** ("what do you think the angles add up to?") before the reveal, where it makes sense.
+8. **Historical and everyday cards** for every lesson, with a source (see [anatomy](#anatomy-of-a-lesson)).
+9. **Progress and bookmarks** on the device (localStorage), without an account; export and import of progress.
+10. **Language:** Italian and English (interface and content).
+11. **Layout chosen by the user.** *Side by side* is the default and below a certain width becomes *Figure on top*. *Figure on top* and *Classic* can also be chosen on a phone. The choice is saved. At the reference resolutions, 1366 × 768 and 375 × 812, figure, controls and the essential justification of the step are visible together in all three layouts. Further reading and sources may scroll. The active tab stays visible in the bar.
+12. **Adjustable view** (decided December 13, 2026, after the circles of I.1 were cut off): every figure in the plane has zoom (− +), "fit to figure" and panning by dragging the background. The view **fits the construction by itself** on opening and after a point is moved; a manual change turns fitting off until "fit" is pressed. The grid always covers the whole view. No figure is cut in the default view.
+13. **The whole path is visible** (hypothesis, from the prototype): lessons planned but not yet written appear in the list labelled "coming soon" and open a **card** (what it is about, how it will be made, where to start). An entry that does not open without saying why is a defect.
+14. **Quick lookup.** "Consulta" is reachable from the main bar on desktop and phone. One can search by term, synonym or proposition number and read the definition or statement directly in the result. Every entry leads to the exact section, which opens with the essential text highlighted. The same section is reachable from the lesson. Proof, activities and further reading are optional for whoever looks something up.
+15. **Stable addresses** for every lesson, section and didactic step. A shared or reopened link shows the same step, and Back retraces the navigation. Identifiers are the same across languages and do not depend on the step's position.
+
+For later: exercises, constructions with straightedge and compass made by the user (as a construction game), other subjects.
+
+### Non-functional
+
+- **Smooth on a phone**, with no installation, usable offline (PWA, at the end of the path).
+- **Accessibility:** from the first usable reader, Tab selects points and arrows move them; focus stays on the point while redrawing and on the control when a citation opens. Captions are readable by screen readers. Resizable text, light and dark themes, `prefers-reduced-motion` and a colour-blind-safe palette are supported.
+- **Checkable content** (see [checking](#checking-and-development-with-agents)). Statements declared measurable have numerical checks. The interface calls them "Misure della figura" (figure measurements) and keeps the justification of the step visible. If points coincide or lie on one geodesic, the triangle is degenerate and the measures of angles and area are suspended with an explicit message.
+- **Content separate from code,** so the engine can change without losing the lessons and contributors need not program.
+- **No backend, no running costs:** a static site.
+- **Clean rights:** no text copied from copyrighted sources; every historical card cites its source.
+- **Checked facts and visible sources:** every section has a "Fonti e verifiche" (sources and checks) box saying where every fact comes from; facts are recorded in a register (see [Sources and fact checking](#sources-and-fact-checking)).
+
+## Anatomy of a lesson
+
+One graph of lessons made of **layers**. The study path suggests an order and the depth suited to the level of competence. Whoever looks something up can reach the definition or the statement directly; the essential text comes before figure and further reading.
+
+**Order of the suggested path (concrete → pictorial → abstract, see [principles](principles.md), P1 and P2).** I.32 is the first sample lesson built in this order. The exploratory lessons of the prototype will be realigned when they are rewritten.
+
+| # | Layer | Content | Phase |
+|---|---|---|---|
+| 1 | **Situation** | A real, everyday situation, recognisable at the lesson's level, with a question | concrete |
+| 2 | **Try it** | An action before the explanation: predict, explore by dragging, or an activity with real objects (paper, string, a ruler…) | concrete → pictorial |
+| 3 | **From the object to the drawing** | How the figure represents the situation: what is kept and what is thrown away | pictorial |
+| 4 | **The idea in words** | Statement, with the draggable figure | abstract |
+| 5 | **Why it holds** | Proof in steps (what / why / rests on), with semantic colour, on request | abstract |
+| 6 | **Where you meet it again** | Back to reality: true applications; what builds on it ("used in" citations); history (*documented* or *tradition*, with a source) | abstract → concrete |
+| 7 | **Going further** | "Euclid's road", critical note, rigour (Hilbert), generalisations, non-Euclidean "what if…?" | levels 3–4 |
+
+At levels 1–2 layers 5 and 7 are lighter (reasoning on the drawing, without formal language); at levels 3–4 they weigh more. Sections always stay accessible in any order (decided).
+
+**Depth of the texts.** The essential definition and statement are short, self-contained and visible at once. In the didactic sections the texts also explain why, and use paragraphs, subheadings and examples where they help. Every proof step shows the action and the essential reason with the figure. "Why? Go deeper" holds the extended justification. Every postulate says what it is for and, where checked, what changes in other spaces. Facts enter after the sources are checked.
+
+**History and legend.** Many anecdotes about ancient geometry are tradition, not documentation. Two examples checked in Heath (1908): that the Egyptians knew a 3-4-5 triangle is right-angled is, for him, only "probable"; the attribution to Thales of the theorem of the angle in a semicircle is "more than doubtful" (it comes from Pamphile, who lived about 700 years later, and is also told of Pythagoras). Every historical card has a **source** and a *documented / tradition* label; no anecdotes from memory. Heath wrote in 1908: history **also** needs modern sources.
+
+**Everyday examples (hypotheses to check and ground):** Pythagoras and the builder's square or the diagonal of a screen; the angle sum and surveying by triangulation; the sphere and great-circle air routes, GPS; hyperbolic geometry and lettuce or coral, special relativity.
+
+**Optional critical note.** Euclid's proofs have known gaps (in I.1 he takes for granted that the two circles meet; I.4 uses superposition without justifying it). The original proof is shown, which is the historical point, with a *critical note* that points at the gap and refers to modern rigour. It ties in well with the non-Euclidean part.
+
+## The study path
+
+> **Status (December 13, 2026).** Four levels of competence with free access, level 1 included, and "Euclid respected but not followed to the letter". The first map covers the angle sum. The protocol for the trial with learners is kept for when the trial resumes. The reference to the van Hiele levels is for orientation (secondary sources).
+
+### Why the levels are of competence, not of school
+
+The **van Hiele** model (Dina van Hiele-Geldof and Pierre van Hiele, doctoral theses at Utrecht, 1957) describes levels of geometric thinking: *visualisation*, *analysis*, *informal deduction*, *deduction* and *rigour* (numbering varies between sources, and the existence of the fifth level is doubted, by Pierre van Hiele too). The levels are **hierarchical and sequential** and, the decisive point for "every age", **depend on instruction, not on age**. Empirical studies (Burger and Shaughnessy, 1986) found the descriptions consistent but did not confirm that the levels are sharp, especially between analysis and informal deduction: they are a guide, not rigid boxes.
+
+### The four levels of Elements (decided December 13, 2026)
+
+| Level | What one does | Lessons (state) |
+|---|---|---|
+| **1 · Looking and recognising** | Figures, sides, angles, symmetries; measuring and comparing; discovering properties by moving figures. | I.32 introduces the level with paper triangles. The rest of the level is to be designed. |
+| **2 · Understanding why** | Reasoning on the drawing in plain language. | I.32 links the paper to the draggable figure. The foundations lessons (space, postulates) underpin it. |
+| **3 · Proving** | Proofs with explicit justifications and a critical note. | I.32, I.1 and Book I. |
+| **4 · Rigour and beyond** | Modern axiomatics (Hilbert), non-Euclidean geometries and curvature. | The comparison in I.32 and N.1, then the non-Euclidean path. |
+
+They are levels of *competence*: an adult who never studied geometry starts at level 1, a university student can jump to 3 or 4. The suggested level depends on what the learner can do, not on who they are.
+
+### Euclid respected, not followed to the letter (decided December 13, 2026)
+
+The didactic path need not follow the *Elements* slavishly, because Euclid sometimes takes a more convoluted road than children and teenagers need. **Euclid is respected, but not followed to the letter, when a better road exists.** Rules:
+
+- **The path is organised by concepts and competences**, not by the order of the propositions. Euclid's propositions are landmarks and, at levels 3 and 4, the material of the proofs; they are not the outline.
+- **Every departure from Euclid is declared and explained.** Lessons that depart have a section "Euclid's road" (from level 3) saying what Euclid does, where we follow him, where not and why. Respecting Euclid means crediting him with what is his, not copying his order.
+- **The facts do not change.** For theorems and proofs the source is still Heath; a proof that is not Euclid's says so and has its own source (an author, or "our proof", with how it was checked).
+- **Where Euclid is heavy for beginners** (examples checked in Heath): I.1 takes for granted that two circles meet, which requires the principle of continuity; I.4 uses superposition "with reluctance"; I.2 and I.3 exist because Postulate 3 does not allow carrying a distance elsewhere. For beginners these subtleties are an obstacle: at levels 1–2 one can start from something else (figures, measures, movements) and meet them again at levels 3–4 as critical notes.
+- **That the different road is better is a hypothesis**, not a fact: it is assessed with trials with learners.
+
+Consequence: the list I.1, I.4, I.5, … [confirmed for the first release](#lessons-for-the-first-release) remains the **material of levels 3 and 4**; the order in which one reaches those lessons, and level 1, are designed separately, in the concept map.
+
+### Filling the gaps of schools and textbooks
+
+The maintainer's goal (December 13, 2026): a learning tool that **fills gaps existing today in schools and reference textbooks**.
+
+A list of gaps is a claim about the world and, like every fact in the app, needs a source: it is not written from memory. The method was a **gap analysis**:
+
+1. **The maintainer's observations**: which gaps they met, as a student or as a reader.
+2. **The official curricula**: what the Italian curricula provide for geometry in the first cycle (ages 6–14) and in upper secondary school, read and quoted precisely.
+3. **Textbooks**: dropped as a detailed comparison (see the decision below).
+4. **Didactic research**: known difficulties in learning geometry and proof, from sources.
+5. **Trials with learners** (see [Trial 0](#trial-0)).
+
+**The maintainer's three observations** remain the starting point for observing who uses the path:
+
+1. little weight and little clarity given to **proofs**;
+2. theorems studied **coldly and detachedly**, as if they mattered little to practical reality, when the opposite is true;
+3. **poor visual clarity and skipped steps** in proofs.
+
+**What the curricula say** (read on the official texts: the first-cycle guidelines of 2012, D.M. 254/2012, and of 2025, D.M. 221/2025; the *licei* guidelines of 2010, D.M. 211/2010; the Ministry's text of April 22, 2026 for the new *licei* guidelines, still in progress):
+
+- **Proofs.** In the first cycle (2012 and 2025) no geometric objective asks to prove: one "knows" and "applies" Pythagoras (and Euclid's theorems). In the *licei* in force (2010) proof is named and valued, with no list of results to prove. The **2026 proposal** for the *licei* asks to "make the assumptions explicit" and "chain the steps rigorously", with a list of theorems to prove, and is in progress (not in force).
+- **Reality.** The Ministry itself, in the 2025 guidelines, acknowledges the prejudice of a mathematics "detached from everyday reality" and says it must be countered. The curricula speak of reality mostly as the **application** of a theorem already given, not as its origin.
+- **Visual clarity.** They speak of tools (straightedge, compass, software) and representations, but **no document says how to show the steps** of a proof: it is a gap *of method*.
+- **Non-Euclidean geometries.** Absent from the documents in force (*licei* 2010; first cycle); present in the 2026 proposal.
+
+**Interpretation:** the curricula support the approach of Elements. If the gap exists, it is probably in the **implementation** (textbooks, practice), and the specific contribution of Elements is the **how**: building the bridge between "applying" and "proving", showing every step with its justification, letting theorems arise from concrete problems.
+
+**Decision (December 13, 2026): the gaps found in the curricula are part of what Elements must offer; a detailed comparison of textbooks is not needed; what matters is that the didactic principles are sound and respected during development.** So the textbook part is not done; the gaps become requirements (table "From gaps to requirements" in [principles.md](principles.md)); the principles become checkable rules. What remains is checking practice with **trials with a few learners**, the only way to know whether the product works.
+
+### How the learner chooses
+
+The learner is **always free** to choose lesson and section (decided). The app can **help**: an optional "where do I start?" (a few visual questions, no grade) suggesting a starting point; every lesson declares the level it needs; the "Try it" sections show whether the level is right. Guided paths (examples, to review): *from shape to proof* (levels 1→3), *Euclid in ten propositions* (3), *beyond Euclid* (4).
+
+### Proposed didactic mechanisms (to validate, not declared effective)
+
+- **Predict before seeing** ("Try it"), already in the prototype.
+- **Steps with their "why"**: every step says what is done and why it may be done (already in the prototype, the "Why? Go deeper" line).
+- **Common mistakes** per lesson (e.g. "a right angle looks right because it was drawn that way: the figure does not prove").
+- **Comprehension questions**, not only things to watch: pick the missing step, find the mistake, complete the statement.
+- **"Explain in your own words"**, optional.
+- **Review**: a few questions, days apart, on the concepts seen (progress by *concepts*, not only by pages visited).
+- **Prerequisite map** to understand what a lesson needs (already implicit in the dependency graph of the *Elements*).
+- **Worked examples first, exercises later**, for the lower levels.
+
+### Sample path and minimal map
+
+The first path crosses all four levels with the **sum of the angles of a triangle**. The app opens on a home page from which one can start the path or look up results directly.
+
+| Level | What the learner does | Concepts and citations |
+|---|---|---|
+| **1 · Looking and recognising** | Predicts what happens, cuts out a triangle and brings the three corners together. Repeats with a triangle of another shape. | Vertex, angle, straight angle. Paper is an exploration; the cut may leave a gap. |
+| **2 · Understanding why** | Links each corner to the angle in the drawing. Changes the triangle's shape, reads the statement and uses the result to find a missing angle. | Measuring angles, passing to the figure, meaning of 180°. |
+| **3 · Proving** | Follows Heath's proof of I.32. Can jump to a step or open a citation while reading. | Postulate 2 to extend BC; I.31 for the parallel; I.29 for the two equalities; I.13 for the straight angle. The citations state I.29's dependence on the fifth postulate and I.31's on I.23 and I.27. |
+| **4 · Rigour and beyond** | Compares and changes triangles in the plane, in the disk and on the sphere. Explains in which model, and under which conditions, the result holds. | Geodesics, parallels, angular defect and excess. N.1 makes the three results and the definitions of the two non-Euclidean models available for lookup. |
+
+A numerical test on a figure, a justification on the drawing and a proof are different moments. The path shows this difference and ends with a concrete case to apply the result to.
+
+### Trial 0
+
+**Status (December 13, 2026): postponed by the maintainer.** It resumes from the first testable version (0.1). The protocol stays available.
+
+When the trial resumes: use I.32 with a small group of people with different competences. For minors, the agreed condition on parental consent applies. Only behaviour and aggregate outcomes are recorded, with no personal data.
+
+1. Ask for a prediction before bringing the corners together. After the activity, show a new triangle and ask whether the same result holds, and why.
+2. Ask whoever opens the proof what the parallel through C is for. Record the steps where a hint or a citation is needed.
+3. Ask to look up "equilateral triangle", "fifth postulate" or "angle sum" and read the essential text. Note the path taken and whether the person finds the answer directly. For level 4, ask to predict and explain why the result must be qualified by space.
+
+The obstacles observed in the sample path or in direct access guide the next corrections. Results refer to the group observed.
+
+### Language and accessibility
+
+Each level has its own register and length (shorter sentences and simpler words at the lower levels); a **glossary** for the terms; an option for **text size**; touch targets large enough for children and for people with little precision. Trials with learners will tell what is really needed.
+
+### Lesson 0: what a space is
+
+The definition can be looked up from the foundations. In the sample path it is needed when moving from the plane to the other models.
+
+- **Metric space.** A set of points with a distance defined for every pair. The distance is non-negative, is zero exactly for coincident points, is symmetric and satisfies the triangle inequality. Shortest paths and a canonical notion of angle need further conditions. In the lesson's models, geodesic segments and angles are studied according to each geometry.
+- **Euclidean plane.** The plane ℝ² with Pythagoras' distance. It is a model of plane Euclidean geometry.
+- **Taxicab, as further reading.** The distance is the sum of the horizontal and vertical displacements in absolute value. In a continuous plane, if both coordinates change, there are infinitely many shortest paths. In an idealised city where one turns only at crossings, shortest paths are finitely many. In the continuous plane the circle at a fixed distance from the centre is a rotated square.
+
+The engine's contract lists explicitly the operations each model supports.
+
+## Colour as meaning
+
+- **Colour = equality, not identity.** Elements with the same measure (equal angles, congruent sides) share a colour. In every lesson colours are assigned by equivalence classes declared in the lesson file.
+- **Fixed roles across the app** (hypothesis): *given*, *constructed*, *auxiliary* (dashed grey), *conclusion* (highlighted).
+- **Non-colour redundancy:** ticks on congruent segments, single/double/triple arcs on equal angles, patterned fills. The figure reads in black and white or with colour blindness.
+- **One palette,** defined in a single file, with light and dark themes. Starting point (hypothesis): the Okabe–Ito palette, designed for colour blindness; to be checked with a simulation.
+- The same scheme holds in 2D (SVG) and 3D (materials).
+
+## The lesson format
+
+Lessons are data: construction and steps in YAML/JSON validated by a schema, text in Markdown, one file per language. The same definition or statement feeds "Consulta" and the lesson page. References to terms, sections and steps use stable identifiers.
+
+Every **step is a complete state** (what is visible, what is highlighted, which colour), not an event to apply. Forward, back and jump are trivial, and animation is only the interpolation between two states.
+
+Every proof step states the action, the reason and what it rests on. A step may declare measurable statements (*claims*, for example `∠ABC = ∠DEF`). Tests try valid configurations and edge cases, including coincident or collinear points; references are resolved separately. Review checks the mathematical justification.
+
+The lesson sheets of I.1 and I.32, written on a common template in the maintainer's notes, are the two cases the `lesson-format` spike (M0.5) must represent; they enter the repo as `docs/lesson-sheets.md` with the spike. What they showed:
+
+| Need | What the format must represent |
+|---|---|
+| In I.1 one looks up a definition and a construction. In I.32 one statement holds two results to search for. | Several lookup entries per lesson, each with an identifier, the shared text, the source and the section to open. Identifiers stable across languages. |
+| I.1 starts from the construction, I.32 crosses four levels. Both have content that opens on request. | Suggested order, level per section and direct links. Activities and citations are sections with fields suited to their purpose. Only the proof needs the formal sequence of steps. |
+| I.1 has a choice between intersections and an assumption to declare. I.32 cites three results and reuses equalities already obtained. | Distinct references for given, source, definition, result, assumption and earlier step. The existence assumption stays readable even when the numerical model produces C. |
+| I.1 moves a dependent construction. I.32 goes from the movable triangle to the reference proof and then to three models. | Scene definitions separate from steps. Every scene declares its space, the dependencies between objects, the movable points and the behaviour in degenerate cases. |
+| In I.1 the ticks extend to one side at a time. In I.32 several classes of equal angles live together with an angle highlighted for the current step. | Complete visual state per step. Visibility, highlighting and equality classes are distinct pieces of information. Marks belong to the class, with redundancy beyond colour. |
+| Some equalities can be checked on the figure, while existence, hypotheses and the validity of the reasoning need their own justification. | Optional measurements with conditions of validity and an explicit outcome. The automatic check resolves identifiers, objects and sources and checks the declared measurements. Mathematical review judges the reason of every step. |
+
+The fragment below only illustrates the construction and the steps of I.1; the real syntax is settled by the spike.
+
+```yaml
+id: I.1
+space: euclidean
+free: [A, B]
+objects:
+  AB: { segment: [A, B] }
+  c1: { circle: { center: A, through: B } }
+  c2: { circle: { center: B, through: A } }
+  C:  { intersection: [c1, c2], pick: left_of_AB }
+  AC: { segment: [A, C] }
+  BC: { segment: [B, C] }
+steps:
+  - { id: given, show: [A, B, AB], because: given_segment }
+  - { id: circle-a, show: [A, B, AB, c1], because: post.3 }
+  - { id: circle-b, show: [A, B, AB, c1, c2], because: post.3 }
+  - { id: intersection, show: [A, B, AB, c1, c2, C], because: circle_intersection_assumption }
+  - { id: sides, show: [A, B, AB, c1, c2, C, AC, BC], because: post.1 }
+  - id: radii-a
+    show: [A, B, AB, c1, c2, C, AC, BC]
+    equal-classes: [[AB, AC]]
+    because: def.15
+  - id: radii-b
+    show: [A, B, AB, c1, c2, C, AC, BC]
+    equal-classes: [[AB, AC, BC]]
+    because: def.15
+  - id: conclusion
+    show: [A, B, AB, c1, c2, C, AC, BC]
+    equal-classes: [[AB, AC, BC]]
+    because: cn.1
+    claims:
+      - equal: [len(AB), len(AC), len(BC)]
+```
+
+## Spaces and the `Space` abstraction
+
+A lesson does not say "draw an SVG line", it says "the line through A and B". The **space** (plane, sphere, hyperbolic disk) decides how to compute it; the space's **renderer** decides how to draw it. One lesson format serves every geometry, and the same construction (for example I.1) can be run again in another space to see what breaks.
+
+Operations a `Space` must provide (hypothesis, to be settled in M0.5):
+
+| Operation | Notes |
+|---|---|
+| distance between two points | the base of everything |
+| geodesic (line, ray, segment) between two points | sampled for drawing |
+| angle between two geodesics at a point | |
+| circle (centre, radius) | |
+| intersections (line-line, line-circle, circle-circle) | the piece to rewrite in every space |
+| isometries (moving a figure without deforming it) | for dragging, superposing, tiling |
+| projection to the screen or the 3D scene | for drawing only |
+
+**Postulate 2 and different spaces.** On the sphere a line is a great circle: *unbounded* but not *infinite* (finite length). A concrete example of how the same postulate reads differently.
+
+## Non-Euclidean geometries
+
+Level 4 explores non-Euclidean geometries in depth. The sample path offers a first visual comparison, accessible also from the earlier levels.
+
+### Cost of rendering (assessment of December 13, 2026)
+
+| What | How it is drawn | Cost | Risk |
+|---|---|---|---|
+| Euclidean plane | SVG | low | none |
+| Poincaré disk (then Klein and half-plane) | SVG; "lines" are circular arcs perpendicular to the boundary; angles are true (conformal model) | medium-low | numerical precision near the boundary; heavy tilings (canvas or shader) |
+| Sphere | three.js with React Three Fiber | medium | free rotation, hidden parts, arcs and triangles lying on the surface, labels |
+| Hyperboloid and projections to the models | R3F | medium | there is no complete hyperbolic plane in R³ (Hilbert's theorem): that is why models are needed |
+| Parallel transport, Gaussian curvature | R3F + computation | medium-high | the most abstract part |
+| The `Space` abstraction | plain TypeScript | medium | the main risk |
+
+Notes:
+
+- **The sphere in SVG** is possible, but clipping the hidden hemisphere costs as much as learning three.js, which is needed anyway for free rotation and solids. So three.js enters with the first release, loaded only by the lessons that use it.
+- **Precision in the disk** is a matter of representation, not of language: points are kept in **hyperboloid** coordinates and isometries as Lorentz transformations, and projected onto the disk only to draw. Numerical tests (area = angular defect) cover it.
+- **Hyperbolic tilings** with infinite detail near the boundary: a **fragment shader (GLSL)** draws them pixel by pixel; to be assessed as a spike after the basics.
+- **Order of work:** first the disk (cheap and rewarding), then the sphere, then the models and curvature.
+
+### Extended path
+
+1. **The fifth postulate:** why it was troubling, the attempts to prove it, equivalent statements (Playfair, the angle sum).
+2. **Lines on a surface:** geodesics; the sphere and air routes.
+3. **Spherical geometry:** triangles with angle sum above 180°, Girard's formula, no parallels; which of Euclid's propositions fail and why. Parallel transport as later further reading.
+4. **Hyperbolic geometry:** Gauss, Bolyai, Lobachevsky; the models (Klein, Poincaré disk, half-plane, hyperboloid); triangles with angle sum below 180°, area as defect, asymptotic and ultraparallel lines, congruence by equality of the three angles. Interactive tilings after 1.0.
+5. **Curvature:** the link between Gaussian curvature, area and angle sum. The general Gauss–Bonnet proof comes after 1.0.
+6. **Why they are consistent:** the models of Beltrami, Klein and Poincaré show that hyperbolic geometry is as consistent as Euclidean geometry.
+7. **Where they are used:** GPS, cosmology, relativity.
+
+### The thread that ties everything
+
+Propositions I.1–I.28 do not use the fifth postulate; I.29 is the first that needs it (checked in Heath). It is where the path forks: *"what stays true if I drop the fifth?"*. Not all the earlier propositions survive everywhere: I.16 (the exterior angle) stays true in hyperbolic geometry and fails in spherical geometry, where lines have finite length. To be told in the lessons.
+
+## Technology stack
+
+Decided on December 13, 2026, after weighing alternatives.
+
+| Area | Choice | Why |
+|---|---|---|
+| Platform | **Web app**, PWA at the end | no installation, works on desktop, tablet and phone, hosted for free on GitHub Pages; needs neither file access nor native features |
+| Language and build | **TypeScript + Vite** | types, tests and instant feedback; an unmatched web ecosystem for text with formulas, accessibility, SVG and 3D |
+| Interface | **React** | the maintainer wants to learn it; its "interface = function of state" model matches steps as complete states |
+| 2D | **SVG**, a thin layer of our own | sharp at every zoom, styled with CSS, accessible; steps + colour are the heart of the product and a library would fight them |
+| 3D | **three.js** with React Three Fiber | sphere, hyperboloid, curvature; loaded only where needed |
+| Formulas | **KaTeX** | |
+| Tests | **Vitest** | numerical checks of the claims |
+| Content | **YAML/JSON + Markdown**, validated by a schema | replaceable engine, contributions without code |
+
+### Alternatives weighed and dropped (December 13, 2026)
+
+| Alternative | Why not |
+|---|---|
+| Flutter | weak mathematical text and accessibility on the web, poor 3D, heavy bundle |
+| Godot, Unity, Bevy | great for 3D, poor for text and accessibility; heavy web export |
+| Rust → WASM for the engine | JS and Rust doubles are identical; the numerical risk is in the representation. **Kept in reserve:** if a spike shows a problem, the module behind `Space` is rewritten |
+| Python in the browser (Pyodide), Manim, Jupyter | Pyodide weighs about 10 MB and starts slowly; Manim makes videos, not navigable lessons. Python stays useful *outside* the app to explore formulas |
+| Elm, ReScript, PureScript, Kotlin/JS | much smaller ecosystem (R3F, KaTeX, examples), no real gain |
+| Embedded GeoGebra or Desmos | licences not compatible with a public open-source project; our model is not theirs |
+| Svelte, Solid, Vue | taste more than performance; React chosen to learn it |
+
+**Technologies in reserve, to assess with spikes:** WebGPU (not needed today), GLSL shaders for tilings, Rust/WASM kernels.
+
+## Architecture
+
+Four layers, with sharp borders:
+
+1. **Content:** YAML/JSON and Markdown files per language. No logic.
+2. **Engine:** the `Space`s, the construction evaluator, the state of each step, the checking of claims. Plain TypeScript, **without React**: it is tested from the command line.
+3. **Renderers:** SVG for the plane, the disk, Klein and the half-plane; R3F for the sphere and the hyperboloid; shaders later. All read the state of a step and the palette.
+4. **Interface (React):** lesson, map and paths, citations, i18n, progress.
+
+The borders make every choice reversible: the engine can be rewritten without touching the content, a renderer changed without touching the engine.
+
+## Checking and development with agents
+
+The code is written by Claude Code; the maintainer does not know the stack and validates **behaviour**. So every technical choice is a hypothesis until a spike or a test confirms it with a number or something one can look at.
+
+- **Numerical tests of the claims:** measurable `claims` are checked on valid figures, edge cases and repeatable configurations. The lesson review checks the justification and the source.
+- **Tests of the spaces:** area of a spherical triangle = angular excess (Girard), hyperbolic area = π − angle sum, closure of constructions, isometries that preserve distances.
+- **Visual checks:** a checklist to look at, later snapshot tests.
+- **The mathematics** stays checkable by the maintainer: the steps of a proof read as text, without reading code.
+- **English translation:** written after the Italian has settled, so as not to multiply corrections; a native reader is needed before release, because the maintainer cannot validate it.
+
+## Sources and fact checking
+
+**Rule (December 13, 2026).** Only what is **true and checked** enters the app, with a source where needed. Nothing is written from memory, and nothing is invented. For theorems and proofs **Heath is followed**; the local copy (volumes I and II, scanned PDF and OCR text) stays in the maintainer's notes and does not enter the public repo. Everything checked so far is recorded in a register of checks (facts F-xx, computations V-xx), also in the maintainer's notes for now.
+
+**Hierarchy of sources.**
+
+1. **Statements and proofs:** Heath's text (1908), paraphrased in our own words.
+2. **History and commentary:** Heath **and** a modern source: Heath wrote in 1908 and some of his statements are outdated (for example on what the Egyptians and Babylonians knew). Where the two differ, it is said.
+3. **Primary sources** when they exist in a reliable translation (for example Herodotus on Perseus).
+4. **Wikipedia and the like** help to orient oneself and to cross-check, **never as the only source** of a fact that ends up in the app (marked ⚠️ in the register).
+5. **Mathematical facts:** checked by a computation or an argument, and recorded.
+
+**Procedure for every lesson.**
+
+1. List the factual statements (dates, attributions, "Euclid uses X in Y", "holds in space Z").
+2. Check each one: on Heath's text (proposition or section of the commentary, with page), on a modern source, or by a computation.
+3. Record the outcome in the register (ID, state ✅ checked / ⚠️ with reservations / ⏳ to check).
+4. Put the references in the section's "Fonti e verifiche" box.
+5. If a fact cannot be checked, **it is not written**, or it is written explicitly as *tradition* with the source that reports it.
+6. At every change of the text, check again the facts it touches.
+
+**In the code (hypothesis).** The lesson schema requires, for every section containing facts, a `sources` field (references), and a test fails if it is missing. The mathematical `claims` of the steps are already checked numerically.
+
+**Limits.** The OCR text contains recognition errors: to quote, check on the PDF. Heath's pages are cited only where they were read on the scan.
+
+## Repository and distribution
+
+**Decided on December 13, 2026** (same approach as the maintainer's other projects):
+
+- Public repository `iareb/Elements`, created on December 13, 2026, **outside Google Drive** (with React and `node_modules`, syncing Drive would be slow).
+- Code, comments, technical documentation, commit messages and the development interface in **English**. An Italian guide and a development diary stay in the maintainer's notes, kept in step with this file, which is the source of the design.
+- Code licence **MIT**. The licence of the content (text, figures) is still to be decided (see open questions).
+- Static site on GitHub Pages, published by CI at every push to `main`; an installable app only as a PWA.
+- The prototype (a throwaway HTML file) stays in the maintainer's notes; the engine's tests run on made-up data, not on the prototype.
+
+### The PWA
+
+A PWA is a website with a manifest and a service worker. The user gains: **installation** (icon, a window without the browser bar), **offline use** (files stay in a cache), **automatic updates**, all without a store. Limits: on iPhone installation is manual ("Add to Home Screen"); Safari may delete the data of a site not used for a week (apps added to the Home Screen are better protected; to check again at release); progress stays on one device. It costs little with a Vite plugin and comes at the end of the path.
+
+## Roadmap and open questions
+
+### The prototype
+
+A single HTML file in plain JavaScript, throwaway, outside the repo. It works locally without dependencies. It holds the two foundations chapters (what a space is; the Euclidean space and the postulates), I.1, I.32 and N.1 (the triangle in the plane, the disk and the sphere), plus the "coming soon" cards. The home page offers I.32 from the concrete and "Consulta" for direct access. I.1 remains the reference for colours, ticks, citations and the adaptive view. In the spherical comparison a fixed hemisphere shows triangles one can change; the rotating globe will be assessed with the 3D spike.
+
+Checked on the prototype: all sections and cards open in the three layouts at 1366 × 768 and 375 × 812; emulated touch, moving a point with the arrow keys, focus on citations, direct lookup; the degenerate-triangle message in the three spaces; the area of a hyperbolic triangle computed by numerical integration matches π minus the angle sum.
+
+### From the prototype to the real project
+
+The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 English, PWA and polish.
+
+The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
+
+**First testable version (0.1, end of M2).** The complete sample path crosses the four levels in Italian, from paper to the comparison between plane, disk and sphere. It includes quick lookup, citations and shareable addresses. The map may show the rest of the catalogue as "coming soon" cards.
+
+**Version 1.0.** Italian and English. Agreed catalogue, four levels and a non-Euclidean exploration with the fifth postulate, geodesics, parallels, triangles, area and an explanation of the link with curvature. Parallel transport as a lesson of its own, the general Gauss–Bonnet proof and interactive tilings follow in later releases. The basic use is individual study. Shareable addresses also serve in class. A projector mode may be assessed after the first release.
+
+### Lessons for the first release
+
+Confirmed on December 13, 2026.
+
+- **Foundations:** lesson 0 (space), Euclidean space, definitions and common notions, the five postulates.
+- **Levels 1–2:** the sample path is the first content. The list of further lessons follows the extended map.
+- **Book I:** I.1, I.4 (with the note on superposition), I.5 (the *pons asinorum*), I.15, I.16, I.27–I.29 (parallels), I.32 (angle sum), I.47 and I.48 (Pythagoras and its converse).
+- **Others:** Thales' theorem on the angle in a semicircle (III.31).
+- **Non-Euclidean:** fifth postulate, geodesics, parallels, triangles, area and an introduction to curvature. The map also shows the later further reading.
+
+### Open questions
+
+- **Licence of the content** (text, figures): CC BY or CC BY-SA? To decide before the first lesson lands (M1).
+- **Where the register of checks lives:** in the repo with the lessons, so that every source a lesson cites can be read, or in the maintainer's notes. To decide with the lesson format (M0.5).
+- **Extending levels 1–2:** which figures, measures and movements to add after the sample path, and which language registers to try.
+- **Suggested starting point:** try the level labels and assess an optional "Where do I start?".
+- **Exercises:** after the prediction and transfer question, assess when to add "order the steps", "find the mistake" and constructions.
+- **Syncing progress:** assess whether export and import cover moving between devices.
+
+**Points to keep in mind during development**
+
+- **External review:** a proposed reading by a teacher and, for the advanced part, by a mathematician. A "report a mistake" channel can lead to the repository's issues (the "Content error" form).
+- **Minors and personal data:** progress only on the device, with no account or tracking. Check the applicable requirements before release.
+- **Accessibility of reading:** resizable text, a readable typeface, short sentences at the lower levels; assess reading aloud with people.
+- **Images and materials:** original illustrations or freely licensed ones with attribution, activities with common materials.
+- **Sources for non-Euclidean geometry:** check specific sources for the sphere, hyperbolic geometry and curvature before writing the respective lessons.

@@ -1,0 +1,108 @@
+# Roadmap
+
+How we get from an empty repo to version 1.0. The reasons behind each milestone are in the [design document](design.md); this file breaks them into concrete steps.
+
+## Workflow
+
+Elements has a single maintainer, so there are no pull requests: work lands directly on `main`.
+
+1. The agent makes the change in the working tree and tries it locally.
+2. The agent hands over a commit message, what changes for the learner and what was tried.
+3. The maintainer commits and pushes.
+4. CI runs on every push to `main` and, when it passes, publishes the site to https://iareb.github.io/Elements/. A red CI is fixed before anything else.
+
+Spikes (M0.5) live on throwaway branches named `spike/<name>` that are never merged; only their write-up in `docs/spikes/` lands on `main`.
+
+Lessons have one more gate: a lesson is finished only when the checklist in [principles.md](principles.md) is ticked, its facts are in the register with their sources, and the maintainer has read it.
+
+## Status
+
+| Milestone | State | Version |
+| --- | --- | --- |
+| Prototype (single HTML file, outside the repo) | **Done** (Dec 13, 2026): validated by the maintainer, see the [design document](design.md#the-prototype) | |
+| M0 — Skeleton | In progress | |
+| M0.5 — Risk check | | |
+| M1 — First reader | | |
+| M2 — Sample path | | **0.1**, first testable version |
+| M3 — Book I and levels 1–2 | | |
+| M4 — Sphere | | 0.2 |
+| M5 — Hyperbolic geometry | | 0.3 |
+| M6 — Fifth postulate and curvature | | |
+| M7 — English, PWA, polish | | **1.0** |
+
+The prototype already showed, in throwaway form, the lesson reader, the three layouts, "Consulta", I.1, I.32 and the plane-disk-sphere comparison. The milestones rebuild it with clean code, a lesson format, tests and checked content. No time estimates yet: they come after the M0.5 spikes.
+
+## M0 — Skeleton
+
+| Step | Content | How to try it |
+| --- | --- | --- |
+| 0.1 Scaffold | Vite + React + TypeScript with pnpm; a home page with the name, a line about the project and the last step of I.1 computed by the engine | `pnpm dev` opens the page |
+| 0.2 Tooling | TypeScript, ESLint (the engine may not import React), Prettier, Vitest; a first engine module, `src/engine/plane.ts` (distance, angle, circle intersections), with tests on 1,000 random figures for I.1 and the angle sum of I.32 | `pnpm check` and `pnpm test` pass |
+| 0.3 CI and Pages | GitHub Actions on every push: checks, tests, build, then publishing to GitHub Pages | Green check next to the commit; the page online at https://iareb.github.io/Elements/, also from a phone |
+| 0.4 Docs | `AGENTS.md`, `CLAUDE.md`, README, design document, principles, this roadmap, setup guide | Read on GitHub |
+| 0.5 Issue forms | A form for a bug in the app and one for an error in a lesson | Opening a new issue on GitHub shows both |
+
+## M0.5 — Risk check
+
+Each spike answers one yes/no question. Results go to `docs/spikes/<name>.md` with numbers and screenshots; every "no" updates `design.md` before M1 starts.
+
+| Spike | Question |
+| --- | --- |
+| `lesson-format` | Can one data format describe both I.1 and I.32 as their lesson sheets do (several search entries, sections with levels, scenes in different spaces, full visual state per step, distinct kinds of reference, optional measurements)? Does a missing reference give an error a non-programmer understands? Starts from the sheets of I.1 and I.32, translated into `docs/lesson-sheets.md` |
+| `space-contract` | Can one `Space` contract serve the plane, the Poincaré disk and the sphere (distance, geodesics, angles, circles, intersections, isometries, projection)? Does the disk stay precise near the boundary with points kept on the hyperboloid? Tests: hyperbolic area = π − angle sum, Girard's formula on the sphere |
+| `sphere-r3f` | Does a draggable geodesic triangle on a rotating sphere, with React Three Fiber, run smoothly on the maintainer's phone? How much does it weigh, loaded only by the lessons that use it? |
+| `palette` | Does the Okabe–Ito palette, with ticks and arcs, keep equality classes distinct in light and dark themes and under simulated colour blindness? One palette file for SVG and 3D |
+
+## M1 — First reader
+
+The engine and the reader for the Euclidean plane, with the first real lesson. Everything the prototype's reader did, rebuilt on the lesson format.
+
+| Step | Content |
+| --- | --- |
+| 1.1 Euclidean space | The `Space` contract from the spike, implemented for the plane |
+| 1.2 Constructions | The evaluator: free points, dependent objects, choice between intersections, degenerate configurations |
+| 1.3 Steps and claims | The state of each step; measurable claims checked on random figures in the tests |
+| 1.4 SVG renderer | Figures from a step's state, with colours, ticks and arcs from the palette; auto-fit view, zoom and pan |
+| 1.5 Lesson reader | Sections and steps, forward, back and jump, the three layouts (side by side by default), citations that open in a box |
+| 1.6 Dragging and keyboard | Points dragged by mouse and touch, Tab and arrows from the keyboard, focus kept while redrawing |
+| 1.7 Addresses and "Consulta" | A stable address for every lesson, section and step; search by term, synonym or proposition, with the essential text in the result |
+| 1.8 Lesson I.1 | The first lesson in the format, with sources checked, through the checklist. The licence of the lessons is decided before it lands |
+
+## M2 — Sample path
+
+The sum of the angles of a triangle across the four levels: the first testable version.
+
+| Step | Content |
+| --- | --- |
+| 2.1 Foundations | What a space is, the Euclidean plane, definitions, common notions and the five postulates, as lessons and as "Consulta" entries |
+| 2.2 Citations of I.32 | I.13, I.29 and I.31 readable as short citations, with I.29's dependence on the fifth postulate |
+| 2.3 Lesson I.32 | From the paper pennant to the proof, back to a missing angle |
+| 2.4 Disk and sphere, minimal | A triangle in the Poincaré disk and on the sphere, with angles and their sum, enough for the comparison in I.32 |
+| 2.5 Progress and the whole map | Visited sections, bookmarks, export and import of progress; the rest of the catalogue as "coming soon" cards that say what each lesson will be |
+
+**Version 0.1** is published here. Trial 0 with learners can resume from this version.
+
+## M3 — Book I and levels 1–2
+
+| Step | Content |
+| --- | --- |
+| 3.1 Extended map | Concepts and prerequisites beyond the sample path; entries for beginners |
+| 3.2 Level 1 | Lessons on figures, sides, angles, symmetries, measuring and comparing |
+| 3.3 Book I | I.4 (with the note on superposition), I.5, I.15, I.16, I.27–I.29, I.47 and I.48 |
+| 3.4 Thales | III.31, with what Heath says about the attribution |
+
+## M4 — Sphere (0.2)
+
+Free rotation, geodesics and air routes, spherical triangles, Girard's formula, no parallels; which of Euclid's propositions fail and why (I.16).
+
+## M5 — Hyperbolic geometry (0.3)
+
+Gauss, Bolyai, Lobachevsky; the Klein, Poincaré disk, half-plane and hyperboloid models; triangles with angle sum below 180°, area as defect, asymptotic and ultraparallel lines, congruence by three angles.
+
+## M6 — Fifth postulate and curvature
+
+Why the fifth postulate troubled geometers, the attempts to prove it, equivalent statements (Playfair, angle sum); Gaussian curvature, area and angle sum; why the models show hyperbolic geometry is as consistent as Euclidean geometry; where these geometries are used.
+
+## M7 — English, PWA, polish (1.0)
+
+English text written once the Italian is stable and reviewed by a native speaker; installable and offline as a PWA; an accessibility review. Parallel transport as its own lesson, the general Gauss–Bonnet proof and interactive tessellations come after 1.0.
