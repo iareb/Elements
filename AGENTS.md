@@ -18,7 +18,7 @@ It is for learners of every age, in Italian first, English by version 1.0. Not i
 | 3D figures | three.js with React Three Fiber, loaded only by lessons that need it (from M0.5) |
 | Formulas | KaTeX (when the first lesson needs one) |
 | Tests | Vitest |
-| Lessons | Data files (YAML/JSON, validated by a schema) and Markdown, one text file per language; the syntax is settled by the `lesson-format` spike in M0.5 |
+| Lessons | `lesson.yaml` (structure) and one Markdown file per language, checked by a zod schema when the site is built; format settled by the [`lesson-format` spike](docs/spikes/lesson-format.md), code lands with M1 |
 
 ## Architecture
 

@@ -228,39 +228,49 @@ The [lesson sheets of I.1 and I.32](lesson-sheets.md), written on a common templ
 | In I.1 the ticks extend to one side at a time. In I.32 several classes of equal angles live together with an angle highlighted for the current step. | Complete visual state per step. Visibility, highlighting and equality classes are distinct pieces of information. Marks belong to the class, with redundancy beyond colour. |
 | Some equalities can be checked on the figure, while existence, hypotheses and the validity of the reasoning need their own justification. | Optional measurements with conditions of validity and an explicit outcome. The automatic check resolves identifiers, objects and sources and checks the declared measurements. Mathematical review judges the reason of every step. |
 
-The fragment below only illustrates the construction and the steps of I.1; the real syntax is settled by the spike.
+**Settled by the spike (December 13, 2026, [report](spikes/lesson-format.md)).** Every lesson is a folder with `lesson.yaml` (structure, the same in every language) and one Markdown file per language (`it.md`: one block per entry, section and step, opened by `## <kind> <id>`). What a step can cite from Euclid lives in `references.yaml`, with its source and page, and its short text in `references.<lang>.md`; the bibliography in `sources.yaml`. The shape is written once in zod, which gives the types, the checks and a JSON Schema for editor hints; the content is checked when the site is built, so the reader's browser receives checked data only. The fragment below is the construction and part of the proof of I.1 as written in the spike.
 
 ```yaml
-id: I.1
-space: euclidean
-free: [A, B]
-objects:
-  AB: { segment: [A, B] }
-  c1: { circle: { center: A, through: B } }
-  c2: { circle: { center: B, through: A } }
-  C:  { intersection: [c1, c2], pick: left_of_AB }
-  AC: { segment: [A, C] }
-  BC: { segment: [B, C] }
-steps:
-  - { id: given, show: [A, B, AB], because: given_segment }
-  - { id: circle-a, show: [A, B, AB, c1], because: post.3 }
-  - { id: circle-b, show: [A, B, AB, c1, c2], because: post.3 }
-  - { id: intersection, show: [A, B, AB, c1, c2, C], because: circle_intersection_assumption }
-  - { id: sides, show: [A, B, AB, c1, c2, C, AC, BC], because: post.1 }
-  - id: radii-a
-    show: [A, B, AB, c1, c2, C, AC, BC]
-    equal-classes: [[AB, AC]]
-    because: def.15
-  - id: radii-b
-    show: [A, B, AB, c1, c2, C, AC, BC]
-    equal-classes: [[AB, AC, BC]]
-    because: def.15
-  - id: conclusion
-    show: [A, B, AB, c1, c2, C, AC, BC]
-    equal-classes: [[AB, AC, BC]]
-    because: cn.1
-    claims:
-      - equal: [len(AB), len(AC), len(BC)]
+id: i1
+euclid: prop.I.1
+givens: [segment]
+assumptions:
+  circles-meet:
+    sources: [{ source: heath-1908-1, at: 'commentary on I.1, pp. 242–243', register: F-05 }]
+scenes:
+  construction:
+    space: euclidean
+    points:
+      A: { at: [-1, 0], movable: true }
+      B: { at: [1, 0], movable: true }
+    objects:
+      AB: { segment: [A, B], role: given }
+      cA: { circle: { center: A, through: B } }
+      cB: { circle: { center: B, through: A } }
+      C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+    degenerate:
+      - when: { coincident: [A, B] }
+        response: keep-last-valid
+sections:
+  - id: proof
+    kind: proof
+    level: 3
+    scene: construction
+    steps:
+      - { id: given, show: [AB], refs: [given.segment] }
+      - { id: circle-a, show: [AB, cA], refs: [post.3] }
+      - id: intersection
+        show: [AB, cA, cB, C]
+        highlight: [C]
+        refs: [assume.circles-meet]
+      - id: radii-a
+        show: [AB, cA, cB, AC, BC]
+        equal: [[AB, AC]]
+        refs: [def.15]
+        measure:
+          - equal: [AB, AC]
 ```
 
 ## Spaces and the `Space` abstraction
