@@ -36,7 +36,7 @@ pnpm build
 
 ## GitHub Pages
 
-The site is published by the `deploy` job of `.github/workflows/ci.yml` at https://iareb.github.io/Elements/. It needs, once, Pages set to "GitHub Actions" in the repository settings (Settings → Pages → Source), or:
+The site is published by the `deploy` job of `.github/workflows/ci.yml` at https://iareb.github.io/Elements/. The address follows the repository name and is case-sensitive: `/elements/` gives a 404. It needs, once, Pages set to "GitHub Actions" in the repository settings (Settings → Pages → Source), or:
 
 ```sh
 gh api -X POST repos/iareb/Elements/pages -f build_type=workflow

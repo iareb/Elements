@@ -2,7 +2,7 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 13, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 is in progress.
+> **Status (December 13, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 is in progress.
 
 ## Overview and goals
 
@@ -217,7 +217,7 @@ Every **step is a complete state** (what is visible, what is highlighted, which 
 
 Every proof step states the action, the reason and what it rests on. A step may declare measurable statements (*claims*, for example `∠ABC = ∠DEF`). Tests try valid configurations and edge cases, including coincident or collinear points; references are resolved separately. Review checks the mathematical justification.
 
-The lesson sheets of I.1 and I.32, written on a common template in the maintainer's notes, are the two cases the `lesson-format` spike (M0.5) must represent; they enter the repo as `docs/lesson-sheets.md` with the spike. What they showed:
+The [lesson sheets of I.1 and I.32](lesson-sheets.md), written on a common template, are the two cases the `lesson-format` spike (M0.5) must represent. What they showed:
 
 | Need | What the format must represent |
 |---|---|

@@ -20,8 +20,8 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | Milestone | State | Version |
 | --- | --- | --- |
 | Prototype (single HTML file, outside the repo) | **Done** (Dec 13, 2026): validated by the maintainer, see the [design document](design.md#the-prototype) | |
-| M0 — Skeleton | In progress | |
-| M0.5 — Risk check | | |
+| M0 — Skeleton | **Done** (Dec 13, 2026): `pnpm check` and `pnpm test` pass, CI green, the home page online at https://iareb.github.io/Elements/ | |
+| M0.5 — Risk check | In progress | |
 | M1 — First reader | | |
 | M2 — Sample path | | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | | |
@@ -36,11 +36,11 @@ The prototype already showed, in throwaway form, the lesson reader, the three la
 
 | Step | Content | How to try it |
 | --- | --- | --- |
-| 0.1 Scaffold | Vite + React + TypeScript with pnpm; a home page with the name, a line about the project and the last step of I.1 computed by the engine | `pnpm dev` opens the page |
-| 0.2 Tooling | TypeScript, ESLint (the engine may not import React), Prettier, Vitest; a first engine module, `src/engine/plane.ts` (distance, angle, circle intersections), with tests on 1,000 random figures for I.1 and the angle sum of I.32 | `pnpm check` and `pnpm test` pass |
-| 0.3 CI and Pages | GitHub Actions on every push: checks, tests, build, then publishing to GitHub Pages | Green check next to the commit; the page online at https://iareb.github.io/Elements/, also from a phone |
-| 0.4 Docs | `AGENTS.md`, `CLAUDE.md`, README, design document, principles, this roadmap, setup guide | Read on GitHub |
-| 0.5 Issue forms | A form for a bug in the app and one for an error in a lesson | Opening a new issue on GitHub shows both |
+| 0.1 Scaffold **(done)** | Vite + React + TypeScript with pnpm; a home page with the name, a line about the project and the last step of I.1 computed by the engine | `pnpm dev` opens the page |
+| 0.2 Tooling **(done)** | TypeScript, ESLint (the engine may not import React), Prettier, Vitest; a first engine module, `src/engine/plane.ts` (distance, angle, circle intersections), with tests on 1,000 random figures for I.1 and the angle sum of I.32 | `pnpm check` and `pnpm test` pass |
+| 0.3 CI and Pages **(done)** | GitHub Actions on every push: checks, tests, build, then publishing to GitHub Pages | Green check next to the commit; the page online at https://iareb.github.io/Elements/, also from a phone |
+| 0.4 Docs **(done)** | `AGENTS.md`, `CLAUDE.md`, README, design document, principles, this roadmap, setup guide | Read on GitHub |
+| 0.5 Issue forms **(done)** | A form for a bug in the app and one for an error in a lesson | Opening a new issue on GitHub shows both |
 
 ## M0.5 — Risk check
 
@@ -48,7 +48,7 @@ Each spike answers one yes/no question. Results go to `docs/spikes/<name>.md` wi
 
 | Spike | Question |
 | --- | --- |
-| `lesson-format` | Can one data format describe both I.1 and I.32 as their lesson sheets do (several search entries, sections with levels, scenes in different spaces, full visual state per step, distinct kinds of reference, optional measurements)? Does a missing reference give an error a non-programmer understands? Starts from the sheets of I.1 and I.32, translated into `docs/lesson-sheets.md` |
+| `lesson-format` | Can one data format describe both I.1 and I.32 as their lesson sheets do (several search entries, sections with levels, scenes in different spaces, full visual state per step, distinct kinds of reference, optional measurements)? Does a missing reference give an error a non-programmer understands? Starts from the [lesson sheets of I.1 and I.32](lesson-sheets.md) |
 | `space-contract` | Can one `Space` contract serve the plane, the Poincaré disk and the sphere (distance, geodesics, angles, circles, intersections, isometries, projection)? Does the disk stay precise near the boundary with points kept on the hyperboloid? Tests: hyperbolic area = π − angle sum, Girard's formula on the sphere |
 | `sphere-r3f` | Does a draggable geodesic triangle on a rotating sphere, with React Three Fiber, run smoothly on the maintainer's phone? How much does it weigh, loaded only by the lessons that use it? |
 | `palette` | Does the Okabe–Ito palette, with ticks and arcs, keep equality classes distinct in light and dark themes and under simulated colour blindness? One palette file for SVG and 3D |
