@@ -1,0 +1,47 @@
+name: Content error
+description: Something a lesson says is wrong, unclear or without a source (a fact, a step of a proof, a date)
+labels: [content]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Elements only states facts that have been checked against a source, so every report of a wrong or unsourced statement matters. You can write in Italian or English.
+
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: The link to the lesson, section or step (copy it from the address bar).
+      placeholder: https://iareb.github.io/Elements/#/i32/proof/parallel
+    validations:
+      required: true
+
+  - type: textarea
+    id: statement
+    attributes:
+      label: What the lesson says
+      description: Quote the sentence or describe the figure.
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear
+      description: Why you think so. A source (book, page, link) helps a lot.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind of problem
+      options:
+        - Mathematical error
+        - Historical fact or attribution
+        - A step is skipped or not justified
+        - Hard to understand
+        - Translation
+        - Other
+    validations:
+      required: true
