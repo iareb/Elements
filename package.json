@@ -5,7 +5,7 @@
   "description": "Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond",
   "license": "MIT",
   "type": "module",
-  "packageManager": "pnpm@11.12.0",
+  "packageManager": "pnpm@12.29.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
