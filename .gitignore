@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+.vite/
+vite.config.ts.timestamp-*
+
+# Tests
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Reference texts never enter the repo: Heath's scans and OCR, school curricula,
+# the HTML prototype. They stay in the maintainer's notes; lessons cite them.
+*.pdf
+*.zip
+fonti/
+sources-local/
+prototipo/
+Elements_prototipo*.html
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code local settings
+.claude/settings.local.json
+CLAUDE.local.md

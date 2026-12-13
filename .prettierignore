@@ -1,0 +1,4 @@
+# Prettier also skips everything in .gitignore
+pnpm-lock.yaml
+# Docs keep their compact table style
+*.md
