@@ -190,8 +190,9 @@ describe('readable problems in broken content', () => {
     const problems = problemsAfter((f) => {
       f.register.text = edit(f.register.text, 'F-05:', 'F-55:')
     })
-    // Cited by the assumption of I.1 and by its critical note
+    // Cited by the assumption of I.1, by its prediction question and by its critical note
     expect(problems.map((p) => [p.where, p.message])).toEqual([
+      ['section try-it › register #2', 'no entry F-05 in register.yaml: check the fact and add it'],
       [
         'section critical-note › register #1',
         'no entry F-05 in register.yaml: check the fact and add it',
@@ -296,6 +297,69 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'equal: [[AB, AC]]', 'equal: [[AB, AC], [AC, BC]]')
     })
     expect(problems.map((p) => p.message)).toEqual(['AC is in two classes of equal objects'])
+  })
+})
+
+describe('readable problems in questions', () => {
+  const yamlAndText = (yaml: [string, string][], text: [string, string][] = []) =>
+    problemsAfter((f) => {
+      const l = i1(f)
+      for (const [a, b] of yaml) l.yaml.text = edit(l.yaml.text, a, b)
+      for (const [a, b] of text) l.texts.it.text = edit(l.texts.it.text, a, b)
+    }).map((p) => p.message)
+  const QUESTION = '      - { id: meeting-points, choose: [one, two, many], answer: two }'
+
+  it('asks for the text of each option and for the explanation', () => {
+    expect(
+      yamlAndText(
+        [[QUESTION, '      - { id: meeting-points, choose: [one, two, few], answer: two }']],
+        [['### answer\nSi incontrano', 'Si incontrano']],
+      ),
+    ).toEqual([
+      '"## question meeting-points" needs a "few:" line, its option',
+      '"## question meeting-points": "many:" is not an option (one, two, few). If it is text, leave an empty line before it',
+      '"## question meeting-points" needs its explanation, under "### answer"',
+    ])
+  })
+
+  it('refuses a measure the question does not take, and a figure the section does not have', () => {
+    expect(
+      yamlAndText(
+        [[QUESTION, '      - { id: meeting-points, number: { answer: AB } }']],
+        [
+          ['one: Uno solo\ntwo: Due, uno da ciascuna parte della base\nmany: Più di due\n', ''],
+          ['in quanti punti si incontrano?', 'in quanti punti si incontrano? {AC}'],
+        ],
+      ),
+    ).toEqual([
+      'a question that measures needs the section to have its scene',
+      '"## question meeting-points": {AC} is not a measure of this question ({AB})',
+    ])
+  })
+
+  it('measures only angles and segments of the scene, and asks a question once', () => {
+    const problems = yamlAndText([
+      [
+        '    show: [AB, cA, cB, C]\n',
+        '    show: [AB, cA, cB, C]\n    questions:\n      - { id: where, number: { given: [cA, AX], answer: AB } }\n      - { id: where, number: { answer: 3 } }\n',
+      ],
+    ])
+    expect(problems).toContain(
+      'cA is a circle: only segments and angles can be measured or marked equal',
+    )
+    expect(problems).toContain('AX is not in scene "construction"')
+    expect(problems).toContain('two questions are called "where"')
+  })
+
+  it('reveals a figure only where the section has one', () => {
+    expect(
+      yamlAndText([
+        [
+          QUESTION,
+          '      - { id: meeting-points, choose: [one, two, many], answer: two, reveal: figure }',
+        ],
+      ]),
+    ).toEqual(['a question can reveal the figure only in a section that shows one'])
   })
 })
 

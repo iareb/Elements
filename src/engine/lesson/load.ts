@@ -3,6 +3,7 @@
 // files' text, so the same code runs in tests, in the command line check and in the browser.
 
 import { checkScene } from './check.ts'
+import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
 import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
 import {
@@ -13,6 +14,7 @@ import {
   type Citation,
   type LessonDef,
   type MeasureDef,
+  type QuestionDef,
   type ReferencesDef,
   type RegisterDef,
   type SceneDef,
@@ -58,13 +60,18 @@ export interface Content {
 }
 
 /** Which fields a text block may have, and which are required. */
-const TEXT_FIELDS: Record<string, { required: string[]; optional: string[]; parts: string[] }> = {
+const TEXT_FIELDS: Record<
+  string,
+  { required: string[]; optional: string[]; parts: string[]; anyField?: boolean }
+> = {
   entry: { required: ['title'], optional: ['search'], parts: [] },
   section: { required: ['title'], optional: [], parts: ['more'] },
   step: { required: ['title'], optional: [], parts: ['more'] },
   given: { required: ['title'], optional: [], parts: [] },
   assumption: { required: ['title'], optional: [], parts: [] },
   choice: { required: ['title'], optional: [], parts: [] },
+  /** One field per option of a choice, checked against lesson.yaml; the explanation in "### answer" */
+  question: { required: [], optional: [], parts: ['answer'], anyField: true },
   ref: { required: ['title'], optional: [], parts: [] },
 }
 
@@ -111,7 +118,7 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
         title: tf.title ?? '',
         blocks: indexBlocks(
           tf,
-          ['entry', 'section', 'step', 'given', 'assumption', 'choice'],
+          ['entry', 'section', 'step', 'question', 'given', 'assumption', 'choice'],
           problems,
         ),
       }
@@ -159,7 +166,7 @@ function indexBlocks(file: TextFile, kinds: string[], problems: Problem[]): Map<
           message: `"## ${key}" needs a "${f}:" line`,
         })
     for (const f of Object.keys(block.fields))
-      if (![...rule.required, ...rule.optional].includes(f))
+      if (!rule.anyField && ![...rule.required, ...rule.optional].includes(f))
         problems.push({
           file: file.path,
           line: block.line,
@@ -314,8 +321,9 @@ function checkLesson(
     for (const p of checkScene(scene)) report(['scenes', name, ...p.path], p.message)
 
   const allStepIds = new Set<string>()
+  const questionIds = new Set<string>()
   def.sections.forEach((section, si) =>
-    checkSection(section, ['sections', si], def, ctx, allStepIds, report),
+    checkSection(section, ['sections', si], def, ctx, allStepIds, questionIds, report),
   )
 
   // Every part of the lesson has its text, and every text belongs to a part
@@ -324,6 +332,9 @@ function checkLesson(
   def.sections.forEach((s, i) => {
     expected.set(`section ${s.id}`, ['sections', i])
     s.steps?.forEach((st, j) => expected.set(`step ${st.id}`, ['sections', i, 'steps', j]))
+    s.questions?.forEach((q, j) =>
+      expected.set(`question ${q.id}`, ['sections', i, 'questions', j]),
+    )
   })
   def.givens?.forEach((g, i) => expected.set(`given ${g}`, ['givens', i]))
   Object.keys(def.assumptions ?? {}).forEach((a) =>
@@ -343,7 +354,37 @@ function checkLesson(
           line: block.line,
           message: `"## ${key}" does not match anything in lesson.yaml`,
         })
+    for (const s of def.sections)
+      for (const q of s.questions ?? []) {
+        const block = blocks.get(`question ${q.id}`)
+        if (block) checkQuestionText(q, block, textPath, problems)
+      }
   }
+}
+
+/** The text of a question: one field per option, the explanation, and only known {names}. */
+function checkQuestionText(q: QuestionDef, block: TextBlock, file: string, problems: Problem[]) {
+  const at = (message: string) => problems.push({ file, line: block.line, message })
+  const key = `## question ${q.id}`
+  const options = 'choose' in q ? q.choose : []
+  for (const o of options) if (!block.fields[o]) at(`"${key}" needs a "${o}:" line, its option`)
+  for (const f of Object.keys(block.fields))
+    if (!options.includes(f))
+      at(
+        options.length
+          ? `"${key}": "${f}:" is not an option (${options.join(', ')}). If it is text, leave an empty line before it`
+          : `"${key}": a number question has no fields. If "${f}:" is text, leave an empty line before it`,
+      )
+  if (!block.parts.answer) at(`"${key}" needs its explanation, under "### answer"`)
+  const known = 'number' in q ? measuredNames(q) : []
+  for (const text of [block.body, block.parts.answer ?? ''])
+    for (const [, name] of text.matchAll(/\{([^{}]*)\}/g))
+      if (!known.includes(name!))
+        at(
+          known.length
+            ? `"${key}": {${name}} is not a measure of this question (${known.map((n) => `{${n}}`).join(', ')})`
+            : `"${key}": {${name}} shows a measure, and this question measures nothing`,
+        )
 }
 
 type Report = (path: Path, message: string) => void
@@ -354,6 +395,7 @@ function checkSection(
   lesson: LessonDef,
   ctx: Context,
   allStepIds: Set<string>,
+  questionIds: Set<string>,
   report: Report,
 ) {
   const sceneNames = section.scenes ?? (section.scene ? [section.scene] : [])
@@ -429,6 +471,29 @@ function checkSection(
 
   checkState(path, section)
   checkMeasures([...path, 'measure'], section.measure)
+  section.questions?.forEach((q, i) => {
+    const qp = [...path, 'questions', i]
+    if (questionIds.has(q.id)) report([...qp, 'id'], `two questions are called "${q.id}"`)
+    questionIds.add(q.id)
+    if (!('number' in q)) return
+    const names = measuredNames(q)
+    if (names.length === 0) return
+    if (scenes.length !== 1)
+      return report(
+        [...qp, 'number'],
+        scenes.length
+          ? 'a question measures one figure: this section has several scenes'
+          : 'a question that measures needs the section to have its scene',
+      )
+    const kinds = new Set<string>()
+    const check = (p: Path, n: string) => {
+      const kind = checkName(p, n, scenes, report, ['segment', 'angle'])
+      if (kind) kinds.add(kind)
+    }
+    if (typeof q.number.answer === 'string') check([...qp, 'number', 'answer'], q.number.answer)
+    q.number.given?.forEach((n, j) => check([...qp, 'number', 'given', j], n))
+    if (kinds.size > 1) report([...qp, 'number'], 'a question mixes segments with angles')
+  })
 
   const stepIds: string[] = []
   section.steps?.forEach((step, i) => {
@@ -462,7 +527,7 @@ function checkName(
     if (allowed && !allowed.includes(k)) {
       report(
         path,
-        `${name} is a ${k}: only ${allowed.join(' and ')}s can be measured or marked equal`,
+        `${name} is a ${k}: only ${allowed.map((a) => `${a}s`).join(' and ')} can be measured or marked equal`,
       )
       return undefined
     }

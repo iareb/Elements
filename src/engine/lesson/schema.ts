@@ -138,6 +138,49 @@ export const stepDef = z.strictObject({
   measure: z.array(measureDef).optional(),
 })
 
+/**
+ * A question in a section, answered before the explanation is shown. Its text, its options
+ * and its explanation are in the language file, under "## question <id>".
+ */
+export const questionDef = z.union([
+  /** Predict, then look: pick one option among several */
+  z
+    .strictObject({
+      id,
+      choose: z.array(id).min(2),
+      answer: id,
+      /** The section's figure appears only once the question is answered */
+      reveal: z.literal('figure').optional(),
+    })
+    .superRefine((q, ctx) => {
+      if (!q.choose.includes(q.answer))
+        ctx.addIssue({
+          code: 'custom',
+          path: ['answer'],
+          message: `the answer must be one of the options: ${q.choose.join(', ')}`,
+        })
+      if (new Set(q.choose).size !== q.choose.length)
+        ctx.addIssue({ code: 'custom', path: ['choose'], message: 'an option is listed twice' })
+    }),
+  /**
+   * A number to work out. The answer is a number, or an angle or segment of the section's
+   * scene measured on the figure the reader has in front of them, as are the given values
+   * the text shows ({name} in the text).
+   */
+  z.strictObject({
+    id,
+    number: z.strictObject({
+      answer: z.union([z.number(), objectName]),
+      given: z.array(objectName).min(1).optional(),
+      /** Decimal digits of the given values shown, and of the answer expected */
+      digits: z.number().int().min(0).max(2).optional(),
+      /** How far from the answer a reply may be: by default one unit of the last digit for a measured answer, none for a number */
+      tolerance: z.number().min(0).optional(),
+    }),
+    reveal: z.literal('figure').optional(),
+  }),
+])
+
 export const sectionKind = z.enum([
   'situation',
   'activity',
@@ -160,6 +203,7 @@ export const sectionDef = z
     equal: visualState.equal,
     measure: z.array(measureDef).optional(),
     steps: z.array(stepDef).min(1).optional(),
+    questions: z.array(questionDef).min(1).optional(),
     /** Facts the section's text states beyond its steps and entries, by their register entry */
     register: z.array(registerId).min(1).optional(),
   })
@@ -173,6 +217,12 @@ export const sectionDef = z
         code: 'custom',
         message: 'use either scene or scenes, not both',
         path: ['scenes'],
+      })
+    if (s.questions?.some((q) => q.reveal) && !s.show)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a question can reveal the figure only in a section that shows one',
+        path: ['questions'],
       })
     if ((s.show || s.steps) && !s.scene && !s.scenes)
       ctx.addIssue({
@@ -245,6 +295,7 @@ export type ObjectDef = z.infer<typeof objectDef>
 export type SceneDef = z.infer<typeof sceneDef>
 export type MeasureDef = z.infer<typeof measureDef>
 export type StepDef = z.infer<typeof stepDef>
+export type QuestionDef = z.infer<typeof questionDef>
 export type SectionDef = z.infer<typeof sectionDef>
 export type EntryDef = z.infer<typeof entryDef>
 export type LessonDef = z.infer<typeof lessonDef>

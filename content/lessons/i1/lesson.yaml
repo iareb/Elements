@@ -54,7 +54,12 @@ scenes:
 
 sections:
   - { id: situation, kind: situation, level: 2 }
-  - { id: try-it, kind: activity, level: 2 }
+  - id: try-it
+    kind: activity
+    level: 2
+    questions:
+      - { id: meeting-points, choose: [one, two, many], answer: two }
+    register: [V-11, F-05]
   - id: to-the-drawing
     kind: exploration
     level: 2

@@ -6,7 +6,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 |---|---|---|
 | 1 | Concrete situation | Yes: the frame whose base is already fixed (section `situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: string (`try-it`), then the drawing (`to-the-drawing`), then statement and proof |
-| 3 | An action before the explanation | Yes: the activity with a string and a prediction; dragging A and B in `to-the-drawing` |
+| 3 | An action before the explanation | Yes: the activity with a string and a prediction, asked as a question with three options (`try-it`, added in M2 step 2.3; V-11 and F-05); dragging A and B in `to-the-drawing` |
 | 4 | What, why, what it rests on | Yes: every step cites Post. 1, Post. 3, Def. 15, Def. 20, C.N. 1, an earlier step, the given or the assumption; `pnpm lessons` refuses a step with none |
 | 5 | Numerical claims on random figures | Yes: AB = AC, AB = BC, AB = AC = BC on 1,000 figures each |
 | 6 | Sources and register | Yes: every reference and entry cites Heath (1908) with its page, read again in the local copy of Heath on December 14, 2026 (Def. 20 corrected to p. 154); register entries F-01 to F-05, V-06, V-11 |

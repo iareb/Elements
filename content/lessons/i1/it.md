@@ -37,6 +37,16 @@ title: Provalo
 
 Prendi uno spago lungo quanto la base e usalo per trovare i punti alla distanza giusta da ciascun estremo. Prima di usare il secondo estremo, prevedi dove potrebbe stare il punto comune.
 
+## question meeting-points
+one: Uno solo
+two: Due, uno da ciascuna parte della base
+many: Più di due
+
+Le due circonferenze, una con centro in ciascun estremo e raggio uguale alla base, in quanti punti si incontrano?
+
+### answer
+Si incontrano in due punti, uno da ciascuna parte della base: sono simmetrici rispetto alla retta che passa per gli estremi. Per questo sulla stessa base stanno due triangoli equilateri, uno sopra e uno sotto. Che due circonferenze non possano avere più di due punti comuni, Euclide lo dimostra solo più avanti, nel terzo libro.
+
 ## section to-the-drawing
 title: Dal concreto al disegno
 

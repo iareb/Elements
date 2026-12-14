@@ -15,6 +15,35 @@ Every lesson follows [the principles](../docs/principles.md): it starts from an 
 | `register.yaml` | The register of checks: every fact a citation rests on (F-xx, checked on a source) or every calculation (V-xx), with where or how it was checked |
 | `schema/` | JSON Schemas for editors, written by `pnpm schemas` from `src/engine/lesson/schema.ts` |
 
+## Questions
+
+A section can ask questions, answered before the explanation is shown. In `lesson.yaml`:
+
+```yaml
+questions:
+  # Predict, then look: options, and the right one
+  - { id: meeting-points, choose: [one, two, many], answer: two }
+  # A number to work out on the figure in front of the reader: the given angles are shown
+  # rounded to whole degrees (digits: 0), the answer is the third angle measured on the figure
+  - { id: missing-angle, number: { given: [aA, aB], answer: aC }, reveal: figure }
+```
+
+`reveal: figure` keeps the section's figure hidden until the question is answered. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that.
+
+In the language file each question has a block: one line per option, the question as its body, the explanation under `### answer`. `{name}` shows a measure of the question.
+
+```markdown
+## question meeting-points
+one: Uno solo
+two: Due, uno da ciascuna parte della base
+many: Più di due
+
+Le due circonferenze… in quanti punti si incontrano?
+
+### answer
+Si incontrano in due punti…
+```
+
 `pnpm lessons` checks all of it: the shape of every file, every name and reference between files, a text for every part, and every measurable claim on 1,000 random figures. It runs in CI, and the build fails on the same problems, each with its file, line and a message that says what to change.
 
 ## Licence
