@@ -1,6 +1,6 @@
 // The Euclidean plane: points, distances, angles and the intersections that
 // constructions need. Plain functions on plain values; no React, no DOM.
-// In M0.5 these become the first implementation of the `Space` contract.
+// space/euclidean.ts puts them behind the `Space` contract.
 
 export interface Point {
   readonly x: number
