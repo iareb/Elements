@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest'
+import {
+  contrast,
+  distance,
+  fromHex,
+  luminance,
+  oklab,
+  simulate,
+  toHex,
+  VISIONS,
+} from './colour.ts'
+import { cssVariables, PALETTE, type Theme } from './palette.ts'
+
+const THEMES: Theme[] = ['light', 'dark']
+const WHITE = fromHex('#ffffff')
+const BLACK = fromHex('#000000')
+
+describe('colour science', () => {
+  it('follows WCAG: white on black is 21:1, a colour on itself 1:1', () => {
+    expect(contrast(WHITE, BLACK)).toBeCloseTo(21, 10)
+    expect(contrast(fromHex('#0072b2'), fromHex('#0072b2'))).toBe(1)
+    expect(luminance(WHITE)).toBeCloseTo(1, 12)
+  })
+
+  it('puts white at L = 1, a = b = 0 in Oklab', () => {
+    const [l, a, b] = oklab(WHITE)
+    expect(l).toBeCloseTo(1, 7)
+    expect(Math.abs(a)).toBeLessThan(1e-6)
+    expect(Math.abs(b)).toBeLessThan(1e-6)
+  })
+
+  it('keeps white white and black black in every simulated vision', () => {
+    for (const v of VISIONS) {
+      expect(toHex(simulate(WHITE, v))).toBe('#ffffff')
+      expect(toHex(simulate(BLACK, v))).toBe('#000000')
+    }
+  })
+
+  it('simulates tritanopia as a projection: simulating twice changes almost nothing', () => {
+    // Not exactly nothing: a simulated colour slightly outside sRGB is clipped back in
+    for (const hex of ['#d55e00', '#0072b2', '#00986f', '#f0e442', '#cc79a7', '#56b4e9']) {
+      const once = simulate(fromHex(hex), 'tritanopia')
+      expect(distance(simulate(once, 'tritanopia'), once)).toBeLessThan(1)
+    }
+  })
+
+  it('makes red and green alike for protanopes and deuteranopes, not for tritanopes', () => {
+    const [red, green] = [fromHex('#ff0000'), fromHex('#00a000')]
+    const normal = distance(red, green)
+    for (const v of ['protanopia', 'deuteranopia'] as const)
+      expect(distance(simulate(red, v), simulate(green, v))).toBeLessThan(normal / 2)
+    expect(distance(simulate(red, 'tritanopia'), simulate(green, 'tritanopia'))).toBeGreaterThan(
+      normal / 2,
+    )
+  })
+})
+
+describe.each(THEMES)('the %s palette', (theme) => {
+  const p = PALETTE[theme]
+  const figure = [p.ink, p.auxiliary, ...p.classes]
+
+  it('draws every line at 3:1 or more on the background and on the sphere (WCAG 1.4.11)', () => {
+    for (const hex of figure) {
+      expect(contrast(fromHex(hex), fromHex(p.background))).toBeGreaterThanOrEqual(3)
+      expect(contrast(fromHex(hex), fromHex(p.surface))).toBeGreaterThanOrEqual(3)
+    }
+  })
+
+  it('keeps the three classes apart in every vision but achromatopsia, where marks do it', () => {
+    // 7.5: the smallest distance measured by the spike, close to the smallest pair of the
+    // Okabe–Ito set itself (7.6 for deuteranopes)
+    for (const v of VISIONS.filter((x) => x !== 'achromatopsia')) {
+      const c = p.classes.map((h) => simulate(fromHex(h), v))
+      for (let i = 0; i < 3; i++)
+        for (let j = i + 1; j < 3; j++) expect(distance(c[i]!, c[j]!)).toBeGreaterThanOrEqual(7.4)
+    }
+  })
+})
+
+describe('CSS', () => {
+  it('writes every colour of both themes as a custom property', () => {
+    const css = cssVariables()
+    for (const t of THEMES)
+      for (const hex of [...PALETTE[t].classes, PALETTE[t].ink]) expect(css).toContain(hex)
+    expect(css).toContain('--equal-3:')
+    expect(css).toContain('@media (prefers-color-scheme: dark)')
+  })
+})

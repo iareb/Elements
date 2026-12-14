@@ -1,0 +1,88 @@
+// The palette: the only place where colours are written. CSS reads it through custom
+// properties (cssVariables), SVG through those properties or directly, 3D (three.js)
+// directly from the hex strings. Measured by the palette spike: docs/spikes/palette.md.
+//
+// The three colours of the equality classes come from the Okabe–Ito palette (M. Okabe,
+// K. Ito, "Color Universal Design", 2002–2008, https://jfly.uni-koeln.de/color/; values as
+// in R's grDevices::palette.colors). In the light theme bluish green is darkened slightly,
+// mixed with 8% black, to reach a contrast of 3.5:1; in the dark theme blue is lightened
+// with 1% white for the same reason.
+
+export type Theme = 'light' | 'dark'
+
+export interface Palette {
+  /** Page background */
+  background: string
+  /** The sphere's surface, under the figure */
+  surface: string
+  /** Text, points, and figure lines not in any class */
+  ink: string
+  /** Secondary text */
+  muted: string
+  /** Construction lines: drawn dashed */
+  auxiliary: string
+  link: string
+  /** Equality classes, in the order a step declares them: vermillion, blue, bluish green */
+  classes: readonly [string, string, string]
+}
+
+export const PALETTE: Record<Theme, Palette> = {
+  light: {
+    background: '#fbfaf7',
+    surface: '#f2f1ec',
+    ink: '#1d1d1f',
+    muted: '#5f5f66',
+    auxiliary: '#6e6e76',
+    link: '#0072b2',
+    classes: ['#d55e00', '#0072b2', '#00986f'],
+  },
+  dark: {
+    background: '#17171a',
+    surface: '#202024',
+    ink: '#ececf0',
+    muted: '#a5a5ad',
+    auxiliary: '#8c8c94',
+    link: '#56b4e9',
+    classes: ['#d55e00', '#1975b3', '#009e73'],
+  },
+}
+
+/**
+ * Colour never carries a meaning alone (WCAG 2.2, 1.4.1): a class is also told by the
+ * number of its marks, ticks on segments and arcs on angles, 1 to 3 in the order of the
+ * classes. Highlighting uses no colour of its own: the line is drawn wider, on a halo of
+ * the background colour, so it works the same with any class.
+ */
+export const MARKS = {
+  segment: 'tick',
+  angle: 'arc',
+  /** Stroke width of a highlighted element, as a multiple of the normal width */
+  highlightWidth: 2,
+  /** Width of the halo around a highlighted element, as a multiple of the normal width */
+  haloWidth: 4,
+} as const
+
+const names = (p: Palette) => ({
+  background: p.background,
+  surface: p.surface,
+  ink: p.ink,
+  muted: p.muted,
+  auxiliary: p.auxiliary,
+  link: p.link,
+  'equal-1': p.classes[0],
+  'equal-2': p.classes[1],
+  'equal-3': p.classes[2],
+})
+
+/** The CSS custom properties of both themes, following the system's light or dark setting. */
+export function cssVariables(): string {
+  const block = (p: Palette) =>
+    Object.entries(names(p))
+      .map(([k, v]) => `  --${k}: ${v};`)
+      .join('\n')
+  const indented = block(PALETTE.dark)
+    .split('\n')
+    .map((line) => '  ' + line)
+    .join('\n')
+  return `:root {\n${block(PALETTE.light)}\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${indented}\n  }\n}\n`
+}

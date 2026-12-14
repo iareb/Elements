@@ -1,13 +1,6 @@
-/* Colours are a first guess from the Okabe–Ito palette; the palette spike (M0.5)
-   settles them, with light and dark themes, in a single file. */
+/* Colours live in src/palette/palette.ts, which main.tsx writes as custom properties. */
 :root {
   color-scheme: light dark;
-  --bg: #fbfaf7;
-  --fg: #1d1d1f;
-  --muted: #5f5f66;
-  --auxiliary: #8a8a92;
-  --equal-1: #d55e00;
-  --link: #0072b2;
   font-family:
     system-ui,
     -apple-system,
@@ -15,19 +8,8 @@
     Roboto,
     sans-serif;
   line-height: 1.5;
-  background: var(--bg);
-  color: var(--fg);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17171a;
-    --fg: #ececf0;
-    --muted: #a5a5ad;
-    --auxiliary: #77777f;
-    --equal-1: #f07a2a;
-    --link: #56b4e9;
-  }
+  background: var(--background);
+  color: var(--ink);
 }
 
 body {
@@ -85,11 +67,11 @@ h1 {
 }
 
 .point {
-  fill: var(--fg);
+  fill: var(--ink);
 }
 
 .label {
-  fill: var(--fg);
+  fill: var(--ink);
   font-size: 0.24px;
   font-style: italic;
 }
