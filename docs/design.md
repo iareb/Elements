@@ -2,7 +2,7 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 13, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is in progress.
+> **Status (December 14, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it waits for CI after the push and for the maintainer's reading of the lesson.
 
 ## Overview and goals
 
@@ -228,7 +228,7 @@ The [lesson sheets of I.1 and I.32](lesson-sheets.md), written on a common templ
 | In I.1 the ticks extend to one side at a time. In I.32 several classes of equal angles live together with an angle highlighted for the current step. | Complete visual state per step. Visibility, highlighting and equality classes are distinct pieces of information. Marks belong to the class, with redundancy beyond colour. |
 | Some equalities can be checked on the figure, while existence, hypotheses and the validity of the reasoning need their own justification. | Optional measurements with conditions of validity and an explicit outcome. The automatic check resolves identifiers, objects and sources and checks the declared measurements. Mathematical review judges the reason of every step. |
 
-**Settled by the spike (December 13, 2026, [report](spikes/lesson-format.md)).** Every lesson is a folder with `lesson.yaml` (structure, the same in every language) and one Markdown file per language (`it.md`: one block per entry, section and step, opened by `## <kind> <id>`). What a step can cite from Euclid lives in `references.yaml`, with its source and page, and its short text in `references.<lang>.md`; the bibliography in `sources.yaml`. The shape is written once in zod, which gives the types, the checks and a JSON Schema for editor hints; the content is checked when the site is built, so the reader's browser receives checked data only. The fragment below is the construction and part of the proof of I.1 as written in the spike.
+**Settled by the spike (December 13, 2026, [report](spikes/lesson-format.md)).** Every lesson is a folder with `lesson.yaml` (structure, the same in every language) and one Markdown file per language (`it.md`: one block per entry, section and step, opened by `## <kind> <id>`). What a step can cite from Euclid lives in `references.yaml`, with its source and page, and its short text in `references.<lang>.md`; the bibliography in `sources.yaml`. The shape is written once in zod, which gives the types, the checks and a JSON Schema for editor hints; the content is checked when the site is built (a Vite plugin, `scripts/content-plugin.ts`, gives it to the app as `virtual:content`), so the reader's browser receives checked data only, without zod or the YAML parser. The fragment below is the construction and part of the proof of I.1 as written in the spike.
 
 ```yaml
 id: i1
@@ -379,7 +379,7 @@ The code is written by Claude Code; the maintainer does not know the stack and v
 
 ## Sources and fact checking
 
-**Rule (December 13, 2026).** Only what is **true and checked** enters the app, with a source where needed. Nothing is written from memory, and nothing is invented. For theorems and proofs **Heath is followed**; the local copy (volumes I and II, scanned PDF and OCR text) stays in the maintainer's notes and does not enter the public repo. Everything checked so far is recorded in a register of checks (facts F-xx, computations V-xx), also in the maintainer's notes for now.
+**Rule (December 13, 2026).** Only what is **true and checked** enters the app, with a source where needed. Nothing is written from memory, and nothing is invented. For theorems and proofs **Heath is followed**; the local copy (volumes I and II, scanned PDF and OCR text) stays in the maintainer's notes and does not enter the public repo. Every fact a lesson uses is recorded in a register of checks (facts F-xx, computations V-xx): `content/register.yaml` in the repo (decided on December 14, 2026), so that every source a lesson cites can be read next to it. A lesson's citations point to its entries, and `pnpm lessons` fails on an entry that does not exist. Entries move into the repo with the lessons that use them; the rest of the register stays in the maintainer's notes until then.
 
 **Hierarchy of sources.**
 
@@ -408,7 +408,7 @@ The code is written by Claude Code; the maintainer does not know the stack and v
 
 - Public repository `iareb/Elements`, created on December 13, 2026, **outside Google Drive** (with React and `node_modules`, syncing Drive would be slow).
 - Code, comments, technical documentation, commit messages and the development interface in **English**. An Italian guide and a development diary stay in the maintainer's notes, kept in step with this file, which is the source of the design.
-- Code licence **MIT**. The licence of the content (text, figures) is still to be decided (see open questions).
+- Code licence **MIT**. Content (text and figures of the lessons, `content/`) under **CC BY 4.0**, decided on December 14, 2026: anyone may reuse and adapt it, also in class and in print, with attribution.
 - Static site on GitHub Pages, published by CI at every push to `main`; an installable app only as a PWA.
 - The prototype (a throwaway HTML file) stays in the maintainer's notes; the engine's tests run on made-up data, not on the prototype.
 
@@ -446,8 +446,6 @@ Confirmed on December 13, 2026.
 
 ### Open questions
 
-- **Licence of the content** (text, figures): CC BY or CC BY-SA? To decide before the first lesson lands (M1).
-- **Where the register of checks lives:** in the repo with the lessons, so that every source a lesson cites can be read, or in the maintainer's notes. To decide with the lesson format (M0.5).
 - **Extending levels 1–2:** which figures, measures and movements to add after the sample path, and which language registers to try.
 - **Suggested starting point:** try the level labels and assess an optional "Where do I start?".
 - **Exercises:** after the prediction and transfer question, assess when to add "order the steps", "find the mistake" and constructions.

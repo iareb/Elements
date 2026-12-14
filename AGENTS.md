@@ -18,7 +18,7 @@ It is for learners of every age, in Italian first, English by version 1.0. Not i
 | 3D figures | three.js with React Three Fiber, loaded only by lessons that need it (from M0.5) |
 | Formulas | KaTeX (when the first lesson needs one) |
 | Tests | Vitest |
-| Lessons | `lesson.yaml` (structure) and one Markdown file per language, checked by a zod schema when the site is built; format settled by the [`lesson-format` spike](docs/spikes/lesson-format.md), code lands with M1 |
+| Lessons | `lesson.yaml` (structure) and one Markdown file per language, checked by a zod schema when the site is built and by `pnpm lessons`; format settled by the [`lesson-format` spike](docs/spikes/lesson-format.md), described in [content/README.md](content/README.md) |
 
 ## Architecture
 
@@ -59,10 +59,12 @@ Package manager is pnpm. Run everything from the repo root. Setup is covered in 
 | All checks: types, lint, formatting | `pnpm check` |
 | Format everything | `pnpm format` |
 | All tests | `pnpm test` |
+| Check the lessons and their measured claims | `pnpm lessons` |
+| Rewrite the JSON Schemas after changing `schema.ts` | `pnpm schemas` |
 | Production build in `dist/` | `pnpm build` |
 | Serve the build locally | `pnpm preview` |
 
-Run `pnpm format`, `pnpm check` and `pnpm test` before handing over a change: CI runs the same checks.
+Run `pnpm format`, `pnpm check`, `pnpm lessons` and `pnpm test` before handing over a change: CI runs the same checks.
 
 Tooling: ESLint (flat config in `eslint.config.js`, with React hooks rules) and Prettier (`.prettierrc.json`: no semicolons, single quotes, 100 columns). Tests are `*.test.ts` next to the code they test. Checks on random figures use the seeded generator in `src/engine/random.ts`, so a failure can be repeated.
 
@@ -71,8 +73,12 @@ Tooling: ESLint (flat config in `eslint.config.js`, with React hooks rules) and 
 | Path | Content |
 | --- | --- |
 | `src/engine/` | The engine: plain TypeScript, no React, no DOM |
-| `src/` | Interface (React) and `strings.ts` with all interface text |
-| `content/` | Lessons and their sources, from M1 (see `content/README.md`) |
+| `src/render/` | The SVG renderer: view, shapes and the figure component |
+| `src/palette/` | The palette: the only place where colours are written |
+| `src/reader/` | The lesson reader and "Consulta" |
+| `src/` | App, addresses (`route.ts`, `navigation.ts`) and `strings.ts` with all interface text |
+| `content/` | Lessons, references, sources and the register of checks (see `content/README.md`); licensed CC BY 4.0 |
+| `scripts/` | `pnpm lessons`, `pnpm schemas` and the Vite plugin that loads the content |
 | `public/` | Static files served as they are (icon) |
 | `docs/` | Design document, principles, roadmap, setup guide; spike reports and milestone checklists as they come |
 | `.github/workflows/ci.yml` | CI: checks, tests and build on every push to `main`, then publishing to GitHub Pages |

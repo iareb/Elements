@@ -22,7 +22,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | Prototype (single HTML file, outside the repo) | **Done** (Dec 13, 2026): validated by the maintainer, see the [design document](design.md#the-prototype) | |
 | M0 — Skeleton | **Done** (Dec 13, 2026): `pnpm check` and `pnpm test` pass, CI green, the home page online at https://iareb.github.io/Elements/ | |
 | M0.5 — Risk check | **Done** (Dec 14, 2026): four spikes, four yes, with conditions in their reports; one check left to the maintainer's own hands, dragging the sphere with a finger | |
-| M1 — First reader | In progress: steps 1.1 and 1.2 done | |
+| M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026); to close: CI green after the push and the maintainer's reading of I.1 | |
 | M2 — Sample path | | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | | |
 | M4 — Sphere | | 0.2 |
@@ -61,12 +61,12 @@ The engine and the reader for the Euclidean plane, with the first real lesson. E
 | --- | --- |
 | 1.1 Euclidean space **(done)** | The `Space` contract from the spike, implemented for the plane (`src/engine/space/`). The laws every space keeps are tested on random figures for the plane; the sphere and the hyperbolic plane join the same tests in M2 |
 | 1.2 Constructions **(done)** | The evaluator: free points, dependent objects, choice between intersections, degenerate configurations. In `src/engine/lesson/`: the scene schema, the evaluator, generic in the space, and the checks on names. Intersections take circles and lines; three points are on one line when their triangle is flat compared with its longest side, wherever it is and however big |
-| 1.3 Steps and claims | The state of each step; measurable claims checked on random figures in the tests |
-| 1.4 SVG renderer | Figures from a step's state, with colours, ticks and arcs from the palette; auto-fit view, zoom and pan |
-| 1.5 Lesson reader | Sections and steps, forward, back and jump, the three layouts (side by side by default), citations that open in a box |
-| 1.6 Dragging and keyboard | Points dragged by mouse and touch, Tab and arrows from the keyboard, focus kept while redrawing |
-| 1.7 Addresses and "Consulta" | A stable address for every lesson, section and step; search by term, synonym or proposition, with the essential text in the result |
-| 1.8 Lesson I.1 | The first lesson in the format, with sources checked, through the checklist. The licence of the lessons is decided before it lands |
+| 1.3 Steps and claims **(done)** | The loader of the whole content (`src/engine/lesson/load.ts`), the state of each step and the measurable claims, generic in the space, checked on 1,000 random figures by `pnpm lessons` (in CI) and in the tests. The register of checks moves into the repo (`content/register.yaml`), and the lessons are licensed CC BY 4.0 |
+| 1.4 SVG renderer **(done)** | Figures from a step's state, drawn in screen pixels (`src/render/`), with colours, ticks and arcs from the palette, which comes to `main`; the view fits what the section shows, with zoom, pan and a grid over the whole view |
+| 1.5 Lesson reader **(done)** | Sections and steps, forward, back and jump (buttons, step bar, arrow keys, swipe), the proof behind a button, the three layouts (side by side by default, saved), citations that open in a box, "Misure della figura" and "Fonti e verifiche" in every section |
+| 1.6 Dragging and keyboard **(done)** | Points dragged by mouse and touch, Tab and arrows from the keyboard (Shift for small steps), focus kept while redrawing; a move that would make the figure degenerate is refused, with a message |
+| 1.7 Addresses and "Consulta" **(done)** | A stable address for every lesson, section and step, in the hash (`#/i1/proof/circle-a`), so Back retraces the navigation; search by term, synonym or proposition, with the essential text in the result and the section opened with it marked |
+| 1.8 Lesson I.1 **(done)** | The first lesson in the format, every page read again in Heath, through the checklist ([record](../content/lessons/i1/CHECKLIST.md)). Waiting for the maintainer's reading |
 
 ## M2 — Sample path
 
