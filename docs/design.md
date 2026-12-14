@@ -2,7 +2,7 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 13, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 is in progress.
+> **Status (December 13, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`.
 
 ## Overview and goals
 
@@ -207,7 +207,7 @@ The engine's contract lists explicitly the operations each model supports.
 - **Fixed roles across the app** (hypothesis): *given*, *constructed*, *auxiliary* (dashed grey), *conclusion* (highlighted). The palette spike settled auxiliary (dashed, grey) and highlighted (wider, on a halo); given and constructed are drawn in ink until a lesson needs them told apart.
 - **Non-colour redundancy:** ticks on congruent segments, single/double/triple arcs on equal angles, patterned fills. The figure reads in black and white or with colour blindness.
 - **One palette,** defined in a single file (`src/palette/palette.ts`), with light and dark themes. Settled by the [palette spike](spikes/palette.md) (December 14, 2026): **three equality classes per kind, vermillion, blue and bluish green from the Okabe–Ito set**, with one, two and three marks. They stay apart in both themes for protanopes, deuteranopes and tritanopes, no worse than the closest pairs of the Okabe–Ito set itself; in grey only the marks tell them apart. Orange, sky blue, yellow and reddish purple are under 3:1 on the light background and are not used for lines. A segment class and an angle class may share a colour: ticks and arcs tell the kinds apart (a hypothesis to check with learners). Highlighting uses no colour: wider, on a halo of the background.
-- The same scheme holds in 2D (SVG) and 3D (materials).
+- The same scheme holds in 2D (SVG) and 3D (materials). In 3D, settled by the [sphere-r3f spike](spikes/sphere-r3f.md): no tone mapping (`flat`), so the palette's hex colours reach the screen exactly; Lambert materials; no shade on the sphere in the light theme, where any shade takes bluish green under 3:1, and at most 25% darker at the rim in the dark theme.
 
 ## The lesson format
 
@@ -308,7 +308,7 @@ Level 4 explores non-Euclidean geometries in depth. The sample path offers a fir
 
 Notes:
 
-- **The sphere in SVG** is possible, but clipping the hidden hemisphere costs as much as learning three.js, which is needed anyway for free rotation and solids. So three.js enters with the first release, loaded only by the lessons that use it.
+- **The sphere in SVG** is possible, but clipping the hidden hemisphere costs as much as learning three.js, which is needed anyway for free rotation and solids. So three.js enters with the first release, loaded only by the lessons that use it. The [sphere-r3f spike](spikes/sphere-r3f.md) (December 14, 2026) confirmed it on the maintainer's phone: a draggable triangle on a turning sphere ran at the display's 90 Hz, and three.js with React Three Fiber weighs 247 kB compressed, in a file of its own.
 - **Precision in the disk** is a matter of formulas, not of language. Points are kept in **hyperboloid** coordinates and isometries as Lorentz transformations, but distances and angles are computed with the **disk's** formulas (Möbius maps): from the hyperboloid's coordinates they lose precision twice as fast and fail at distance 20 from the centre. Within the drawn disk (up to R ≈ 7) every error stays under 1e-10; the area matches the angular defect and Girard's excess within 1e-6 against an integration that uses no angles ([spike report](spikes/space-contract.md)).
 - **Hyperbolic tilings** with infinite detail near the boundary: a **fragment shader (GLSL)** draws them pixel by pixel; to be assessed as a spike after the basics.
 - **Order of work:** first the disk (cheap and rewarding), then the sphere, then the models and curvature.

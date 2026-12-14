@@ -21,7 +21,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | --- | --- | --- |
 | Prototype (single HTML file, outside the repo) | **Done** (Dec 13, 2026): validated by the maintainer, see the [design document](design.md#the-prototype) | |
 | M0 — Skeleton | **Done** (Dec 13, 2026): `pnpm check` and `pnpm test` pass, CI green, the home page online at https://iareb.github.io/Elements/ | |
-| M0.5 — Risk check | In progress | |
+| M0.5 — Risk check | **Done** (Dec 14, 2026): four spikes, four yes, with conditions in their reports; one check left to the maintainer's own hands, dragging the sphere with a finger | |
 | M1 — First reader | | |
 | M2 — Sample path | | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | | |
@@ -50,7 +50,7 @@ Each spike answers one yes/no question. Results go to `docs/spikes/<name>.md` wi
 | --- | --- |
 | `lesson-format` **(done)** | Can one data format describe both I.1 and I.32 as their lesson sheets do (several search entries, sections with levels, scenes in different spaces, full visual state per step, distinct kinds of reference, optional measurements)? Does a missing reference give an error a non-programmer understands? Starts from the [lesson sheets of I.1 and I.32](lesson-sheets.md). **Yes: both lessons written in `lesson.yaml` plus one Markdown file per language; every problem with its file, line and part of the lesson; checks at build time, not in the browser** ([report](spikes/lesson-format.md)) |
 | `space-contract` **(done)** | Can one `Space` contract serve the plane, the Poincaré disk and the sphere (distance, geodesics, angles, circles, intersections, isometries, projection)? Does the disk stay precise near the boundary with points kept on the hyperboloid? Tests: hyperbolic area = π − angle sum, Girard's formula on the sphere. **Yes to the contract, with one implementation for the sphere and the hyperbolic plane; no to the hyperboloid alone: distances and angles go through the disk's formulas, and every error stays under 1e-10 in the drawn disk** ([report](spikes/space-contract.md)) |
-| `sphere-r3f` | Does a draggable geodesic triangle on a rotating sphere, with React Three Fiber, run smoothly on the maintainer's phone? How much does it weigh, loaded only by the lessons that use it? |
+| `sphere-r3f` **(done)** | Does a draggable geodesic triangle on a rotating sphere, with React Three Fiber, run smoothly on the maintainer's phone? How much does it weigh, loaded only by the lessons that use it? **Yes: 90 frames a second while turning and dragging, 247 kB compressed in a file of its own, first frame in 0.7 s (2.6 s on a slow connection). Tone mapping off, Lambert materials, no shade in the light theme, or the palette's colours and contrasts are lost** ([report](spikes/sphere-r3f.md)) |
 | `palette` **(done)** | Does the Okabe–Ito palette, with ticks and arcs, keep equality classes distinct in light and dark themes and under simulated colour blindness? One palette file for SVG and 3D. **Yes for three classes (vermillion, blue, bluish green), in both themes and for the three dichromacies; four Okabe–Ito colours are too faint for lines on the light background, and in grey only the marks work** ([report](spikes/palette.md)) |
 
 ## M1 — First reader
