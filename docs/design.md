@@ -2,7 +2,7 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 14, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it waits for CI after the push and for the maintainer's reading of the lesson.
+> **Status (December 14, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; step 2.1 is done: the engine computes scenes in the plane, the Poincaré disk and on the sphere.
 
 ## Overview and goals
 
@@ -428,7 +428,7 @@ Checked on the prototype: all sections and cards open in the three layouts at 13
 
 The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 English, PWA and polish.
 
-The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
+The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. In M2 the sphere is a fixed hemisphere drawn in SVG, as in the prototype, with the renderer of the plane and the disk; the rotating 3D globe comes with M4 (decided on December 14, 2026). (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
 
 **First testable version (0.1, end of M2).** The complete sample path crosses the four levels in Italian, from paper to the comparison between plane, disk and sphere. It includes quick lookup, citations and shareable addresses. The map may show the rest of the catalogue as "coming soon" cards.
 

@@ -22,8 +22,8 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | Prototype (single HTML file, outside the repo) | **Done** (Dec 13, 2026): validated by the maintainer, see the [design document](design.md#the-prototype) | |
 | M0 — Skeleton | **Done** (Dec 13, 2026): `pnpm check` and `pnpm test` pass, CI green, the home page online at https://iareb.github.io/Elements/ | |
 | M0.5 — Risk check | **Done** (Dec 14, 2026): four spikes, four yes, with conditions in their reports; one check left to the maintainer's own hands, dragging the sphere with a finger | |
-| M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026); to close: CI green after the push and the maintainer's reading of I.1 | |
-| M2 — Sample path | | **0.1**, first testable version |
+| M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026), CI green, I.1 online; to close: the maintainer's reading of I.1 | |
+| M2 — Sample path | Step 2.1 done (Dec 14, 2026) | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | | |
 | M4 — Sphere | | 0.2 |
 | M5 — Hyperbolic geometry | | 0.3 |
@@ -70,15 +70,19 @@ The engine and the reader for the Euclidean plane, with the first real lesson. E
 
 ## M2 — Sample path
 
-The sum of the angles of a triangle across the four levels: the first testable version.
+The sum of the angles of a triangle across the four levels: the first testable version. Planned in detail on December 14, 2026.
+
+**The sphere in M2 is a hemisphere drawn in SVG** (decided by the maintainer on December 14, 2026), as in the prototype: one renderer for plane, disk and sphere, with the dragging, keyboard and accessibility M1 already has, and nothing more to download. The rotating globe in React Three Fiber, which the `sphere-r3f` spike validated, comes with M4.
 
 | Step | Content |
 | --- | --- |
-| 2.1 Foundations | What a space is, the Euclidean plane, definitions, common notions and the five postulates, as lessons and as "Consulta" entries |
-| 2.2 Citations of I.32 | I.13, I.29 and I.31 readable as short citations, with I.29's dependence on the fifth postulate |
-| 2.3 Lesson I.32 | From the paper pennant to the proof, back to a missing angle |
-| 2.4 Disk and sphere, minimal | A triangle in the Poincaré disk and on the sphere, with angles and their sum, enough for the comparison in I.32 |
-| 2.5 Progress and the whole map | Visited sections, bookmarks, export and import of progress; the rest of the catalogue as "coming soon" cards that say what each lesson will be |
+| 2.1 Disk and sphere in the engine **(done)** | `curved.ts` from the `space-contract` spike comes to `main`: the sphere and the hyperbolic plane with one set of formulas, distances and angles through the disk's. The laws every space keeps run on all three; scenes are computed in every space, and `pnpm lessons` checks measured claims in the disk and on the sphere too (figures where a construction cannot be carried out, such as I.1 on the sphere beyond 120°, are skipped and counted). Three points on one great circle all around the sphere count as flat. The reader still draws the plane only, until step 2.2 |
+| 2.2 Figures in the disk and on the sphere | The renderer draws any space by sampling its geodesics and circles and projecting them: the disk with its boundary, where drawn angles are the true ones; the sphere as a fixed hemisphere seen from the front, with the vertices kept on it. Dragging and keyboard in every space; a flat triangle suspends its measures, with the message, in all three |
+| 2.3 Prediction and transfer questions | What the design asks and the format does not have yet: "predict, then look", with choices revealed after the answer, and "find the missing angle", computed on the current figure. Schema, reader, tests |
+| 2.4 Foundations | Lesson 0 (what a space is: the Euclidean plane, taxicab as further reading) and the lesson on definitions, common notions and the five postulates, with their "Consulta" entries. Definitions, postulates and common notions have their source in Heath; **the definition of a metric space needs a modern source**, found and checked before the lesson is written |
+| 2.5 Citations and lesson I.32 | I.13, I.29 and I.31 as short citations, I.29 with its use of the fifth postulate, I.31 with I.23 and I.27. Lesson I.32 from the `lesson-format` spike, rewritten through the checklist: paper at level 1, the missing angle at level 2, Heath's proof at level 3, the comparison of plane, disk and sphere at level 4 |
+| 2.6 Progress and the whole map | Visited sections, bookmarks, export and import of progress, on the device. A home page with the sample path by level and the rest of the catalogue as "coming soon" cards that say what each lesson will be; their facts go through the register like a lesson's |
+| 2.7 Version 0.1 | The whole path at the reference resolutions and on the maintainer's phone, the lesson checklists recorded, then the version tagged |
 
 **Version 0.1** is published here. Trial 0 with learners can resume from this version.
 
@@ -93,7 +97,7 @@ The sum of the angles of a triangle across the four levels: the first testable v
 
 ## M4 — Sphere (0.2)
 
-Free rotation, geodesics and air routes, spherical triangles, Girard's formula, no parallels; which of Euclid's propositions fail and why (I.16).
+The rotating globe in React Three Fiber, as the `sphere-r3f` spike built it, in place of M2's hemisphere. Free rotation, geodesics and air routes, spherical triangles, Girard's formula, no parallels; which of Euclid's propositions fail and why (I.16).
 
 ## M5 — Hyperbolic geometry (0.3)
 
