@@ -1,0 +1,73 @@
+// Checks on a scene that its shape alone cannot express: every name is defined above
+// where it is used, and is of the right kind; points lie where their space allows.
+// The messages are for whoever writes the lesson, so they name the object and say what to do.
+
+import { kindsOf, type Value } from './scene.ts'
+import type { SceneDef } from './schema.ts'
+
+export type Path = (string | number)[]
+
+export interface Problem {
+  /** Where in the scene, as keys: ['objects', 'C'] */
+  path: Path
+  message: string
+}
+
+type Kind = Value<unknown>['kind']
+
+export function checkScene(scene: SceneDef): Problem[] {
+  const problems: Problem[] = []
+  const report = (path: Path, message: string) => problems.push({ path, message })
+  const defined = new Set<string>()
+  const kinds = kindsOf(scene)
+
+  for (const [name, p] of Object.entries(scene.points)) {
+    defined.add(name)
+    const [x, y] = p.at
+    if (scene.space === 'poincare-disk' && Math.hypot(x, y) >= 1)
+      report(
+        ['points', name, 'at'],
+        `${name} must lie inside the disk (distance from the centre below 1)`,
+      )
+    if (scene.space === 'sphere' && (Math.abs(x) > 90 || Math.abs(y) > 180))
+      report(
+        ['points', name, 'at'],
+        `${name}: on the sphere a point is [latitude, longitude] in degrees, latitude from −90 to 90, longitude from −180 to 180`,
+      )
+  }
+
+  const need = (path: Path, name: string, ok: Kind[], what: string) => {
+    if (!defined.has(name)) report(path, `${what} ${name} is not defined above`)
+    else if (!ok.includes(kinds.get(name)!))
+      report(path, `${what} ${name} should be a ${ok.join(' or ')}, but it is a ${kinds.get(name)}`)
+  }
+
+  for (const [name, def] of Object.entries(scene.objects)) {
+    const p = ['objects', name]
+    if (defined.has(name)) report(p, `the name ${name} is used twice in this scene`)
+    if ('segment' in def) def.segment.forEach((n) => need(p, n, ['point'], 'the endpoint'))
+    else if ('circle' in def) {
+      need(p, def.circle.center, ['point'], 'the centre')
+      if ('through' in def.circle) need(p, def.circle.through, ['point'], 'the point')
+    } else if ('intersection' in def) {
+      def.intersection.forEach((n) => need(p, n, ['circle', 'segment'], 'the curve'))
+      if (def.intersection[0] === def.intersection[1])
+        report(p, `${name} is where ${def.intersection[0]} meets itself: name two different curves`)
+      const by = 'left-of' in def.pick ? def.pick['left-of'] : def.pick['right-of']
+      by.forEach((n) => need(p, n, ['point'], 'the point'))
+    } else if ('along' in def) {
+      need(p, def.along.from, ['point'], 'the point')
+      def.along.direction.forEach((n) => need(p, n, ['point'], 'the point'))
+    } else if ('angle' in def) def.angle.forEach((n) => need(p, n, ['point'], 'the point'))
+    else def.polygon.forEach((n) => need(p, n, ['point'], 'the vertex'))
+    defined.add(name)
+  }
+
+  scene.degenerate?.forEach((rule, i) => {
+    const names = 'coincident' in rule.when ? rule.when.coincident : rule.when.collinear
+    for (const n of names)
+      if (!(n in scene.points))
+        report(['degenerate', i, 'when'], `${n} is not a free point of this scene`)
+  })
+  return problems
+}

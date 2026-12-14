@@ -22,7 +22,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | Prototype (single HTML file, outside the repo) | **Done** (Dec 13, 2026): validated by the maintainer, see the [design document](design.md#the-prototype) | |
 | M0 — Skeleton | **Done** (Dec 13, 2026): `pnpm check` and `pnpm test` pass, CI green, the home page online at https://iareb.github.io/Elements/ | |
 | M0.5 — Risk check | **Done** (Dec 14, 2026): four spikes, four yes, with conditions in their reports; one check left to the maintainer's own hands, dragging the sphere with a finger | |
-| M1 — First reader | In progress: step 1.1 done | |
+| M1 — First reader | In progress: steps 1.1 and 1.2 done | |
 | M2 — Sample path | | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | | |
 | M4 — Sphere | | 0.2 |
@@ -60,7 +60,7 @@ The engine and the reader for the Euclidean plane, with the first real lesson. E
 | Step | Content |
 | --- | --- |
 | 1.1 Euclidean space **(done)** | The `Space` contract from the spike, implemented for the plane (`src/engine/space/`). The laws every space keeps are tested on random figures for the plane; the sphere and the hyperbolic plane join the same tests in M2 |
-| 1.2 Constructions | The evaluator: free points, dependent objects, choice between intersections, degenerate configurations |
+| 1.2 Constructions **(done)** | The evaluator: free points, dependent objects, choice between intersections, degenerate configurations. In `src/engine/lesson/`: the scene schema, the evaluator, generic in the space, and the checks on names. Intersections take circles and lines; three points are on one line when their triangle is flat compared with its longest side, wherever it is and however big |
 | 1.3 Steps and claims | The state of each step; measurable claims checked on random figures in the tests |
 | 1.4 SVG renderer | Figures from a step's state, with colours, ticks and arcs from the palette; auto-fit view, zoom and pan |
 | 1.5 Lesson reader | Sections and steps, forward, back and jump, the three layouts (side by side by default), citations that open in a box |
