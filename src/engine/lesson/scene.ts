@@ -3,6 +3,7 @@
 // space computes it. Objects are computed in the order they are written, so each one
 // may use only the names above it (check.ts reports any other use).
 
+import { hyperbolic, sphere } from '../space/curved.ts'
 import { euclidean } from '../space/euclidean.ts'
 import { line, type Curve, type Space } from '../space/space.ts'
 import type { SceneDef, SpaceName } from './schema.ts'
@@ -31,11 +32,15 @@ export type Evaluation<P> =
   | { ok: false; reason: string }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-const SPACES: Partial<Record<SpaceName, Space<any>>> = { euclidean }
+const SPACES: Record<SpaceName, Space<any>> = {
+  euclidean,
+  'poincare-disk': hyperbolic,
+  sphere,
+}
 
-/** The space a scene is drawn in; the disk and the sphere arrive in M2. */
+/** The space a scene is computed in: the plane, the hyperbolic plane drawn in the Poincaré disk, or the sphere. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function spaceOf(name: SpaceName): Space<any> | undefined {
+export function spaceOf(name: SpaceName): Space<any> {
   return SPACES[name]
 }
 
@@ -169,10 +174,16 @@ export function evaluate<P>(
   return { ok: true, figure, degenerate }
 }
 
-/** Three points on one geodesic: their triangle is flat compared with its longest side. */
+/**
+ * Three points on one geodesic: their triangle is flat compared with its longest side.
+ * On the sphere three points can also lie on one great circle all around it, each angle a
+ * straight angle: the "triangle" is then a hemisphere, with area 2π, and is flat too.
+ */
 function collinear<P>(space: Space<P>, a: P, b: P, c: P): boolean {
   const longest = Math.max(space.distance(a, b), space.distance(b, c), space.distance(c, a))
-  return space.area(a, b, c) <= DEGENERATE_EPSILON * Math.max(1, longest * longest)
+  if (space.area(a, b, c) <= DEGENERATE_EPSILON * Math.max(1, longest * longest)) return true
+  const angles = [space.angle(a, b, c), space.angle(b, c, a), space.angle(c, a, b)]
+  return angles.every((x) => Math.PI - x <= DEGENERATE_EPSILON)
 }
 
 /** The positions written in the scene file. */

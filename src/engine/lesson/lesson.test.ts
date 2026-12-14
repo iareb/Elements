@@ -320,6 +320,67 @@ describe('measures catch a wrong claim', () => {
   })
 })
 
+describe('measures in the disk and on the sphere', () => {
+  /** I.1's construction moved to another space, with the angles of ABC and a claim on their sum */
+  function i1In(space: string, a: string, b: string, claim: string) {
+    const f = files()
+    const l = i1(f)
+    let t = edit(
+      l.yaml.text,
+      'construction:\n    space: euclidean',
+      `construction:\n    space: ${space}`,
+    )
+    t = edit(t, 'A: { at: [-1, 0], movable: true }', `A: { at: ${a}, movable: true }`)
+    t = edit(t, 'B: { at: [1, 0], movable: true }', `B: { at: ${b}, movable: true }`)
+    t = edit(
+      t,
+      '      ABC: { polygon: [A, B, C] }\n',
+      '      ABC: { polygon: [A, B, C] }\n      aA: { angle: [B, A, C] }\n      aB: { angle: [C, B, A] }\n      aC: { angle: [A, C, B] }\n',
+    )
+    t = edit(
+      t,
+      '      - id: sides\n        show: [AB, cA, cB, AC, BC]\n        refs: [post.1]',
+      `      - id: sides\n        show: [AB, cA, cB, AC, BC]\n        refs: [post.1]\n        measure:\n          - sum: [aA, aB, aC]\n            ${claim}`,
+    )
+    l.yaml.text = t
+    const { content, problems } = loadContent(f)
+    expect(problems).toEqual([])
+    return checkMeasures(content!.lessons.get('i1')!)
+  }
+  const summary = (reports: ReturnType<typeof checkMeasures>) =>
+    reports.map((r) => [r.claim, r.status])
+
+  it('pass where the claims hold: the sides of I.1 everywhere, the angle sum of each space', () => {
+    const plane = i1In('euclidean', '[-1, 0]', '[1, 0]', 'equals: 180')
+    const disk = i1In('poincare-disk', '[-0.3, 0]', '[0.3, 0]', 'less-than: 180')
+    const sphere = i1In('sphere', '[0, -30]', '[0, 30]', 'greater-than: 180')
+    expect(summary(plane)).toEqual([
+      ['aA + aB + aC = 180°', 'passed'],
+      ['AB = AC', 'passed'],
+      ['AB = BC', 'passed'],
+      ['AB = AC = BC', 'passed'],
+    ])
+    expect(summary(disk)).toEqual(
+      summary(plane).map(([c], i) => [i ? c : 'aA + aB + aC < 180°', 'passed']),
+    )
+    expect(summary(sphere)).toEqual(
+      summary(plane).map(([c], i) => [i ? c : 'aA + aB + aC > 180°', 'passed']),
+    )
+    // On the sphere I.1 cannot be built when AB is more than 120°: those figures are skipped
+    expect(disk.every((r) => r.figures === 1000)).toBe(true)
+    expect(sphere.every((r) => r.figures + r.skipped === 1000 && r.figures > 500)).toBe(true)
+  })
+
+  it('fail where the angle sum of the plane is claimed, on the figure written in the file', () => {
+    const [disk] = i1In('poincare-disk', '[-0.3, 0]', '[0.3, 0]', 'equals: 180')
+    const [sphere] = i1In('sphere', '[0, -30]', '[0, 30]', 'equals: 180')
+    expect(disk?.status).toBe('failed')
+    expect(disk?.counterexample).toMatch(/ with A=\(-0\.300, 0\.000\) B=\(0\.300, 0\.000\)$/)
+    expect(sphere?.status).toBe('failed')
+    expect(sphere?.counterexample).toMatch(/ with A=\(0\.000, -30\.000\) B=\(0\.000, 30\.000\)$/)
+  })
+})
+
 describe('degenerate figures in I.1', () => {
   it('keep the last valid figure when A and B coincide', () => {
     const scene = load().lessons.get('i1')!.def.scenes!.construction!

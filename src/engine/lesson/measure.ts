@@ -11,8 +11,9 @@ export interface MeasureReport {
   where: string
   scene: string
   claim: string
-  status: 'passed' | 'failed' | 'not-computable'
+  status: 'passed' | 'failed'
   figures: number
+  /** Random figures left out: flat, or where the construction cannot be carried out (I.1 on the sphere beyond 120°) */
   skipped: number
   /** The first figure where the claim failed, with the values read */
   counterexample?: string
@@ -71,13 +72,13 @@ function checkOne(
     skipped: 0,
   }
   const space = spaceOf(scene.space)
-  if (!space) return { ...report, status: 'not-computable' }
 
   const random = seededRandom(seed)
   const written = defaultPositions(space, scene)
   for (let run = 0; run < runs; run++) {
     // The first figure is the one written in the file; the others are random, where the
-    // space spreads its points (in the plane, a square of side 20)
+    // space spreads its points: in the plane a square of side 20, the whole sphere, the
+    // disk up to radius 0.9
     const positions: Record<string, unknown> =
       run === 0
         ? written

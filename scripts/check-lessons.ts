@@ -25,11 +25,7 @@ for (const lesson of content.lessons.values()) {
   for (const r of checkMeasures(lesson)) {
     if (r.status === 'passed')
       console.log(
-        `    ✓ ${r.claim}  (${r.where}; ${r.figures} figures, ${r.skipped} degenerate skipped)`,
-      )
-    else if (r.status === 'not-computable')
-      console.log(
-        `    · ${r.claim}  (${r.where}; scene "${r.scene}": this space is not computed yet)`,
+        `    ✓ ${r.claim}  (${r.where}; ${r.figures} figures, ${r.skipped} skipped as flat or not constructible)`,
       )
     else {
       failed++

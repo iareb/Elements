@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import { point, type Point } from '../plane.ts'
 import { seededRandom } from '../random.ts'
+import { hyperbolic, sphere } from '../space/curved.ts'
 import { euclidean as E } from '../space/euclidean.ts'
+import type { Space } from '../space/space.ts'
 import { checkScene } from './check.ts'
 import { defaultPositions, evaluate, spaceOf, type Figure, type Value } from './scene.ts'
 import { sceneDef, type SceneDef } from './schema.ts'
@@ -209,10 +211,83 @@ describe('degenerate configurations', () => {
 })
 
 describe('the spaces a scene can be computed in', () => {
-  it('are the plane for now; the disk and the sphere arrive in M2', () => {
+  it('are the plane, the hyperbolic plane in the Poincaré disk and the sphere', () => {
     expect(spaceOf('euclidean')).toBe(E)
-    expect(spaceOf('poincare-disk')).toBeUndefined()
-    expect(spaceOf('sphere')).toBeUndefined()
+    expect(spaceOf('poincare-disk')).toBe(hyperbolic)
+    expect(spaceOf('sphere')).toBe(sphere)
+    expect([E, hyperbolic, sphere].map((s) => s.curvature)).toEqual([0, -1, 1])
+  })
+
+  // The same scene, I.1, with coordinates in each space: [x, y] in the disk, [latitude, longitude] on the sphere
+  const i1In = (space: 'poincare-disk' | 'sphere', a: [number, number], b: [number, number]) =>
+    scene({
+      ...I1,
+      space,
+      points: { A: { at: a, movable: true }, B: { at: b, movable: true } },
+    })
+
+  it.each([
+    ['poincare-disk', [-0.3, 0], [0.3, 0]],
+    ['sphere', [0, -30], [0, 30]],
+  ] as const)('build I.1 in the %s: an equilateral triangle, C to the left of AB', (name, a, b) => {
+    const s = i1In(name, [...a], [...b])
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const space: Space<any> = spaceOf(name)
+    const e = evaluate(space, s, defaultPositions(space, s))
+    if (!e.ok) throw new Error(e.reason)
+    const length = (n: string) => (e.figure.get(n) as { length: number }).length
+    expect(length('AC')).toBeCloseTo(length('AB'), 12)
+    expect(length('BC')).toBeCloseTo(length('AB'), 12)
+    const at = (n: string) => (e.figure.get(n) as { at: unknown }).at
+    expect(space.side(at('A'), at('B'), at('C'))).toBeGreaterThan(0)
+    // Not 60°: in the disk the angles are smaller, on the sphere larger
+    const angle = (e.figure.get('aCAB') as { degrees: number }).degrees
+    if (name === 'sphere') expect(angle).toBeGreaterThan(60)
+    else expect(angle).toBeLessThan(60)
+  })
+
+  it('cannot build I.1 on the sphere when AB is more than 120°: the circles do not meet', () => {
+    const s = i1In('sphere', [0, -61], [0, 61])
+    const e = evaluate(sphere, s, defaultPositions(sphere, s))
+    expect(e).toEqual({ ok: false, reason: 'C: cA and cB do not meet to the left of AB' })
+  })
+})
+
+describe('flat triangles in the disk and on the sphere', () => {
+  const triangle = (space: 'poincare-disk' | 'sphere', ...at: [number, number][]) =>
+    scene({
+      space,
+      points: { A: { at: at[0] }, B: { at: at[1] }, C: { at: at[2] } },
+      objects: { ABC: { polygon: ['A', 'B', 'C'] } },
+      degenerate: [{ when: { collinear: ['A', 'B', 'C'] }, response: 'suspend-measures' }],
+    })
+  const verdict = (s: SceneDef) => {
+    const space = spaceOf(s.space)
+    const e = evaluate(space, s, defaultPositions(space, s))
+    return e.ok && e.degenerate
+  }
+
+  it('are flagged on a diameter of the disk, and on a geodesic that is not one', () => {
+    expect(verdict(triangle('poincare-disk', [-0.5, 0], [0.1, 0], [0.7, 0]))).toBe(
+      'suspend-measures',
+    )
+    // Three points of the geodesic through (0.5, 0) and (0, 0.5): the circle centred at
+    // (1.25, 1.25), orthogonal to the edge of the disk
+    const c = 1.25
+    const r = Math.sqrt(2 * c * c - 1)
+    const on = (t: number): [number, number] => [c + r * Math.cos(t), c + r * Math.sin(t)]
+    const [t1, t2] = [Math.atan2(-1.25, 0.5 - c), Math.atan2(0.5 - c, -1.25)]
+    expect(verdict(triangle('poincare-disk', on(t1), on((t1 + t2) / 2), on(t2)))).toBe(
+      'suspend-measures',
+    )
+    expect(verdict(triangle('poincare-disk', [-0.5, 0], [0.1, 0], [0.7, 0.05]))).toBe(undefined)
+  })
+
+  it('are flagged on one great circle, also when the three points go all around it', () => {
+    expect(verdict(triangle('sphere', [0, 0], [0, 40], [0, 90]))).toBe('suspend-measures')
+    expect(verdict(triangle('sphere', [0, 0], [0, 120], [0, -120]))).toBe('suspend-measures')
+    expect(verdict(triangle('sphere', [30, 0], [0, 120], [0, -120]))).toBe(undefined)
+    expect(verdict(triangle('sphere', [0, 0], [0, 40], [5, 90]))).toBe(undefined)
   })
 })
 

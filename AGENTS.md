@@ -26,7 +26,7 @@ Four layers with sharp borders, each depending only on the ones below:
 
 1. **Content** (`content/`): lessons as data and text. No logic.
 2. **Engine** (`src/engine/`): the `Space` implementations (Euclidean plane, Poincaré disk, sphere…), the construction evaluator, the state of each step, the checks on measurable claims. **Plain TypeScript: no React, no DOM** (ESLint enforces it), so it runs and is tested on its own.
-3. **Renderers**: SVG for the plane and the 2D models of hyperbolic geometry; React Three Fiber for the sphere and the hyperboloid; shaders later. They read a step's state and the palette.
+3. **Renderers**: SVG for the plane, the 2D models of hyperbolic geometry and, until M4, the sphere as a fixed hemisphere; React Three Fiber for the rotating sphere (M4) and the hyperboloid; shaders later. They read a step's state and the palette.
 4. **Interface** (React): lesson reader, map and paths, "Consulta" (quick lookup), citations, languages, progress.
 
 A lesson does not say "draw an SVG line", it says "the line through A and B". The **space** decides how to compute it, the space's **renderer** how to draw it, so the same construction can be run in another space to see what breaks.

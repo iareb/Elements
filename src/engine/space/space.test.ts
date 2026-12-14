@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import { seededRandom } from '../random.ts'
+import { hyperbolic, sphere } from './curved.ts'
 import { euclidean } from './euclidean.ts'
 import { circleThrough, line, type Space } from './space.ts'
+import type { Vec3 } from './vec3.ts'
 
-// The laws every space keeps, checked on random figures. The sphere and the hyperbolic
-// plane join this list in M2; the guards for the sphere are ready for them.
+// The laws every space keeps, checked on random figures in the plane, on the sphere and in
+// the hyperbolic plane (points kept on the hyperboloid, drawn in the Poincaré disk).
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnySpace = Space<any>
-const SPACES: [string, AnySpace][] = [['plane', euclidean]]
+const SPACES: [string, AnySpace][] = [
+  ['plane', euclidean],
+  ['sphere', sphere],
+  ['hyperbolic plane', hyperbolic],
+]
 const RUNS = 1000
 
 /** Relative closeness, with lengths of order 1 as the floor */
@@ -178,10 +184,79 @@ describe.each(SPACES)('the %s', (_, space) => {
 })
 
 describe('the angle sum', () => {
-  it('is two right angles in the plane (I.32)', () => {
-    for (const [a, b, c] of triangles(euclidean, RUNS)) {
-      const sum = euclidean.angle(a, b, c) + euclidean.angle(b, c, a) + euclidean.angle(c, a, b)
-      expect(close(sum, Math.PI)).toBe(true)
+  const sum = <P>(space: Space<P>, [a, b, c]: readonly [P, P, P]) =>
+    space.angle(a, b, c) + space.angle(b, c, a) + space.angle(c, a, b)
+
+  it('is π in the plane, more on the sphere, less in the hyperbolic plane', () => {
+    for (const t of triangles(euclidean, RUNS)) expect(close(sum(euclidean, t), Math.PI)).toBe(true)
+    for (const t of triangles(sphere, RUNS)) expect(sum(sphere, t)).toBeGreaterThan(Math.PI)
+    for (const t of triangles(hyperbolic, RUNS)) expect(sum(hyperbolic, t)).toBeLessThan(Math.PI)
+  })
+})
+
+describe('I.1 on the sphere', () => {
+  it('fails when AB is more than 120°: the two circles do not meet', () => {
+    const a = sphere.fromScene([0, 0])
+    const at = (degrees: number) => sphere.fromScene([0, degrees])
+    const meets = (degrees: number) =>
+      sphere.meet(circleThrough(sphere, a, at(degrees)), circleThrough(sphere, at(degrees), a))
+        .length
+    expect(meets(119)).toBe(2)
+    expect(meets(119.999)).toBe(2)
+    expect(meets(120.001)).toBe(0)
+    expect(meets(121)).toBe(0)
+  })
+})
+
+describe('scene coordinates', () => {
+  it('go and come back unchanged', () => {
+    expect(sphere.toScene(sphere.fromScene([30, -45])).map((x) => +x.toFixed(12))).toEqual([
+      30, -45,
+    ])
+    expect(
+      hyperbolic.toScene(hyperbolic.fromScene([0.5, -0.25])).map((x) => +x.toFixed(12)),
+    ).toEqual([0.5, -0.25])
+  })
+
+  it('put the hyperbolic plane on the hyperboloid, the sphere on the unit sphere', () => {
+    const p = hyperbolic.fromScene([0.6, 0.3])
+    expect(close(p[0] * p[0] + p[1] * p[1] - p[2] * p[2], -1, 1e-12)).toBe(true)
+    const q: Vec3 = sphere.fromScene([10, 20])
+    expect(close(Math.hypot(...q), 1, 1e-15)).toBe(true)
+  })
+})
+
+describe('precision of the hyperbolic plane far from the centre', () => {
+  // An equilateral triangle of side 1 at the centre, moved out to distance R
+  const o = hyperbolic.fromScene([0, 0])
+  const out = (r: number): Vec3 => [Math.sinh(r), 0, Math.cosh(r)]
+  const a = o
+  const b = hyperbolic.apply(hyperbolic.translation(o, out(1)), o)
+  const [c] = hyperbolic.meet(circleThrough(hyperbolic, a, b), circleThrough(hyperbolic, b, a))
+
+  // One pixel from the edge of a disk 800 px wide is at R ≈ 6.7
+  it('keeps sides and angles to 1e-9 up to distance 7, the edge of the drawn disk', () => {
+    for (let r = 1; r <= 7; r++) {
+      const m = hyperbolic.rotation(o, r)
+      const t = hyperbolic.translation(o, out(r))
+      const [a2, b2, c2] = [a, b, c!].map((p) => hyperbolic.apply(t, hyperbolic.apply(m, p)))
+      expect(Math.abs(hyperbolic.distance(a2!, b2!) - 1)).toBeLessThan(1e-9)
+      expect(Math.abs(hyperbolic.distance(b2!, c2!) - 1)).toBeLessThan(1e-9)
+      expect(Math.abs(hyperbolic.area(a2!, b2!, c2!) - hyperbolic.area(a, b, c!))).toBeLessThan(
+        1e-9,
+      )
     }
+  })
+
+  it('keeps a triangle intact after 10,000 small drags', () => {
+    const next = seededRandom(8)
+    let [p, q, s] = [a, b, c!]
+    for (let i = 0; i < 10_000; i++) {
+      const to = hyperbolic.random(next)
+      const step = hyperbolic.translation(p, hyperbolic.along(p, to, 0.05))
+      ;[p, q, s] = [p, q, s].map((x) => hyperbolic.apply(step, x)) as [Vec3, Vec3, Vec3]
+    }
+    expect(Math.abs(hyperbolic.distance(p, q) - 1)).toBeLessThan(1e-9)
+    expect(Math.abs(hyperbolic.distance(q, s) - 1)).toBeLessThan(1e-9)
   })
 })
