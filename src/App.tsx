@@ -1,9 +1,19 @@
+import { lazy, Suspense } from 'react'
 import { EquilateralPreview } from './EquilateralPreview.tsx'
 import { strings } from './strings.ts'
 
 const REPO = 'https://github.com/iareb/Elements'
 
+// Spike sphere-r3f: three.js and React Three Fiber load only at #sphere
+const SphereSpike = lazy(() => import('./spikes/SphereSpike.tsx'))
+
 export function App() {
+  if (window.location.hash === '#sphere')
+    return (
+      <Suspense fallback={null}>
+        <SphereSpike />
+      </Suspense>
+    )
   return (
     <main className="home">
       <h1>{strings.appName}</h1>
