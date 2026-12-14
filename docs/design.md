@@ -204,9 +204,9 @@ The engine's contract lists explicitly the operations each model supports.
 ## Colour as meaning
 
 - **Colour = equality, not identity.** Elements with the same measure (equal angles, congruent sides) share a colour. In every lesson colours are assigned by equivalence classes declared in the lesson file.
-- **Fixed roles across the app** (hypothesis): *given*, *constructed*, *auxiliary* (dashed grey), *conclusion* (highlighted).
+- **Fixed roles across the app** (hypothesis): *given*, *constructed*, *auxiliary* (dashed grey), *conclusion* (highlighted). The palette spike settled auxiliary (dashed, grey) and highlighted (wider, on a halo); given and constructed are drawn in ink until a lesson needs them told apart.
 - **Non-colour redundancy:** ticks on congruent segments, single/double/triple arcs on equal angles, patterned fills. The figure reads in black and white or with colour blindness.
-- **One palette,** defined in a single file, with light and dark themes. Starting point (hypothesis): the Okabe–Ito palette, designed for colour blindness; to be checked with a simulation.
+- **One palette,** defined in a single file (`src/palette/palette.ts`), with light and dark themes. Settled by the [palette spike](spikes/palette.md) (December 14, 2026): **three equality classes per kind, vermillion, blue and bluish green from the Okabe–Ito set**, with one, two and three marks. They stay apart in both themes for protanopes, deuteranopes and tritanopes, no worse than the closest pairs of the Okabe–Ito set itself; in grey only the marks tell them apart. Orange, sky blue, yellow and reddish purple are under 3:1 on the light background and are not used for lines. A segment class and an angle class may share a colour: ticks and arcs tell the kinds apart (a hypothesis to check with learners). Highlighting uses no colour: wider, on a halo of the background.
 - The same scheme holds in 2D (SVG) and 3D (materials).
 
 ## The lesson format
