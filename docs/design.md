@@ -277,7 +277,7 @@ sections:
 
 A lesson does not say "draw an SVG line", it says "the line through A and B". The **space** (plane, sphere, hyperbolic disk) decides how to compute it; the space's **renderer** decides how to draw it. One lesson format serves every geometry, and the same construction (for example I.1) can be run again in another space to see what breaks.
 
-Operations a `Space` must provide (hypothesis, to be settled in M0.5):
+Operations a `Space` provides (settled by the [`space-contract` spike](spikes/space-contract.md), December 14, 2026; the contract is `src/engine/space/space.ts`):
 
 | Operation | Notes |
 |---|---|
@@ -285,8 +285,8 @@ Operations a `Space` must provide (hypothesis, to be settled in M0.5):
 | geodesic (line, ray, segment) between two points | sampled for drawing |
 | angle between two geodesics at a point | |
 | circle (centre, radius) | |
-| intersections (line-line, line-circle, circle-circle) | the piece to rewrite in every space |
-| isometries (moving a figure without deforming it) | for dragging, superposing, tiling |
+| intersections (line-line, line-circle, circle-circle) | on the sphere and the hyperboloid lines and circles are both plane sections of the surface, so one routine serves both spaces |
+| isometries (moving a figure without deforming it) | 3×3 matrices in every space: homogeneous in the plane, orthogonal on the sphere, Lorentz on the hyperboloid |
 | projection to the screen or the 3D scene | for drawing only |
 
 **Postulate 2 and different spaces.** On the sphere a line is a great circle: *unbounded* but not *infinite* (finite length). A concrete example of how the same postulate reads differently.
@@ -309,7 +309,7 @@ Level 4 explores non-Euclidean geometries in depth. The sample path offers a fir
 Notes:
 
 - **The sphere in SVG** is possible, but clipping the hidden hemisphere costs as much as learning three.js, which is needed anyway for free rotation and solids. So three.js enters with the first release, loaded only by the lessons that use it.
-- **Precision in the disk** is a matter of representation, not of language: points are kept in **hyperboloid** coordinates and isometries as Lorentz transformations, and projected onto the disk only to draw. Numerical tests (area = angular defect) cover it.
+- **Precision in the disk** is a matter of formulas, not of language. Points are kept in **hyperboloid** coordinates and isometries as Lorentz transformations, but distances and angles are computed with the **disk's** formulas (Möbius maps): from the hyperboloid's coordinates they lose precision twice as fast and fail at distance 20 from the centre. Within the drawn disk (up to R ≈ 7) every error stays under 1e-10; the area matches the angular defect and Girard's excess within 1e-6 against an integration that uses no angles ([spike report](spikes/space-contract.md)).
 - **Hyperbolic tilings** with infinite detail near the boundary: a **fragment shader (GLSL)** draws them pixel by pixel; to be assessed as a spike after the basics.
 - **Order of work:** first the disk (cheap and rewarding), then the sphere, then the models and curvature.
 
