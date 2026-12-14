@@ -31,6 +31,9 @@ jobs:
       - name: Check (types, lint, formatting)
         run: pnpm check
 
+      - name: Lessons (every content file, and the measured claims on random figures)
+        run: pnpm lessons
+
       - name: Test
         run: pnpm test
 

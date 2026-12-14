@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "propertyNames": {
+    "type": "string",
+    "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
+  },
+  "additionalProperties": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "type": "string",
+        "enum": [
+          "definition",
+          "postulate",
+          "common-notion",
+          "proposition"
+        ]
+      },
+      "label": {
+        "type": "string",
+        "minLength": 1
+      },
+      "lesson": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "uses": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
+        }
+      },
+      "sources": {
+        "minItems": 1,
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+            },
+            "at": {
+              "type": "string",
+              "minLength": 1
+            },
+            "register": {
+              "type": "string",
+              "pattern": "^[FV]-\\d{2}$"
+            }
+          },
+          "required": [
+            "source",
+            "at"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "kind",
+      "label",
+      "sources"
+    ],
+    "additionalProperties": false
+  }
+}

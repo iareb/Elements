@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=schema/sources.schema.json
+# Bibliographic sources the lessons cite. A lesson points to one by its id and says where
+# (book, proposition, page). The register ids (F-xx, V-xx) refer to the register of checks.
+
+heath-1908-1:
+  author: T. L. Heath
+  title: "The Thirteen Books of Euclid's Elements, vol. I: Introduction and Books I, II"
+  publisher: Cambridge University Press
+  year: 1908
+  url: https://archive.org/details/thirteenbookseu02heibgoog
+
+heath-1908-2:
+  author: T. L. Heath
+  title: "The Thirteen Books of Euclid's Elements, vol. II: Books III–IX"
+  publisher: Cambridge University Press
+  year: 1908
+  url: https://archive.org/details/thirteenbookseu00heibgoog

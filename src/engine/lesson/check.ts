@@ -7,7 +7,7 @@ import type { SceneDef } from './schema.ts'
 
 export type Path = (string | number)[]
 
-export interface Problem {
+export interface SceneProblem {
   /** Where in the scene, as keys: ['objects', 'C'] */
   path: Path
   message: string
@@ -15,8 +15,8 @@ export interface Problem {
 
 type Kind = Value<unknown>['kind']
 
-export function checkScene(scene: SceneDef): Problem[] {
-  const problems: Problem[] = []
+export function checkScene(scene: SceneDef): SceneProblem[] {
+  const problems: SceneProblem[] = []
   const report = (path: Path, message: string) => problems.push({ path, message })
   const defined = new Set<string>()
   const kinds = kindsOf(scene)

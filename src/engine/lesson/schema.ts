@@ -1,9 +1,8 @@
 // The shape of the content files, written once with zod. The same definitions give the
-// TypeScript types and the validation with its messages; settled by the lesson-format spike
-// (docs/spikes/lesson-format.md). This file checks shape only: names that refer to each
-// other are checked in check.ts.
-//
-// M1 step 1.2 brings the scenes; lessons, sections, steps and references follow.
+// TypeScript types, the validation with its messages, and the JSON Schema that editors use
+// for hints while writing (see scripts/make-schemas.ts). Settled by the lesson-format spike
+// (docs/spikes/lesson-format.md). This file checks shape only: names and references between
+// files are checked in check.ts and load.ts.
 
 import { z } from 'zod'
 
@@ -19,6 +18,27 @@ export const id = z
 export const objectName = z
   .string()
   .regex(/^[A-Za-z][A-Za-z0-9]*$/, 'a name uses letters and digits only, like "AB" or "cA"')
+
+/** What a proof step can rest on: def.15, post.3, cn.1, prop.I.31, step.radii-a, given.segment, assume.circles-meet, choice.parallel-branch. */
+export const refId = z
+  .string()
+  .regex(
+    /^((def|post|cn)\.\d+|prop\.[IVX]+\.\d+|(step|given|assume|choice)\.[a-z][a-z0-9-]*)$/,
+    'a reference looks like def.15, post.3, cn.1, prop.I.31, step.<id>, given.<id>, assume.<id> or choice.<id>',
+  )
+
+export const level = z.number().int().min(1).max(4)
+
+/** An entry of content/register.yaml: F-04 (checked on a source), V-10 (checked by a calculation) */
+export const registerId = z
+  .string()
+  .regex(/^[FV]-\d{2}$/, 'a register entry looks like F-04 or V-10')
+
+export const citation = z.strictObject({
+  source: id,
+  at: z.string().min(1),
+  register: registerId.optional(),
+})
 
 const pair = z.tuple([objectName, objectName])
 const role = z.enum(['given', 'constructed', 'auxiliary', 'conclusion']).optional()
@@ -88,7 +108,148 @@ export const sceneDef = z.strictObject({
     .optional(),
 })
 
+const comparison = {
+  equals: z.union([z.number(), objectName]).optional(),
+  'less-than': z.number().optional(),
+  'greater-than': z.number().optional(),
+}
+
+export const measureDef = z.union([
+  z.strictObject({ scene: id.optional(), equal: z.array(objectName).min(2) }),
+  z
+    .strictObject({ scene: id.optional(), sum: z.array(objectName).min(2), ...comparison })
+    .refine(
+      (m) =>
+        [m.equals, m['less-than'], m['greater-than']].filter((v) => v !== undefined).length === 1,
+      'a sum needs exactly one of: equals, less-than, greater-than',
+    ),
+])
+
+const visualState = {
+  show: z.array(objectName).min(1),
+  highlight: z.array(objectName).optional(),
+  equal: z.array(z.array(objectName).min(1)).optional(),
+}
+
+export const stepDef = z.strictObject({
+  id,
+  ...visualState,
+  refs: z.array(refId).min(1, 'every proof step says what it rests on (refs)'),
+  measure: z.array(measureDef).optional(),
+})
+
+export const sectionKind = z.enum([
+  'situation',
+  'activity',
+  'exploration',
+  'statement',
+  'proof',
+  'return',
+  'note',
+])
+
+export const sectionDef = z
+  .strictObject({
+    id,
+    kind: sectionKind,
+    level,
+    scene: id.optional(),
+    scenes: z.array(id).min(2).optional(),
+    show: visualState.show.optional(),
+    highlight: visualState.highlight,
+    equal: visualState.equal,
+    measure: z.array(measureDef).optional(),
+    steps: z.array(stepDef).min(1).optional(),
+    /** Facts the section's text states beyond its steps and entries, by their register entry */
+    register: z.array(registerId).min(1).optional(),
+  })
+  .superRefine((s, ctx) => {
+    if (s.kind === 'proof' && !s.steps)
+      ctx.addIssue({ code: 'custom', message: 'a proof section needs its steps', path: ['steps'] })
+    if (s.kind !== 'proof' && s.steps)
+      ctx.addIssue({ code: 'custom', message: 'only a proof section has steps', path: ['steps'] })
+    if (s.scene && s.scenes)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'use either scene or scenes, not both',
+        path: ['scenes'],
+      })
+    if ((s.show || s.steps) && !s.scene && !s.scenes)
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a section that shows a figure names its scene',
+        path: ['scene'],
+      })
+  })
+
+export const entryDef = z.strictObject({
+  id,
+  target: id,
+  sources: z.array(citation).min(1, 'a definition or statement to look up cites its source'),
+})
+
+export const lessonDef = z.strictObject({
+  id,
+  euclid: refId.optional(),
+  entries: z.array(entryDef).min(1),
+  givens: z.array(id).optional(),
+  assumptions: z.record(id, z.strictObject({ sources: z.array(citation).optional() })).optional(),
+  choices: z.array(id).optional(),
+  scenes: z.record(id, sceneDef).optional(),
+  sections: z.array(sectionDef).min(1),
+})
+
+export const referenceDef = z.strictObject({
+  kind: z.enum(['definition', 'postulate', 'common-notion', 'proposition']),
+  label: z.string().min(1),
+  lesson: id.optional(),
+  uses: z.array(refId).optional(),
+  sources: z.array(citation).min(1),
+})
+
+export const referencesDef = z.record(refId, referenceDef)
+
+export const sourceDef = z.strictObject({
+  author: z.string().min(1),
+  title: z.string().min(1),
+  publisher: z.string().optional(),
+  year: z.number().int(),
+  url: z.url().optional(),
+})
+
+export const sourcesDef = z.record(id, sourceDef)
+
+/** An entry of the register of checks: a fact checked on a source (F-xx) or by a calculation (V-xx). */
+export const registerEntryDef = z
+  .strictObject({
+    claim: z.string().min(1),
+    status: z.enum(['checked', 'checked-with-reserve', 'to-check']),
+    sources: z
+      .array(citation.omit({ register: true }))
+      .min(1)
+      .optional(),
+    /** For a V entry: how it was checked */
+    how: z.string().min(1).optional(),
+    /** Anything a reader of the register should know: a reserve, a discrepancy */
+    note: z.string().min(1).optional(),
+  })
+  .refine((e) => e.sources !== undefined || e.how !== undefined, {
+    message: 'an entry says where it was checked (sources) or how (how)',
+  })
+
+export const registerDef = z.record(registerId, registerEntryDef)
+
+export type Citation = z.infer<typeof citation>
 export type PointDef = z.infer<typeof pointDef>
 export type ObjectDef = z.infer<typeof objectDef>
 export type SceneDef = z.infer<typeof sceneDef>
+export type MeasureDef = z.infer<typeof measureDef>
+export type StepDef = z.infer<typeof stepDef>
+export type SectionDef = z.infer<typeof sectionDef>
+export type EntryDef = z.infer<typeof entryDef>
+export type LessonDef = z.infer<typeof lessonDef>
+export type ReferenceDef = z.infer<typeof referenceDef>
+export type ReferencesDef = z.infer<typeof referencesDef>
+export type SourcesDef = z.infer<typeof sourcesDef>
+export type RegisterDef = z.infer<typeof registerDef>
 export type SpaceName = z.infer<typeof spaceName>

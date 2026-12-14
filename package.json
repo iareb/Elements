@@ -12,11 +12,14 @@
     "preview": "vite preview",
     "check": "tsc -b && eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test": "vitest run"
+    "test": "vitest run",
+    "lessons": "node scripts/check-lessons.ts",
+    "schemas": "node scripts/make-schemas.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

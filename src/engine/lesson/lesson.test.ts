@@ -1,0 +1,360 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { readContentFiles } from '../../../scripts/content-files.ts'
+import { jsonSchemas } from '../../../scripts/schemas.ts'
+import { point } from '../plane.ts'
+import { euclidean as E } from '../space/euclidean.ts'
+import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
+import { checkMeasures } from './measure.ts'
+import { evaluate } from './scene.ts'
+import { lessonDef } from './schema.ts'
+import { lookup, resolveAddress, visualState } from './state.ts'
+import { readTextFile } from './textfile.ts'
+
+const ROOT = join(import.meta.dirname, '../../../content')
+const files = () => readContentFiles(ROOT, join(ROOT, '..'))
+
+function load(): Content {
+  const { content, problems } = loadContent(files())
+  expect(problems).toEqual([])
+  return content!
+}
+
+/** Changes the real content, then loads it and returns the problems. */
+function problemsAfter(change: (f: ContentFiles) => void) {
+  const f = files()
+  change(f)
+  return loadContent(f).problems
+}
+
+function edit(text: string, from: string, to: string): string {
+  expect(text).toContain(from)
+  return text.replace(from, to)
+}
+
+const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'))!
+
+describe('the content', () => {
+  it('loads with no problems: lesson I.1, its references, sources and register', () => {
+    const content = load()
+    expect([...content.lessons.keys()]).toEqual(['i1'])
+    expect(Object.keys(content.references)).toEqual([
+      'def.15',
+      'def.20',
+      'post.1',
+      'post.3',
+      'cn.1',
+      'prop.I.1',
+    ])
+  })
+
+  it('passes every measurable claim of I.1 on 1,000 figures', () => {
+    const reports = checkMeasures(load().lessons.get('i1')!)
+    expect(reports.map((r) => [r.claim, r.status, r.figures])).toEqual([
+      ['AB = AC', 'passed', 1000],
+      ['AB = BC', 'passed', 1000],
+      ['AB = AC = BC', 'passed', 1000],
+    ])
+  })
+})
+
+describe('the JSON Schemas for editors', () => {
+  it('are the ones pnpm schemas would write: run it after changing schema.ts', () => {
+    for (const [name, text] of Object.entries(jsonSchemas()))
+      expect(readFileSync(join(ROOT, 'schema', name), 'utf8').replace(/\r\n/g, '\n')).toBe(text)
+  })
+})
+
+describe('visual state', () => {
+  it('gives a step its whole state, opened directly', () => {
+    const { lesson, section, step } = resolveAddress(load(), 'i1/proof/radii-a')!
+    const state = visualState(lesson, section, step)!
+    expect(state.visible).toEqual(['A', 'B', 'AB', 'cA', 'cB', 'C', 'AC', 'BC'])
+    expect(state.classes).toEqual([{ members: ['AB', 'AC'], mark: { kind: 'tick', count: 1 } }])
+    expect(state.roles.AB).toBe('given')
+  })
+
+  it('highlights C only in the step where it is found', () => {
+    const content = load()
+    const at = (s: string) => {
+      const r = resolveAddress(content, `i1/proof/${s}`)!
+      return visualState(r.lesson, r.section, r.step)!.highlighted
+    }
+    expect(at('intersection')).toEqual(['C'])
+    expect(at('sides')).toEqual([])
+  })
+
+  it('numbers the marks of each kind on its own: one, two, three ticks and arcs', () => {
+    // A made-up lesson, to have classes of segments and of angles in one step
+    const def = lessonDef.parse({
+      id: 'marks',
+      entries: [{ id: 'e', target: 'p', sources: [{ source: 's', at: 'x' }] }],
+      scenes: {
+        s: {
+          space: 'euclidean',
+          points: { A: { at: [0, 0] }, B: { at: [1, 0] }, C: { at: [0, 1] } },
+          objects: {
+            AB: { segment: ['A', 'B'] },
+            BC: { segment: ['B', 'C'] },
+            CA: { segment: ['C', 'A'], role: 'auxiliary' },
+            a: { angle: ['B', 'A', 'C'] },
+            b: { angle: ['C', 'B', 'A'] },
+            c: { angle: ['A', 'C', 'B'] },
+          },
+        },
+      },
+      sections: [
+        {
+          id: 'p',
+          kind: 'proof',
+          level: 3,
+          scene: 's',
+          steps: [
+            {
+              id: 'x',
+              show: ['AB'],
+              equal: [['AB'], ['a'], ['BC', 'CA'], ['b', 'c']],
+              refs: ['post.1'],
+            },
+          ],
+        },
+      ],
+    })
+    const lesson: Lesson = { def, texts: { it: { title: '', blocks: new Map() } } }
+    const section = def.sections[0]!
+    const state = visualState(lesson, section, section.steps![0])!
+    expect(state.classes.map((c) => [c.members, c.mark.kind, c.mark.count])).toEqual([
+      [['AB'], 'tick', 1],
+      [['a'], 'arc', 1],
+      [['BC', 'CA'], 'tick', 2],
+      [['b', 'c'], 'arc', 2],
+    ])
+    // A marked object is drawn even when "show" does not name it, with its points
+    expect(state.visible).toEqual(['A', 'B', 'C', 'AB', 'BC', 'CA', 'a', 'b', 'c'])
+    expect(state.roles.CA).toBe('auxiliary')
+  })
+})
+
+describe('addresses', () => {
+  it('resolve a lesson, a section and a step', () => {
+    const content = load()
+    expect(resolveAddress(content, 'i1/proof/circle-a')?.step?.id).toBe('circle-a')
+    expect(resolveAddress(content, 'i1/statement')?.section.kind).toBe('statement')
+    expect(resolveAddress(content, 'i1')?.section.id).toBe('situation')
+  })
+
+  it('give nothing for a part that does not exist', () => {
+    const content = load()
+    expect(resolveAddress(content, 'i1/proof/missing')).toBeUndefined()
+    expect(resolveAddress(content, 'i9')).toBeUndefined()
+    expect(resolveAddress(content, 'i1/proof/given/extra')).toBeUndefined()
+  })
+})
+
+describe('lookup ("Consulta")', () => {
+  it('finds a definition by a word of its title or a synonym, ignoring accents and case', () => {
+    const content = load()
+    expect(lookup(content, 'equilatero', 'it')[0]).toMatchObject({
+      address: 'i1/statement',
+      kind: 'entry',
+    })
+    expect(lookup(content, 'LATI UGUALI', 'it')[0]?.title).toBe('Triangolo equilatero')
+  })
+
+  it('finds the proposition by its number', () => {
+    expect(lookup(load(), 'I.1', 'it').map((r) => r.title)).toContain('Proposizione I.1')
+  })
+
+  it('finds a definition with no lesson of its own, with its text and nothing to open', () => {
+    const [result] = lookup(load(), 'cerchio', 'it')
+    expect(result).toMatchObject({ kind: 'reference', address: '' })
+    expect(result?.text).toContain('centro')
+  })
+})
+
+describe('readable problems in broken content', () => {
+  it('says which step cites something missing, and where', () => {
+    const problems = problemsAfter((f) => {
+      f.references.text = edit(f.references.text, 'post.3:', 'post.4:')
+      f.referenceTexts.it.text = edit(f.referenceTexts.it.text, '## ref post.3', '## ref post.4')
+    })
+    expect(problems[0]).toMatchObject({
+      where: 'section proof › step circle-a › reference #1',
+      message: 'post.3 is not in references.yaml: add it, with its source and its text',
+    })
+    expect(problems[0]?.line).toBeGreaterThan(0)
+  })
+
+  it('refuses a citation of a register entry that does not exist', () => {
+    const problems = problemsAfter((f) => {
+      f.register.text = edit(f.register.text, 'F-05:', 'F-55:')
+    })
+    // Cited by the assumption of I.1 and by its critical note
+    expect(problems.map((p) => [p.where, p.message])).toEqual([
+      [
+        'section critical-note › register #1',
+        'no entry F-05 in register.yaml: check the fact and add it',
+      ],
+      [
+        'assumptions › circles-meet › sources #1 › register',
+        'no entry F-05 in register.yaml: check the fact and add it',
+      ],
+    ])
+    expect(problems[0]?.file).toBe('content/lessons/i1/lesson.yaml')
+  })
+
+  it('refuses a register entry that says neither where nor how it was checked', () => {
+    const problems = problemsAfter((f) => {
+      f.register.text = edit(
+        f.register.text,
+        "  sources: [{ source: heath-1908-1, at: 'Book I, Prop. 1, pp. 241–242' }]\n",
+        '',
+      )
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      'an entry says where it was checked (sources) or how (how)',
+    ])
+  })
+
+  it('refuses a step that rests on a later step', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'refs: [post.1]', 'refs: [step.conclusion]')
+    })
+    expect(problems.map((p) => p.message)).toEqual(['no earlier step "conclusion" in this proof'])
+  })
+
+  it('names the kinds of object when one is misspelled', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
+    })
+    expect(problems[0]?.message).toBe(
+      'this value has none of the expected shapes (expected one of: segment, circle, intersection, along, angle, polygon; found: segmnt)',
+    )
+    expect(problems[0]?.where).toBe('scene construction › object AC')
+  })
+
+  it('points to the figure name that is not in the scene', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'show: [AB, cA]\n', 'show: [AB, cF]\n')
+    })
+    expect(problems).toEqual([
+      expect.objectContaining({
+        where: 'section proof › step circle-a › show #2',
+        message: 'cF is not in scene "construction"',
+      }),
+    ])
+  })
+
+  it('reports a name used before it is defined in a scene', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segment: [A, D] }')
+    })
+    expect(problems.map((p) => [p.where, p.message])).toEqual([
+      ['scene construction › object AC', 'the endpoint D is not defined above'],
+    ])
+  })
+
+  it('asks for the text of a step that has none', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.texts.it.text = edit(l.texts.it.text, '## step circle-b', '## step circle-c')
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      'no it text: add "## step circle-b" to content/lessons/i1/it.md',
+      '"## step circle-c" does not match anything in lesson.yaml',
+    ])
+  })
+
+  it('requires every proof step to say what it rests on', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'refs: [post.1]', 'refs: []')
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      'every proof step says what it rests on (refs)',
+    ])
+    expect(problems[0]?.where).toBe('section proof › step sides › refs')
+  })
+
+  it('gives the line of a YAML syntax error', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'show: [AB, cA]', 'show: [AB, cA')
+    })
+    expect(problems[0]?.message).toMatch(/^the file is not valid YAML/)
+    expect(problems[0]?.line).toBeGreaterThan(0)
+  })
+
+  it('refuses two classes of equal objects that share a member', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'equal: [[AB, AC]]', 'equal: [[AB, AC], [AC, BC]]')
+    })
+    expect(problems.map((p) => p.message)).toEqual(['AC is in two classes of equal objects'])
+  })
+})
+
+describe('measures catch a wrong claim', () => {
+  it('reports the figure where an equality fails', () => {
+    const f = files()
+    const l = i1(f)
+    // A wrong claim: the side of the triangle equals the whole construction's span
+    l.yaml.text = edit(
+      l.yaml.text,
+      '      - id: sides\n        show: [AB, cA, cB, AC, BC]\n        refs: [post.1]',
+      '      - id: sides\n        show: [AB, cA, cB, AC, BC]\n        refs: [post.1]\n        measure:\n          - sum: [AB, AC]\n            equals: BC',
+    )
+    const { content, problems } = loadContent(f)
+    expect(problems).toEqual([])
+    const failed = checkMeasures(content!.lessons.get('i1')!).filter((r) => r.status === 'failed')
+    expect(failed).toHaveLength(1)
+    expect(failed[0]?.claim).toBe('AB + AC = BC')
+    expect(failed[0]?.counterexample).toMatch(
+      /^sum=.* with A=\(-1\.000, 0\.000\) B=\(1\.000, 0\.000\)$/,
+    )
+  })
+})
+
+describe('degenerate figures in I.1', () => {
+  it('keep the last valid figure when A and B coincide', () => {
+    const scene = load().lessons.get('i1')!.def.scenes!.construction!
+    const result = evaluate(E, scene, { A: point(1, 1), B: point(1, 1) })
+    expect(result).toMatchObject({ ok: true, degenerate: 'keep-last-valid' })
+  })
+
+  it('leave out the points of two circles that do not meet', () => {
+    const scene = load().lessons.get('i1')!.def.scenes!['circles-meet']!
+    const apart = evaluate(E, scene, { P: point(-2, 0), Q: point(2, 0) })
+    expect(apart.ok && [...apart.figure.keys()]).toEqual(['P', 'Q', 'PQ', 'c1', 'c2'])
+    const close = evaluate(E, scene, { P: point(-0.5, 0), Q: point(0.5, 0) })
+    expect(close.ok && close.figure.has('X') && close.figure.has('Y')).toBe(true)
+  })
+})
+
+describe('text files', () => {
+  it('reads fields, body and named parts of each block, ignoring comments', () => {
+    const problems: never[] = []
+    const file = readTextFile(
+      'x.md',
+      '<!-- note\nfor writers -->\n# Title\n\n## step a\ntitle: A\n\nFirst line.\n\nSecond.\n\n### more\nDeeper.\n',
+      problems,
+    )
+    expect(problems).toEqual([])
+    expect(file.title).toBe('Title')
+    expect(file.blocks).toEqual([
+      {
+        kind: 'step',
+        id: 'a',
+        line: 5,
+        fields: { title: 'A' },
+        body: 'First line.\n\nSecond.',
+        parts: { more: 'Deeper.' },
+      },
+    ])
+  })
+})

@@ -1,0 +1,508 @@
+// Loading the content: every file checked for shape (schema.ts), then every name and
+// reference checked against the others. Nothing here reads the disk: the caller passes the
+// files' text, so the same code runs in tests, in the command line check and in the browser.
+
+import { checkScene } from './check.ts'
+import { kindsOf } from './scene.ts'
+import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
+import {
+  lessonDef,
+  referencesDef,
+  registerDef,
+  sourcesDef,
+  type Citation,
+  type LessonDef,
+  type MeasureDef,
+  type ReferencesDef,
+  type RegisterDef,
+  type SceneDef,
+  type SectionDef,
+  type SourcesDef,
+} from './schema.ts'
+import { readTextFile, type TextBlock, type TextFile } from './textfile.ts'
+
+/** Languages every text must exist in. English joins in M7. */
+export const LANGUAGES = ['it'] as const
+export type Language = (typeof LANGUAGES)[number]
+
+export interface SourceFile {
+  path: string
+  text: string
+}
+
+export interface ContentFiles {
+  sources: SourceFile
+  register: SourceFile
+  references: SourceFile
+  referenceTexts: Record<Language, SourceFile>
+  lessons: { yaml: SourceFile; texts: Record<Language, SourceFile> }[]
+}
+
+export interface LessonText {
+  title: string
+  /** Blocks by "kind id": "step circle-a", "entry proposition" */
+  blocks: Map<string, TextBlock>
+}
+
+export interface Lesson {
+  def: LessonDef
+  texts: Record<Language, LessonText>
+}
+
+export interface Content {
+  sources: SourcesDef
+  register: RegisterDef
+  references: ReferencesDef
+  referenceTexts: Record<Language, Map<string, TextBlock>>
+  lessons: Map<string, Lesson>
+}
+
+/** Which fields a text block may have, and which are required. */
+const TEXT_FIELDS: Record<string, { required: string[]; optional: string[]; parts: string[] }> = {
+  entry: { required: ['title'], optional: ['search'], parts: [] },
+  section: { required: ['title'], optional: [], parts: ['more'] },
+  step: { required: ['title'], optional: [], parts: ['more'] },
+  given: { required: ['title'], optional: [], parts: [] },
+  assumption: { required: ['title'], optional: [], parts: [] },
+  choice: { required: ['title'], optional: [], parts: [] },
+  ref: { required: ['title'], optional: [], parts: [] },
+}
+
+export function loadContent(files: ContentFiles): { content?: Content; problems: Problem[] } {
+  const problems: Problem[] = []
+
+  const sourcesFile = readYaml(files.sources.path, files.sources.text, problems)
+  const sources = sourcesFile && validate(sourcesFile, sourcesDef, problems)
+  const registerFile = readYaml(files.register.path, files.register.text, problems)
+  const register = registerFile && validate(registerFile, registerDef, problems)
+  const referencesFile = readYaml(files.references.path, files.references.text, problems)
+  const references = referencesFile && validate(referencesFile, referencesDef, problems)
+
+  const referenceTexts = {} as Record<Language, Map<string, TextBlock>>
+  for (const lang of LANGUAGES) {
+    const f = files.referenceTexts[lang]
+    referenceTexts[lang] = indexBlocks(readTextFile(f.path, f.text, problems), ['ref'], problems)
+  }
+
+  const lessons = new Map<string, Lesson>()
+  const lessonFiles = new Map<string, YamlFile>()
+  // Ids of every lesson, valid or not, so one broken lesson does not cause problems elsewhere
+  const lessonIds = new Set<string>()
+  for (const lf of files.lessons) {
+    const yaml = readYaml(lf.yaml.path, lf.yaml.text, problems)
+    const rawId = (yaml?.data as { id?: unknown } | undefined)?.id
+    if (typeof rawId === 'string') lessonIds.add(rawId)
+    const def = yaml && validate(yaml, lessonDef, problems)
+    if (!yaml || !def) continue
+    if (lessons.has(def.id)) {
+      problems.push({
+        file: yaml.path,
+        line: yaml.lineOf(['id']),
+        message: `another lesson already has the id "${def.id}"`,
+      })
+      continue
+    }
+    const texts = {} as Record<Language, LessonText>
+    for (const lang of LANGUAGES) {
+      const tf = readTextFile(lf.texts[lang].path, lf.texts[lang].text, problems)
+      if (tf.title === undefined)
+        problems.push({ file: tf.path, line: 1, message: 'the lesson title ("# …") is missing' })
+      texts[lang] = {
+        title: tf.title ?? '',
+        blocks: indexBlocks(
+          tf,
+          ['entry', 'section', 'step', 'given', 'assumption', 'choice'],
+          problems,
+        ),
+      }
+    }
+    lessons.set(def.id, { def, texts })
+    lessonFiles.set(def.id, yaml)
+  }
+
+  if (!sources || !references || !register || !sourcesFile || !referencesFile || !registerFile)
+    return { problems }
+
+  for (const [id, entry] of Object.entries(register))
+    checkCitations(entry.sources, { sources, register }, registerFile, [id, 'sources'], problems)
+  const known = { sources, register }
+  checkReferences(references, referencesFile, known, referenceTexts, files, lessonIds, problems)
+  for (const [id, lesson] of lessons) {
+    const ctx = { sources, register, references, lessons }
+    checkLesson(lesson, lessonFiles.get(id)!, ctx, files, problems)
+  }
+
+  const content: Content = { sources, register, references, referenceTexts, lessons }
+  return problems.length === 0 ? { content, problems } : { problems }
+}
+
+function indexBlocks(file: TextFile, kinds: string[], problems: Problem[]): Map<string, TextBlock> {
+  const map = new Map<string, TextBlock>()
+  for (const block of file.blocks) {
+    const rule = TEXT_FIELDS[block.kind]
+    if (!rule || !kinds.includes(block.kind)) {
+      problems.push({
+        file: file.path,
+        line: block.line,
+        message: `"${block.kind}" is not a kind of block here: use ${kinds.join(', ')}`,
+      })
+      continue
+    }
+    const key = `${block.kind} ${block.id}`
+    if (map.has(key))
+      problems.push({ file: file.path, line: block.line, message: `"## ${key}" appears twice` })
+    for (const f of rule.required)
+      if (!block.fields[f])
+        problems.push({
+          file: file.path,
+          line: block.line,
+          message: `"## ${key}" needs a "${f}:" line`,
+        })
+    for (const f of Object.keys(block.fields))
+      if (![...rule.required, ...rule.optional].includes(f))
+        problems.push({
+          file: file.path,
+          line: block.line,
+          message: `"## ${key}": unknown field "${f}:". If it is text, leave an empty line before it`,
+        })
+    for (const p of Object.keys(block.parts))
+      if (!rule.parts.includes(p))
+        problems.push({
+          file: file.path,
+          line: block.line,
+          message: `"## ${key}": unknown part "### ${p}"`,
+        })
+    if (block.body === '')
+      problems.push({ file: file.path, line: block.line, message: `"## ${key}" has no text` })
+    map.set(key, block)
+  }
+  return map
+}
+
+/** What a citation can point to: a source of sources.yaml, an entry of register.yaml */
+interface Known {
+  sources: SourcesDef
+  register: RegisterDef
+}
+
+function checkCitations(
+  cites: (Omit<Citation, 'register'> & { register?: string })[] | undefined,
+  known: Known,
+  file: YamlFile,
+  path: Path,
+  problems: Problem[],
+) {
+  const report = (p: Path, message: string) =>
+    problems.push({ file: file.path, line: file.lineOf(p), where: file.describe(p), message })
+  cites?.forEach((c, i) => {
+    if (!(c.source in known.sources))
+      report([...path, i, 'source'], `no source "${c.source}" in sources.yaml`)
+    if (c.register && !(c.register in known.register))
+      report(
+        [...path, i, 'register'],
+        `no entry ${c.register} in register.yaml: check the fact and add it`,
+      )
+  })
+}
+
+function checkReferences(
+  references: ReferencesDef,
+  file: YamlFile,
+  known: Known,
+  texts: Record<Language, Map<string, TextBlock>>,
+  files: ContentFiles,
+  lessonIds: Set<string>,
+  problems: Problem[],
+) {
+  for (const [id, ref] of Object.entries(references)) {
+    const kindPrefix = {
+      definition: 'def.',
+      postulate: 'post.',
+      'common-notion': 'cn.',
+      proposition: 'prop.',
+    }[ref.kind]
+    if (!id.startsWith(kindPrefix))
+      problems.push({
+        file: file.path,
+        line: file.lineOf([id, 'kind']),
+        message: `${id}: a ${ref.kind} has an id starting with "${kindPrefix}"`,
+      })
+    ref.uses?.forEach((u, i) => {
+      if (!(u in references))
+        problems.push({
+          file: file.path,
+          line: file.lineOf([id, 'uses', i]),
+          message: `${id} uses ${u}, which is not in references.yaml`,
+        })
+    })
+    if (ref.lesson && !lessonIds.has(ref.lesson))
+      problems.push({
+        file: file.path,
+        line: file.lineOf([id, 'lesson']),
+        message: `${id} opens lesson "${ref.lesson}", which does not exist`,
+      })
+    checkCitations(ref.sources, known, file, [id, 'sources'], problems)
+    for (const lang of LANGUAGES)
+      if (!texts[lang].has(`ref ${id}`))
+        problems.push({
+          file: files.referenceTexts[lang].path,
+          message: `no text for ${id}: add "## ref ${id}"`,
+        })
+  }
+  for (const lang of LANGUAGES)
+    for (const [key, block] of texts[lang])
+      if (!(key.slice(4) in references))
+        problems.push({
+          file: files.referenceTexts[lang].path,
+          line: block.line,
+          message: `"## ${key}" is not in references.yaml`,
+        })
+}
+
+interface Context extends Known {
+  references: ReferencesDef
+  lessons: Map<string, Lesson>
+}
+
+function checkLesson(
+  lesson: Lesson,
+  file: YamlFile,
+  ctx: Context,
+  files: ContentFiles,
+  problems: Problem[],
+) {
+  const def = lesson.def
+  const report = (path: Path, message: string) =>
+    problems.push({
+      file: file.path,
+      line: file.lineOf(path),
+      where: file.describe(path) || undefined,
+      message,
+    })
+
+  if (def.euclid) {
+    const ref = ctx.references[def.euclid]
+    if (!ref) report(['euclid'], `${def.euclid} is not in references.yaml`)
+    else if (ref.lesson !== def.id)
+      report(
+        ['euclid'],
+        `references.yaml should say that ${def.euclid} opens this lesson (lesson: ${def.id})`,
+      )
+  }
+
+  const sectionIds = new Set<string>()
+  def.sections.forEach((s, i) => {
+    if (sectionIds.has(s.id)) report(['sections', i, 'id'], `two sections are called "${s.id}"`)
+    sectionIds.add(s.id)
+    s.register?.forEach((r, j) => {
+      if (!(r in ctx.register))
+        report(
+          ['sections', i, 'register', j],
+          `no entry ${r} in register.yaml: check the fact and add it`,
+        )
+    })
+  })
+  def.entries.forEach((e, i) => {
+    if (!sectionIds.has(e.target))
+      report(['entries', i, 'target'], `no section "${e.target}" in this lesson`)
+    checkCitations(e.sources, ctx, file, ['entries', i, 'sources'], problems)
+  })
+  for (const [name, a] of Object.entries(def.assumptions ?? {}))
+    checkCitations(a.sources, ctx, file, ['assumptions', name, 'sources'], problems)
+
+  for (const [name, scene] of Object.entries(def.scenes ?? {}))
+    for (const p of checkScene(scene)) report(['scenes', name, ...p.path], p.message)
+
+  const allStepIds = new Set<string>()
+  def.sections.forEach((section, si) =>
+    checkSection(section, ['sections', si], def, ctx, allStepIds, report),
+  )
+
+  // Every part of the lesson has its text, and every text belongs to a part
+  const expected = new Map<string, Path>()
+  def.entries.forEach((e, i) => expected.set(`entry ${e.id}`, ['entries', i]))
+  def.sections.forEach((s, i) => {
+    expected.set(`section ${s.id}`, ['sections', i])
+    s.steps?.forEach((st, j) => expected.set(`step ${st.id}`, ['sections', i, 'steps', j]))
+  })
+  def.givens?.forEach((g, i) => expected.set(`given ${g}`, ['givens', i]))
+  Object.keys(def.assumptions ?? {}).forEach((a) =>
+    expected.set(`assumption ${a}`, ['assumptions', a]),
+  )
+  def.choices?.forEach((c, i) => expected.set(`choice ${c}`, ['choices', i]))
+  const lessonFiles = files.lessons.find((l) => l.yaml.path === file.path)!
+  for (const lang of LANGUAGES) {
+    const blocks = lesson.texts[lang].blocks
+    const textPath = lessonFiles.texts[lang].path
+    for (const [key, path] of expected)
+      if (!blocks.has(key)) report(path, `no ${lang} text: add "## ${key}" to ${textPath}`)
+    for (const [key, block] of blocks)
+      if (!expected.has(key))
+        problems.push({
+          file: textPath,
+          line: block.line,
+          message: `"## ${key}" does not match anything in lesson.yaml`,
+        })
+  }
+}
+
+type Report = (path: Path, message: string) => void
+
+function checkSection(
+  section: SectionDef,
+  path: Path,
+  lesson: LessonDef,
+  ctx: Context,
+  allStepIds: Set<string>,
+  report: Report,
+) {
+  const sceneNames = section.scenes ?? (section.scene ? [section.scene] : [])
+  const scenes: [string, SceneDef][] = []
+  sceneNames.forEach((name, i) => {
+    const scene = lesson.scenes?.[name]
+    if (!scene)
+      report(
+        [...path, section.scenes ? 'scenes' : 'scene', ...(section.scenes ? [i] : [])],
+        `no scene "${name}" in this lesson`,
+      )
+    else scenes.push([name, scene])
+  })
+  if (scenes.length !== sceneNames.length) return
+
+  const checkState = (
+    statePath: Path,
+    state: { show?: string[]; highlight?: string[]; equal?: string[][] },
+  ) => {
+    for (const field of ['show', 'highlight'] as const)
+      state[field]?.forEach((n, i) => checkName([...statePath, field, i], n, scenes, report))
+    const seen = new Set<string>()
+    const perKind = new Map<string, number>()
+    state.equal?.forEach((cls, ci) => {
+      const kinds = new Set<string>()
+      cls.forEach((n, i) => {
+        const kind = checkName([...statePath, 'equal', ci, i], n, scenes, report, [
+          'segment',
+          'angle',
+        ])
+        if (kind) kinds.add(kind)
+        if (seen.has(n))
+          report([...statePath, 'equal', ci, i], `${n} is in two classes of equal objects`)
+        seen.add(n)
+      })
+      if (kinds.size > 1)
+        report([...statePath, 'equal', ci], 'a class of equal objects mixes segments and angles')
+      const kind = [...kinds][0]
+      if (kind) {
+        const count = (perKind.get(kind) ?? 0) + 1
+        perKind.set(kind, count)
+        if (count > 3)
+          report(
+            [...statePath, 'equal', ci],
+            `at most three classes of equal ${kind}s per step: marks go from one to three ${kind === 'segment' ? 'ticks' : 'arcs'}`,
+          )
+      }
+    })
+  }
+  const checkMeasures = (measurePath: Path, measures: MeasureDef[] | undefined) =>
+    measures?.forEach((m, i) => {
+      const p = [...measurePath, i]
+      let target = scenes
+      if (m.scene) {
+        const found = scenes.filter(([n]) => n === m.scene)
+        if (found.length === 0)
+          return report([...p, 'scene'], `this section has no scene "${m.scene}"`)
+        target = found
+      } else if (scenes.length > 1)
+        return report(p, 'this section has several scenes: say which one the measure is on (scene)')
+      const names =
+        'equal' in m ? m.equal : [...m.sum, ...(typeof m.equals === 'string' ? [m.equals] : [])]
+      const kinds = new Set(
+        names.map((n, j) =>
+          checkName([...p, 'equal' in m ? 'equal' : 'sum', j], n, target, report, [
+            'segment',
+            'angle',
+          ]),
+        ),
+      )
+      if (kinds.size > 1) report(p, 'a measure compares segments with angles')
+    })
+
+  checkState(path, section)
+  checkMeasures([...path, 'measure'], section.measure)
+
+  const stepIds: string[] = []
+  section.steps?.forEach((step, i) => {
+    const sp = [...path, 'steps', i]
+    if (allStepIds.has(step.id)) report([...sp, 'id'], `two steps are called "${step.id}"`)
+    allStepIds.add(step.id)
+    checkState(sp, step)
+    checkMeasures([...sp, 'measure'], step.measure)
+    step.refs.forEach((ref, j) => {
+      const message = resolveRef(ref, lesson, ctx, stepIds, step.id)
+      if (message) report([...sp, 'refs', j], message)
+    })
+    stepIds.push(step.id)
+  })
+}
+
+function checkName(
+  path: Path,
+  name: string,
+  scenes: [string, SceneDef][],
+  report: Report,
+  allowed?: string[],
+): string | undefined {
+  let kind: string | undefined
+  for (const [sceneName, scene] of scenes) {
+    const k = kindsOf(scene).get(name)
+    if (!k) {
+      report(path, `${name} is not in scene "${sceneName}"`)
+      return undefined
+    }
+    if (allowed && !allowed.includes(k)) {
+      report(
+        path,
+        `${name} is a ${k}: only ${allowed.join(' and ')}s can be measured or marked equal`,
+      )
+      return undefined
+    }
+    kind = k
+  }
+  return kind
+}
+
+/** Why a reference does not resolve, or undefined when it does. */
+function resolveRef(
+  ref: string,
+  lesson: LessonDef,
+  ctx: Context,
+  earlierSteps: string[],
+  current: string,
+): string | undefined {
+  const [prefix, ...rest] = ref.split('.')
+  const name = rest.join('.')
+  switch (prefix) {
+    case 'def':
+    case 'post':
+    case 'cn':
+    case 'prop':
+      return ref in ctx.references
+        ? undefined
+        : `${ref} is not in references.yaml: add it, with its source and its text`
+    case 'step':
+      if (name === current) return 'a step cannot rest on itself'
+      return earlierSteps.includes(name) ? undefined : `no earlier step "${name}" in this proof`
+    case 'given':
+      return lesson.givens?.includes(name) ? undefined : `no given "${name}": list it under givens`
+    case 'assume':
+      return lesson.assumptions && name in lesson.assumptions
+        ? undefined
+        : `no assumption "${name}": list it under assumptions`
+    case 'choice':
+      return lesson.choices?.includes(name)
+        ? undefined
+        : `no choice "${name}": list it under choices`
+    default:
+      return `unknown kind of reference "${prefix}"`
+  }
+}

@@ -2,3 +2,5 @@
 pnpm-lock.yaml
 # Docs keep their compact table style
 *.md
+# Written by pnpm schemas, compared byte by byte in a test
+content/schema/

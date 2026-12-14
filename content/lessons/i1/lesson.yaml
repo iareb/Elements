@@ -1,0 +1,115 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.1 · Constructing an equilateral triangle. Structure only: the text is in it.md.
+
+id: i1
+euclid: prop.I.1
+
+entries:
+  - id: equilateral-triangle
+    target: statement
+    sources: [{ source: heath-1908-1, at: 'Book I, Def. 20, p. 154', register: F-02 }]
+  - id: proposition
+    target: statement
+    sources: [{ source: heath-1908-1, at: 'Book I, Prop. 1, pp. 241–242', register: F-04 }]
+
+givens: [segment]
+
+assumptions:
+  circles-meet:
+    sources: [{ source: heath-1908-1, at: 'commentary on I.1, pp. 242–243', register: F-05 }]
+
+scenes:
+  construction:
+    space: euclidean
+    points:
+      A: { at: [-1, 0], movable: true }
+      B: { at: [1, 0], movable: true }
+    objects:
+      AB: { segment: [A, B], role: given }
+      cA: { circle: { center: A, through: B } }
+      cB: { circle: { center: B, through: A } }
+      C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      ABC: { polygon: [A, B, C] }
+    degenerate:
+      - when: { coincident: [A, B] }
+        response: keep-last-valid
+
+  # The critical note: two circles of the same radius, centres moved apart until they no longer meet
+  circles-meet:
+    space: euclidean
+    points:
+      P: { at: [-0.8, 0], movable: true }
+      Q: { at: [0.8, 0], movable: true }
+    objects:
+      PQ: { segment: [P, Q], role: auxiliary }
+      c1: { circle: { center: P, radius: 1 } }
+      c2: { circle: { center: Q, radius: 1 } }
+      X: { intersection: [c1, c2], pick: { left-of: [P, Q] }, optional: true }
+      Y: { intersection: [c1, c2], pick: { right-of: [P, Q] }, optional: true }
+    degenerate:
+      - when: { coincident: [P, Q] }
+        response: keep-last-valid
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - { id: try-it, kind: activity, level: 2 }
+  - id: to-the-drawing
+    kind: exploration
+    level: 2
+    scene: construction
+    show: [AB, cA, cB, C]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: construction
+    show: [AB, AC, BC]
+    equal: [[AB, AC, BC]]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: construction
+    steps:
+      - id: given
+        show: [AB]
+        refs: [given.segment]
+      - id: circle-a
+        show: [AB, cA]
+        refs: [post.3]
+      - id: circle-b
+        show: [AB, cA, cB]
+        refs: [post.3]
+      - id: intersection
+        show: [AB, cA, cB, C]
+        highlight: [C]
+        refs: [assume.circles-meet]
+      - id: sides
+        show: [AB, cA, cB, AC, BC]
+        refs: [post.1]
+      - id: radii-a
+        show: [AB, cA, cB, AC, BC]
+        equal: [[AB, AC]]
+        refs: [def.15]
+        measure:
+          - equal: [AB, AC]
+      - id: radii-b
+        show: [AB, cA, cB, AC, BC]
+        equal: [[AB, AC, BC]]
+        refs: [def.15, step.radii-a]
+        measure:
+          - equal: [AB, BC]
+      - id: conclusion
+        show: [AB, cA, cB, AC, BC, ABC]
+        equal: [[AB, AC, BC]]
+        highlight: [ABC]
+        refs: [cn.1, def.20]
+        measure:
+          - equal: [AB, AC, BC]
+  - { id: again, kind: return, level: 2, register: [V-11] }
+  - id: critical-note
+    kind: note
+    level: 3
+    register: [F-05]
+    scene: circles-meet
+    show: [PQ, c1, c2, X, Y]

@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=schema/references.schema.json
+# Everything a proof step can cite from Euclid: definitions, postulates, common notions and
+# propositions. Their text, per language, is in references.<lang>.md. A proposition with a
+# lesson opens it; one without a lesson yet opens only its short text.
+
+def.15:
+  kind: definition
+  label: Def. 15
+  sources: [{ source: heath-1908-1, at: 'Book I, Def. 15, p. 153', register: F-02 }]
+
+def.20:
+  kind: definition
+  label: Def. 20
+  sources: [{ source: heath-1908-1, at: 'Book I, Def. 20, p. 154', register: F-02 }]
+
+post.1:
+  kind: postulate
+  label: Post. 1
+  sources: [{ source: heath-1908-1, at: 'Book I, Post. 1, p. 154', register: F-03 }]
+
+post.3:
+  kind: postulate
+  label: Post. 3
+  sources: [{ source: heath-1908-1, at: 'Book I, Post. 3, p. 154', register: F-03 }]
+
+cn.1:
+  kind: common-notion
+  label: C.N. 1
+  sources: [{ source: heath-1908-1, at: 'Book I, Common notion 1, p. 155', register: F-01 }]
+
+prop.I.1:
+  kind: proposition
+  label: I.1
+  lesson: i1
+  sources: [{ source: heath-1908-1, at: 'Book I, Prop. 1, pp. 241–242', register: F-04 }]

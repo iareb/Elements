@@ -35,4 +35,4 @@ Found a mistake in a lesson? Open an issue with the "Content error" form.
 
 ## License
 
-Code: [MIT](LICENSE). The licence of the lessons is still to be decided (see [content/README.md](content/README.md)).
+Code: [MIT](LICENSE). Lessons (text and figures, in [content/](content/)): [CC BY 4.0](content/LICENSE).

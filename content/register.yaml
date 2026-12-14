@@ -1,0 +1,70 @@
+# yaml-language-server: $schema=schema/register.schema.json
+# The register of checks: every fact the lessons state, where it was checked and how.
+# F-xx: a fact checked on a source. V-xx: a mathematical fact checked by a calculation or an
+# argument. A citation in a lesson or in references.yaml points here with "register: F-04";
+# pnpm lessons fails if the entry does not exist.
+#
+# Entries arrive with the lessons that use them. The numbers are those of the register kept in
+# the maintainer's notes before December 14, 2026, so that both can be compared.
+
+F-01:
+  claim: >-
+    Book I has 23 definitions, 5 postulates and 5 common notions in Heath's translation. Only
+    the first three common notions are recognised as genuine by Heron and Proclus; the fourth
+    and fifth are in brackets in Heiberg's text.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, pp. 153–155, and the notes on the common notions' }
+
+F-02:
+  claim: >-
+    Definitions of Book I: 1, a point; 2, a line; 15, the circle, whose straight lines from the
+    centre to the circumference are all equal; 20, the equilateral triangle, which has its three
+    sides equal.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Defs. 1–15 on p. 153, Defs. 16–20 on p. 154' }
+  note: >-
+    Def. 20 is on p. 154, not p. 153 as first written: corrected on December 14, 2026, when the
+    entries moved into the repository and every page was read again in the local copy.
+
+F-03:
+  claim: The text of Postulates 1 to 5, including the wording of the fifth.
+  status: checked
+  sources: [{ source: heath-1908-1, at: 'Book I, Posts. 1–4 on p. 154, Post. 5 on p. 155' }]
+
+F-04:
+  claim: >-
+    I.1 draws the two circles by Postulate 3, joins CA and CB by Postulate 1, and obtains the
+    equalities by Definition 15 and Common Notion 1; it ends with "(Being) what it was required
+    to do".
+  status: checked
+  sources: [{ source: heath-1908-1, at: 'Book I, Prop. 1, pp. 241–242' }]
+
+F-05:
+  claim: >-
+    Euclid has no right to assume, without a further postulate, that the two circles of I.1
+    meet: a principle of continuity is needed. That two circles meet in at most two points is
+    proved only in III.10; I.7 shows that only one equilateral triangle stands on each side of
+    AB.
+  status: checked
+  sources: [{ source: heath-1908-1, at: 'commentary on I.1, pp. 242–243' }]
+
+V-06:
+  claim: >-
+    In I.1 with A = (0, 0) and B = (1, 0), the vertex above AB is C = (1/2, √3/2), and the three
+    sides have length 1.
+  status: checked
+  how: >-
+    By calculation; repeated in the tests of the engine (src/engine/space/euclidean.test.ts),
+    which also build the triangle on 1,000 random segments.
+
+V-11:
+  claim: >-
+    The two points where the circles of I.1 meet are reflections of each other in the line AB:
+    the "other" equilateral triangle on AB lies on the other side of it.
+  status: checked
+  how: >-
+    The common chord of two circles is perpendicular to the line of their centres and bisected by
+    it. Checked in the tests of the evaluator: with A = (−1, 0) and B = (1, 0) the two choices
+    give (0, √3) and (0, −√3) (src/engine/lesson/scene.test.ts).
