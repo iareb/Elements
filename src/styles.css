@@ -585,3 +585,15 @@ select {
     opacity: 0;
   }
 }
+
+/* The edge of the Poincaré disk and the outline of the sphere, with its faint meridians and parallels */
+.model-edge {
+  fill: none;
+  stroke: var(--auxiliary);
+}
+
+.graticule {
+  fill: none;
+  stroke: var(--auxiliary);
+  stroke-opacity: 0.3;
+}

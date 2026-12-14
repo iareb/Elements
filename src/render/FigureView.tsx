@@ -10,7 +10,8 @@ import type { Point } from '../engine/plane.ts'
 import type { Figure } from '../engine/lesson/scene.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { strings } from '../strings.ts'
-import { draw } from './draw.ts'
+import type { Geometry } from './chart.ts'
+import { backdrop, draw } from './draw.ts'
 import {
   boundsOf,
   fit,
@@ -23,18 +24,23 @@ import {
   type View,
 } from './view.ts'
 
-export interface FigureViewProps {
-  figure: Figure<Point>
+export interface FigureViewProps<P> {
+  figure: Figure<P>
+  /** The space of the figure and where it is drawn: the plane, the disk, the hemisphere */
+  geometry: Geometry<P>
   state: VisualState
   /** What the view fits: everything the section shows in any of its steps, so it does not jump between steps */
   fitNames: readonly string[]
   /** Free points the reader may move */
   movable: readonly string[]
   /** Asks to move a point; the caller recomputes the figure, or refuses and says why */
-  onMove: (name: string, to: Point) => void
+  onMove: (name: string, to: P) => void
   title: string
   description: string
 }
+
+/** A disk or a sphere is fitted whole, edge included: its drawing is the unit disk */
+const MODEL_BOUNDS = { minX: -1, minY: -1, maxX: 1, maxY: 1 }
 
 /** Keyboard step for moving a point, in screen pixels; with Shift, a fine step */
 const KEY_STEP = 8
@@ -51,15 +57,18 @@ type Drag =
   /** view: frozen while a point is dragged, so the point stays under the pointer */
   | { kind: 'point'; id: number; name: string; dx: number; dy: number; view: View }
 
-export function FigureView({
+export function FigureView<P>({
   figure,
+  geometry,
   state,
   fitNames,
   movable,
   onMove,
   title,
   description,
-}: FigureViewProps) {
+}: FigureViewProps<P>) {
+  const { chart } = geometry
+  const model = chart.kind !== 'plane'
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   /** Fitting is on until the reader zooms or pans; "fit" turns it on again */
@@ -77,10 +86,25 @@ export function FigureView({
     return () => observer.disconnect()
   }, [])
 
-  const fitted = useMemo(() => fit(boundsOf(figure, fitNames), size), [figure, fitNames, size])
+  const fitted = useMemo(
+    () =>
+      fit(
+        model ? MODEL_BOUNDS : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames),
+        size,
+      ),
+    [model, figure, fitNames, size],
+  )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
-  const shapes = useMemo(() => draw(figure, state, view, size), [figure, state, view, size])
-  const grid = useMemo(() => gridLines(view, size), [view, size])
+  const shapes = useMemo(
+    () => draw(figure, state, view, size, geometry),
+    [figure, state, view, size, geometry],
+  )
+  const behind = useMemo(() => backdrop(chart.kind, view, size), [chart.kind, view, size])
+  // The grid of the plane only: in a model it would suggest Euclidean measures
+  const grid = useMemo(
+    () => (model ? { xs: [], ys: [] } : gridLines(view, size)),
+    [model, view, size],
+  )
   const movableSet = useMemo(() => new Set(movable), [movable])
 
   const change = (next: View) => {
@@ -102,8 +126,9 @@ export function FigureView({
     if (name && movableSet.has(name)) {
       const p = figure.get(name)
       if (p?.kind !== 'point') return
+      const c = chart.toChart(p.at)
       const s = toScene(view, size, at)
-      setDrag({ kind: 'point', id: e.pointerId, name, dx: p.at.x - s.x, dy: p.at.y - s.y, view })
+      setDrag({ kind: 'point', id: e.pointerId, name, dx: c.x - s.x, dy: c.y - s.y, view })
       ;(target as SVGGElement).focus()
     } else setDrag({ kind: 'pan', id: e.pointerId, ...at })
   }
@@ -116,7 +141,7 @@ export function FigureView({
       setDrag({ ...drag, ...at })
     } else {
       const s = toScene(view, size, at)
-      onMove(drag.name, { x: s.x + drag.dx, y: s.y + drag.dy })
+      onMove(drag.name, chart.fromChart({ x: s.x + drag.dx, y: s.y + drag.dy }))
     }
   }
 
@@ -131,7 +156,8 @@ export function FigureView({
     if (!dir || p?.kind !== 'point') return
     e.preventDefault()
     const step = (e.shiftKey ? FINE_STEP : KEY_STEP) / view.scale
-    onMove(name, { x: p.at.x + dir[0] * step, y: p.at.y - dir[1] * step })
+    const c = chart.toChart(p.at)
+    onMove(name, chart.fromChart({ x: c.x + dir[0] * step, y: c.y - dir[1] * step }))
   }
 
   return (
@@ -161,7 +187,7 @@ export function FigureView({
               ))}
             </g>
             <g aria-hidden="true">
-              {shapes.map((s) => {
+              {[...behind, ...shapes].map((s) => {
                 switch (s.type) {
                   case 'path':
                     return (

@@ -1,7 +1,9 @@
-// The view of a plane figure: which part of the plane is on screen, and how large. Pure
+// The view of a figure: which part of its drawing is on screen, and how large. Pure
 // arithmetic, no React and no DOM, so it can be tested. The figure is drawn in screen pixels
-// (scene coordinates go through toScreen), so line widths, marks and labels keep their size
-// at every zoom, as the palette spike asked (docs/spikes/palette.md).
+// (drawing coordinates go through toScreen), so line widths, marks and labels keep their size
+// at every zoom, as the palette spike asked (docs/spikes/palette.md). Drawing coordinates are
+// the plane's own, or the unit disk of the Poincaré disk and of the hemisphere (chart.ts);
+// "scene" below means them.
 
 import type { Point } from '../engine/plane.ts'
 import type { Figure } from '../engine/lesson/scene.ts'

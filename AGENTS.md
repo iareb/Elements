@@ -73,7 +73,7 @@ Tooling: ESLint (flat config in `eslint.config.js`, with React hooks rules) and 
 | Path | Content |
 | --- | --- |
 | `src/engine/` | The engine: plain TypeScript, no React, no DOM |
-| `src/render/` | The SVG renderer: view, shapes and the figure component |
+| `src/render/` | The SVG renderer: where each space is drawn (`chart.ts`: plane, Poincaré disk, hemisphere), view, shapes and the figure component |
 | `src/palette/` | The palette: the only place where colours are written |
 | `src/reader/` | The lesson reader and "Consulta" |
 | `src/` | App, addresses (`route.ts`, `navigation.ts`) and `strings.ts` with all interface text |

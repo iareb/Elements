@@ -1,8 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import { point } from '../engine/plane.ts'
 import type { Figure } from '../engine/lesson/scene.ts'
+import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
-import { draw, SIZES } from './draw.ts'
+import { evaluate, defaultPositions } from '../engine/lesson/scene.ts'
+import { sceneDef } from '../engine/lesson/schema.ts'
+import { diskChart, EDGE, geometryOf, hemisphereChart } from './chart.ts'
+import { backdrop, draw, SIZES, trace } from './draw.ts'
 import {
   boundsOf,
   fit,
@@ -160,5 +164,130 @@ describe('drawing a step', () => {
     partial.delete('C')
     const out = draw(partial, state, fit(boundsOf(partial), SIZE), SIZE)
     expect(out.some((s) => s.key === 'C')).toBe(false)
+  })
+})
+
+describe('the charts of the disk and the sphere', () => {
+  it('draw the disk in its own coordinates and the hemisphere seen from the front', () => {
+    const p = hyperbolic.fromScene([0.3, -0.4])
+    expect(diskChart.toChart(p).x).toBeCloseTo(0.3, 14)
+    expect(diskChart.toChart(p).y).toBeCloseTo(-0.4, 14)
+    // Latitude 30°, longitude 0: on the vertical through the middle, half way up
+    const q = hemisphereChart.toChart(sphere.fromScene([30, 0]))
+    expect(q.x).toBeCloseTo(0, 14)
+    expect(q.y).toBeCloseTo(0.5, 14)
+    expect(hemisphereChart.toChart(sphere.fromScene([0, 120])).visible).toBe(false)
+  })
+
+  it('give back the point drawn at a place, and stop a point short of the edge', () => {
+    for (const chart of [diskChart, hemisphereChart]) {
+      const c = chart.toChart(chart.fromChart({ x: 0.2, y: -0.6 }))
+      expect(c.x).toBeCloseTo(0.2, 12)
+      expect(c.y).toBeCloseTo(-0.6, 12)
+      const out = chart.toChart(chart.fromChart({ x: 3, y: 4 }))
+      expect(Math.hypot(out.x, out.y)).toBeCloseTo(EDGE, 12)
+      expect(out.x / out.y).toBeCloseTo(3 / 4, 12)
+    }
+  })
+})
+
+describe('drawing in the disk and on the sphere', () => {
+  const UNIT = fit({ minX: -1, minY: -1, maxX: 1, maxY: 1 }, SIZE)
+  /** Screen pixels back to drawing coordinates */
+  const back = (p: { x: number; y: number }) => toScene(UNIT, SIZE, p)
+  const points = (d: string) =>
+    [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((m) => back({ x: +m[1]!, y: +m[2]! }))
+
+  const triangle = (space: string, a: number[], b: number[], c: number[]) => {
+    const s = sceneDef.parse({
+      space,
+      points: { A: { at: a }, B: { at: b }, C: { at: c } },
+      objects: {
+        AB: { segment: ['A', 'B'] },
+        BC: { segment: ['B', 'C'] },
+        CA: { segment: ['C', 'A'] },
+        aA: { angle: ['B', 'A', 'C'] },
+        cA: { circle: { center: 'A', through: 'B' } },
+        ABC: { polygon: ['A', 'B', 'C'] },
+      },
+    })
+    const geometry = geometryOf(s.space)
+    const e = evaluate(geometry.space, s, defaultPositions(geometry.space, s))
+    if (!e.ok) throw new Error(e.reason)
+    const state: VisualState = {
+      scene: 's',
+      visible: ['A', 'B', 'C', 'AB', 'BC', 'CA', 'aA', 'cA', 'ABC'],
+      highlighted: [],
+      classes: [{ members: ['BC', 'CA'], mark: { kind: 'tick', count: 2 } }],
+      roles: {},
+    }
+    return { figure: e.figure, shapes: draw(e.figure, state, UNIT, SIZE, geometry) }
+  }
+  const pathOf = (shapes: ReturnType<typeof draw>, key: string) =>
+    (shapes.find((s) => s.key === key) as { d: string }).d
+
+  it('follows a hyperbolic line: an arc of the circle that meets the edge at right angles', () => {
+    const { shapes } = triangle('poincare-disk', [0.5, 0], [0, 0.5], [0, 0])
+    // The line through (0.5, 0) and (0, 0.5) is the circle with centre (1.25, 1.25), radius √2.125
+    const on = points(pathOf(shapes, 'AB'))
+    expect(on.length).toBeGreaterThan(5)
+    // Within the rounding of the drawing to a hundredth of a pixel
+    for (const p of on) expect(Math.hypot(p.x - 1.25, p.y - 1.25)).toBeCloseTo(Math.sqrt(2.125), 3)
+  })
+
+  it('draws a hyperbolic circle as a closed curve, and an angle with its true size on screen', () => {
+    const { figure, shapes } = triangle('poincare-disk', [0.2, 0.1], [0.7, 0.2], [0.4, 0.6])
+    const circle = points(pathOf(shapes, 'cA'))
+    const [first, last] = [circle[0]!, circle.at(-1)!]
+    expect(Math.hypot(first.x - last.x, first.y - last.y)).toBeLessThan(0.01)
+    // The disk keeps angles: the arc at A spans the angle of the figure, not that of the chords
+    const arc = pathOf(shapes, 'aA-arc1').match(/^M(\S+) (\S+)A.* (\S+) (\S+)$/)!
+    const [sx, sy, ex, ey] = arc.slice(1).map(Number) as [number, number, number, number]
+    const a = shapes.find((s) => s.key === 'A') as { cx: number; cy: number }
+    const turn = Math.atan2(sy - a.cy, sx - a.cx) - Math.atan2(ey - a.cy, ex - a.cx)
+    const spanned = Math.abs(turn) * (180 / Math.PI)
+    const degrees = (figure.get('aA') as { degrees: number }).degrees
+    expect(Math.min(spanned, 360 - spanned)).toBeCloseTo(degrees, 0)
+  })
+
+  it('hides what is behind the sphere, and cuts a curve where it goes there', () => {
+    // C is at longitude 170°, on the far side
+    const { shapes } = triangle('sphere', [0, -30], [0, 30], [0, 170])
+    expect(shapes.some((s) => s.key === 'C')).toBe(false)
+    expect(shapes.some((s) => s.key === 'C-label')).toBe(false)
+    // BC runs from B to the edge: its last point is on the outline
+    const bc = points(pathOf(shapes, 'BC'))
+    expect(Math.hypot(bc.at(-1)!.x, bc.at(-1)!.y)).toBeCloseTo(1, 3)
+    // A triangle partly out of sight is not filled
+    expect(shapes.some((s) => s.key === 'ABC')).toBe(false)
+    // Ticks only where the middle of a side is in sight: not BC's, at longitude 100°, nor CA's,
+    // at −110° (from 170° to −30° the short way goes behind)
+    expect(shapes.some((s) => s.key.startsWith('BC-tick'))).toBe(false)
+    expect(shapes.some((s) => s.key.startsWith('CA-tick'))).toBe(false)
+  })
+
+  it('draws a whole triangle in front of the sphere, filled and marked', () => {
+    const { shapes } = triangle('sphere', [0, -30], [0, 30], [50, 0])
+    expect(shapes.some((s) => s.key === 'ABC')).toBe(true)
+    expect(shapes.filter((s) => s.key.startsWith('BC-tick'))).toHaveLength(2)
+  })
+
+  it('puts the edge behind the disk, and meridians and parallels behind the sphere', () => {
+    expect(backdrop('plane', UNIT, SIZE)).toEqual([])
+    expect(backdrop('disk', UNIT, SIZE).map((s) => s.className)).toEqual(['model-edge'])
+    const sphereBack = backdrop('hemisphere', UNIT, SIZE)
+    expect(sphereBack.filter((s) => s.className === 'graticule')).toHaveLength(10)
+    expect(sphereBack.at(-1)).toMatchObject({
+      type: 'circle',
+      r: Math.round(UNIT.scale * 100) / 100,
+    })
+  })
+
+  it('traces a curve in the runs that can be seen, cut where it goes out of sight', () => {
+    const place = (t: number) => ({ x: t, y: 0, visible: t < 0.25 || t > 0.75 })
+    const runs = trace((t) => t, 0, 1, place)
+    expect(runs).toHaveLength(2)
+    expect(runs[0]!.at(-1)!.x).toBeCloseTo(0.25, 9)
+    expect(runs[1]![0]!.x).toBeCloseTo(0.75, 9)
   })
 })

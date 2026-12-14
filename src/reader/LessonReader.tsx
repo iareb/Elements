@@ -2,9 +2,9 @@ import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { content } from '../content.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
 import { defaultPositions, evaluate, spaceOf, type Figure } from '../engine/lesson/scene.ts'
-import type { MeasureDef, SceneDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
+import type { MeasureDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
 import { addressOf, visualState } from '../engine/lesson/state.ts'
-import type { Point } from '../engine/plane.ts'
+import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
 import { go } from '../navigation.ts'
 import { hrefOf } from '../route.ts'
@@ -16,12 +16,6 @@ import { SourcesBox } from './SourcesBox.tsx'
 export type Layout = keyof typeof strings.layouts
 const LAYOUT_KEY = 'elements.layout'
 const LANG = 'it'
-
-/** The space of a scene the renderer can draw: the plane only, until the disk and the sphere are drawn (step 2.2). */
-function drawableSpace(scene: SceneDef) {
-  const space = spaceOf(scene.space)
-  return space.kind === 'euclidean' ? space : undefined
-}
 
 function savedLayout(): Layout {
   const saved = localStorage.getItem(LAYOUT_KEY)
@@ -41,12 +35,13 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
   const block = (key: string) => texts.blocks.get(key)
   const [layout, setLayout] = useState<Layout>(savedLayout)
   // Positions of the free points of every scene, kept while the reader moves between steps
+  // (points of the plane, the disk or the sphere: each scene's space knows them)
   const [positions, setPositions] = useState(() =>
     Object.fromEntries(
-      Object.entries(def.scenes ?? {}).flatMap(([name, scene]) => {
-        const space = drawableSpace(scene)
-        return space ? [[name, defaultPositions(space, scene) as Record<string, Point>]] : []
-      }),
+      Object.entries(def.scenes ?? {}).map(([name, scene]) => [
+        name,
+        defaultPositions(spaceOf(scene.space), scene) as Record<string, unknown>,
+      ]),
     ),
   )
   const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
@@ -81,7 +76,8 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
   // The figure: the section's scene, in the state of this step (a closed proof shows its last step)
   const sceneName = section.scene ?? section.scenes?.[0]
   const scene = sceneName ? def.scenes?.[sceneName] : undefined
-  const space = scene && drawableSpace(scene)
+  const geometry = scene && geometryOf(scene.space)
+  const space = geometry?.space
   const shown = step ?? (steps ? steps[steps.length - 1] : undefined)
   const state = visualState(lesson, section, shown)
   const fitNames = useMemo(
@@ -98,7 +94,7 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
   const figure = evaluation?.ok ? evaluation.figure : undefined
   const suspended = evaluation?.ok && evaluation.degenerate === 'suspend-measures'
 
-  const onMove = (name: string, to: Point) => {
+  const onMove = (name: string, to: unknown) => {
     if (!scene || !space || !sceneName || !scenePositions) return
     const moved = { ...scenePositions, [name]: to }
     const result = evaluate(space, scene, moved)
@@ -211,6 +207,7 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
           <section className="figure-pane" aria-label={strings.viewControls}>
             <FigureView
               figure={figure!}
+              geometry={geometry!}
               state={state!}
               fitNames={fitNames}
               movable={Object.entries(scene!.points)
@@ -335,7 +332,7 @@ function Measures({
   suspended,
 }: {
   measures: MeasureDef[]
-  figure: Figure<Point>
+  figure: Figure<unknown>
   suspended: boolean
 }) {
   const names = [
