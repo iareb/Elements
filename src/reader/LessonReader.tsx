@@ -11,6 +11,7 @@ import { hrefOf } from '../route.ts'
 import { strings } from '../strings.ts'
 import { Citations } from './Citations.tsx'
 import { Markdown } from './Markdown.tsx'
+import { Question, type Answer } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
 
 export type Layout = keyof typeof strings.layouts
@@ -45,6 +46,8 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
     ),
   )
   const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
+  // Answers to the questions, kept while the reader moves around the lesson
+  const [answers, setAnswers] = useState<Record<string, Answer>>({})
   const tabs = useRef<HTMLElement>(null)
   const stepBar = useRef<HTMLOListElement>(null)
   const textPane = useRef<HTMLElement>(null)
@@ -163,7 +166,9 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
   }
 
   const measures = (step ?? section).measure
-  const hasFigure = Boolean(figure && state)
+  // "Predict, then look": the figure waits for the answer
+  const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answers[q.id])
+  const hasFigure = Boolean(figure && state && !waiting)
 
   return (
     <div className={`reader layout-${layout}`}>
@@ -247,6 +252,31 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
               <Markdown text={sectionBlock.parts.more} />
             </details>
           )}
+
+          {!step &&
+            section.questions?.map((q) => {
+              const text = block(`question ${q.id}`)
+              return (
+                text && (
+                  <Question
+                    key={q.id}
+                    question={q}
+                    text={text}
+                    figure={figure}
+                    suspended={Boolean(suspended)}
+                    answer={answers[q.id]}
+                    onAnswer={(a) =>
+                      setAnswers((all) => {
+                        const next = { ...all }
+                        if (a) next[q.id] = a
+                        else delete next[q.id]
+                        return next
+                      })
+                    }
+                  />
+                )
+              )
+            })}
 
           {steps && !step && (
             <a

@@ -597,3 +597,72 @@ select {
   stroke: var(--auxiliary);
   stroke-opacity: 0.3;
 }
+
+/* Questions: predict, then look; work out a number */
+.question {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.question h2.kicker {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option.chosen {
+  border-width: 2px;
+  font-weight: 600;
+}
+
+.option.right {
+  border-color: var(--link);
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+.reply {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reply input {
+  width: 6rem;
+  min-height: 2.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--background);
+}
+
+.reply .note {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.answer {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--auxiliary);
+}
+
+button.link {
+  min-height: 2.5rem;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+}

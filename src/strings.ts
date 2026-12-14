@@ -58,6 +58,25 @@ export const strings = {
     'I punti sono allineati: il triangolo è degenere, e le misure di angoli e area sono sospese.',
   cannotConstruct: 'In questa posizione la costruzione non si può fare: resta la figura di prima.',
 
+  // Questions
+  predict: 'Prevedi',
+  workItOut: 'Calcola',
+  options: 'Risposte possibili',
+  yourAnswer: 'La tua risposta',
+  check: 'Controlla',
+  notANumber: 'Scrivi un numero, per esempio 65 oppure 65,5.',
+  right: 'Giusto.',
+  notQuite: 'Non proprio.',
+  replyAndAnswer: (reply: string, expected: string) =>
+    `Hai scritto ${reply}; la risposta è ${expected}.`,
+  tryAgain: 'Riprova da capo',
+  questionSuspended:
+    'Con il triangolo degenere gli angoli non si possono misurare: sposta un punto per riavere la domanda.',
+  questionNoFigure: 'Questa domanda si fa sulla figura, che ora non c’è.',
+  /** A measure or a number in a question: up to `digits` decimals, with ° for an angle */
+  questionMeasure: (kind: 'angle' | 'segment' | undefined, value: number, digits = 0) =>
+    `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: digits }).format(value)}${kind === 'angle' ? '°' : ''}`,
+
   // Sources and checks
   sourcesAndChecks: 'Fonti e verifiche',
   noFacts: 'Questa sezione non riporta fatti da verificare.',
