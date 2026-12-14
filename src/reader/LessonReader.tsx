@@ -1,0 +1,360 @@
+import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { content } from '../content.ts'
+import type { Lesson } from '../engine/lesson/load.ts'
+import { defaultPositions, evaluate, spaceOf, type Figure } from '../engine/lesson/scene.ts'
+import type { MeasureDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
+import { addressOf, visualState } from '../engine/lesson/state.ts'
+import type { Point } from '../engine/plane.ts'
+import { FigureView } from '../render/FigureView.tsx'
+import { go } from '../navigation.ts'
+import { hrefOf } from '../route.ts'
+import { strings } from '../strings.ts'
+import { Citations } from './Citations.tsx'
+import { Markdown } from './Markdown.tsx'
+import { SourcesBox } from './SourcesBox.tsx'
+
+export type Layout = keyof typeof strings.layouts
+const LAYOUT_KEY = 'elements.layout'
+const LANG = 'it'
+
+function savedLayout(): Layout {
+  const saved = localStorage.getItem(LAYOUT_KEY)
+  return saved && saved in strings.layouts ? (saved as Layout) : 'side'
+}
+
+interface Props {
+  lesson: Lesson
+  section: SectionDef
+  step?: StepDef
+  highlight: boolean
+}
+
+export function LessonReader({ lesson, section, step, highlight }: Props) {
+  const def = lesson.def
+  const texts = lesson.texts[LANG]
+  const block = (key: string) => texts.blocks.get(key)
+  const [layout, setLayout] = useState<Layout>(savedLayout)
+  // Positions of the free points of every scene, kept while the reader moves between steps
+  const [positions, setPositions] = useState(() =>
+    Object.fromEntries(
+      Object.entries(def.scenes ?? {}).flatMap(([name, scene]) => {
+        const space = spaceOf(scene.space)
+        return space ? [[name, defaultPositions(space, scene) as Record<string, Point>]] : []
+      }),
+    ),
+  )
+  const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
+  const tabs = useRef<HTMLElement>(null)
+  const stepBar = useRef<HTMLOListElement>(null)
+  const textPane = useRef<HTMLElement>(null)
+  const swipe = useRef<{ x: number; y: number } | undefined>(undefined)
+
+  const sections = def.sections
+  const sectionIndex = sections.indexOf(section)
+  const steps = section.steps
+  const stepIndex = step && steps ? steps.indexOf(step) : -1
+  const at = (s: SectionDef, st?: StepDef) =>
+    addressOf({ lesson: def.id, section: s.id, step: st?.id })
+
+  // Previous and next: through the steps of an open proof, otherwise through the sections
+  const nextSection = sections[sectionIndex + 1]
+  const previousSection = sections[sectionIndex - 1]
+  const next =
+    steps && step
+      ? steps[stepIndex + 1]
+        ? at(section, steps[stepIndex + 1])
+        : nextSection && at(nextSection)
+      : nextSection && at(nextSection)
+  const previous =
+    steps && step
+      ? stepIndex > 0
+        ? at(section, steps[stepIndex - 1])
+        : at(section)
+      : previousSection && at(previousSection)
+
+  // The figure: the section's scene, in the state of this step (a closed proof shows its last step)
+  const sceneName = section.scene ?? section.scenes?.[0]
+  const scene = sceneName ? def.scenes?.[sceneName] : undefined
+  const space = scene && spaceOf(scene.space)
+  const shown = step ?? (steps ? steps[steps.length - 1] : undefined)
+  const state = visualState(lesson, section, shown)
+  const fitNames = useMemo(
+    () => [
+      ...new Set(
+        (steps ?? [undefined]).flatMap((s) => visualState(lesson, section, s)?.visible ?? []),
+      ),
+    ],
+    [lesson, section, steps],
+  )
+  const scenePositions = sceneName ? positions[sceneName] : undefined
+  const evaluation =
+    scene && space && scenePositions ? evaluate(space, scene, scenePositions) : undefined
+  const figure = evaluation?.ok ? evaluation.figure : undefined
+  const suspended = evaluation?.ok && evaluation.degenerate === 'suspend-measures'
+
+  const onMove = (name: string, to: Point) => {
+    if (!scene || !space || !sceneName || !scenePositions) return
+    const moved = { ...scenePositions, [name]: to }
+    const result = evaluate(space, scene, moved)
+    if (!result.ok) return setMessage({ scene: sceneName, text: strings.cannotConstruct })
+    if (result.degenerate === 'keep-last-valid')
+      return setMessage({ scene: sceneName, text: strings.degenerateKept })
+    setPositions((p) => ({ ...p, [sceneName]: moved }))
+    setMessage(
+      result.degenerate === 'suspend-measures'
+        ? { scene: sceneName, text: strings.measuresSuspended }
+        : undefined,
+    )
+  }
+
+  const sectionBlock = block(`section ${section.id}`)
+  const stepBlock = step && block(`step ${step.id}`)
+  const title = stepBlock?.fields.title ?? sectionBlock?.fields.title ?? ''
+
+  useEffect(() => {
+    document.title = `${title} · ${texts.title} · ${strings.appName}`
+  }, [title, texts.title])
+
+  // The active tab and step stay in sight; a new section starts from its top
+  useEffect(() => {
+    const options = { block: 'nearest', inline: 'nearest' } as const
+    tabs.current?.querySelector('[aria-current="page"]')?.scrollIntoView(options)
+    stepBar.current?.querySelector('[aria-current="step"]')?.scrollIntoView(options)
+  }, [section.id, step?.id])
+  useEffect(() => {
+    textPane.current?.scrollTo({ top: 0 })
+  }, [section.id])
+
+  // Left and right arrows move through steps and sections, unless they are moving a point
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+      const target = e.target as Element
+      if (target.closest('input, textarea, select, [data-point]')) return
+      const to = e.key === 'ArrowRight' ? next : e.key === 'ArrowLeft' ? previous : undefined
+      if (!to) return
+      e.preventDefault()
+      go({ page: 'lesson', address: to, highlight: false })
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [next, previous])
+
+  // A horizontal swipe on the text, with a finger, does the same
+  const onSwipeStart = (e: PointerEvent) => {
+    if (e.pointerType === 'touch') swipe.current = { x: e.clientX, y: e.clientY }
+  }
+  const onSwipeEnd = (e: PointerEvent) => {
+    const start = swipe.current
+    swipe.current = undefined
+    if (!start) return
+    const dx = e.clientX - start.x
+    const dy = e.clientY - start.y
+    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return
+    const to = dx < 0 ? next : previous
+    if (to) go({ page: 'lesson', address: to, highlight: false })
+  }
+
+  const chooseLayout = (l: Layout) => {
+    setLayout(l)
+    localStorage.setItem(LAYOUT_KEY, l)
+  }
+
+  const measures = (step ?? section).measure
+  const hasFigure = Boolean(figure && state)
+
+  return (
+    <div className={`reader layout-${layout}`}>
+      <header className="bar">
+        <a className="brand" href={hrefOf({ page: 'home' })}>
+          {strings.appName}
+        </a>
+        <span className="lesson-title">{texts.title}</span>
+        <a className="bar-link" href={hrefOf({ page: 'consulta', query: '' })}>
+          {strings.consulta}
+        </a>
+        <label className="layout-choice">
+          <span className="visually-hidden">{strings.layout}</span>
+          <select value={layout} onChange={(e) => chooseLayout(e.target.value as Layout)}>
+            {Object.entries(strings.layouts).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </header>
+
+      <nav className="tabs" aria-label={strings.sections} ref={tabs}>
+        <ol>
+          {sections.map((s) => (
+            <li key={s.id}>
+              <a
+                href={hrefOf({ page: 'lesson', address: at(s), highlight: false })}
+                aria-current={s === section ? 'page' : undefined}
+              >
+                {block(`section ${s.id}`)?.fields.title ?? s.id}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <div className={hasFigure ? 'stage' : 'stage no-figure'}>
+        {hasFigure && (
+          <section className="figure-pane" aria-label={strings.viewControls}>
+            <FigureView
+              figure={figure!}
+              state={state!}
+              fitNames={fitNames}
+              movable={Object.entries(scene!.points)
+                .filter(([, p]) => p.movable)
+                .map(([n]) => n)}
+              onMove={onMove}
+              title={title}
+              description={stepBlock?.body ?? sectionBlock?.body ?? ''}
+            />
+            <p className="figure-message" role="status">
+              {message?.scene === sceneName ? message?.text : ''}
+            </p>
+            {measures && figure && (
+              <Measures measures={measures} figure={figure} suspended={Boolean(suspended)} />
+            )}
+          </section>
+        )}
+
+        <article
+          className="text-pane"
+          ref={textPane}
+          onPointerDown={onSwipeStart}
+          onPointerUp={onSwipeEnd}
+          onPointerCancel={() => (swipe.current = undefined)}
+        >
+          <p className="kicker">{strings.level(section.level)}</p>
+          <h1>{sectionBlock?.fields.title}</h1>
+          {(!steps || !step) && sectionBlock && (
+            <Markdown
+              text={sectionBlock.body}
+              className={highlight ? 'essential highlighted' : 'essential'}
+            />
+          )}
+          {sectionBlock?.parts.more && !step && (
+            <details className="more">
+              <summary>{strings.more}</summary>
+              <Markdown text={sectionBlock.parts.more} />
+            </details>
+          )}
+
+          {steps && !step && (
+            <a
+              className="button primary"
+              href={hrefOf({ page: 'lesson', address: at(section, steps[0]), highlight: false })}
+            >
+              {strings.openProof}
+            </a>
+          )}
+
+          {steps && step && (
+            <div className="proof">
+              <ol className="step-bar" aria-label={strings.steps} ref={stepBar}>
+                {steps.map((s, i) => (
+                  <li key={s.id}>
+                    <a
+                      href={hrefOf({ page: 'lesson', address: at(section, s), highlight: false })}
+                      aria-current={s === step ? 'step' : undefined}
+                      aria-label={`${strings.step(i + 1, steps.length)}: ${block(`step ${s.id}`)?.fields.title ?? ''}`}
+                    >
+                      {i + 1}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+              <p className="kicker">{strings.step(stepIndex + 1, steps.length)}</p>
+              <h2>{stepBlock?.fields.title}</h2>
+              {stepBlock && <Markdown text={stepBlock.body} className="essential" />}
+              <Citations
+                key={step.id}
+                refs={step.refs}
+                lesson={lesson}
+                section={section}
+                content={content}
+              />
+              {stepBlock?.parts.more && (
+                <details className="more">
+                  <summary>{strings.more}</summary>
+                  <Markdown text={stepBlock.parts.more} />
+                </details>
+              )}
+            </div>
+          )}
+
+          <nav className="pager">
+            {previous ? (
+              <a
+                className="button"
+                href={hrefOf({ page: 'lesson', address: previous, highlight: false })}
+              >
+                ← {strings.previous}
+              </a>
+            ) : (
+              <span />
+            )}
+            {next && (
+              <a
+                className="button"
+                href={hrefOf({ page: 'lesson', address: next, highlight: false })}
+              >
+                {strings.next} →
+              </a>
+            )}
+          </nav>
+          {nextSection && !(steps && step) && (
+            <p className="next-section">
+              <a href={hrefOf({ page: 'lesson', address: at(nextSection), highlight: false })}>
+                {strings.nextSection(block(`section ${nextSection.id}`)?.fields.title ?? '')}
+              </a>
+            </p>
+          )}
+
+          <SourcesBox content={content} lesson={lesson} section={section} />
+        </article>
+      </div>
+    </div>
+  )
+}
+
+function Measures({
+  measures,
+  figure,
+  suspended,
+}: {
+  measures: MeasureDef[]
+  figure: Figure<Point>
+  suspended: boolean
+}) {
+  const names = [
+    ...new Set(
+      measures.flatMap((m) =>
+        'equal' in m ? m.equal : [...m.sum, ...(typeof m.equals === 'string' ? [m.equals] : [])],
+      ),
+    ),
+  ]
+  const values = names.flatMap((n) => {
+    const v = figure.get(n)
+    if (v?.kind === 'segment') return [strings.length(n, v.length)]
+    if (v?.kind === 'angle' && !suspended) return [strings.degrees(n, v.degrees)]
+    return []
+  })
+  if (values.length === 0) return null
+  return (
+    <div className="measures" aria-live="polite">
+      <h2>{strings.measures}</h2>
+      <p className="values">
+        {values.map((v) => (
+          <span key={v}>{v}</span>
+        ))}
+      </p>
+      <p className="note">{strings.measuresNote}</p>
+    </div>
+  )
+}

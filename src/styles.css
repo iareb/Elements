@@ -1,13 +1,6 @@
-/* Colours are a first guess from the Okabe–Ito palette; the palette spike (M0.5)
-   settles them, with light and dark themes, in a single file. */
+/* Colours live in src/palette/palette.ts, which main.tsx writes as custom properties. */
 :root {
   color-scheme: light dark;
-  --bg: #fbfaf7;
-  --fg: #1d1d1f;
-  --muted: #5f5f66;
-  --auxiliary: #8a8a92;
-  --equal-1: #d55e00;
-  --link: #0072b2;
   font-family:
     system-ui,
     -apple-system,
@@ -15,30 +8,16 @@
     Roboto,
     sans-serif;
   line-height: 1.5;
-  background: var(--bg);
-  color: var(--fg);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #17171a;
-    --fg: #ececf0;
-    --muted: #a5a5ad;
-    --auxiliary: #77777f;
-    --equal-1: #f07a2a;
-    --link: #56b4e9;
-  }
+  background: var(--background);
+  color: var(--ink);
 }
 
 body {
   margin: 0;
 }
 
-.home {
-  max-width: 40rem;
-  margin: 0 auto;
-  padding: 3rem 1.25rem;
-  text-align: center;
+a {
+  color: var(--link);
 }
 
 h1 {
@@ -47,51 +26,79 @@ h1 {
   letter-spacing: 0.02em;
 }
 
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+button,
+.button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.5rem;
+  padding: 0.25rem 0.9rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.primary {
+  border-color: var(--link);
+  color: var(--link);
+  font-weight: 600;
+}
+
+select {
+  min-height: 2.5rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+/* Home and simple pages */
+
+.home {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  text-align: center;
+}
+
 .tagline {
   color: var(--muted);
   font-size: 1.125rem;
 }
 
-.status {
+.status,
+.note {
   color: var(--muted);
 }
 
-.preview {
-  margin: 2rem 0 1rem;
-}
-
-.preview svg {
-  width: 100%;
-  max-width: 26rem;
-  height: auto;
-}
-
-.preview figcaption {
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.auxiliary {
-  fill: none;
-  stroke: var(--auxiliary);
-  stroke-width: 0.025;
-  stroke-dasharray: 0.08 0.06;
-}
-
-.equal-1 line {
-  stroke: var(--equal-1);
-  stroke-width: 0.05;
-  stroke-linecap: round;
-}
-
-.point {
-  fill: var(--fg);
-}
-
-.label {
-  fill: var(--fg);
-  font-size: 0.24px;
-  font-style: italic;
+.lessons {
+  padding: 0;
+  list-style: none;
+  font-size: 1.25rem;
 }
 
 .links {
@@ -100,6 +107,481 @@ h1 {
   justify-content: center;
 }
 
-a {
+.page-body {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem;
+}
+
+.consulta input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.results {
+  padding: 0;
+  list-style: none;
+}
+
+.results li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--surface);
+}
+
+.results h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+/* The reader: a bar, the section tabs, then figure and text */
+
+.reader {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.bar {
+  display: flex;
+  flex: none;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.4rem 1rem;
+  border-bottom: 1px solid var(--surface);
+}
+
+.brand {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lesson-title {
+  flex: 1;
+  overflow: hidden;
+  color: var(--muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tabs {
+  flex: none;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--surface);
+  scrollbar-width: thin;
+}
+
+.tabs ol {
+  display: flex;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0 0.5rem;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.tabs a {
+  display: inline-block;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 3px solid transparent;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.tabs a[aria-current='page'] {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.stage {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.figure-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.text-pane {
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 1rem 1.25rem 2rem;
+  overflow-y: auto;
+}
+
+.text-pane h1 {
+  font-size: 1.6rem;
+  letter-spacing: 0;
+}
+
+.text-pane h2 {
+  margin: 0.25rem 0;
+  font-size: 1.3rem;
+}
+
+.kicker {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Side by side: the default */
+.layout-side .stage {
+  flex-direction: row;
+}
+
+.layout-side .figure-pane {
+  flex: 1 1 55%;
+}
+
+.layout-side .text-pane {
+  flex: 1 1 45%;
+  max-width: 36rem;
+}
+
+/* Figure on top, and side by side on a narrow screen */
+.layout-top .stage {
+  flex-direction: column;
+}
+
+.layout-top .figure-pane {
+  flex: 0 0 46%;
+}
+
+.layout-top .text-pane {
+  flex: 1;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+@media (max-width: 760px) {
+  .layout-side .stage {
+    flex-direction: column;
+  }
+
+  .layout-side .figure-pane {
+    flex: 0 0 46%;
+  }
+
+  .layout-side .text-pane {
+    flex: 1;
+    max-width: none;
+  }
+}
+
+/* Classic: one column like a book, the text above its figure */
+.layout-classic .stage {
+  flex-direction: column-reverse;
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.layout-classic .figure-pane {
+  flex: 1 1 50%;
+}
+
+.layout-classic .text-pane {
+  flex: 0 1 auto;
+  max-height: 55%;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+/* A section with no figure: the text alone, centred */
+.stage.no-figure .text-pane {
+  flex: 1;
+  max-width: 42rem;
+  max-height: none;
+  margin: 0 auto;
+}
+
+.essential.highlighted {
+  margin: 0.5rem 0;
+  padding: 0.1rem 0.75rem;
+  border-left: 4px solid var(--equal-1);
+  background: var(--surface);
+}
+
+.more {
+  margin: 0.75rem 0;
+}
+
+.more summary,
+.sources summary {
+  cursor: pointer;
   color: var(--link);
+}
+
+.step-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step-bar a {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 50%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.step-bar a[aria-current='step'] {
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--background);
+  font-weight: 700;
+}
+
+.rests-on {
+  color: var(--muted);
+}
+
+.citation {
+  min-height: 2rem;
+  margin: 0.15rem 0.25rem 0.15rem 0;
+  padding: 0.1rem 0.7rem;
+  border-color: var(--link);
+  border-radius: 1rem;
+  color: var(--link);
+}
+
+.citation[aria-expanded='true'] {
+  background: var(--link);
+  color: var(--background);
+}
+
+.citation-box {
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.citation-box h3 {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
+
+.citation-actions {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin: 1rem 0;
+}
+
+.sources {
+  margin-top: 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--surface);
+  font-size: 0.9rem;
+}
+
+/* The figure */
+
+.figure {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.figure-canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.figure svg {
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+.figure svg.panning {
+  cursor: grabbing;
+}
+
+.view-controls {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: flex;
+  gap: 0.25rem;
+}
+
+.view-controls button {
+  min-width: 2.5rem;
+  padding: 0 0.6rem;
+  background: var(--background);
+}
+
+.view-controls button[aria-pressed='true'] {
+  border-color: var(--ink);
+}
+
+.figure-message {
+  min-height: 0;
+  margin: 0;
+  padding: 0 1rem;
+  font-size: 0.9rem;
+}
+
+.figure-message:empty {
+  display: none;
+}
+
+.measures {
+  flex: none;
+  padding: 0.25rem 1rem 0.5rem;
+  font-size: 0.85rem;
+}
+
+.measures h2 {
+  display: inline;
+  margin: 0 0.5rem 0 0;
+  font-size: 0.85rem;
+}
+
+.measures .values {
+  display: inline;
+  font-variant-numeric: tabular-nums;
+}
+
+.measures .values span + span::before {
+  content: ' · ';
+}
+
+.measures .note {
+  margin: 0;
+}
+
+.grid line {
+  stroke: var(--auxiliary);
+  stroke-opacity: 0.2;
+  stroke-width: 1;
+}
+
+.stroke {
+  fill: none;
+  stroke-linecap: round;
+}
+
+.ink {
+  stroke: var(--ink);
+}
+
+.auxiliary {
+  stroke: var(--auxiliary);
+  stroke-dasharray: 6 5;
+}
+
+.equal-1 {
+  stroke: var(--equal-1);
+}
+
+.equal-2 {
+  stroke: var(--equal-2);
+}
+
+.equal-3 {
+  stroke: var(--equal-3);
+}
+
+.halo {
+  fill: none;
+  stroke: var(--background);
+  stroke-linecap: round;
+}
+
+.halo-fill {
+  fill: var(--background);
+}
+
+.fill {
+  fill: var(--ink);
+  fill-opacity: 0.06;
+}
+
+.fill.highlight {
+  fill-opacity: 0.14;
+}
+
+.point {
+  fill: var(--ink);
+}
+
+.label {
+  fill: var(--ink);
+  font-size: 16px;
+  font-style: italic;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--background);
+  stroke-width: 4px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A point that moves: a ring around it, and a wider ring when it has the focus */
+.movable {
+  cursor: move;
+}
+
+.movable:focus {
+  outline: none;
+}
+
+.movable .hit {
+  fill: transparent;
+}
+
+.movable .focus-ring {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.movable:focus-visible .focus-ring {
+  stroke: var(--link);
+  stroke-width: 3;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .citation-box,
+  .essential {
+    animation: appear 0.2s ease-out;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
 }
