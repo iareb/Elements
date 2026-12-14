@@ -2,7 +2,7 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 14, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; steps 2.1 and 2.2 are done: the engine computes scenes in the plane, the Poincaré disk and on the sphere, and the reader draws them, the sphere as a hemisphere.
+> **Status (December 14, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; steps 2.1–2.3 are done: the engine computes scenes in the plane, the Poincaré disk and on the sphere, the reader draws them, the sphere as a hemisphere, and sections can ask prediction and number questions.
 
 ## Overview and goals
 
@@ -272,6 +272,8 @@ sections:
         measure:
           - equal: [AB, AC]
 ```
+
+**Questions (M2, step 2.3).** A section can ask questions before its explanation: "predict, then look" with options, or a number to work out, possibly measured on the figure the reader has in front of them, so that "find the missing angle" asks about the triangle just dragged, in the plane or in another model. A question can keep the figure hidden until it is answered. The format is described in [content/README.md](../content/README.md#questions).
 
 ## Spaces and the `Space` abstraction
 
