@@ -100,6 +100,6 @@ Single maintainer, no pull requests: work lands directly on `main`. The plan, st
 
 ## Conventions
 
-- English for code, comments, commits and docs. Lessons and the interface are in Italian first; English text is written once the Italian is stable, and reviewed by a native speaker.
+- English for code, comments, commits and docs. The whole app, lessons and interface alike, will exist in Italian and in English; Italian comes first, and English text is written once the Italian is stable and reviewed by a native speaker. Until then no English reaches the reader, except the titles of cited books: short texts in the data files are written per language (`{ it: … }`, see [content/README.md](content/README.md#languages)).
 - Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `ci:`, `test:`, `content:` for lessons).
 - LF line endings (enforced by `.gitattributes`), formatting per `.editorconfig`.
