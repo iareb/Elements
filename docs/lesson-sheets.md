@@ -64,6 +64,8 @@ Every row lists the objects visible in the scene. The names of the segments impl
 
 ## I.32 · The sum of the angles of a triangle
 
+> **As built (December 15, 2026, M2 step 2.5).** The [lesson](../content/lessons/i32/lesson.yaml) follows this sheet, with a few changes: the missing angle has its own section before the proof; a section tells the Pythagorean proof, which is the paper corners drawn; the angles carry the letters α, β, γ and δ; the composition of adjacent angles rests on the choice of the branch (V-16) and C.N. 2.
+
 **Identity.** `i32`, Book I, proposition 32. Goal at levels 1–2: link the three paper corners to a straight angle and use the result to find a missing angle. Goal at level 3: explain what the parallel through C is for. Goal at level 4: state in which geometry the sum of 180° holds.
 
 ### Text to look up
