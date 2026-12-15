@@ -15,9 +15,64 @@ export const strings = {
   appName: 'Elements',
   tagline:
     'Lezioni di geometria a passi, dalla realtà quotidiana alle dimostrazioni di Euclide e oltre.',
-  status:
-    'Elements è in costruzione: ci sono le due lezioni di partenza e due proposizioni di Euclide. Le altre arrivano con le prossime tappe.',
-  lessonsHeading: 'Lezioni',
+  version: (v: string) => `Versione ${v}`,
+  status: 'Elements è in costruzione: le lezioni in arrivo si aggiungono una alla volta.',
+  reportError: 'Segnala un errore',
+
+  // Home
+  begin: (title: string) => `Comincia: ${title}`,
+  resume: 'Riprendi da dove eri',
+  bookmarks: 'Segnalibri',
+  levelsHeading: 'Un argomento, quattro livelli',
+  levelsIntro: (title: string) =>
+    `«${title}» attraversa tutti i livelli. Parti da quello che fa per te: ogni sezione si apre da sola, in qualunque ordine.`,
+  levels: {
+    1: {
+      name: 'Guardare e riconoscere',
+      what: 'Osservi, pieghi, misuri e scopri una proprietà con le mani.',
+    },
+    2: { name: 'Capire perché', what: 'Ragioni sul disegno, con parole di tutti i giorni.' },
+    3: { name: 'Dimostrare', what: 'Segui una dimostrazione a passi, con la ragione di ognuno.' },
+    4: {
+      name: 'Rigore e oltre',
+      what: 'Chiedi quando un risultato vale, e che cosa cambia in altri spazi.',
+    },
+  },
+  alsoAtLevel: 'A questo livello anche:',
+  mapHeading: 'Tutte le lezioni',
+  mapIntro:
+    'Anche quelle in arrivo: ognuna ha una scheda che dice di che cosa parlerà e da dove puoi cominciare intanto.',
+  comingSoon: 'In arrivo',
+  sectionsSeen: (seen: number, total: number) =>
+    seen === 0
+      ? `${total} sezioni`
+      : seen === total
+        ? 'Viste tutte le sezioni'
+        : seen === 1
+          ? `Vista 1 sezione su ${total}`
+          : `Viste ${seen} sezioni su ${total}`,
+  seen: 'già vista',
+
+  // Progress
+  progressHeading: 'I tuoi progressi',
+  progressNote:
+    'Sezioni viste, segnalibri e risposte restano solo su questo dispositivo. Per portarli altrove, o per metterli al sicuro, salvali in un file.',
+  exportProgress: 'Salva in un file',
+  importProgress: 'Carica da un file',
+  exportName: (date: string) => `elements-progressi-${date}.json`,
+  imported: 'Fatto: i progressi del file si sono aggiunti a quelli che avevi.',
+  notProgress: 'Questo file non contiene progressi di Elements. Non è cambiato niente.',
+  deleteProgress: 'Cancella tutto',
+  deleteQuestion: 'Cancellare sezioni viste, segnalibri e risposte? Non si può annullare.',
+  deleteConfirm: 'Sì, cancella',
+  deleteCancel: 'No, tieni',
+  deleted: 'Progressi cancellati.',
+
+  // A lesson to come
+  cardHow: 'Come sarà fatta',
+  cardStart: 'Intanto puoi cominciare da qui',
+  cardLevels: (levels: readonly number[]) =>
+    levels.length === 1 ? `Livello ${levels[0]}` : `Livelli ${levels.join(' e ')}`,
   sourceLink: 'Codice sorgente',
   roadmapLink: 'Piano di lavoro',
   home: 'Inizio',
@@ -38,6 +93,9 @@ export const strings = {
   previous: 'Indietro',
   next: 'Avanti',
   nextSection: (title: string) => `Prosegui: ${title}`,
+  nextLesson: (title: string) => `Prossima lezione: ${title}`,
+  addBookmark: 'Aggiungi ai segnalibri',
+  removeBookmark: 'Togli dai segnalibri',
   restsOn: 'Si basa su',
   more: 'Approfondisci',
   close: 'Chiudi',
@@ -104,9 +162,16 @@ export const strings = {
 
   // Consulta
   consulta: 'Consulta',
-  consultaLabel: 'Cerca un termine, un sinonimo o una proposizione',
+  consultaLabel: 'Filtra per termine, sinonimo o proposizione',
   consultaPlaceholder: 'per esempio: equilatero, cerchio, I.1',
-  noResults: 'Nessun risultato.',
+  lookupGroups: {
+    definition: 'Definizioni',
+    postulate: 'Postulati',
+    'common-notion': 'Nozioni comuni',
+    proposition: 'Proposizioni e teoremi',
+  },
+  lookupCount: (n: number) => (n === 1 ? '1 voce' : `${n} voci`),
+  noResults: 'Nessuna voce corrisponde. Prova con un’altra parola.',
+  openCard: 'Lezione in arrivo: leggi la scheda',
   openSection: 'Apri la sezione',
-  noLessonYet: 'Non ha ancora una lezione.',
 } as const

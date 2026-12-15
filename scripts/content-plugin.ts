@@ -35,6 +35,8 @@ export function contentPlugin(root = 'content'): Plugin {
         files.register,
         files.references,
         ...Object.values(files.referenceTexts),
+        files.catalogue,
+        ...Object.values(files.catalogueTexts),
       ])
         this.addWatchFile(resolve(f.path))
       for (const l of files.lessons)

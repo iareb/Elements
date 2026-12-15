@@ -1,25 +1,19 @@
-import type { Content, Lesson } from '../engine/lesson/load.ts'
-import type { SectionDef } from '../engine/lesson/schema.ts'
-import { sectionSources } from '../engine/lesson/state.ts'
-import { LANG, strings } from '../strings.ts'
+import type { SectionCheck, SectionSource } from '../engine/lesson/state.ts'
+import { strings } from '../strings.ts'
 
 const REGISTER = 'https://github.com/iareb/Elements/blob/main/content/register.yaml'
 
-/** "Fonti e verifiche": where every fact of the section comes from, and how it was checked. */
+/** "Fonti e verifiche": where every fact of a section, or of a card, comes from, and how it was checked. */
 export function SourcesBox({
-  content,
-  lesson,
-  section,
+  sources,
+  checks,
+  measured = 0,
 }: {
-  content: Content
-  lesson: Lesson
-  section: SectionDef
+  sources: SectionSource[]
+  checks: SectionCheck[]
+  /** How many claims are checked on random figures */
+  measured?: number
 }) {
-  const { sources, checks } = sectionSources(content, lesson, section, LANG)
-  // Values only shown to the reader claim nothing
-  const measured = [section, ...(section.steps ?? [])]
-    .flatMap((s) => s.measure ?? [])
-    .filter((m) => !('values' in m)).length
   const empty = sources.length === 0 && checks.length === 0 && measured === 0
 
   return (

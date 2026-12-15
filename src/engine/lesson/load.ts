@@ -6,14 +6,16 @@ import { checkScene } from './check.ts'
 import { namesIn } from './measure.ts'
 import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
-import { namesShown } from './state.ts'
+import { namesShown, resolveAddress } from './state.ts'
 import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
 import {
+  catalogueDef,
   LANGUAGES,
   lessonDef,
   referencesDef,
   registerDef,
   sourcesDef,
+  type CatalogueDef,
   type Citation,
   type Language,
   type LessonDef,
@@ -39,6 +41,8 @@ export interface ContentFiles {
   register: SourceFile
   references: SourceFile
   referenceTexts: Record<Language, SourceFile>
+  catalogue: SourceFile
+  catalogueTexts: Record<Language, SourceFile>
   lessons: { yaml: SourceFile; texts: Record<Language, SourceFile> }[]
 }
 
@@ -59,6 +63,9 @@ export interface Content {
   references: ReferencesDef
   referenceTexts: Record<Language, Map<string, TextBlock>>
   lessons: Map<string, Lesson>
+  catalogue: CatalogueDef
+  /** Blocks by "theme id" and "card id" */
+  catalogueTexts: Record<Language, Map<string, TextBlock>>
 }
 
 /** Which fields a text block may have, and which are required. */
@@ -77,6 +84,9 @@ const TEXT_FIELDS: Record<
   /** One field per option of a choice, checked against lesson.yaml; the explanation in "### answer" */
   question: { required: [], optional: [], parts: ['answer'], anyField: true },
   ref: { required: ['title'], optional: [], parts: [] },
+  /** The catalogue: a theme, and a lesson to come, with how it will be made under "### how" */
+  theme: { required: ['title'], optional: [], parts: [] },
+  card: { required: ['title'], optional: [], parts: ['how'] },
 }
 
 export function loadContent(files: ContentFiles): { content?: Content; problems: Problem[] } {
@@ -93,6 +103,15 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
   for (const lang of LANGUAGES) {
     const f = files.referenceTexts[lang]
     referenceTexts[lang] = indexBlocks(readTextFile(f.path, f.text, problems), ['ref'], problems)
+  }
+
+  const catalogueFile = readYaml(files.catalogue.path, files.catalogue.text, problems)
+  const catalogue = catalogueFile && validate(catalogueFile, catalogueDef, problems)
+  const catalogueTexts = {} as Record<Language, Map<string, TextBlock>>
+  for (const lang of LANGUAGES) {
+    const f = files.catalogueTexts[lang]
+    const text = readTextFile(f.path, f.text, problems)
+    catalogueTexts[lang] = indexBlocks(text, ['theme', 'card'], problems)
   }
 
   const lessons = new Map<string, Lesson>()
@@ -156,7 +175,18 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
     checkLesson(lesson, lessonFiles.get(id)!, ctx, files, problems)
   }
 
-  const content: Content = { sources, register, references, referenceTexts, lessons: ordered }
+  if (!catalogue || !catalogueFile) return { problems }
+  const content: Content = {
+    sources,
+    register,
+    references,
+    referenceTexts,
+    lessons: ordered,
+    catalogue,
+    catalogueTexts,
+  }
+  // Only with every lesson loaded: a broken one would look missing here too
+  if (lessons.size === files.lessons.length) checkCatalogue(content, catalogueFile, files, problems)
   return problems.length === 0 ? { content, problems } : { problems }
 }
 
@@ -281,6 +311,75 @@ function checkReferences(
           line: block.line,
           message: `"## ${key}" is not in references.yaml`,
         })
+}
+
+/** Every lesson has its place in one theme, written or to come, and every card its text. */
+function checkCatalogue(
+  content: Content,
+  file: YamlFile,
+  files: ContentFiles,
+  problems: Problem[],
+) {
+  const { catalogue, lessons, references } = content
+  const report = (path: Path, message: string) =>
+    problems.push({ file: file.path, line: file.lineOf(path), message })
+
+  if (!lessons.has(catalogue.sample)) report(['sample'], `no lesson "${catalogue.sample}"`)
+  const placed = new Set<string>()
+  const expected = new Set<string>()
+  catalogue.themes.forEach((theme, i) => {
+    if (expected.has(`theme ${theme.id}`))
+      report(['themes', i, 'id'], `two themes are called "${theme.id}"`)
+    expected.add(`theme ${theme.id}`)
+    theme.items.forEach((item, j) => {
+      const path = ['themes', i, 'items', j]
+      if (placed.has(item)) report(path, `"${item}" is listed twice`)
+      placed.add(item)
+      if (!lessons.has(item) && !(item in catalogue.cards))
+        report(path, `"${item}" is neither a lesson nor a card`)
+    })
+  })
+  for (const id of lessons.keys())
+    if (!placed.has(id)) report(['themes'], `lesson "${id}" is in no theme`)
+  for (const [id, card] of Object.entries(catalogue.cards)) {
+    const path = ['cards', id]
+    expected.add(`card ${id}`)
+    if (lessons.has(id)) report(path, `lesson "${id}" is written: remove its card`)
+    else if (!placed.has(id)) report(path, `card "${id}" is in no theme`)
+    card.start.forEach((a, i) => {
+      if (!resolveAddress(content, a)) report([...path, 'start', i], `no lesson or section "${a}"`)
+    })
+    card.euclid?.forEach((r, i) => {
+      if (!(r in references)) report([...path, 'euclid', i], `${r} is not in references.yaml`)
+    })
+    card.register?.forEach((r, i) => {
+      if (!(r in content.register))
+        report(
+          [...path, 'register', i],
+          `no entry ${r} in register.yaml: check the fact and add it`,
+        )
+    })
+    checkCitations(card.sources, content, file, [...path, 'sources'], problems)
+  }
+  for (const lang of LANGUAGES) {
+    const texts = content.catalogueTexts[lang]
+    const path = files.catalogueTexts[lang].path
+    for (const key of expected)
+      if (!texts.has(key)) problems.push({ file: path, message: `no text: add "## ${key}"` })
+      else if (key.startsWith('card ') && !texts.get(key)!.parts.how)
+        problems.push({
+          file: path,
+          line: texts.get(key)!.line,
+          message: `"## ${key}" says how the lesson will be made, under "### how"`,
+        })
+    for (const [key, block] of texts)
+      if (!expected.has(key))
+        problems.push({
+          file: path,
+          line: block.line,
+          message: `"## ${key}" is not in catalogue.yaml`,
+        })
+  }
 }
 
 /** A reference with a lesson opens one of its sections, "statement" when it names none. */

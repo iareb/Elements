@@ -34,6 +34,6 @@ for (const lesson of content.lessons.values()) {
   }
 }
 console.log(
-  `\n${content.lessons.size} lessons, ${Object.keys(content.references).length} references, ${Object.keys(content.sources).length} sources`,
+  `\n${content.lessons.size} lessons, ${Object.keys(content.references).length} references, ${Object.keys(content.sources).length} sources, ${Object.keys(content.catalogue.cards).length} lessons to come`,
 )
 if (failed > 0) process.exit(1)

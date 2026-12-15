@@ -100,10 +100,176 @@ select {
 }
 
 .home {
-  max-width: 40rem;
+  max-width: 62rem;
   margin: 0 auto;
   padding: 3rem 1.25rem;
+}
+
+.home-top {
   text-align: center;
+}
+
+.home h2 {
+  margin: 2.5rem 0 0.25rem;
+  font-size: 1.5rem;
+}
+
+.home h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.home-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.plain {
+  margin: 0.25rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.plain li {
+  padding: 0.2rem 0;
+}
+
+/* The four levels, side by side where there is room */
+.levels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.levels > li {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.levels p {
+  margin: 0.35rem 0;
+}
+
+.also {
+  margin-top: 0.75rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--auxiliary);
+  font-size: 0.9rem;
+}
+
+/* The map: a tile for each lesson, dashed for those to come */
+.map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 0.4rem;
+  justify-content: space-between;
+  height: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ink);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.tile-title {
+  font-weight: 600;
+}
+
+.tile:hover .tile-title {
+  text-decoration: underline;
+}
+
+.tile.to-come {
+  border: 1px dashed var(--auxiliary);
+  background: none;
+}
+
+.tile.to-come .tile-title {
+  font-weight: 400;
+}
+
+.tile-state {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.bar-track {
+  display: block;
+  height: 0.3rem;
+  margin-top: 0.3rem;
+  border-radius: 0.15rem;
+  background: color-mix(in srgb, var(--auxiliary) 30%, transparent);
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--link);
+}
+
+.seen {
+  margin-left: 0.3rem;
+  color: var(--link);
+  font-weight: 700;
+}
+
+.progress-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.progress-actions p {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* The card of a lesson to come */
+.card-page h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0;
+}
+
+.card-page h2 {
+  margin: 1.5rem 0 0;
+  font-size: 1.15rem;
+}
+
+.card-page li {
+  padding: 0.2rem 0;
+}
+
+.badge {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0.05rem 0.5rem;
+  border: 1px dashed var(--auxiliary);
+  border-radius: 1rem;
 }
 
 .tagline {
@@ -116,14 +282,9 @@ select {
   color: var(--muted);
 }
 
-.lessons {
-  padding: 0;
-  list-style: none;
-  font-size: 1.25rem;
-}
-
 .links {
   display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
   justify-content: center;
 }
@@ -134,11 +295,33 @@ select {
   padding: 1.5rem 1.25rem;
 }
 
+/* The filter stays in sight while the list scrolls under it */
+.filter {
+  position: sticky;
+  top: 0;
+  padding: 0.75rem 0 0.25rem;
+  background: var(--background);
+}
+
+.filter .note {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.consulta .page-body {
+  padding-top: 0.5rem;
+}
+
+.group {
+  margin: 1.5rem 0 0;
+  font-size: 1.3rem;
+}
+
 .consulta input {
   box-sizing: border-box;
   width: 100%;
   min-height: 2.75rem;
-  margin: 0.5rem 0 1rem;
+  margin: 0.4rem 0;
   padding: 0 0.75rem;
   border: 1px solid var(--auxiliary);
   border-radius: 0.5rem;
@@ -155,7 +338,11 @@ select {
   border-bottom: 1px solid var(--surface);
 }
 
-.results h2 {
+.results p {
+  margin: 0.35rem 0;
+}
+
+.results h3 {
   margin: 0;
   font-size: 1.15rem;
 }
@@ -211,7 +398,9 @@ select {
   }
 }
 
+/* position: what is hidden for the eye only stays inside the bar, and does not widen the page */
 .tabs {
+  position: relative;
   flex: none;
   overflow-x: auto;
   border-bottom: 1px solid var(--surface);
@@ -269,6 +458,36 @@ select {
 .text-pane h2 {
   margin: 0.25rem 0;
   font-size: 1.3rem;
+}
+
+/* The level and, at the other end, the bookmark of this section or step */
+.text-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bookmark {
+  width: 2.5rem;
+  margin: -0.5rem 0;
+  padding: 0;
+  border-color: transparent;
+  background: none;
+}
+
+.bookmark svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+.bookmark[aria-pressed='true'] {
+  color: var(--link);
+}
+
+.bookmark[aria-pressed='true'] svg {
+  fill: currentColor;
 }
 
 .kicker {

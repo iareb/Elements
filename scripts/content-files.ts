@@ -32,6 +32,8 @@ export function readContentFiles(root: string, cwd = process.cwd()): ContentFile
     register: read('register.yaml'),
     references: read('references.yaml'),
     referenceTexts: perLanguage((l) => read(`references.${l}.md`)),
+    catalogue: read('catalogue.yaml'),
+    catalogueTexts: perLanguage((l) => read(`catalogue.${l}.md`)),
     lessons,
   }
 }

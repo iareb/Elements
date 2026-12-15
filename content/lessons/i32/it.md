@@ -6,13 +6,13 @@ Testo italiano della lezione I.32. Ogni blocco comincia con "## <tipo> <id>", co
 # La somma degli angoli di un triangolo
 
 ## entry angle-sum
-title: Somma degli angoli di un triangolo
+title: Somma degli angoli di un triangolo (I.32)
 search: angoli di un triangolo; 180°; 180 gradi; due angoli retti; angoli interni; I.32
 
 Nel piano euclideo i tre angoli interni di un triangolo, sommati, fanno 180°.
 
 ## entry exterior-angle
-title: Angolo esterno di un triangolo
+title: Angolo esterno di un triangolo (I.32)
 search: angoli esterni; angoli interni e opposti; I.32
 
 Nel piano euclideo, se si prolunga un lato di un triangolo, l’angolo esterno è uguale alla somma dei due angoli interni non adiacenti.

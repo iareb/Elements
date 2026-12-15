@@ -7,9 +7,11 @@ euclid: prop.I.1
 
 entries:
   - id: equilateral-triangle
+    kind: definition
     target: statement
     sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 20, p. 154' }, register: F-02 }]
   - id: proposition
+    kind: proposition
     target: statement
     sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 1, pp. 241–242' }, register: F-04 }]
 

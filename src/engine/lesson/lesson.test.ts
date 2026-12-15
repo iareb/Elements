@@ -124,7 +124,9 @@ describe('visual state', () => {
     const def = lessonDef.parse({
       id: 'marks',
       order: 1,
-      entries: [{ id: 'e', target: 'p', sources: [{ source: 's', at: { it: 'x' } }] }],
+      entries: [
+        { id: 'e', kind: 'definition', target: 'p', sources: [{ source: 's', at: { it: 'x' } }] },
+      ],
       scenes: {
         s: {
           space: 'euclidean',
@@ -238,7 +240,108 @@ describe('lookup ("Consulta")', () => {
     // The thing itself comes before what only mentions it
     expect(lookup(content, 'cerchio', 'it').map((r) => r.title)).toEqual([
       'Cerchio',
+      'Centro del cerchio (Def. 16)',
+      'Semicerchio (Def. 18)',
       'Postulato 3 · Il cerchio',
+      'Proposizione III.31 · L’angolo nel semicerchio',
+    ])
+  })
+})
+
+describe('"Consulta" with nothing typed', () => {
+  const all = () => lookup(load(), '', 'it')
+  const titles = (group: string) =>
+    all()
+      .filter((r) => r.group === group)
+      .map((r) => r.title)
+
+  it('lists everything, the definitions by name and the rest by number', () => {
+    const definitions = titles('definition')
+    expect(definitions).toEqual([...definitions].sort((a, b) => a.localeCompare(b, 'it')))
+    expect(definitions).toContain('Punto')
+    expect(definitions).toContain('Spazio metrico')
+    expect(definitions).toContain('Diametro (Def. 17)')
+    // Under the entry of the equilateral triangle, but it says more
+    expect(definitions).toContain('Triangolo equilatero, isoscele, scaleno (Def. 20)')
+    expect(titles('postulate')).toHaveLength(5)
+    expect(titles('postulate')[0]).toContain('Postulato 1')
+    const numbers = titles('proposition').flatMap(
+      (t) => t.match(/Proposizione (I+\.\d+)/)?.[1] ?? [],
+    )
+    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.4', 'I.5', 'I.13', 'I.15'])
+    expect(numbers.at(-1)).toBe('III.31')
+  })
+
+  it('keeps the groups together and says nothing twice', () => {
+    const groups = all().map((r) => r.group)
+    expect(groups.filter((g, i) => g !== groups[i - 1])).toEqual([
+      'definition',
+      'postulate',
+      'common-notion',
+      'proposition',
+    ])
+    const names = all().map((r) => r.title)
+    expect(new Set(names).size).toBe(names.length)
+    expect(names).not.toContain('Cerchio (Def. 15)')
+  })
+
+  it('opens every entry: at its section, or at the card of the lesson to come', () => {
+    const content = load()
+    const closed = all().filter((r) => !r.address && !r.card && r.group !== 'definition')
+    // Cited by the steps, with no lesson planned of their own
+    expect(closed.map((r) => r.title)).toEqual([
+      'Proposizione I.13',
+      'Proposizione I.23',
+      'Proposizione I.31',
+    ])
+    for (const r of all()) if (r.card) expect(content.catalogue.cards).toHaveProperty(r.card)
+  })
+
+  it('searches the texts only when no name has the words typed', () => {
+    expect(lookup(load(), 'teorema di Pitagora', 'it')[0]?.title).toContain('I.47')
+    const byText = lookup(load(), 'senza larghezza', 'it')
+    expect(byText.map((r) => r.title)).toEqual(
+      ['Linea e linea retta', 'Definizione 2 · Linea'].slice(0, byText.length),
+    )
+    expect(lookup(load(), 'xyzzy', 'it')).toEqual([])
+  })
+})
+
+describe('the catalogue', () => {
+  it('places every lesson and every card once, and every card starts somewhere that exists', () => {
+    const { catalogue, lessons } = load()
+    const items = catalogue.themes.flatMap((t) => t.items)
+    expect(new Set(items).size).toBe(items.length)
+    expect([...items].sort()).toEqual([...lessons.keys(), ...Object.keys(catalogue.cards)].sort())
+  })
+
+  it('refuses a lesson in no theme, a card for a written lesson and a start that does not exist', () => {
+    const messages = (from: string, to: string) =>
+      problemsAfter((f) => {
+        f.catalogue.text = edit(f.catalogue.text, from, to)
+      }).map((p) => p.message)
+    expect(messages('items: [space, foundations]', 'items: [space]')).toEqual([
+      'lesson "foundations" is in no theme',
+    ])
+    expect(messages('start: [i1/again]', 'start: [i1/again-and-again]')).toEqual([
+      'no lesson or section "i1/again-and-again"',
+    ])
+    expect(messages('items: [iii31]', 'items: [iii32]')).toEqual([
+      '"iii32" is neither a lesson nor a card',
+      'card "iii31" is in no theme',
+    ])
+  })
+
+  it('asks for the text of every card, and how its lesson will be made', () => {
+    const problems = problemsAfter((f) => {
+      f.catalogueTexts.it.text = edit(
+        f.catalogueTexts.it.text,
+        '### how\nPiastrelle da accostare, prima nel piano e poi sul disco.',
+        '',
+      )
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      '"## card tilings" says how the lesson will be made, under "### how"',
     ])
   })
 })
@@ -336,7 +439,7 @@ describe('readable problems in broken content', () => {
 
   it('refuses a citation of a register entry that does not exist', () => {
     const problems = problemsAfter((f) => {
-      f.register.text = edit(f.register.text, 'F-05:', 'F-55:')
+      f.register.text = edit(f.register.text, 'F-05:', 'F-95:')
     })
     // Cited by the assumption of I.1, by its prediction question and by its critical note
     expect(problems.map((p) => [p.where, p.message])).toEqual([

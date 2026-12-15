@@ -7,50 +7,61 @@ order: 2
 
 entries:
   - id: point
+    kind: definition
     target: definitions
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 1, 2 e 4, p. 153' }, register: F-02 }
   - id: straight-line
+    kind: definition
     target: definitions
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 1, 2 e 4, p. 153' }, register: F-02 }
       - { source: heath-1908-1, at: { it: 'nota alla Def. 4, pp. 165–166' }, register: F-47 }
   - id: right-angle
+    kind: definition
     target: right-angle
     sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 10, p. 153' }, register: F-02 }]
   - id: postulate-1
+    kind: postulate
     target: postulate-1
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Post. 1, p. 154' }, register: F-03 }
       - { source: heath-1908-1, at: { it: 'nota al Post. 1, pp. 195–196' }, register: F-45 }
   - id: postulate-2
+    kind: postulate
     target: postulate-2
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Post. 2, p. 154' }, register: F-03 }
       - { source: heath-1908-1, at: { it: 'nota al Post. 2, p. 196' }, register: F-45 }
   - id: postulate-3
+    kind: postulate
     target: postulate-3
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Post. 3, p. 154' }, register: F-03 }
       - { source: heath-1908-1, at: { it: 'nota al Post. 3, pp. 199–200' }, register: F-45 }
       - { source: heath-1908-1, at: { it: 'nota a I.2, p. 246' }, register: F-07 }
   - id: circle
+    kind: definition
     target: postulate-3
     sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 15, p. 153' }, register: F-02 }]
   - id: postulate-4
+    kind: postulate
     target: postulate-4
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Post. 4, p. 154' }, register: F-03 }
       - { source: heath-1908-1, at: { it: 'nota al Post. 4, pp. 200–201' }, register: F-12 }
   - id: postulate-5
+    kind: postulate
     target: postulate-5
     sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 5, p. 155' }, register: F-03 }]
   - id: parallel-lines
+    kind: definition
     target: parallels
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 23, p. 154' }, register: F-02 }
       - { source: heath-1908-1, at: { it: 'Prop. 28 e 29, pp. 309–312' }, register: F-09 }
   - id: common-notions
+    kind: common-notion
     target: common-notions
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Nozioni comuni, p. 155' }, register: F-01 }

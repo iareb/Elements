@@ -269,8 +269,12 @@ export const sectionDef = z
       })
   })
 
+/** The groups "Consulta" lists what can be looked up in */
+export const lookupKind = z.enum(['definition', 'postulate', 'common-notion', 'proposition'])
+
 export const entryDef = z.strictObject({
   id,
+  kind: lookupKind,
   target: id,
   sources: z.array(citation).min(1, 'a definition or statement to look up cites its source'),
 })
@@ -289,7 +293,7 @@ export const lessonDef = z.strictObject({
 })
 
 export const referenceDef = z.strictObject({
-  kind: z.enum(['definition', 'postulate', 'common-notion', 'proposition']),
+  kind: lookupKind,
   /** How a step names it, short: "Post. 3", "I.31" */
   label: localized,
   /** The lesson it opens, at a section: "statement" unless another is given */
@@ -301,6 +305,30 @@ export const referenceDef = z.strictObject({
 })
 
 export const referencesDef = z.record(refId, referenceDef)
+
+/** An address in the content: lesson, lesson/section or lesson/section/step */
+const address = z
+  .string()
+  .regex(/^[a-z0-9-]+(\/[a-z0-9-]+){0,2}$/, 'an address looks like i32/proof or i32/proof/sum')
+
+/** A lesson planned and not written yet: what its "coming soon" card needs beyond its text */
+export const cardDef = z.strictObject({
+  levels: z.array(level).min(1),
+  /** The propositions the lesson will treat */
+  euclid: z.array(refId).min(1).optional(),
+  /** Where to start meanwhile, in the lessons that exist */
+  start: z.array(address).min(1),
+  sources: z.array(citation).min(1).optional(),
+  register: z.array(registerId).min(1).optional(),
+})
+
+/** The whole path, written or not: themes in order, each with its lessons and cards */
+export const catalogueDef = z.strictObject({
+  /** The lesson that crosses the four levels, where the home page suggests to begin */
+  sample: id,
+  themes: z.array(z.strictObject({ id, items: z.array(id).min(1) })).min(1),
+  cards: z.record(id, cardDef),
+})
 
 export const sourceDef = z.strictObject({
   author: z.string().min(1),
@@ -345,6 +373,9 @@ export type EntryDef = z.infer<typeof entryDef>
 export type LessonDef = z.infer<typeof lessonDef>
 export type ReferenceDef = z.infer<typeof referenceDef>
 export type ReferencesDef = z.infer<typeof referencesDef>
+export type LookupKind = z.infer<typeof lookupKind>
+export type CardDef = z.infer<typeof cardDef>
+export type CatalogueDef = z.infer<typeof catalogueDef>
 export type SourcesDef = z.infer<typeof sourcesDef>
 export type RegisterDef = z.infer<typeof registerDef>
 export type SpaceName = z.infer<typeof spaceName>

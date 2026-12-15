@@ -5,6 +5,7 @@ import {
   measure,
   parseReply,
   rounded,
+  type Answer,
   type Measured,
 } from '../engine/lesson/question.ts'
 import type { Figure } from '../engine/lesson/scene.ts'
@@ -12,17 +13,6 @@ import type { QuestionDef } from '../engine/lesson/schema.ts'
 import type { TextBlock } from '../engine/lesson/textfile.ts'
 import { strings } from '../strings.ts'
 import { Markdown } from './Markdown.tsx'
-
-/** What the reader answered; a number question keeps the figure's measures of that moment. */
-export type Answer =
-  | { kind: 'choice'; option: string }
-  | {
-      kind: 'number'
-      reply: number
-      correct: boolean
-      expected: number
-      measures: Record<string, Measured>
-    }
 
 interface Props {
   question: QuestionDef

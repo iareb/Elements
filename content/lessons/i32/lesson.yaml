@@ -9,10 +9,12 @@ euclid: prop.I.32
 
 entries:
   - id: angle-sum
+    kind: proposition
     target: statement
     sources:
       [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 32, pp. 316–317' }, register: F-34 }]
   - id: exterior-angle
+    kind: proposition
     target: statement
     sources:
       [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 32, pp. 316–317' }, register: F-34 }]

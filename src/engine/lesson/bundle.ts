@@ -10,6 +10,8 @@ export interface ContentBundle {
   register: Content['register']
   references: Content['references']
   referenceTexts: Record<Language, [string, TextBlock][]>
+  catalogue: Content['catalogue']
+  catalogueTexts: Record<Language, [string, TextBlock][]>
   lessons: [
     string,
     {
@@ -28,6 +30,8 @@ export function toBundle(content: Content): ContentBundle {
     register: content.register,
     references: content.references,
     referenceTexts: mapValues(content.referenceTexts, (m) => [...m]),
+    catalogue: content.catalogue,
+    catalogueTexts: mapValues(content.catalogueTexts, (m) => [...m]),
     lessons: [...content.lessons].map(([id, l]) => [
       id,
       { def: l.def, texts: mapValues(l.texts, (t) => ({ title: t.title, blocks: [...t.blocks] })) },
@@ -41,6 +45,8 @@ export function fromBundle(bundle: ContentBundle): Content {
     register: bundle.register,
     references: bundle.references,
     referenceTexts: mapValues(bundle.referenceTexts, (entries) => new Map(entries)),
+    catalogue: bundle.catalogue,
+    catalogueTexts: mapValues(bundle.catalogueTexts, (entries) => new Map(entries)),
     lessons: new Map(
       bundle.lessons.map(([id, l]) => [
         id,

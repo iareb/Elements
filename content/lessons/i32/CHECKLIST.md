@@ -18,4 +18,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 12 | Accessibility | In part: the arrows move every movable point in the three spaces and the focus stays; opening what a citation uses keeps the focus in its box. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
-| 15 | "Consulta" and lesson agree | Yes: the entries "Somma degli angoli di un triangolo" and "Angolo esterno di un triangolo" open the statement, which says the same, the Euclidean plane included |
+| 15 | "Consulta" and lesson agree | Yes: the entries "Somma degli angoli di un triangolo (I.32)" and "Angolo esterno di un triangolo (I.32)" open the statement, which says the same, the Euclidean plane included |

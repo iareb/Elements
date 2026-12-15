@@ -71,6 +71,16 @@ search: nozione comune; assiomi; assioma; uguaglianza
 
 Cinque regole sull’uguaglianza e sul confronto, che si accettano senza dimostrarle. Valgono per ogni grandezza, non solo in geometria.
 
+**1.** Cose uguali a una stessa cosa sono uguali anche fra loro.
+
+**2.** Se a cose uguali si aggiungono cose uguali, i risultati sono uguali.
+
+**3.** Se da cose uguali si tolgono cose uguali, i resti sono uguali.
+
+**4.** Cose che coincidono sono uguali fra loro.
+
+**5.** Il tutto è maggiore della parte.
+
 ## section situation
 title: Situazione
 
@@ -141,7 +151,7 @@ Si può descrivere un cerchio con qualsiasi centro e qualsiasi distanza.
 
 Un cerchio è una figura piana delimitata da una sola linea, tale che tutti i segmenti condotti da un punto interno, il centro, fino alla linea sono uguali fra loro.
 
-**A che cosa serve:** a riportare la stessa lunghezza in ogni direzione attorno a un punto. Nella figura OP e OQ sono uguali, perché sono raggi: per questo portano la stessa lettera, r.
+**A che cosa serve:** a riportare la stessa lunghezza in ogni direzione attorno a un punto. Nella figura OP e OQ sono raggi, quindi uguali: r li indica tutti e due.
 
 ### more
 «Qualsiasi distanza» toglie ogni limite: il cerchio può essere piccolo o grande quanto vuoi.

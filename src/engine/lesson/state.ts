@@ -3,7 +3,15 @@
 
 import { kindsOf } from './scene.ts'
 import type { Content, Language, Lesson } from './load.ts'
-import type { Citation, ReferenceDef, SceneDef, SectionDef, StepDef } from './schema.ts'
+import type {
+  CardDef,
+  Citation,
+  LookupKind,
+  ReferenceDef,
+  SceneDef,
+  SectionDef,
+  StepDef,
+} from './schema.ts'
 
 export interface Mark {
   kind: 'tick' | 'arc'
@@ -111,10 +119,22 @@ export function addressOf(a: Address): string {
 export interface LookupResult {
   title: string
   text: string
+  /** Empty for a reference without a lesson yet */
   address: string
-  /** For a reference without a lesson yet: no address to open, only its text */
   kind: 'entry' | 'reference'
+  /** Under which heading "Consulta" lists it */
+  group: LookupKind
+  /** The card of the lesson to come that will treat it */
+  card?: string
 }
+
+/** The headings of "Consulta", in order */
+export const LOOKUP_GROUPS: readonly LookupKind[] = [
+  'definition',
+  'postulate',
+  'common-notion',
+  'proposition',
+]
 
 /** Where a reference with a lesson opens: its own section, or the lesson's statement. */
 export function addressOfReference(ref: ReferenceDef): string | undefined {
@@ -129,51 +149,108 @@ function rankOf(terms: string[], q: string): number | undefined {
   return ranks.length ? Math.min(...ranks) : undefined
 }
 
-/** Looks up a definition or a statement by term, synonym or proposition number, the closest names first. */
-export function lookup(content: Content, query: string, lang: Language): LookupResult[] {
-  const q = normalize(query)
-  if (q === '') return []
-  const found: { rank: number; result: LookupResult }[] = []
-  for (const lesson of content.lessons.values()) {
-    for (const entry of lesson.def.entries) {
+interface Item {
+  result: LookupResult
+  terms: string[]
+  /** Its place in its group: the number of a postulate or a proposition */
+  place: number
+  /** For a definition among the references, what it defines */
+  name?: string
+}
+
+const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 }
+
+/** post.3 → 3; prop.III.31 → 331, after every proposition of Book I */
+function placeOf(ref: string): number {
+  const parts = ref.split('.')
+  const n = Number(parts.at(-1))
+  return parts.length === 3 ? (ROMAN[parts[1]!] ?? 99) * 100 + n : n
+}
+
+function lookupItems(content: Content, lang: Language): { entries: Item[]; references: Item[] } {
+  const entries: Item[] = []
+  for (const lesson of content.lessons.values())
+    lesson.def.entries.forEach((entry, i) => {
       const block = lesson.texts[lang].blocks.get(`entry ${entry.id}`)
-      if (!block) continue
-      const terms = [block.fields.title ?? '', ...(block.fields.search ?? '').split(';')].map(
-        normalize,
-      )
-      const rank = rankOf(terms, q)
-      if (rank !== undefined)
-        found.push({
-          rank,
-          result: {
-            title: block.fields.title ?? '',
-            text: block.body,
-            address: addressOf({ lesson: lesson.def.id, section: entry.target }),
-            kind: 'entry',
-          },
-        })
-    }
-  }
-  // A reference whose section an entry already opens would say the same thing twice
-  const opened = new Set(found.map((f) => f.result.address))
+      if (!block) return
+      const title = block.fields.title ?? ''
+      entries.push({
+        terms: [title, ...(block.fields.search ?? '').split(';')].map(normalize),
+        place: entry.kind === 'proposition' ? lesson.def.order : i,
+        result: {
+          title,
+          text: block.body,
+          address: addressOf({ lesson: lesson.def.id, section: entry.target }),
+          kind: 'entry',
+          group: entry.kind,
+        },
+      })
+    })
+  const cards = Object.entries(content.catalogue.cards)
+  const references: Item[] = []
   for (const [id, ref] of Object.entries(content.references)) {
     const block = content.referenceTexts[lang].get(`ref ${id}`)
     if (!block) continue
-    const terms = [ref.label[lang], block.fields.title ?? ''].map(normalize)
-    const address = addressOfReference(ref) ?? ''
-    const rank = rankOf(terms, q)
-    if (rank !== undefined && !opened.has(address))
-      found.push({
-        rank,
-        result: {
-          title: block.fields.title ?? ref.label[lang],
-          text: block.body,
-          address,
-          kind: 'reference',
-        },
-      })
+    const full = block.fields.title ?? ref.label[lang]
+    // "Definizione 17 · Diametro" is listed under D, as "Diametro (Def. 17)"
+    const name = ref.kind === 'definition' ? full.split(' · ')[1] : undefined
+    const title = name ? `${name} (${ref.label[lang]})` : full
+    references.push({
+      terms: [ref.label[lang], full, ...(name ? [name] : [])].map(normalize),
+      place: placeOf(id),
+      name,
+      result: {
+        title,
+        text: block.body,
+        address: addressOfReference(ref) ?? '',
+        kind: 'reference',
+        group: ref.kind,
+        card: ref.lesson ? undefined : cards.find(([, c]) => c.euclid?.includes(id))?.[0],
+      },
+    })
   }
-  return found.sort((a, b) => a.rank - b.rank).map((f) => f.result)
+  return { entries, references }
+}
+
+/**
+ * What "Consulta" lists: everything when the query is empty, otherwise what has it in its name,
+ * a synonym or a proposition number. When no name has it, what has it in its text. In the order
+ * of the groups; in each, the closest names first, then definitions by name and the rest by number.
+ */
+export function lookup(content: Content, query: string, lang: Language): LookupResult[] {
+  const q = normalize(query)
+  const { entries, references } = lookupItems(content, lang)
+  const collect = (rank: (item: Item) => number | undefined) => {
+    const ranked = (items: Item[]) =>
+      items.flatMap((item) => {
+        const r = rank(item)
+        return r === undefined ? [] : [{ rank: r, item }]
+      })
+    const found = ranked(entries)
+    // A reference whose section an entry already opens would say the same thing twice, unless it
+    // defines something else there: the centre, beside the circle
+    const said = ({ result, name }: Item) =>
+      found.some(
+        ({ item: { result: entry } }) =>
+          entry.address === result.address &&
+          (name === undefined || normalize(entry.title).includes(normalize(name))),
+      )
+    return [...found, ...ranked(references).filter(({ item }) => !said(item))]
+  }
+  let found = q === '' ? collect(() => 0) : collect((item) => rankOf(item.terms, q))
+  if (found.length === 0)
+    found = collect((item) => (normalize(item.result.text).includes(q) ? 0 : undefined))
+  const group = (item: Item) => LOOKUP_GROUPS.indexOf(item.result.group)
+  return found
+    .sort(
+      (a, b) =>
+        group(a.item) - group(b.item) ||
+        a.rank - b.rank ||
+        (a.item.result.group === 'definition'
+          ? a.item.result.title.localeCompare(b.item.result.title, lang)
+          : a.item.place - b.item.place),
+    )
+    .map((f) => f.item.result)
 }
 
 function normalize(s: string): string {
@@ -216,6 +293,21 @@ export function sectionSources(
       else if (ref in content.references) citations.push(...content.references[ref]!.sources)
     }
 
+  return gather(content, citations, section.register, lang)
+}
+
+/** The same for the card of a lesson to come */
+export function cardSources(content: Content, card: CardDef, lang: Language) {
+  return gather(content, card.sources ?? [], card.register, lang)
+}
+
+/** Each place of each source once, and the register entries behind them and those given */
+function gather(
+  content: Content,
+  citations: Citation[],
+  register: string[] | undefined,
+  lang: Language,
+): { sources: SectionSource[]; checks: SectionCheck[] } {
   const sources: SectionSource[] = []
   for (const c of citations) {
     if (sources.some((s) => s.source === c.source && s.at === c.at[lang])) continue
@@ -233,7 +325,7 @@ export function sectionSources(
   const ids = [
     ...new Set([
       ...citations.flatMap((c) => (c.register ? [c.register] : [])),
-      ...(section.register ?? []),
+      ...(register ?? []),
     ]),
   ].sort()
   const checks = ids.flatMap((id) => {

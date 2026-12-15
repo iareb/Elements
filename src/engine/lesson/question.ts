@@ -20,6 +20,26 @@ export interface Measured {
   value: number
 }
 
+/** What the reader answered; a number question keeps the figure's measures of that moment. */
+export type Answer =
+  | { kind: 'choice'; option: string }
+  | {
+      kind: 'number'
+      reply: number
+      correct: boolean
+      expected: number
+      measures: Record<string, Measured>
+    }
+
+/** A saved answer, if it still fits the question: the lesson may have changed since */
+export function answerFor(q: QuestionDef, saved: Answer | undefined): Answer | undefined {
+  if (saved?.kind === 'choice')
+    return 'choose' in q && q.choose.includes(saved.option) ? saved : undefined
+  if (saved?.kind === 'number')
+    return 'number' in q && measuredNames(q).every((n) => n in saved.measures) ? saved : undefined
+  return undefined
+}
+
 /** The measures a question needs, read off the figure; undefined when one is missing from it. */
 export function measure(
   q: QuestionDef,

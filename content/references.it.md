@@ -13,25 +13,107 @@ title: Definizione 2 · Linea
 
 Una linea è lunghezza senza larghezza.
 
+## ref def.3
+title: Definizione 3 · Estremi di una linea
+
+Gli estremi di una linea sono punti.
+
 ## ref def.4
 title: Definizione 4 · Linea retta
 
 Una linea è retta quando giace in modo uniforme rispetto ai suoi punti.
+
+## ref def.5
+title: Definizione 5 · Superficie
+
+Una superficie è ciò che ha soltanto lunghezza e larghezza.
+
+## ref def.6
+title: Definizione 6 · Estremi di una superficie
+
+Gli estremi di una superficie sono linee.
+
+## ref def.7
+title: Definizione 7 · Superficie piana
+
+Una superficie è piana quando giace in modo uniforme rispetto alle sue rette.
+
+## ref def.8
+title: Definizione 8 · Angolo piano
+
+Un angolo piano è l’inclinazione reciproca di due linee di un piano che si incontrano e non stanno sulla stessa retta.
+
+## ref def.9
+title: Definizione 9 · Angolo rettilineo
+
+Un angolo è rettilineo quando le linee che lo formano sono rette. Nelle lezioni «angolo» vuol dire questo.
 
 ## ref def.10
 title: Definizione 10 · Angolo retto
 
 Quando una retta innalzata su un’altra forma due angoli vicini uguali fra loro, ciascuno dei due è retto, e la prima retta si dice perpendicolare all’altra.
 
+## ref def.11
+title: Definizione 11 · Angolo ottuso
+
+Un angolo è ottuso quando è maggiore di un angolo retto.
+
+## ref def.12
+title: Definizione 12 · Angolo acuto
+
+Un angolo è acuto quando è minore di un angolo retto.
+
+## ref def.13
+title: Definizione 13 · Contorno
+
+Un contorno è ciò che fa da estremo a qualcosa.
+
+## ref def.14
+title: Definizione 14 · Figura
+
+Una figura è ciò che è racchiuso da uno o più contorni.
+
 ## ref def.15
 title: Definizione 15 · Cerchio
 
 Un cerchio è una figura piana delimitata da una sola linea, tale che tutti i segmenti condotti da un punto interno, il centro, fino alla linea sono uguali fra loro.
 
-## ref def.20
-title: Definizione 20 · Triangolo equilatero
+## ref def.16
+title: Definizione 16 · Centro del cerchio
 
-Fra i triangoli, è equilatero quello che ha i tre lati uguali.
+Il centro del cerchio è il punto interno da cui i segmenti condotti fino alla circonferenza sono tutti uguali.
+
+## ref def.17
+title: Definizione 17 · Diametro
+
+Un diametro è un segmento che passa per il centro del cerchio e finisce da tutte e due le parti sulla circonferenza. Ogni diametro divide il cerchio a metà.
+
+## ref def.18
+title: Definizione 18 · Semicerchio
+
+Un semicerchio è la figura racchiusa da un diametro e dalla parte di circonferenza che il diametro taglia. Ha lo stesso centro del cerchio.
+
+## ref def.19
+title: Definizione 19 · Figure rettilinee
+
+Le figure rettilinee sono racchiuse da segmenti: tre nei triangoli, quattro nei quadrilateri, più di quattro negli altri poligoni.
+
+## ref def.20
+title: Definizione 20 · Triangolo equilatero, isoscele, scaleno
+
+Un triangolo è equilatero se ha i tre lati uguali, isoscele se ne ha uguali soltanto due, scaleno se i tre lati sono tutti diversi.
+
+## ref def.21
+title: Definizione 21 · Triangolo rettangolo, ottusangolo, acutangolo
+
+Un triangolo è rettangolo se ha un angolo retto, ottusangolo se ha un angolo ottuso, acutangolo se ha tutti e tre gli angoli acuti.
+
+## ref def.22
+title: Definizione 22 · Quadrato, rettangolo, rombo e altri quadrilateri
+
+Un quadrato ha i lati tutti uguali e gli angoli retti. Un rettangolo ha gli angoli retti, ma non i lati tutti uguali. Un rombo ha i lati tutti uguali, ma non gli angoli retti. Un romboide ha uguali i lati e gli angoli opposti, ma non ha né i lati tutti uguali né gli angoli retti. Gli altri quadrilateri Euclide li chiama trapezi.
+
+Oggi queste parole si usano in modo un po’ diverso: di solito anche il quadrato conta come rettangolo e come rombo.
 
 ## ref def.23
 title: Definizione 23 · Rette parallele
@@ -129,3 +211,38 @@ Per un punto dato si può tracciare una retta parallela a una retta data.
 title: Proposizione I.32
 
 In ogni triangolo, se si prolunga un lato, l’angolo esterno è uguale ai due angoli interni e opposti presi insieme; e i tre angoli interni insieme valgono due angoli retti, cioè 180°.
+
+## ref prop.I.4
+title: Proposizione I.4 · Lato, angolo, lato
+
+Se due triangoli hanno due lati uguali, ciascuno a ciascuno, e uguali gli angoli compresi fra quei lati, hanno uguali anche la base, gli altri angoli e tutto il triangolo.
+
+## ref prop.I.5
+title: Proposizione I.5 · Triangoli isosceli
+
+Nei triangoli isosceli gli angoli alla base sono uguali fra loro; e, se si prolungano i lati uguali, sono uguali fra loro anche gli angoli sotto la base.
+
+## ref prop.I.15
+title: Proposizione I.15 · Angoli opposti al vertice
+
+Se due rette si tagliano, formano angoli opposti al vertice uguali fra loro.
+
+## ref prop.I.16
+title: Proposizione I.16 · L’angolo esterno è maggiore
+
+In ogni triangolo, se si prolunga un lato, l’angolo esterno è maggiore di ciascuno dei due angoli interni e opposti.
+
+## ref prop.I.47
+title: Proposizione I.47 · Teorema di Pitagora
+
+Nei triangoli rettangoli il quadrato sul lato opposto all’angolo retto è uguale ai quadrati sui lati che formano l’angolo retto, presi insieme.
+
+## ref prop.I.48
+title: Proposizione I.48 · Inverso del teorema di Pitagora
+
+Se in un triangolo il quadrato su uno dei lati è uguale ai quadrati sugli altri due lati, presi insieme, l’angolo compreso fra questi due lati è retto.
+
+## ref prop.III.31
+title: Proposizione III.31 · L’angolo nel semicerchio
+
+In un cerchio l’angolo nel semicerchio è retto: se unisci un punto della circonferenza ai due estremi di un diametro, i due segmenti formano un angolo retto.

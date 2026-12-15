@@ -11,6 +11,7 @@ Every lesson follows [the principles](../docs/principles.md): it starts from an 
 | `lessons/<id>/lesson.yaml` | The lesson's data: entries for "Consulta", scenes (points, constructed objects, degenerate cases), sections and proof steps with what they show, mark equal and measure |
 | `lessons/<id>/it.md` | Its Italian text: one `## <kind> <id>` block for every part of `lesson.yaml` |
 | `references.yaml`, `references.it.md` | Euclid's definitions, postulates, common notions and propositions that the steps cite, with their source and short text |
+| `catalogue.yaml`, `catalogue.it.md` | The whole path, as the home page shows it: the themes, the lessons written and the cards of those to come |
 | `sources.yaml` | The editions the lessons cite, with a link to a scan |
 | `register.yaml` | The register of checks: every fact a citation rests on (F-xx, checked on a source) or every calculation (V-xx), with where or how it was checked |
 | `schema/` | JSON Schemas for editors, written by `pnpm schemas` from `src/engine/lesson/schema.ts` |
@@ -40,6 +41,14 @@ post.3:
 ```
 
 A proposition can name what it `uses`: the results worth showing under its text, not the whole list of its proof. The reader opens them from there, so a step that cites I.29 shows that I.29 rests on the fifth postulate.
+
+## The catalogue
+
+Every lesson has its place in one theme of `catalogue.yaml`, also before it is written: then it has a card, which says what it will be about and, under `### how`, how it will be made, with its levels, the propositions it will treat (`euclid`) and where to `start` meanwhile. Its facts go through the register like a lesson's.
+
+A card has the id, and so the address, that its lesson will have. When the lesson is written the card is removed, as `pnpm lessons` asks, and every link to it opens the lesson.
+
+Every entry says its `kind` (definition, postulate, common notion, proposition): the heading "Consulta" lists it under.
 
 ## Figures
 

@@ -9,16 +9,25 @@ import {
   type Figure,
 } from '../engine/lesson/scene.ts'
 import { readings } from '../engine/lesson/measure.ts'
-import type { MeasureDef, SceneDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
-import { addressOf, visualState } from '../engine/lesson/state.ts'
+import type {
+  MeasureDef,
+  QuestionDef,
+  SceneDef,
+  SectionDef,
+  StepDef,
+} from '../engine/lesson/schema.ts'
+import { answerFor } from '../engine/lesson/question.ts'
+import { addressOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
 import { go } from '../navigation.ts'
+import { setAnswer, toggleBookmark, visit } from '../progress.ts'
+import { updateProgress, useProgress } from '../progressStore.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { Citations } from './Citations.tsx'
 import { Markdown } from './Markdown.tsx'
-import { Question, type Answer } from './Question.tsx'
+import { Question } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
 
 export type Layout = keyof typeof strings.layouts
@@ -54,8 +63,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     ),
   )
   const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
-  // Answers to the questions, kept while the reader moves around the lesson
-  const [answers, setAnswers] = useState<Record<string, Answer>>({})
+  const progress = useProgress()
   const tabs = useRef<HTMLElement>(null)
   const stepBar = useRef<HTMLOListElement>(null)
   const textPane = useRef<HTMLElement>(null)
@@ -67,6 +75,13 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const stepIndex = step && steps ? steps.indexOf(step) : -1
   const at = (s: SectionDef, st?: StepDef) =>
     addressOf({ lesson: def.id, section: s.id, step: st?.id })
+
+  const here = at(section, step)
+  useEffect(() => {
+    updateProgress((p) => visit(p, addressOf({ lesson: def.id, section: section.id }), here))
+  }, [def.id, section.id, here])
+  const bookmarked = progress.bookmarks.includes(here)
+  const answerTo = (q: QuestionDef) => answerFor(q, progress.answers[`${def.id}/${q.id}`])
 
   // Previous and next: through the steps of an open proof, otherwise through the sections
   const nextSection = sections[sectionIndex + 1]
@@ -83,6 +98,10 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         ? at(section, steps[stepIndex - 1])
         : at(section)
       : previousSection && at(previousSection)
+
+  // After the last section, the lesson that follows in the path
+  const lessons = [...content.lessons.values()]
+  const nextLesson = lessons[lessons.indexOf(lesson) + 1]
 
   // The figure: the section's scene, in the state of this step (a closed proof shows its last step)
   // A section that compares several scenes shows one at a time, the one picked
@@ -180,7 +199,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
 
   const measures = (step ?? section).measure?.filter((m) => !m.scene || m.scene === sceneName)
   // "Predict, then look": the figure waits for the answer
-  const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answers[q.id])
+  const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answerTo(q))
   const hasFigure = Boolean(figure && state && !waiting)
 
   return (
@@ -215,6 +234,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 aria-current={s === section ? 'page' : undefined}
               >
                 {block(`section ${s.id}`)?.fields.title ?? s.id}
+                {s !== section && progress.visited.includes(at(s)) && <Seen />}
               </a>
             </li>
           ))}
@@ -260,7 +280,21 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
           onPointerUp={onSwipeEnd}
           onPointerCancel={() => (swipe.current = undefined)}
         >
-          <p className="kicker">{strings.level(section.level)}</p>
+          <div className="text-top">
+            <p className="kicker">{strings.level(section.level)}</p>
+            <button
+              type="button"
+              className="bookmark"
+              aria-pressed={bookmarked}
+              aria-label={bookmarked ? strings.removeBookmark : strings.addBookmark}
+              title={bookmarked ? strings.removeBookmark : strings.addBookmark}
+              onClick={() => updateProgress((p) => toggleBookmark(p, here))}
+            >
+              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                <path d="M4.5 2.5h9v13L9 12l-4.5 3.5z" />
+              </svg>
+            </button>
+          </div>
           <h1>{sectionBlock?.fields.title}</h1>
           {section.scenes && hasFigure && (
             <div className="scene-choice">
@@ -306,15 +340,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                     text={text}
                     figure={figure}
                     suspended={Boolean(suspended)}
-                    answer={answers[q.id]}
-                    onAnswer={(a) =>
-                      setAnswers((all) => {
-                        const next = { ...all }
-                        if (a) next[q.id] = a
-                        else delete next[q.id]
-                        return next
-                      })
-                    }
+                    answer={answerTo(q)}
+                    onAnswer={(a) => updateProgress((p) => setAnswer(p, `${def.id}/${q.id}`, a))}
                   />
                 )
               )
@@ -391,10 +418,38 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             </p>
           )}
 
-          <SourcesBox content={content} lesson={lesson} section={section} />
+          {!next && nextLesson && (
+            <p className="next-section">
+              <a href={hrefOf({ page: 'lesson', address: nextLesson.def.id, highlight: false })}>
+                {strings.nextLesson(nextLesson.texts[LANG].title)}
+              </a>
+            </p>
+          )}
+
+          <SourcesBox
+            {...sectionSources(content, lesson, section, LANG)}
+            // Values only shown to the reader claim nothing
+            measured={
+              [section, ...(steps ?? [])]
+                .flatMap((s) => s.measure ?? [])
+                .filter((m) => !('values' in m)).length
+            }
+          />
         </article>
       </div>
     </div>
+  )
+}
+
+/** A section already opened: a tick, and the words for a screen reader */
+function Seen() {
+  return (
+    <>
+      <span className="seen" aria-hidden="true">
+        ✓
+      </span>
+      <span className="visually-hidden">, {strings.seen}</span>
+    </>
   )
 }
 
