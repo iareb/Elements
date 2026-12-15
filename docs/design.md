@@ -2,7 +2,7 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 14, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; steps 2.1–2.3 are done: the engine computes scenes in the plane, the Poincaré disk and on the sphere, the reader draws them, the sphere as a hemisphere, and sections can ask prediction and number questions.
+> **Status (December 15, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; steps 2.1–2.4 are done: the engine computes scenes in the plane, the Poincaré disk and on the sphere, the reader draws them, the sphere as a hemisphere, sections can ask prediction and number questions, and the two foundations lessons are written and wait for the maintainer's reading.
 
 ## Overview and goals
 
@@ -54,7 +54,7 @@ For later: exercises, constructions with straightedge and compass made by the us
 ### Non-functional
 
 - **Smooth on a phone**, with no installation, usable offline (PWA, at the end of the path).
-- **Accessibility:** from the first usable reader, Tab selects points and arrows move them; focus stays on the point while redrawing and on the control when a citation opens. Captions are readable by screen readers. Resizable text, light and dark themes, `prefers-reduced-motion` and a colour-blind-safe palette are supported.
+- **Accessibility:** from the first usable reader, Tab selects points and arrows move them; focus stays on the point while redrawing and on the control when a citation opens. Captions are readable by screen readers. Resizable text, light and dark themes, `prefers-reduced-motion` and a colour-blind-safe palette are supported. The theme follows the system until the reader picks the other one, with the button at the end of the bar; picking the system's theme again goes back to following it.
 - **Checkable content** (see [checking](#checking-and-development-with-agents)). Statements declared measurable have numerical checks. The interface calls them "Misure della figura" (figure measurements) and keeps the justification of the step visible. If points coincide or lie on one geodesic, the triangle is degenerate and the measures of angles and area are suspended with an explicit message.
 - **Content separate from code,** so the engine can change without losing the lessons and contributors need not program.
 - **No backend, no running costs:** a static site.
@@ -199,6 +199,8 @@ The definition can be looked up from the foundations. In the sample path it is n
 - **Euclidean plane.** The plane ℝ² with Pythagoras' distance. It is a model of plane Euclidean geometry.
 - **Taxicab, as further reading.** The distance is the sum of the horizontal and vertical displacements in absolute value. In a continuous plane, if both coordinates change, there are infinitely many shortest paths. In an idealised city where one turns only at crossings, shortest paths are finitely many. In the continuous plane the circle at a fixed distance from the centre is a rotated square.
 
+The lesson (`content/lessons/space`, M2 step 2.4) starts from two distances between the same two places, along the streets and as the crow flies, and reaches the four rules of a metric space after the reader has compared a detour with the straight way. It closes by saying where it departs from Euclid: here the distance is a number and the triangle inequality a rule, while Book I compares segments without numbers and proves the inequality as I.20.
+
 The engine's contract lists explicitly the operations each model supports.
 
 ## Colour as meaning
@@ -274,6 +276,8 @@ sections:
 ```
 
 **Questions (M2, step 2.3).** A section can ask questions before its explanation: "predict, then look" with options, or a number to work out, possibly measured on the figure the reader has in front of them, so that "find the missing angle" asks about the triangle just dragged, in the plane or in another model. A question can keep the figure hidden until it is answered. The format is described in [content/README.md](../content/README.md#questions).
+
+**Places and citations (M2, step 2.4).** Every lesson declares its place in the list. A reference names the lesson and the section that explain it, so a citation opens exactly there; in "Consulta" a reference whose section an entry already opens is not listed twice, and results come with the exact term first. A measure either claims something, which is checked on random figures, or only shows values. A section or a step can write mathematical notation beside a segment or after the name of a point, such as |x₂ − x₁| and (x₁, y₁) in the Euclidean plane; on the screen each text looks for a place clear of lines and of the others, and one beside a segment is left out when there is none.
 
 ## Spaces and the `Space` abstraction
 
