@@ -85,4 +85,13 @@ describe('CSS', () => {
     expect(css).toContain('--equal-3:')
     expect(css).toContain('@media (prefers-color-scheme: dark)')
   })
+
+  it('lets the reader pick a theme against the system', () => {
+    const css = cssVariables()
+    const dark = `--ink: ${PALETTE.dark.ink}`
+    // A dark system leaves the light theme alone when it was picked
+    expect(css).toContain(":root:not([data-theme='light'])")
+    // A light system shows the dark theme when it was picked
+    expect(css.split(":root[data-theme='dark']")[1]).toContain(dark)
+  })
 })

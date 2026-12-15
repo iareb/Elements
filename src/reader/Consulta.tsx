@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, type ReactNode } from 'react'
 import { content } from '../content.ts'
 import { lookup } from '../engine/lesson/state.ts'
 import { go } from '../navigation.ts'
@@ -7,7 +7,7 @@ import { LANG, strings } from '../strings.ts'
 import { Markdown } from './Markdown.tsx'
 
 /** Quick lookup: a term, a synonym or a proposition number, with the essential text in the result. */
-export function Consulta({ query }: { query: string }) {
+export function Consulta({ query, tools }: { query: string; tools?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null)
   const inputId = useId()
   const results = lookup(content, query, LANG)
@@ -24,6 +24,7 @@ export function Consulta({ query }: { query: string }) {
           {strings.appName}
         </a>
         <span className="lesson-title">{strings.consulta}</span>
+        {tools}
       </header>
       <main className="page-body">
         <label htmlFor={inputId}>{strings.consultaLabel}</label>

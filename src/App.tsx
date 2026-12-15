@@ -6,12 +6,13 @@ import { LessonReader } from './reader/LessonReader.tsx'
 import { useRoute } from './navigation.ts'
 import { hrefOf } from './route.ts'
 import { LANG, strings } from './strings.ts'
+import { ThemeButton } from './ThemeButton.tsx'
 
 const REPO = 'https://github.com/iareb/Elements'
 
 export function App() {
   const route = useRoute()
-  if (route.page === 'consulta') return <Consulta query={route.query} />
+  if (route.page === 'consulta') return <Consulta query={route.query} tools={<ThemeButton />} />
   if (route.page === 'lesson') {
     const found = resolveAddress(content, route.address)
     if (!found) return <NotFound address={route.address} />
@@ -23,6 +24,7 @@ export function App() {
         section={found.section}
         step={found.step}
         highlight={route.highlight}
+        tools={<ThemeButton />}
       />
     )
   }
@@ -35,6 +37,9 @@ function Home() {
   }, [])
   return (
     <main className="home">
+      <div className="home-tools">
+        <ThemeButton />
+      </div>
       <h1>{strings.appName}</h1>
       <p className="tagline">{strings.tagline}</p>
       <p>

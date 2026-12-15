@@ -74,7 +74,10 @@ const names = (p: Palette) => ({
   'equal-3': p.classes[2],
 })
 
-/** The CSS custom properties of both themes, following the system's light or dark setting. */
+/**
+ * The CSS custom properties of both themes. They follow the system's light or dark setting,
+ * unless the reader picked one: then <html> has data-theme (src/theme.ts).
+ */
 export function cssVariables(): string {
   const block = (p: Palette) =>
     Object.entries(names(p))
@@ -84,5 +87,9 @@ export function cssVariables(): string {
     .split('\n')
     .map((line) => '  ' + line)
     .join('\n')
-  return `:root {\n${block(PALETTE.light)}\n}\n@media (prefers-color-scheme: dark) {\n  :root {\n${indented}\n  }\n}\n`
+  return [
+    `:root {\n${block(PALETTE.light)}\n}`,
+    `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme='light']) {\n${indented}\n  }\n}`,
+    `:root[data-theme='dark'] {\n${block(PALETTE.dark)}\n}\n`,
+  ].join('\n')
 }

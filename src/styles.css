@@ -76,7 +76,28 @@ select {
   background: var(--surface);
 }
 
+/* Light or dark: an icon, a sun or a moon */
+.theme-button {
+  flex: none;
+  width: 2.5rem;
+  padding: 0;
+}
+
+.theme-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
 /* Home and simple pages */
+
+.home-tools {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+}
 
 .home {
   max-width: 40rem;
@@ -168,6 +189,26 @@ select {
   color: var(--muted);
   white-space: nowrap;
   text-overflow: ellipsis;
+}
+
+/* On a phone the bar has no room for the lesson's title, which the page's title still says */
+@media (max-width: 480px) {
+  .bar {
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+  }
+
+  .reader .lesson-title {
+    visibility: hidden;
+  }
+
+  .layout-choice {
+    min-width: 0;
+  }
+
+  .layout-choice select {
+    max-width: 100%;
+  }
 }
 
 .tabs {
