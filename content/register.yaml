@@ -107,6 +107,15 @@ F-13:
         at: 'note on Postulate 5, pp. 202–220; Gauss and Beltrami on p. 219, the alternatives on p. 220',
       }
 
+F-34:
+  claim: >-
+    I.32 states both that the exterior angle of a triangle equals the two interior and opposite
+    angles, and that the three interior angles equal two right angles. Euclid produces BC, draws
+    through C the parallel to AB (I.31), uses I.29 twice and I.13 for the straight angle.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Prop. 32, pp. 316–317' }
+
 F-35:
   claim: >-
     A metric space is a nonempty set with a distance between any two points: never negative,
@@ -135,6 +144,24 @@ F-37:
   status: checked
   sources:
     - { source: petrunin-2025, at: 'chapter 16, pp. 131–132' }
+
+F-40:
+  claim: >-
+    Every nondegenerate triangle of the hyperbolic plane has an angle sum under 180°, and what
+    is missing (the defect) is proportional to its area.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Theorem 13.10, pp. 107–108; the defect and the area, p. 90' }
+
+F-41:
+  claim: >-
+    On the sphere of radius 1 the area of a triangle is the sum of its angles, in radians, less
+    π: the sum is over 180°, and what exceeds is proportional to the area.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Lemma 16.1, pp. 132–133' }
+  note: >-
+    The author calls the proof informal: it takes the area of the whole sphere as known.
 
 F-44:
   claim: >-
@@ -185,6 +212,39 @@ F-48:
   sources:
     - { source: petrunin-2025, at: 'Claim 12.20, p. 101' }
 
+F-49:
+  claim: >-
+    I.13: a straight line set up on another makes with it two right angles, or angles equal to
+    two right angles. I.23: an angle equal to a given one can be constructed at a point of a
+    given line. I.27: equal alternate angles make two lines parallel. I.31: through a given point
+    a parallel to a given line can be drawn; Euclid uses I.23 and I.27. Alternate angles are on
+    different sides of the line that cuts the two others, and between them.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Prop. 13, pp. 275–276; Prop. 23, pp. 294–295' }
+    - {
+        source: heath-1908-1,
+        at: 'Book I, Prop. 27 and its note, pp. 307–308; Prop. 31, pp. 315–316',
+      }
+
+F-50:
+  claim: >-
+    Eudemus, quoted by Proclus, refers the discovery of the theorem on the angles of a triangle
+    to the Pythagoreans, and gives their proof: through A they draw the parallel to BC, and the
+    alternate angles (I.29) bring the three angles side by side at A. For Heath one cannot safely
+    go further back than Eudemus's statement.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.32, pp. 317 and 320' }
+
+F-51:
+  claim: >-
+    In the conformal (Poincaré) disk the angle between two hyperbolic segments is the Euclidean
+    angle between their tangents: the angles seen in the drawing are the true ones.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 12, “Hyperbolic angles”, p. 93' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -215,6 +275,15 @@ V-08:
   how: >-
     The planes of the two circles both pass through the centre, so they meet in a line through
     the centre, which cuts the sphere in two opposite points.
+
+V-10:
+  claim: >-
+    On the sphere the triangle with a vertex at the pole and two on the equator, a quarter of the
+    equator apart, has three right angles: their sum is 270°.
+  status: checked
+  how: >-
+    Its sides lie on three great circles in planes perpendicular to each other. Eight equal
+    triangles like it cover the sphere, so its area is 4π/8 = π/2, which is the excess F-41 gives.
 
 V-11:
   claim: >-
@@ -262,3 +331,22 @@ V-15:
     any centre and radius; every right angle goes to every other by an isometry. Two lines
     through P that do not meet a given line (F-48) contradict the fifth. The model is built from
     the Euclidean plane, so it is as consistent as that is.
+
+V-16:
+  claim: >-
+    In the proof of I.32 the ray CE, parallel to AB and on the same side of BC as A, falls inside
+    the exterior angle ACD, so ACE and ECD together are ACD.
+  status: checked
+  how: >-
+    E is reached from C by the step that goes from B to A. That step is the one from B to C
+    followed by the one from C to A: the first runs along CD, the second along CA. A sum of steps
+    along the two sides of an angle ends inside it.
+
+V-17:
+  claim: >-
+    A triangle of 1,000 square metres on the ground exceeds 180° by far less than any protractor
+    can show.
+  status: checked
+  how: >-
+    By F-41 the excess is the area over the square of the radius. With an Earth of radius about
+    6,400 km: 1,000 / (6.4 × 10⁶)² ≈ 2.4 × 10⁻¹¹ radians, about 1.4 × 10⁻⁹ degrees.

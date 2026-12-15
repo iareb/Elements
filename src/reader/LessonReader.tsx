@@ -8,7 +8,7 @@ import {
   spaceOf,
   type Figure,
 } from '../engine/lesson/scene.ts'
-import { namesIn } from '../engine/lesson/measure.ts'
+import { readings } from '../engine/lesson/measure.ts'
 import type { MeasureDef, SceneDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
 import { addressOf, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
@@ -85,19 +85,23 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
       : previousSection && at(previousSection)
 
   // The figure: the section's scene, in the state of this step (a closed proof shows its last step)
-  const sceneName = section.scene ?? section.scenes?.[0]
+  // A section that compares several scenes shows one at a time, the one picked
+  const [picked, setPicked] = useState<Record<string, string>>({})
+  const sceneName = section.scene ?? picked[section.id] ?? section.scenes?.[0]
   const scene = sceneName ? def.scenes?.[sceneName] : undefined
   const geometry = scene && geometryOf(scene.space)
   const space = geometry?.space
   const shown = step ?? (steps ? steps[steps.length - 1] : undefined)
-  const state = visualState(lesson, section, shown)
+  const state = visualState(lesson, section, shown, sceneName)
   const fitNames = useMemo(
     () => [
       ...new Set(
-        (steps ?? [undefined]).flatMap((s) => visualState(lesson, section, s)?.visible ?? []),
+        (steps ?? [undefined]).flatMap(
+          (s) => visualState(lesson, section, s, sceneName)?.visible ?? [],
+        ),
       ),
     ],
-    [lesson, section, steps],
+    [lesson, section, steps, sceneName],
   )
   const roaming = useMemo(() => meetingsOfLines(scene), [scene])
   const scenePositions = sceneName ? positions[sceneName] : undefined
@@ -174,7 +178,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     localStorage.setItem(LAYOUT_KEY, l)
   }
 
-  const measures = (step ?? section).measure
+  const measures = (step ?? section).measure?.filter((m) => !m.scene || m.scene === sceneName)
   // "Predict, then look": the figure waits for the answer
   const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answers[q.id])
   const hasFigure = Boolean(figure && state && !waiting)
@@ -220,7 +224,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
       <div className={hasFigure ? 'stage' : 'stage no-figure'}>
         {hasFigure && (
           <section className="figure-pane" aria-label={strings.viewControls}>
+            {/* Zoom and pan belong to a scene: another one starts fitted */}
             <FigureView
+              key={sceneName}
               figure={figure!}
               geometry={geometry!}
               state={state!}
@@ -237,7 +243,12 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               {message?.scene === sceneName ? message?.text : ''}
             </p>
             {measures && figure && (
-              <Measures measures={measures} figure={figure} suspended={Boolean(suspended)} />
+              <Measures
+                measures={measures}
+                figure={figure}
+                labels={state!.labels}
+                suspended={Boolean(suspended)}
+              />
             )}
           </section>
         )}
@@ -251,6 +262,26 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         >
           <p className="kicker">{strings.level(section.level)}</p>
           <h1>{sectionBlock?.fields.title}</h1>
+          {section.scenes && hasFigure && (
+            <div className="scene-choice">
+              <div className="options" role="group" aria-label={strings.chooseScene}>
+                {section.scenes.map((name) => (
+                  <button
+                    key={name}
+                    type="button"
+                    className={name === sceneName ? 'option chosen' : 'option'}
+                    aria-pressed={name === sceneName}
+                    onClick={() => setPicked((p) => ({ ...p, [section.id]: name }))}
+                  >
+                    {block(`scene ${name}`)?.fields.title ?? name}
+                  </button>
+                ))}
+              </div>
+              <div aria-live="polite">
+                <Markdown text={block(`scene ${sceneName}`)?.body ?? ''} />
+              </div>
+            </div>
+          )}
           {(!steps || !step) && sectionBlock && (
             <Markdown
               text={sectionBlock.body}
@@ -381,18 +412,35 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
 function Measures({
   measures,
   figure,
+  labels,
   suspended,
 }: {
   measures: MeasureDef[]
   figure: Figure<unknown>
+  /** An angle with a letter in the figure is called by it */
+  labels: Record<string, string>
   suspended: boolean
 }) {
-  const names = [...new Set(measures.flatMap(namesIn))]
-  const values = names.flatMap((n) => {
-    const v = figure.get(n)
-    if (v?.kind === 'segment') return [strings.length(n, v.length)]
-    if (v?.kind === 'angle' && !suspended) return [strings.degrees(n, v.degrees)]
-    return []
+  const shown = readings(measures)
+  // Two equal angles share their letter in the figure: here each needs its own name
+  const letters = [...new Set(shown.flat())].map((n) => labels[n])
+  const callOf = (n: string) => {
+    const letter = figure.get(n)?.kind === 'angle' ? labels[n] : undefined
+    return letter && letters.filter((l) => l === letter).length === 1 ? letter : n
+  }
+  const values = shown.flatMap((names) => {
+    let total = 0
+    let angles = false
+    for (const n of names) {
+      const v = figure.get(n)
+      if (v?.kind === 'segment') total += v.length
+      else if (v?.kind === 'angle' && !suspended) {
+        total += v.degrees
+        angles = true
+      } else return []
+    }
+    const called = names.map(callOf)
+    return [(angles ? strings.degrees : strings.length)(called.join(' + '), total)]
   })
   if (values.length === 0) return null
   return (

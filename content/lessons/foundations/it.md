@@ -141,7 +141,7 @@ Si può descrivere un cerchio con qualsiasi centro e qualsiasi distanza.
 
 Un cerchio è una figura piana delimitata da una sola linea, tale che tutti i segmenti condotti da un punto interno, il centro, fino alla linea sono uguali fra loro.
 
-**A che cosa serve:** a riportare la stessa lunghezza in ogni direzione attorno a un punto. Nella figura OP e OQ sono uguali, perché sono raggi.
+**A che cosa serve:** a riportare la stessa lunghezza in ogni direzione attorno a un punto. Nella figura OP e OQ sono uguali, perché sono raggi: per questo portano la stessa lettera, r.
 
 ### more
 «Qualsiasi distanza» toglie ogni limite: il cerchio può essere piccolo o grande quanto vuoi.
@@ -165,7 +165,7 @@ title: Postulato 5
 
 Se una retta, incontrando altre due rette, forma dalla stessa parte angoli interni la cui somma è minore di due angoli retti, le due rette, prolungate indefinitamente, si incontrano da quella parte.
 
-Nella figura la retta per P e Q incontra le altre due. Gli angoli interni a destra sono RPQ e PQS: finché insieme fanno meno di 180°, le due rette si incontrano a destra, nel punto X. Trascina R, restando a destra di P.
+Nella figura la retta per P e Q incontra le altre due. Gli angoli interni a destra sono α e β: finché α + β è minore di 180°, le due rette si incontrano a destra, nel punto X. Trascina R, restando a destra di P.
 
 ### more
 **A che cosa serve:** a sapere che due rette si incontrano senza doverle seguire fino in fondo. Se la somma è appena sotto i 180°, X può essere lontanissimo, fuori dalla figura: rimpicciolisci la vista per cercarlo.
@@ -185,7 +185,7 @@ title: Rette parallele
 
 Due rette dello stesso piano sono parallele se, prolungate indefinitamente dalle due parti, non si incontrano né da una parte né dall’altra.
 
-Nella figura gli angoli interni RPQ e PQS fanno insieme proprio 180°. Trascina P, Q e R: la somma non cambia, e le due rette non si incontrano.
+Nella figura gli angoli interni α e β fanno insieme proprio 180°. Trascina P, Q e R: la somma non cambia, e le due rette non si incontrano.
 
 ### more
 Ci sono due affermazioni diverse. Se la somma è 180°, le rette sono parallele: Euclide lo dimostra nella I.28, senza il quinto postulato. Se le rette sono parallele, la somma è 180°: è la I.29, e lì il quinto postulato serve, per la prima volta nel Libro I.

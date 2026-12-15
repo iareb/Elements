@@ -16,7 +16,7 @@ export const strings = {
   tagline:
     'Lezioni di geometria a passi, dalla realtà quotidiana alle dimostrazioni di Euclide e oltre.',
   status:
-    'Elements è in costruzione: ci sono le due lezioni di partenza e la prima proposizione di Euclide. Le altre arrivano con le prossime tappe.',
+    'Elements è in costruzione: ci sono le due lezioni di partenza e due proposizioni di Euclide. Le altre arrivano con le prossime tappe.',
   lessonsHeading: 'Lezioni',
   sourceLink: 'Codice sorgente',
   roadmapLink: 'Piano di lavoro',
@@ -41,6 +41,8 @@ export const strings = {
   restsOn: 'Si basa su',
   more: 'Approfondisci',
   close: 'Chiudi',
+  /** What a cited result rests on: the parts worth naming, not all of them */
+  uses: 'Fra l’altro usa',
   openCitedLesson: 'Apri la lezione',
   given: (title: string) => `Dato: ${title}`,
   assumption: (title: string) => `Ipotesi: ${title}`,
@@ -56,6 +58,8 @@ export const strings = {
     `Punto ${name}, si può spostare: trascinalo, oppure usa le frecce (con Maiuscole per passi piccoli)`,
   measures: 'Misure della figura',
   measuresNote: 'Misurate su questa figura: mostrano un caso, non dimostrano.',
+  /** Which space to draw, in a section that compares several */
+  chooseScene: 'Spazio',
   length: (name: string, value: number) => `${name} = ${decimal.format(value)}`,
   degrees: (name: string, value: number) => `${name} = ${decimal.format(value)}°`,
   degenerateKept:

@@ -92,7 +92,10 @@ export function FigureView<P>({
     return () => observer.disconnect()
   }, [])
 
-  const written = Object.keys(state.labels).length > 0
+  // Texts beside the figure need room at its sides; a letter, or what is inside an angle, does not
+  const written = Object.entries(state.labels).some(
+    ([name, text]) => text.length > 2 && figure.get(name)?.kind !== 'angle',
+  )
   const fitted = useMemo(
     () =>
       fit(

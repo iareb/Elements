@@ -514,8 +514,15 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
-.measures .values span + span::before {
-  content: ' · ';
+/* A value never breaks in two: the line breaks between one and the next */
+.measures .values span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.measures .values span:not(:last-child)::after {
+  margin: 0 0.3em;
+  content: '·';
 }
 
 .measures .note {
@@ -657,6 +664,11 @@ select {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+/* Which space a figure is in, when a section compares several */
+.scene-choice {
+  margin: 0.5rem 0;
 }
 
 .option.chosen {

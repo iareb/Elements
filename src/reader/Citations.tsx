@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import type { Content, Lesson } from '../engine/lesson/load.ts'
 import type { SectionDef } from '../engine/lesson/schema.ts'
 import { addressOfReference } from '../engine/lesson/state.ts'
@@ -13,6 +13,8 @@ interface Cited {
   text: string
   /** The section to open, for a reference with a lesson other than this one */
   address?: string
+  /** What a proposition rests on, worth naming: other references */
+  uses?: string[]
 }
 
 /** What a step rests on, as buttons; each opens its text in a box below, and focus stays on the button. */
@@ -27,10 +29,12 @@ export function Citations({
   section: SectionDef
   content: Content
 }) {
-  const [open, setOpen] = useState<string | undefined>(undefined)
+  /** The button pressed, and what its box shows: its own reference, or one that this uses */
+  const [open, setOpen] = useState<{ from: string; shown: string } | undefined>(undefined)
   const boxId = useId()
+  const box = useRef<HTMLDivElement>(null)
   const cited = refs.map((ref) => resolve(ref, lesson, section, content))
-  const shown = cited.find((c) => c.ref === open)
+  const shown = open && resolve(open.shown, lesson, section, content)
 
   return (
     <div className="citations">
@@ -41,19 +45,48 @@ export function Citations({
             key={c.ref}
             type="button"
             className="citation"
-            aria-expanded={open === c.ref}
+            aria-expanded={open?.from === c.ref}
             aria-controls={boxId}
-            onClick={() => setOpen(open === c.ref ? undefined : c.ref)}
+            onClick={() =>
+              setOpen(open?.from === c.ref ? undefined : { from: c.ref, shown: c.ref })
+            }
           >
             {c.label}
           </button>
         ))}
       </p>
-      <div id={boxId} className="citation-box" role="region" aria-live="polite" hidden={!shown}>
+      <div
+        id={boxId}
+        ref={box}
+        tabIndex={-1}
+        className="citation-box"
+        role="region"
+        aria-live="polite"
+        hidden={!shown}
+      >
         {shown && (
           <>
             <h3>{shown.title}</h3>
             <Markdown text={shown.text} />
+            {shown.uses && (
+              <p>
+                <span className="rests-on">{strings.uses}:</span>{' '}
+                {shown.uses.map((ref) => (
+                  <button
+                    key={ref}
+                    type="button"
+                    className="citation"
+                    onClick={() => {
+                      setOpen({ from: open.from, shown: ref })
+                      // The button pressed goes away with the old text: the focus stays on the box
+                      box.current?.focus()
+                    }}
+                  >
+                    {resolve(ref, lesson, section, content).label}
+                  </button>
+                ))}
+              </p>
+            )}
             <p className="citation-actions">
               {shown.address && (
                 <a
@@ -117,6 +150,7 @@ function resolve(ref: string, lesson: Lesson, section: SectionDef, content: Cont
         title: b?.fields.title ?? ref,
         text: b?.body ?? '',
         address: r && r.lesson !== lesson.def.id ? addressOfReference(r) : undefined,
+        uses: r?.uses,
       }
     }
   }

@@ -6,7 +6,7 @@ import { jsonSchemas } from '../../../scripts/schemas.ts'
 import { point } from '../plane.ts'
 import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
-import { checkMeasures } from './measure.ts'
+import { checkMeasures, readings } from './measure.ts'
 import { evaluate } from './scene.ts'
 import { lessonDef } from './schema.ts'
 import { addressOfReference, lookup, resolveAddress, sectionSources, visualState } from './state.ts'
@@ -38,7 +38,7 @@ const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'
 describe('the content', () => {
   it('loads with no problems, its lessons in the order of the path, not of their folders', () => {
     const content = load()
-    expect([...content.lessons.keys()]).toEqual(['space', 'foundations', 'i1'])
+    expect([...content.lessons.keys()]).toEqual(['space', 'foundations', 'i1', 'i32'])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
       expect(ids).toContain(`post.${n}`)
@@ -49,7 +49,7 @@ describe('the content', () => {
   it('opens every reference at a section that exists', () => {
     const content = load()
     for (const [id, ref] of Object.entries(content.references))
-      expect(resolveAddress(content, addressOfReference(ref)!), id).toBeDefined()
+      if (ref.lesson) expect(resolveAddress(content, addressOfReference(ref)!), id).toBeDefined()
     expect(addressOfReference(content.references['post.5']!)).toBe('foundations/postulate-5')
     expect(addressOfReference(content.references['def.20']!)).toBe('i1/statement')
   })
@@ -58,6 +58,29 @@ describe('the content', () => {
     for (const lesson of load().lessons.values())
       for (const r of checkMeasures(lesson))
         expect([r.where, r.claim, r.status, r.figures]).toEqual([r.where, r.claim, 'passed', 1000])
+  })
+
+  it('compares I.32 in three spaces, each with its own claim and its own text', () => {
+    const i32 = load().lessons.get('i32')!
+    const claims = checkMeasures(i32).filter((r) => r.where.includes('other-spaces'))
+    expect(claims.map((r) => [r.scene, r.claim])).toEqual([
+      ['plane', 'BAC + ABC + ACB = 180°'],
+      ['disk', 'BAC + ABC + ACB < 180°'],
+      ['sphere', 'BAC + ABC + ACB > 180°'],
+    ])
+    const section = i32.def.sections.find((s) => s.id === 'other-spaces')!
+    for (const scene of section.scenes!) {
+      expect(i32.texts.it.blocks.get(`scene ${scene}`)?.fields.title).toBeTruthy()
+      expect(visualState(i32, section, undefined, scene)?.scene).toBe(scene)
+    }
+  })
+
+  it('brings the three letters side by side at C in the last step of I.32', () => {
+    const i32 = load().lessons.get('i32')!
+    const proof = i32.def.sections.find((s) => s.id === 'proof')!
+    const state = visualState(i32, proof, proof.steps!.at(-1))!
+    expect(['ACB', 'ACE', 'ECD'].map((n) => state.labels[n])).toEqual(['γ', 'α', 'β'])
+    expect(state.classes.map((c) => c.mark.count)).toEqual([1, 2, 3])
   })
 
   it('passes every measurable claim of I.1 on 1,000 figures', () => {
@@ -261,6 +284,21 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, "HB: '|y₂", "HQ: '|y₂")
     })
     expect(unknown.map((p) => p.message)).toEqual(['HQ is not in scene "right-triangle"'])
+  })
+
+  it('asks for the text of every scene the reader can pick', () => {
+    const problems = problemsAfter((f) => {
+      const l = f.lessons.find((x) => x.yaml.text.includes('\nid: i32'))!
+      l.texts.it.text = edit(
+        l.texts.it.text,
+        '## scene disk\ntitle: Disco',
+        '## scene dish\ntitle: Disco',
+      )
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      expect.stringContaining('no it text: add "## scene disk"'),
+      '"## scene dish" does not match anything in lesson.yaml',
+    ])
   })
 
   it('refuses two lessons at the same place in the list', () => {
@@ -591,5 +629,34 @@ describe('text files', () => {
         parts: { more: 'Deeper.' },
       },
     ])
+  })
+})
+
+describe('what the reader sees of the measures', () => {
+  it('shows the parts and their sum, then what the sum is compared with', () => {
+    expect(readings([{ sum: ['BAC', 'ABC'], equals: 'ACD' }])).toEqual([
+      ['BAC'],
+      ['ABC'],
+      ['BAC', 'ABC'],
+      ['ACD'],
+    ])
+  })
+
+  it('shows two sums compared with each other as sums only, and nothing twice', () => {
+    expect(
+      readings([
+        { sum: ['AH', 'HB'], equals: ['AK', 'KB'] },
+        { sum: ['AP', 'PQ', 'QB'], equals: ['AH', 'HB'] },
+      ]),
+    ).toEqual([
+      ['AH', 'HB'],
+      ['AK', 'KB'],
+      ['AP', 'PQ', 'QB'],
+    ])
+  })
+
+  it('adds the sum of values that claim nothing only when asked', () => {
+    expect(readings([{ values: ['a', 'b'] }])).toEqual([['a'], ['b']])
+    expect(readings([{ values: ['a', 'b'], total: true }])).toEqual([['a'], ['b'], ['a', 'b']])
   })
 })

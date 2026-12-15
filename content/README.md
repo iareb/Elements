@@ -39,6 +39,8 @@ post.3:
   section: postulate-3
 ```
 
+A proposition can name what it `uses`: the results worth showing under its text, not the whole list of its proof. The reader opens them from there, so a step that cites I.29 shows that I.29 rests on the fifth postulate.
+
 ## Figures
 
 Besides segments, circles, angles and intersections, a scene can hold:
@@ -57,10 +59,12 @@ A measure can claim something, checked on the random figures, or only show value
 measure:
   - { sum: [AK, KB], equals: [AH, HB] } # or a number, or one name
   - { sum: [AM, MB], at-least: AB }
-  - { values: [RPQ, PQS] } # shown, with no claim
+  - { values: [RPQ, PQS], total: true } # shown, with no claim; total adds their sum
 ```
 
-A section or a step can write beside a segment, or after the name of a point, with `labels`. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
+The reader sees the parts of a sum and the sum; two sums compared with each other are shown as sums only.
+
+A section or a step can write beside a segment, inside an angle or after the name of a point, with `labels`. An angle with a letter is called by it in the measures too, unless two angles share the letter. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
 
 ```yaml
 show: [AH, HB, AB]
@@ -68,6 +72,16 @@ labels: { A: '(x₁, y₁)', AH: '|x₂ − x₁|' }
 ```
 
 Only the points marked `movable` change in the random figures; the others stay where they are written, as they do for the reader.
+
+## Several spaces in one section
+
+A section can compare scenes with the same names in different spaces: `scenes` in place of `scene`. The reader shows one at a time, with a button for each, named in the language file by a `## scene <name>` block, whose text says what to look at. Each measure says which scene it is about.
+
+```yaml
+scenes: [plane, disk, sphere]
+measure:
+  - { scene: disk, sum: [BAC, ABC, ACB], less-than: 180 }
+```
 
 ## Questions
 

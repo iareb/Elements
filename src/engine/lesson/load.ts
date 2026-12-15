@@ -72,6 +72,8 @@ const TEXT_FIELDS: Record<
   given: { required: ['title'], optional: [], parts: [] },
   assumption: { required: ['title'], optional: [], parts: [] },
   choice: { required: ['title'], optional: [], parts: [] },
+  /** A scene the reader picks among several: the name of the choice, and what to look at */
+  scene: { required: ['title'], optional: [], parts: [] },
   /** One field per option of a choice, checked against lesson.yaml; the explanation in "### answer" */
   question: { required: [], optional: [], parts: ['answer'], anyField: true },
   ref: { required: ['title'], optional: [], parts: [] },
@@ -120,7 +122,7 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
         title: tf.title ?? '',
         blocks: indexBlocks(
           tf,
-          ['entry', 'section', 'step', 'question', 'given', 'assumption', 'choice'],
+          ['entry', 'section', 'step', 'question', 'given', 'assumption', 'choice', 'scene'],
           problems,
         ),
       }
@@ -373,6 +375,7 @@ function checkLesson(
   def.sections.forEach((s, i) => {
     expected.set(`section ${s.id}`, ['sections', i])
     s.steps?.forEach((st, j) => expected.set(`step ${st.id}`, ['sections', i, 'steps', j]))
+    s.scenes?.forEach((name, j) => expected.set(`scene ${name}`, ['sections', i, 'scenes', j]))
     s.questions?.forEach((q, j) =>
       expected.set(`question ${q.id}`, ['sections', i, 'questions', j]),
     )
@@ -468,8 +471,8 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : kind !== 'segment' && kind !== 'point'
-            ? `${n} is a ${kind}: only segments and points take a label`
+          : kind !== 'segment' && kind !== 'point' && kind !== 'angle'
+            ? `${n} is a ${kind}: only segments, angles and points take a label`
             : !namesShown(scene, state).has(n)
               ? `${n} has a label but is not shown: add it to show`
               : undefined

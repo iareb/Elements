@@ -146,7 +146,12 @@ export const measureDef = z.union([
       `a sum needs exactly one of: ${COMPARISONS.join(', ')}`,
     ),
   /** No claim: values the reader watches while moving the figure */
-  z.strictObject({ scene: id.optional(), values: z.array(objectName).min(1) }),
+  z.strictObject({
+    scene: id.optional(),
+    values: z.array(objectName).min(1),
+    /** Their sum as well */
+    total: z.literal(true).optional(),
+  }),
 ])
 
 const visualState = {
@@ -154,7 +159,7 @@ const visualState = {
   highlight: z.array(objectName).optional(),
   equal: z.array(z.array(objectName).min(1)).optional(),
   /**
-   * What to write beside a segment or after the name of a point: |x₂ − x₁|, (x₁, y₁).
+   * What to write beside a segment, inside an angle or after the name of a point: |x₂ − x₁|, α, (x₁, y₁).
    * Mathematical notation only, the same in every language: words belong to the text.
    */
   labels: z.record(objectName, z.string().min(1).max(16)).optional(),
@@ -290,7 +295,8 @@ export const referenceDef = z.strictObject({
   /** The lesson it opens, at a section: "statement" unless another is given */
   lesson: id.optional(),
   section: id.optional(),
-  uses: z.array(refId).optional(),
+  /** What its proof rests on that is worth naming, shown with its text: not the whole list */
+  uses: z.array(refId).min(1).optional(),
   sources: z.array(citation).min(1),
 })
 

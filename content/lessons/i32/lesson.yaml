@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.32 · The sum of the angles of a triangle, from torn paper to the comparison between plane,
+# disk and sphere. Structure only: the text is in it.md. In every figure α, β and γ are the
+# angles at A, B and C, and whatever equals one of them takes its letter.
+
+id: i32
+order: 132
+euclid: prop.I.32
+
+entries:
+  - id: angle-sum
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 32, pp. 316–317' }, register: F-34 }]
+  - id: exterior-angle
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 32, pp. 316–317' }, register: F-34 }]
+
+choices: [parallel-branch]
+
+scenes:
+  triangle:
+    space: euclidean
+    points:
+      A: { at: [-0.4, 1.7], movable: true }
+      B: { at: [-2, 0], movable: true }
+      C: { at: [1.6, 0], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # D beyond C on BC; E on the parallel to AB through C, on the ray inside the angle ACD (V-16)
+  proof:
+    space: euclidean
+    points:
+      A: { at: [-1.1, 1.8], movable: true }
+      B: { at: [-2, 0], movable: true }
+      C: { at: [0.8, 0], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      D: { along: { from: C, direction: [B, C], times: 0.75 } }
+      E: { along: { from: C, direction: [B, A], times: 0.9 } }
+      CD: { segment: [C, D], role: auxiliary }
+      CE: { segment: [C, E], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      ACE: { angle: [A, C, E] }
+      ECD: { angle: [E, C, D] }
+      ACD: { angle: [A, C, D] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # The parallel to BC through A, with D on the side of B and E on the side of C
+  pythagorean:
+    space: euclidean
+    points:
+      A: { at: [-0.4, 1.7], movable: true }
+      B: { at: [-2, 0], movable: true }
+      C: { at: [1.6, 0], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      D: { along: { from: A, direction: [C, B], times: 0.5 } }
+      E: { along: { from: A, direction: [B, C], times: 0.5 } }
+      DE: { segment: [D, E], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      DAB: { angle: [D, A, B] }
+      EAC: { angle: [E, A, C] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # The comparison of level 4: one triangle per space
+  plane:
+    space: euclidean
+    points:
+      A: { at: [0, 1.6], movable: true }
+      B: { at: [-1.6, -0.8], movable: true }
+      C: { at: [1.6, -0.8], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [0, 0.7], movable: true }
+      B: { at: [-0.65, -0.4], movable: true }
+      C: { at: [0.65, -0.4], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # From the pole down to the equator, a quarter of it, and back: three right angles (V-10)
+  sphere:
+    space: sphere
+    points:
+      A: { at: [90, 0], movable: true }
+      B: { at: [0, -45], movable: true }
+      C: { at: [0, 45], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: corners-together, choose: [full, half, depends], answer: half }
+    register: [F-34]
+  - id: to-the-drawing
+    kind: exploration
+    level: 2
+    scene: triangle
+    show: [AB, BC, CA, BAC, ABC, ACB]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - { sum: [BAC, ABC, ACB], equals: 180 }
+  - id: statement
+    kind: statement
+    level: 2
+    scene: proof
+    show: [AB, BC, CA, CD, BAC, ABC, ACB, ACD]
+    labels: { BAC: α, ABC: β, ACB: γ, ACD: δ }
+    measure:
+      - { sum: [BAC, ABC, ACB], equals: 180 }
+      - { sum: [BAC, ABC], equals: ACD }
+  - id: missing-angle
+    kind: activity
+    level: 2
+    scene: triangle
+    show: [AB, BC, CA, BAC, ABC, ACB]
+    labels: { BAC: α, ABC: β, ACB: '?' }
+    questions:
+      - { id: third-angle, number: { given: [BAC, ABC], answer: ACB } }
+    register: [F-34]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: proof
+    register: [V-16]
+    steps:
+      - id: extension
+        show: [AB, BC, CA, CD, ACD]
+        highlight: [CD]
+        labels: { ACD: δ }
+        refs: [post.2]
+      - id: parallel
+        show: [AB, BC, CA, CD, CE, ACD]
+        highlight: [CE]
+        labels: { ACD: δ }
+        refs: [prop.I.31, choice.parallel-branch]
+      - id: alternate-angles
+        show: [AB, BC, CA, CD, CE]
+        equal: [[BAC, ACE]]
+        labels: { BAC: α, ACE: α }
+        refs: [prop.I.29, step.parallel]
+        measure:
+          - equal: [BAC, ACE]
+      - id: corresponding-angles
+        show: [AB, BC, CA, CD, CE]
+        equal: [[BAC, ACE], [ABC, ECD]]
+        labels: { BAC: α, ACE: α, ABC: β, ECD: β }
+        refs: [prop.I.29, step.parallel]
+        measure:
+          - equal: [ABC, ECD]
+      - id: exterior-angle
+        show: [AB, BC, CA, CD, CE, ACD]
+        equal: [[BAC, ACE], [ABC, ECD]]
+        highlight: [ACD]
+        labels: { BAC: α, ACE: α, ABC: β, ECD: β, ACD: δ }
+        refs: [step.alternate-angles, step.corresponding-angles, cn.2]
+        measure:
+          - { sum: [BAC, ABC], equals: ACD }
+      - id: sum
+        show: [AB, BC, CA, CD, CE]
+        equal: [[BAC, ACE], [ABC, ECD], [ACB]]
+        labels: { BAC: α, ACE: α, ABC: β, ECD: β, ACB: γ }
+        refs: [prop.I.13, step.exterior-angle, cn.2]
+        measure:
+          - { sum: [BAC, ABC, ACB], equals: 180 }
+  - id: pythagoreans
+    kind: note
+    level: 3
+    scene: pythagorean
+    show: [AB, BC, CA, DE]
+    equal: [[BAC], [ABC, DAB], [ACB, EAC]]
+    labels: { BAC: α, ABC: β, DAB: β, ACB: γ, EAC: γ }
+    measure:
+      - equal: [ABC, DAB]
+      - equal: [ACB, EAC]
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.32, pp. 317 e 320' }, register: F-50 }
+  - id: other-spaces
+    kind: exploration
+    level: 4
+    scenes: [plane, disk, sphere]
+    show: [AB, BC, CA, BAC, ABC, ACB]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - { scene: plane, sum: [BAC, ABC, ACB], equals: 180 }
+      - { scene: disk, sum: [BAC, ABC, ACB], less-than: 180 }
+      - { scene: sphere, sum: [BAC, ABC, ACB], greater-than: 180 }
+    questions:
+      - { id: on-a-ball, choose: [less, same, more], answer: more, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 13.10, pp. 107–108, e p. 90' }, register: F-40 }
+      - { source: petrunin-2025, at: { it: 'Lemma 16.1, pp. 132–133' }, register: F-41 }
+      - { source: petrunin-2025, at: { it: 'capitolo 12, p. 93' }, register: F-51 }
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 29, pp. 311–312' }, register: F-09 }
+    register: [V-08, V-10, V-17]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: new-pennant, number: { answer: 65 } }
+    register: [F-34]

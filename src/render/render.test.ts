@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { point } from '../engine/plane.ts'
-import type { Figure } from '../engine/lesson/scene.ts'
+import type { Figure, Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { evaluate, defaultPositions } from '../engine/lesson/scene.ts'
@@ -254,6 +254,74 @@ describe('writing beside the figure', () => {
   it('writes nothing beside a segment shrunk to a point', () => {
     expect(labelsOf(0).has('AH-label')).toBe(false)
     expect(labelsOf(0).has('HB-label')).toBe(true)
+  })
+})
+
+describe('writing inside the angles', () => {
+  // The last steps of I.32: at C, the exterior angle ACD around its two parts
+  const [A, B, C, D, E] = [
+    point(-0.6, 1.8),
+    point(-2, 0),
+    point(0.8, 0),
+    point(2.9, 0),
+    point(2.06, 1.62),
+  ]
+  const angle = (from: typeof A, vertex: typeof A, to: typeof A, degrees: number) =>
+    ({ kind: 'angle', from, vertex, to, degrees }) as const
+  const figure: Figure<typeof A> = new Map<string, Value<typeof A>>([
+    ['A', { kind: 'point', at: A }],
+    ['B', { kind: 'point', at: B }],
+    ['C', { kind: 'point', at: C }],
+    ['D', { kind: 'point', at: D }],
+    ['CA', { kind: 'segment', from: C, to: A, length: 2.28 }],
+    ['CD', { kind: 'segment', from: C, to: D, length: 2.1 }],
+    ['CE', { kind: 'segment', from: C, to: E, length: 2.05 }],
+    ['ACE', angle(A, C, E, 75.8)],
+    ['ECD', angle(E, C, D, 52.1)],
+    ['ACD', angle(A, C, D, 127.9)],
+  ])
+  const state: VisualState = {
+    scene: 's',
+    visible: [...figure.keys()],
+    highlighted: [],
+    classes: [
+      { members: ['ACE'], mark: { kind: 'arc', count: 1 } },
+      { members: ['ECD'], mark: { kind: 'arc', count: 2 } },
+    ],
+    roles: {},
+    labels: { ACE: 'α', ECD: 'β', ACD: 'δ' },
+  }
+  const view = fit(boundsOf(figure), SIZE, FIT_TOP)
+  const shapes = draw(figure, state, view, SIZE)
+  const c = toScreen(view, SIZE, C)
+  const at = (key: string) => {
+    const s = shapes.find((x) => x.key === key)
+    if (s?.type !== 'label') throw new Error(key)
+    return s
+  }
+  /** Degrees counterclockwise from CD, and distance from C, on screen */
+  const polar = (key: string) => {
+    const s = at(key)
+    return {
+      degrees: (Math.atan2(c.y - s.y, s.x - c.x) * 180) / Math.PI,
+      distance: Math.hypot(s.x - c.x, s.y - c.y),
+    }
+  }
+
+  it('puts each letter between the sides of its own angle, past its arcs', () => {
+    expect(polar('ECD-label').degrees).toBeGreaterThan(5)
+    expect(polar('ECD-label').degrees).toBeLessThan(47)
+    expect(polar('ACE-label').degrees).toBeGreaterThan(57)
+    expect(polar('ACE-label').degrees).toBeLessThan(123)
+    expect(polar('ECD-label').distance).toBeGreaterThan(SIZES.arc + SIZES.arcGap)
+  })
+
+  it('draws an angle around the marked ones at its vertex farther out', () => {
+    const arc = shapes.find((s) => s.key === 'ACD-arc1')
+    expect(arc?.type === 'path' && arc.d).toContain(`A${SIZES.outerArc} `)
+    expect(polar('ACD-label').distance).toBeGreaterThan(SIZES.outerArc)
+    // Beside its arc, even when a line of the figure runs along the middle of the angle
+    expect(polar('ACD-label').distance).toBeLessThan(SIZES.outerArc + 30)
   })
 })
 

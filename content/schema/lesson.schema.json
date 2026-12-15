@@ -803,6 +803,10 @@
                         "type": "string",
                         "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                       }
+                    },
+                    "total": {
+                      "type": "boolean",
+                      "const": true
                     }
                   },
                   "required": [
@@ -958,6 +962,10 @@
                               "type": "string",
                               "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                             }
+                          },
+                          "total": {
+                            "type": "boolean",
+                            "const": true
                           }
                         },
                         "required": [

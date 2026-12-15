@@ -260,6 +260,7 @@ sections:
     scene: circle
     show: [c, OP, OQ]
     equal: [[OP, OQ]]
+    labels: { OP: r, OQ: r }
     measure:
       - equal: [OP, OQ]
   - id: postulate-4
@@ -275,8 +276,9 @@ sections:
     level: 2
     scene: fifth-postulate
     show: [t, r, s, RPQ, PQS, X]
+    labels: { RPQ: α, PQS: β }
     measure:
-      - { values: [RPQ, PQS] }
+      - { values: [RPQ, PQS], total: true }
     questions:
       - { id: which-side, choose: [right, left, nowhere], answer: left }
   - id: parallels
@@ -284,6 +286,7 @@ sections:
     level: 2
     scene: parallels
     show: [t, r, s, RPQ, PQS]
+    labels: { RPQ: α, PQS: β }
     measure:
       - { sum: [RPQ, PQS], equals: 180 }
   - id: common-notions

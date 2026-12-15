@@ -149,7 +149,7 @@ sections:
     scene: taxicab-circle
     show: [round, NE, ES, SW, WN, OH, HP]
     measure:
-      - { values: [OH, HP] }
+      - { values: [OH, HP], total: true }
     questions:
       - { id: what-shape, choose: [round, flat, tilted], answer: tilted, reveal: figure }
     register: [V-14]

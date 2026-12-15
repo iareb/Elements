@@ -22,6 +22,8 @@ export const SIZES = {
   tickGap: 5,
   arc: 18,
   arcGap: 5,
+  /** The arc of an angle around others already marked at its vertex */
+  outerArc: 54,
   label: 16,
   labelOffset: 14,
   /** Farther for a text longer than a letter, clear of the ring of a movable point */
@@ -185,6 +187,29 @@ export function draw<P>(
     }
   }
 
+  /** Marked angles, to draw an unmarked one at the same vertex around them */
+  const markedAngles = state.visible.flatMap((n) => {
+    const v = classOf.has(n) ? figure.get(n) : undefined
+    return v?.kind === 'angle' ? [v] : []
+  })
+  /** The directions of the two sides of an angle on screen, and the radius of its first and last arc */
+  const angleOf = (name: string) => {
+    const v = figure.get(name)
+    if (v?.kind !== 'angle') return undefined
+    const vertex = place(v.vertex)
+    if (!vertex.visible) return undefined
+    // The sides leave the vertex along geodesics: their directions there, not toward the far ends
+    const from = flat ? place(v.from) : toward(v.vertex, v.from)
+    const to = flat ? place(v.to) : toward(v.vertex, v.to)
+    const cls = classOf.get(name)
+    const count = cls !== undefined ? state.classes[cls]!.mark.count : 1
+    const around =
+      cls === undefined &&
+      markedAngles.some((m) => space.distance(m.vertex, v.vertex) < 1e-9 && m.degrees < v.degrees)
+    const inner = around ? SIZES.outerArc : SIZES.arc
+    return { vertex, from, to, count, inner, outer: inner + (count - 1) * SIZES.arcGap }
+  }
+
   const visiblePoints: Point[] = []
   for (const name of state.visible) {
     const v = figure.get(name)
@@ -302,15 +327,10 @@ export function draw<P>(
         break
       }
       case 'angle': {
-        const cls = classOf.get(name)
-        const count = cls !== undefined ? state.classes[cls]!.mark.count : 1
-        const vertex = place(v.vertex)
-        if (!vertex.visible) break
-        // The sides leave the vertex along geodesics: their directions there, not toward the far ends
-        const from = flat ? place(v.from) : toward(v.vertex, v.from)
-        const to = flat ? place(v.to) : toward(v.vertex, v.to)
-        for (let i = 0; i < count; i++)
-          stroke(arc(vertex, from, to, SIZES.arc + i * SIZES.arcGap), `${name}-arc${i + 1}`)
+        const a = angleOf(name)
+        if (!a) break
+        for (let i = 0; i < a.count; i++)
+          stroke(arc(a.vertex, a.from, a.to, a.inner + i * SIZES.arcGap), `${name}-arc${i + 1}`)
         break
       }
       case 'polygon': {
@@ -409,6 +429,30 @@ export function draw<P>(
     })
     write(`${p.name}-label`, text, directions, at)
   }
+  // Inside an angle: past its arcs, along its middle, farther out the narrower the angle
+  for (const name of state.visible) {
+    const text = state.labels[name]
+    const a = text ? angleOf(name) : undefined
+    if (!text || !a) continue
+    const u = unit(a.vertex, a.from)
+    const w = unit(a.vertex, a.to)
+    const len = Math.hypot(u.x + w.x, u.y + w.y)
+    // A straight angle has no middle between its sides: straight up from one of them
+    const m = len > 1e-3 ? { x: (u.x + w.x) / len, y: (u.y + w.y) / len } : { x: u.y, y: -u.x }
+    const half = spineOf(text)
+    const halfAngle = Math.acos(Math.max(-1, Math.min(1, m.x * u.x + m.y * u.y)))
+    /** Places one after the other away from the vertex, turned from the middle by a part of the half angle */
+    const row = (part: number, first: number, last: number) => {
+      const [cos, sin] = [Math.cos(part * halfAngle), Math.sin(part * halfAngle)]
+      const [x, y] = [m.x * cos - m.y * sin, m.x * sin + m.y * cos]
+      return Array.from({ length: last - first }, (_, i) =>
+        beside(a.vertex, x, y, half, a.outer + ANGLE_LABEL_GAP + (first + i) * 4),
+      )
+    }
+    // Near the arcs first, off the middle if a line runs along it; far only in a narrow angle
+    const places = [row(0, 0, 5), row(0.4, 0, 5), row(-0.4, 0, 5), row(0, 5, 14)].flat()
+    write(`${name}-label`, text, places, a.vertex)
+  }
   // Beside a segment: on the side away from the middle of the figure, at its middle or near it
   for (const name of state.visible) {
     const text = state.labels[name]
@@ -437,6 +481,8 @@ export function draw<P>(
 /** Directions tried for a label, and how far its middle must stay from lines and points, in pixels */
 const LABEL_DIRECTIONS = 24
 const LABEL_CLEAR = 9.5
+/** From the last arc of an angle to the middle of its label, in pixels */
+const ANGLE_LABEL_GAP = 12
 
 /** Radius of the ring around a movable point, in pixels */
 const RING = SIZES.point + 3
@@ -507,16 +553,18 @@ function ticks(name: string, m: Point, ahead: Point, count: number): Shape[] {
 
 /** The arc of radius r at the vertex, from the side toward `from` to the side toward `to`, the short way. */
 function arc(vertex: Point, from: Point, to: Point, r: number): string {
-  const unit = (p: Point) => {
-    const len = Math.hypot(p.x - vertex.x, p.y - vertex.y) || 1
-    return { x: (p.x - vertex.x) / len, y: (p.y - vertex.y) / len }
-  }
-  const u = unit(from)
-  const w = unit(to)
+  const u = unit(vertex, from)
+  const w = unit(vertex, to)
   const sweep = u.x * w.y - u.y * w.x > 0 ? 1 : 0
   const s = { x: vertex.x + u.x * r, y: vertex.y + u.y * r }
   const e = { x: vertex.x + w.x * r, y: vertex.y + w.y * r }
   return `M${f(s.x)} ${f(s.y)}A${r} ${r} 0 0 ${sweep} ${f(e.x)} ${f(e.y)}`
+}
+
+/** The direction from one screen point to another */
+function unit(from: Point, to: Point): Point {
+  const len = Math.hypot(to.x - from.x, to.y - from.y) || 1
+  return { x: (to.x - from.x) / len, y: (to.y - from.y) / len }
 }
 
 /**

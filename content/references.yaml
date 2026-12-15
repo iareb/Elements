@@ -132,3 +132,43 @@ prop.I.1:
   label: { it: I.1 }
   lesson: i1
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 1, pp. 241–242' }, register: F-04 }]
+
+prop.I.13:
+  kind: proposition
+  label: { it: I.13 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 13, pp. 275–276' }, register: F-49 }]
+
+prop.I.23:
+  kind: proposition
+  label: { it: I.23 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 23, pp. 294–295' }, register: F-49 }]
+
+prop.I.27:
+  kind: proposition
+  label: { it: I.27 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 27, pp. 307–308' }, register: F-49 }]
+
+prop.I.28:
+  kind: proposition
+  label: { it: I.28 }
+  uses: [prop.I.27, prop.I.13]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 28, pp. 309–310' }, register: F-09 }]
+
+prop.I.29:
+  kind: proposition
+  label: { it: I.29 }
+  uses: [post.5, prop.I.13]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 29, pp. 311–312' }, register: F-09 }]
+
+prop.I.31:
+  kind: proposition
+  label: { it: I.31 }
+  uses: [prop.I.23, prop.I.27]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 31, pp. 315–316' }, register: F-49 }]
+
+prop.I.32:
+  kind: proposition
+  label: { it: I.32 }
+  lesson: i32
+  uses: [prop.I.31, prop.I.29, prop.I.13]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 32, pp. 316–317' }, register: F-34 }]

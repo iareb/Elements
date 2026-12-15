@@ -92,3 +92,40 @@ Il tutto è maggiore della parte.
 title: Proposizione I.1
 
 Su un segmento dato si può costruire un triangolo equilatero.
+
+## ref prop.I.13
+title: Proposizione I.13
+
+Una retta innalzata su un’altra retta forma con essa due angoli retti, oppure due angoli che insieme valgono due angoli retti: in tutto 180°.
+
+## ref prop.I.23
+title: Proposizione I.23
+
+Su una retta data, in un suo punto, si può costruire un angolo uguale a un angolo dato.
+
+## ref prop.I.27
+title: Proposizione I.27
+
+Se una retta, incontrando altre due rette, forma angoli alterni uguali, le due rette sono parallele.
+
+## ref prop.I.28
+title: Proposizione I.28
+
+Se una retta, incontrando altre due rette, forma l’angolo esterno uguale a quello interno e opposto dalla stessa parte, oppure angoli interni dalla stessa parte che insieme valgono due angoli retti, le due rette sono parallele.
+
+## ref prop.I.29
+title: Proposizione I.29
+
+Una retta che incontra due rette parallele forma angoli alterni uguali; l’angolo esterno uguale a quello interno e opposto; e angoli interni dalla stessa parte che insieme valgono due angoli retti.
+
+È la prima proposizione degli *Elementi* che usa il quinto postulato.
+
+## ref prop.I.31
+title: Proposizione I.31
+
+Per un punto dato si può tracciare una retta parallela a una retta data.
+
+## ref prop.I.32
+title: Proposizione I.32
+
+In ogni triangolo, se si prolunga un lato, l’angolo esterno è uguale ai due angoli interni e opposti presi insieme; e i tre angoli interni insieme valgono due angoli retti, cioè 180°.

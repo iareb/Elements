@@ -1,0 +1,194 @@
+<!--
+Testo italiano della lezione I.32. Ogni blocco comincia con "## <tipo> <id>", come in lesson.yaml.
+α, β e γ sono sempre gli angoli in A, in B e in C.
+-->
+
+# La somma degli angoli di un triangolo
+
+## entry angle-sum
+title: Somma degli angoli di un triangolo
+search: angoli di un triangolo; 180°; 180 gradi; due angoli retti; angoli interni; I.32
+
+Nel piano euclideo i tre angoli interni di un triangolo, sommati, fanno 180°.
+
+## entry exterior-angle
+title: Angolo esterno di un triangolo
+search: angoli esterni; angoli interni e opposti; I.32
+
+Nel piano euclideo, se si prolunga un lato di un triangolo, l’angolo esterno è uguale alla somma dei due angoli interni non adiacenti.
+
+## choice parallel-branch
+title: da che parte sta E
+
+La parallela per C va da due parti. Si prende E dalla parte che entra nell’angolo ACD, così CE lo divide in due.
+
+## section situation
+title: Situazione
+
+Stai preparando delle bandierine di carta, tutte a forma di triangolo ma una diversa dall’altra. Ognuna ha tre punte: alcune strette, altre larghe.
+
+Se stacchi le tre punte di una bandierina e le metti una accanto all’altra, con i vertici nello stesso punto, quanto spazio occupano?
+
+## section try-it
+title: Provalo
+
+Ritaglia un triangolo di carta, della forma che vuoi. Segna le tre punte con una crocetta e strappale. Poi accostale lungo il bordo di un foglio, senza sovrapporle, con i vertici nello stesso punto.
+
+Prima di farlo, prova a prevedere il risultato.
+
+## question corners-together
+full: Un giro completo
+half: Mezzo giro: i bordi esterni stanno in linea retta
+depends: Dipende dalla forma del triangolo
+
+Che cosa formano le tre punte, accostate?
+
+### answer
+Mezzo giro, qualunque sia la forma del triangolo. Ripeti con una bandierina molto diversa: succede ancora. Può restare un piccolo scarto, perché strappare e accostare non è mai preciso.
+
+Provare con qualche triangolo, però, non basta per dire che succede sempre. Per questo serve una ragione, e la lezione ci arriva.
+
+## section to-the-drawing
+title: Dal concreto al disegno
+
+Ogni punta è un angolo del triangolo. Chiamiamo α quello in A, β quello in B e γ quello in C. Trascina i vertici: i tre angoli cambiano, la loro somma no.
+
+### more
+α, β e γ si leggono alfa, beta e gamma: sono le prime lettere dell’alfabeto greco, usate spesso per gli angoli.
+
+Un giro completo misura 360°, quindi mezzo giro misura 180°: è quello che hai visto con le punte di carta.
+
+Se porti i tre vertici su una stessa retta il triangolo si schiaccia, e le misure si fermano.
+
+## section statement
+title: Enunciato
+
+Nel piano euclideo i tre angoli interni di un triangolo, sommati, fanno 180°: α + β + γ = 180°.
+
+Se si prolunga un lato, l’angolo esterno è uguale alla somma dei due angoli interni non adiacenti. Nella figura BC è prolungato fino a D, e δ = α + β.
+
+### more
+Euclide non usa i gradi: dice che i tre angoli insieme valgono due angoli retti. E mette per primo l’angolo esterno, perché nella sua dimostrazione la somma viene da lì.
+
+δ si legge delta.
+
+## section missing-angle
+title: L’angolo che manca
+
+Se conosci due angoli di un triangolo, il terzo è obbligato. Trascina i vertici per cambiare il triangolo, poi calcola γ, l’angolo con il punto interrogativo.
+
+## question third-angle
+
+In questo triangolo α misura {BAC} e β misura {ABC}. Quanto misura γ?
+
+### answer
+I tre angoli fanno 180°, quindi γ = 180° − α − β, cioè {ACB}. I valori sono arrotondati al grado, perciò la tua risposta può differire di 1.
+
+## section proof
+title: Perché vale
+
+La dimostrazione di Euclide porta α e β accanto a γ, come hai fatto con le punte di carta. Per farlo usa una parallela.
+
+## step extension
+title: Prolunga un lato
+
+Prolunga BC oltre C, fino a D. Fra CA e il prolungamento si forma l’angolo esterno ACD, che nella figura è δ.
+
+## step parallel
+title: Traccia la parallela
+
+Traccia per C la parallela ad AB, e prendi E dentro l’angolo ACD. Così CE divide δ in due angoli: ACE ed ECD.
+
+### more
+Che E si possa prendere dentro ACD, Euclide lo legge dalla figura. È vero per ogni triangolo: il passo da B ad A si ottiene andando da B a C e poi da C ad A, cioè muovendosi lungo i due lati dell’angolo ACD.
+
+## step alternate-angles
+title: Gli angoli alterni
+
+AC taglia le due parallele AB e CE. Gli angoli BAC e ACE stanno fra le parallele, da parti opposte di AC: sono angoli alterni, quindi sono uguali. Per questo ACE è un altro α.
+
+### more
+La I.29 vale grazie al quinto postulato. È in questo punto che la dimostrazione ha bisogno del piano euclideo.
+
+## step corresponding-angles
+title: La seconda coppia
+
+Anche BD taglia le due parallele. L’angolo ECD, esterno, è uguale ad ABC, interno e opposto dalla stessa parte. Per questo ECD è un altro β.
+
+## step exterior-angle
+title: L’angolo esterno
+
+ACE ed ECD insieme formano ACD. Il primo è uguale ad α, il secondo a β, quindi δ = α + β. È la parte dell’enunciato sull’angolo esterno.
+
+## step sum
+title: La somma
+
+Aggiungi γ da tutte e due le parti: δ + γ = α + β + γ. Ma δ e γ, uno accanto all’altro sulla retta BD, fanno 180°. Quindi α + β + γ = 180°.
+
+### more
+Adesso in C ci sono tutti e tre gli angoli, γ, α e β, accostati lungo BD: proprio come le punte di carta lungo il bordo del foglio.
+
+Nel testo di Heath, in questo punto, il richiamo è solo alla I.13. La nozione comune 2, «uguali aggiunti a uguali», l’abbiamo indicata noi.
+
+## section pythagoreans
+title: La strada dei pitagorici
+
+*Storia documentata.* Secondo Eudemo, citato da Proclo, questo teorema l’hanno scoperto i pitagorici, con un’altra dimostrazione.
+
+Traccia per A la parallela a BC. Accanto ad α compaiono un angolo uguale a β e uno uguale a γ, perché sono angoli alterni. I tre angoli in A formano mezzo giro, quindi 180°: sono le tre punte di carta, accostate lungo un bordo dritto.
+
+### more
+Anche questa strada passa per una parallela e per la I.29, quindi per il quinto postulato.
+
+Per Heath, oltre questa testimonianza di Eudemo, non si può risalire con sicurezza.
+
+## section other-spaces
+title: In altri spazi
+
+La dimostrazione usa una parallela e il quinto postulato. Dove il quinto postulato non vale, può cambiare anche il risultato.
+
+### more
+**Quanto cambia?** Dipende dalla grandezza del triangolo. Nel piano iperbolico quello che manca a 180° è proporzionale all’area; sulla sfera lo è quello che avanza. Per questo un triangolo tracciato in un cortile fa 180° per qualsiasi goniometro, anche se la Terra è quasi una sfera: rispetto alla Terra è piccolissimo.
+
+**Che cosa stai guardando?** Un angolo si misura fra le direzioni in cui partono i due lati. Nel disco gli angoli che vedi sono quelli veri. La sfera invece è vista di fronte, e verso il bordo il disegno li deforma: fidati della misura.
+
+**E la dimostrazione?** Sulla sfera si ferma subito: due cerchi massimi si incontrano sempre, quindi la parallela per C non esiste. Nel piano iperbolico le parallele ci sono, ma la I.29 non vale.
+
+## scene plane
+title: Piano
+
+I lati sono segmenti. La somma è sempre 180°.
+
+## scene disk
+title: Disco
+
+È una mappa del piano iperbolico: i lati sono segmenti delle sue rette, e qui appaiono come archi. La somma è sempre minore di 180°. Porta i vertici verso il bordo e guarda quanto scende.
+
+## scene sphere
+title: Sfera
+
+I lati sono archi di cerchi massimi. La somma è sempre maggiore di 180°. All’inizio gli angoli sono tutti e tre retti: dal polo all’equatore, un quarto di equatore, e ritorno.
+
+## question on-a-ball
+less: Minore di 180°
+same: Uguale a 180°
+more: Maggiore di 180°
+
+Disegni un triangolo grande su un pallone, facendo ogni lato lungo il percorso più breve. La somma dei suoi angoli com’è?
+
+### answer
+Maggiore di 180°. Parti dal polo nord e scendi dritto fino all’equatore. Percorri un quarto di equatore, poi risali al polo. A ogni vertice l’angolo è retto: in tutto fanno 270°.
+
+Scegli lo spazio qui sopra, trascina i vertici e confronta le somme.
+
+## section again
+title: Dove lo ritrovi
+
+Torna alle bandierine. Ne devi rifare una che si è strappata: due punte sono intere, la terza manca. Misuri le due che restano con il goniometro, e la terza la calcoli.
+
+## question new-pennant
+
+Le due punte rimaste misurano 50° e 65°. Quanto misurava la terza?
+
+### answer
+180° − 50° − 65° = 65°. Non serve averla: la carta distesa è piatta, e nel piano euclideo due angoli bastano per conoscere il terzo.

@@ -133,6 +133,25 @@ export function namesIn(m: MeasureDef): string[] {
   return [...new Set([...m.sum, ...others])]
 }
 
+/**
+ * What the reader sees of some measures, in order and once each: a name alone is its value, more
+ * names are their sum. Two sums compared with each other are shown as sums only.
+ */
+export function readings(measures: readonly MeasureDef[]): string[][] {
+  const all = measures.flatMap((m): string[][] => {
+    const each = (names: string[]) => names.map((n) => [n])
+    if ('values' in m) return [...each(m.values), ...(m.total ? [m.values] : [])]
+    if ('equal' in m) return each(m.equal)
+    if (Array.isArray(m.equals)) return [m.sum, m.equals]
+    return [...each(m.sum), m.sum, ...each(namesIn(m).filter((n) => !m.sum.includes(n)))]
+  })
+  const seen = new Set<string>()
+  return all.filter((names) => {
+    const key = names.join('+')
+    return !seen.has(key) && seen.add(key)
+  })
+}
+
 function close(a: number, b: number): boolean {
   return Math.abs(a - b) <= RELATIVE_TOLERANCE * Math.max(1, Math.abs(a), Math.abs(b))
 }
