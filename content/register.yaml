@@ -9,21 +9,29 @@
 
 F-01:
   claim: >-
-    Book I has 23 definitions, 5 postulates and 5 common notions in Heath's translation. Only
-    the first three common notions are recognised as genuine by Heron and Proclus; the fourth
-    and fifth are in brackets in Heiberg's text.
+    Book I has 23 definitions, 5 postulates and 5 common notions in Heath’s translation. Heron
+    gives only the first three common notions, Proclus recognises all five. Heath holds that at
+    least the first three were in Euclid’s text, that the fourth is more likely than not an
+    interpolation, and that the probabilities are against the fifth. They hold of numbers,
+    speeds and periods of time as well as of figures.
   status: checked
   sources:
-    - { source: heath-1908-1, at: 'Book I, pp. 153–155, and the notes on the common notions' }
+    - { source: heath-1908-1, at: 'Book I, pp. 153–155' }
+    - { source: heath-1908-1, at: 'notes on the common notions, pp. 221–225 and 232' }
+  note: >-
+    Corrected on December 15, 2026: the entry said that Proclus too recognises only the first
+    three and that Heiberg brackets the fourth and the fifth. The axioms Heiberg brackets are
+    three others (p. 223). No published lesson had used the mistaken part.
 
 F-02:
   claim: >-
-    Definitions of Book I: 1, a point; 2, a line; 15, the circle, whose straight lines from the
-    centre to the circumference are all equal; 20, the equilateral triangle, which has its three
-    sides equal.
+    Definitions of Book I: 1, a point; 2, a line; 4, a straight line; 10, the right angle and
+    the perpendicular; 15, the circle, whose straight lines from the centre to the circumference
+    are all equal; 20, the equilateral triangle, which has its three sides equal; 23, parallel
+    straight lines.
   status: checked
   sources:
-    - { source: heath-1908-1, at: 'Book I, Defs. 1–15 on p. 153, Defs. 16–20 on p. 154' }
+    - { source: heath-1908-1, at: 'Book I, Defs. 1–15 on p. 153, Defs. 16–23 on p. 154' }
   note: >-
     Def. 20 is on p. 154, not p. 153 as first written: corrected on December 14, 2026, when the
     entries moved into the repository and every page was read again in the local copy.
@@ -50,6 +58,146 @@ F-05:
   status: checked
   sources: [{ source: heath-1908-1, at: 'commentary on I.1, pp. 242–243' }]
 
+F-07:
+  claim: >-
+    Postulate 3 does not let a distance be carried elsewhere: it is as if the compasses closed
+    the moment they leave the paper. I.2 and I.3 extend the power of construction to what full
+    use of the compasses would give.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.2, p. 246, quoting De Morgan' }
+
+F-08:
+  claim: >-
+    There is no foundation for the idea, found in many textbooks, that the postulates declare
+    ruler and compasses the only instruments allowed.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Introduction, chapter IX, end of § 3, p. 124' }
+
+F-09:
+  claim: >-
+    Euclid proves in I.28, without the fifth postulate, that lines making interior angles equal
+    to two right angles are parallel. Only in I.29, the converse, does he use the fifth
+    postulate, for the first time.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.27, p. 309; I.28, pp. 309–310; I.29, pp. 311–312' }
+
+F-12:
+  claim: >-
+    Postulate 4 is equivalent to the principle of invariability of figures, or the homogeneity
+    of space; it comes before Postulate 5, which needs right angles to be a determinate
+    magnitude.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 4, pp. 200–201' }
+
+F-13:
+  claim: >-
+    Attempts to prove Postulate 5 went on for more than twenty centuries: Ptolemy, Proclus,
+    Saccheri, Lambert and Legendre among others. “Two straight lines which intersect one another
+    cannot both be parallel to one and the same straight line” is equivalent to it; known as
+    Playfair’s axiom, it is already in Proclus. Gauss was the first to express the conviction
+    that it could never be proved (1816); Beltrami proved it indemonstrable (1868).
+  status: checked
+  sources:
+    - {
+        source: heath-1908-1,
+        at: 'note on Postulate 5, pp. 202–220; Gauss and Beltrami on p. 219, the alternatives on p. 220',
+      }
+
+F-35:
+  claim: >-
+    A metric space is a nonempty set with a distance between any two points: never negative,
+    zero only between a point and itself, symmetric, with the triangle inequality. The distance
+    that is 1 between any two different points is an example.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Definition 1.1, p. 10; examples, p. 11' }
+  note: >-
+    Sopio and Villani, Elementi di Topologia (Def. 2.1.1, p. 23), agree.
+
+F-36:
+  claim: >-
+    On the plane of the pairs of real numbers both the distance of Pythagoras and the taxicab
+    distance (the sum of the two displacements without sign, also called the Manhattan metric)
+    are metrics; with the first the plane is a numerical model of the Euclidean plane.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 1, pp. 10–11 and Exercise 1.3' }
+
+F-37:
+  claim: >-
+    On the sphere great circles serve as the analogue of lines. With the angle at the centre as
+    distance (the length of the shorter arc of great circle, when the radius is 1) the sphere is
+    a metric space.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 16, pp. 131–132' }
+
+F-44:
+  claim: >-
+    Euclid proves in I.20 that two sides of a triangle together are greater than the third.
+    Proclus tells that the Epicureans ridiculed it as evident even to an ass, which goes
+    straight to its fodder, and answers that perceiving a truth is different from knowing the
+    reason why it is true. In Book I lengths are compared as equal, greater or less, not given
+    as numbers.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.20 and its note, pp. 286–287' }
+    - {
+        source: heath-1908-1,
+        at: 'Book I, definitions, postulates and common notions, pp. 153–155',
+      }
+
+F-45:
+  claim: >-
+    Postulate 1 also implies that the segment joining two points is unique, and Postulate 2 that
+    it can be produced in one way only at either end, so that two straight lines cannot have a
+    common segment. Postulate 3 removes any restriction on the size of the circle.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'notes on Postulates 1 to 3, pp. 195–196 and 199–200' }
+
+F-46:
+  claim: >-
+    For Aristotle every demonstrative science must start from principles that are not proved,
+    otherwise the steps of demonstration would be endless. A definition says what a thing is,
+    not that it exists: existence has to be proved, except for a few primary things.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Introduction, chapter IX, § 3, pp. 117–119' }
+
+F-47:
+  claim: >-
+    Euclid’s definition of a straight line (Def. 4) has many slightly different interpretations,
+    none of which Heath calls quite satisfactory.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Definition 4, pp. 165–166' }
+
+F-48:
+  claim: >-
+    In the hyperbolic plane, for every line and every point outside it, at least two lines pass
+    through the point without meeting the line.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Claim 12.20, p. 101' }
+
+V-05:
+  claim: >-
+    With the taxicab distance, when both coordinates change, the shortest paths between two
+    points are infinitely many; on a grid of streets, turning only at crossings, they are
+    finitely many. On the sphere every great semicircle between two antipodal points has the
+    same, least, length.
+  status: checked
+  how: >-
+    A path that never goes back adds up to the whole displacement along each axis, wherever it
+    turns; on a grid it is a finite sequence of moves. On the sphere a great semicircle measures
+    half a turn, whatever plane through the two points cuts it. Equal lengths are checked on
+    1,000 figures by pnpm lessons.
+
 V-06:
   claim: >-
     In I.1 with A = (0, 0) and B = (1, 0), the vertex above AB is C = (1/2, √3/2), and the three
@@ -58,6 +206,15 @@ V-06:
   how: >-
     By calculation; repeated in the tests of the engine (src/engine/space/euclidean.test.ts),
     which also build the triangle on 1,000 random segments.
+
+V-08:
+  claim: >-
+    On the sphere two different great circles always meet, in two antipodal points: there are no
+    parallels.
+  status: checked
+  how: >-
+    The planes of the two circles both pass through the centre, so they meet in a line through
+    the centre, which cuts the sphere in two opposite points.
 
 V-11:
   claim: >-
@@ -68,3 +225,40 @@ V-11:
     The common chord of two circles is perpendicular to the line of their centres and bisected by
     it. Checked in the tests of the evaluator: with A = (−1, 0) and B = (1, 0) the two choices
     give (0, √3) and (0, −√3) (src/engine/lesson/scene.test.ts).
+
+V-12:
+  claim: >-
+    Moving 4 along one direction and 3 along the perpendicular one, the straight distance is 5.
+  status: checked
+  how: >-
+    By calculation: 4² + 3² = 25 = 5².
+
+V-13:
+  claim: >-
+    In the Euclidean plane AM + MB = AB exactly when M is on the segment AB; on the line AB but
+    outside the segment, and off the line, AM + MB is greater.
+  status: checked
+  how: >-
+    On the line, by adding lengths; off the line, A, M and B are the vertices of a triangle and
+    I.20 applies (F-44).
+
+V-14:
+  claim: >-
+    The points at taxicab distance 2 from a centre form a square standing on a vertex, with
+    vertices 2 away along the two directions. It touches the Euclidean circle of radius 2 only
+    at its four vertices.
+  status: checked
+  how: >-
+    In each quadrant x + y = 2 (with signs) is a segment between two vertices. Where x + y = 2
+    and x² + y² = 4 both hold, 2xy = 0, so one coordinate is zero.
+
+V-15:
+  claim: >-
+    In the hyperbolic plane the first four postulates hold and the fifth does not, so the fifth
+    cannot be derived from the others.
+  status: checked
+  how: >-
+    Through two points passes one line, which goes on without end both ways; circles exist with
+    any centre and radius; every right angle goes to every other by an isometry. Two lines
+    through P that do not meet a given line (F-48) contradict the fifth. The model is built from
+    the Euclidean plane, so it is as consistent as that is.

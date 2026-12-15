@@ -37,6 +37,10 @@
         "type": "string",
         "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
       },
+      "section": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
       "uses": {
         "type": "array",
         "items": {

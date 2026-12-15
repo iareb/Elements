@@ -1,8 +1,15 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
 import { content } from '../content.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
-import { defaultPositions, evaluate, spaceOf, type Figure } from '../engine/lesson/scene.ts'
-import type { MeasureDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
+import {
+  defaultPositions,
+  evaluate,
+  kindsOf,
+  spaceOf,
+  type Figure,
+} from '../engine/lesson/scene.ts'
+import { namesIn } from '../engine/lesson/measure.ts'
+import type { MeasureDef, SceneDef, SectionDef, StepDef } from '../engine/lesson/schema.ts'
 import { addressOf, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
@@ -27,9 +34,11 @@ interface Props {
   section: SectionDef
   step?: StepDef
   highlight: boolean
+  /** Controls of the whole app, at the end of the bar */
+  tools?: ReactNode
 }
 
-export function LessonReader({ lesson, section, step, highlight }: Props) {
+export function LessonReader({ lesson, section, step, highlight, tools }: Props) {
   const def = lesson.def
   const texts = lesson.texts[LANG]
   const block = (key: string) => texts.blocks.get(key)
@@ -90,6 +99,7 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
     ],
     [lesson, section, steps],
   )
+  const roaming = useMemo(() => meetingsOfLines(scene), [scene])
   const scenePositions = sceneName ? positions[sceneName] : undefined
   const evaluation =
     scene && space && scenePositions ? evaluate(space, scene, scenePositions) : undefined
@@ -189,6 +199,7 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
             ))}
           </select>
         </label>
+        {tools}
       </header>
 
       <nav className="tabs" aria-label={strings.sections} ref={tabs}>
@@ -214,6 +225,7 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
               geometry={geometry!}
               state={state!}
               fitNames={fitNames}
+              roaming={roaming}
               movable={Object.entries(scene!.points)
                 .filter(([, p]) => p.movable)
                 .map(([n]) => n)}
@@ -355,6 +367,17 @@ export function LessonReader({ lesson, section, step, highlight }: Props) {
   )
 }
 
+/** The points of a scene where two lines meet, which can be as far away as you like */
+function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
+  if (!scene) return new Set()
+  const kinds = kindsOf(scene)
+  return new Set(
+    Object.entries(scene.objects).flatMap(([name, def]) =>
+      'intersection' in def && def.intersection.every((n) => kinds.get(n) === 'line') ? [name] : [],
+    ),
+  )
+}
+
 function Measures({
   measures,
   figure,
@@ -364,13 +387,7 @@ function Measures({
   figure: Figure<unknown>
   suspended: boolean
 }) {
-  const names = [
-    ...new Set(
-      measures.flatMap((m) =>
-        'equal' in m ? m.equal : [...m.sum, ...(typeof m.equals === 'string' ? [m.equals] : [])],
-      ),
-    ),
-  ]
+  const names = [...new Set(measures.flatMap(namesIn))]
   const values = names.flatMap((n) => {
     const v = figure.get(n)
     if (v?.kind === 'segment') return [strings.length(n, v.length)]

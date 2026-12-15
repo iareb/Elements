@@ -29,6 +29,10 @@ export interface Bounds {
 
 /** Pixels left free around a fitted figure, for labels and marks */
 export const FIT_MARGIN = 48
+/** At the top, below the buttons of the view (8 + 44 px): a point there, with its 22 px target, stays clear of them */
+export const FIT_TOP = 74
+/** At the sides of a figure with something written beside its lines: room for about ten characters */
+export const FIT_SIDE_LABELS = 100
 export const MIN_SCALE = 2
 export const MAX_SCALE = 5000
 /** Each press of − or + */
@@ -49,8 +53,19 @@ export function toScene(view: View, size: Size, p: Point): Point {
   }
 }
 
-/** The smallest box holding every listed object of the figure, whole circles included. */
-export function boundsOf(figure: Figure<Point>, names?: readonly string[]): Bounds | undefined {
+/** A point where two lines meet is left out of the fit when it would make the box larger than this many times */
+const FAR = 2.5
+
+/**
+ * The smallest box holding every listed object of the figure, whole circles included, and of a
+ * line its two points. `roaming` points, where two lines meet, can be as far as you like: each
+ * is included only while it is near the rest.
+ */
+export function boundsOf(
+  figure: Figure<Point>,
+  names?: readonly string[],
+  roaming: ReadonlySet<string> = new Set(),
+): Bounds | undefined {
   let b: Bounds | undefined
   const add = (x: number, y: number) => {
     b = b
@@ -62,9 +77,10 @@ export function boundsOf(figure: Figure<Point>, names?: readonly string[]): Boun
         }
       : { minX: x, minY: y, maxX: x, maxY: y }
   }
-  for (const name of names ?? figure.keys()) {
+  const listed = [...(names ?? figure.keys())]
+  for (const name of listed) {
     const v = figure.get(name)
-    if (!v) continue
+    if (!v || roaming.has(name)) continue
     switch (v.kind) {
       case 'point':
         add(v.at.x, v.at.y)
@@ -72,6 +88,10 @@ export function boundsOf(figure: Figure<Point>, names?: readonly string[]): Boun
       case 'segment':
         add(v.from.x, v.from.y)
         add(v.to.x, v.to.y)
+        break
+      case 'line':
+        add(v.a.x, v.a.y)
+        add(v.b.x, v.b.y)
         break
       case 'circle':
         add(v.center.x - v.radius, v.center.y - v.radius)
@@ -85,18 +105,38 @@ export function boundsOf(figure: Figure<Point>, names?: readonly string[]): Boun
         break
     }
   }
+  const extent = (x: Bounds) => Math.max(x.maxX - x.minX, x.maxY - x.minY)
+  for (const name of listed) {
+    const v = figure.get(name)
+    if (v?.kind !== 'point' || !roaming.has(name)) continue
+    const before: Bounds | undefined = b
+    add(v.at.x, v.at.y)
+    if (before && extent(b!) > FAR * extent(before)) b = before
+  }
   return b
 }
 
-/** The view that shows the whole box, as large as the screen allows, centred. */
-export function fit(bounds: Bounds | undefined, size: Size, margin = FIT_MARGIN): View {
+/** The view that shows the whole box, as large as the screen allows, centred between the margins. */
+export function fit(
+  bounds: Bounds | undefined,
+  size: Size,
+  top = FIT_MARGIN,
+  side = FIT_MARGIN,
+): View {
   if (!bounds) return { center: { x: 0, y: 0 }, scale: 100 }
   const w = Math.max(bounds.maxX - bounds.minX, 1e-9)
   const h = Math.max(bounds.maxY - bounds.minY, 1e-9)
-  const room = (n: number) => Math.max(n - 2 * margin, 1)
-  const scale = clampScale(Math.min(room(size.width) / w, room(size.height) / h))
+  const room = (n: number, margins: number) => Math.max(n - margins, 1)
+  const scale = clampScale(
+    Math.min(room(size.width, 2 * side) / w, room(size.height, top + FIT_MARGIN) / h),
+  )
+  // With more room left at the top, the figure's middle goes that much lower than the screen's
+  const lower = (top - FIT_MARGIN) / 2
   return {
-    center: { x: (bounds.minX + bounds.maxX) / 2, y: (bounds.minY + bounds.maxY) / 2 },
+    center: {
+      x: (bounds.minX + bounds.maxX) / 2,
+      y: (bounds.minY + bounds.maxY) / 2 + lower / scale,
+    },
     scale,
   }
 }

@@ -11,6 +11,8 @@ import {
   boundsOf,
   fit,
   FIT_MARGIN,
+  FIT_SIDE_LABELS,
+  FIT_TOP,
   gridLines,
   gridStep,
   pan,
@@ -50,12 +52,34 @@ describe('the view', () => {
     }
   })
 
+  it('can leave more room at the top, for the buttons of the view', () => {
+    const b = { minX: -2, minY: -2, maxX: 2, maxY: 2 }
+    const view = fit(b, SIZE, FIT_TOP)
+    expect(toScreen(view, SIZE, point(0, 2)).y).toBeCloseTo(FIT_TOP)
+    expect(toScreen(view, SIZE, point(0, -2)).y).toBeCloseTo(SIZE.height - FIT_MARGIN)
+  })
+
   it('fits only the names asked for', () => {
     const figure: Figure<ReturnType<typeof point>> = new Map([
       ['A', { kind: 'point', at: point(0, 0) }],
       ['far', { kind: 'point', at: point(100, 100) }],
     ])
     expect(boundsOf(figure, ['A'])).toEqual({ minX: 0, minY: 0, maxX: 0, maxY: 0 })
+  })
+
+  it('follows the point where two lines meet only while it is near', () => {
+    const at = (x: number): Figure<ReturnType<typeof point>> =>
+      new Map([
+        ['r', { kind: 'line', a: point(0, 0), b: point(2, 1) }],
+        ['X', { kind: 'point', at: point(x, 0) }],
+      ])
+    expect(boundsOf(at(4), undefined, new Set(['X']))?.maxX).toBe(4)
+    expect(boundsOf(at(400), undefined, new Set(['X']))).toEqual({
+      minX: 0,
+      minY: 0,
+      maxX: 2,
+      maxY: 1,
+    })
   })
 
   it('zooms about a screen point, which stays on the same scene point', () => {
@@ -120,6 +144,7 @@ describe('drawing a step', () => {
       { members: ['a', 'b'], mark: { kind: 'arc', count: 1 } },
     ],
     roles: { h: 'auxiliary' },
+    labels: {},
   }
   const shapes = draw(figure, state, fit(boundsOf(figure), SIZE), SIZE)
   const byKey = (k: string) => shapes.find((s) => s.key === k)
@@ -164,6 +189,137 @@ describe('drawing a step', () => {
     partial.delete('C')
     const out = draw(partial, state, fit(boundsOf(partial), SIZE), SIZE)
     expect(out.some((s) => s.key === 'C')).toBe(false)
+  })
+})
+
+describe('writing beside the figure', () => {
+  // A horizontal side, then a vertical one, as in the lesson on the Euclidean plane
+  const corner = (bx: number): Figure<ReturnType<typeof point>> =>
+    new Map([
+      ['A', { kind: 'point', at: point(0, 0) }],
+      ['B', { kind: 'point', at: point(bx, 3) }],
+      ['H', { kind: 'point', at: point(bx, 0) }],
+      ['AH', { kind: 'segment', from: point(0, 0), to: point(bx, 0), length: Math.abs(bx) }],
+      ['HB', { kind: 'segment', from: point(bx, 0), to: point(bx, 3), length: 3 }],
+      ['AB', { kind: 'segment', from: point(0, 0), to: point(bx, 3), length: 5 }],
+    ])
+  const written: VisualState = {
+    scene: 's',
+    visible: ['A', 'B', 'H', 'AH', 'HB', 'AB'],
+    highlighted: [],
+    classes: [],
+    roles: {},
+    labels: { A: '(x₁, y₁)', AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' },
+  }
+  const labelsOf = (bx: number, size = SIZE) => {
+    const figure = corner(bx)
+    const view = fit(boundsOf(figure), size, FIT_TOP, FIT_SIDE_LABELS)
+    const shapes = draw(figure, written, view, size)
+    return new Map(shapes.flatMap((s) => (s.type === 'label' ? [[s.key, s] as const] : [])))
+  }
+
+  it('writes after the name of a point and beside a segment, outside the figure', () => {
+    const labels = labelsOf(4)
+    expect(labels.get('A-label')!.text).toBe('A (x₁, y₁)')
+    expect(labels.get('B-label')!.text).toBe('B')
+    const view = fit(boundsOf(corner(4)), SIZE, FIT_TOP, FIT_SIDE_LABELS)
+    const h = toScreen(view, SIZE, point(4, 0))
+    expect(labels.get('AH-label')!.y).toBeGreaterThan(h.y)
+    expect(labels.get('HB-label')!.x).toBeGreaterThan(h.x)
+  })
+
+  it('keeps every text inside the screen and off the others, also when narrow or turned over', () => {
+    for (const size of [SIZE, { width: 375, height: 255 }])
+      for (const bx of [4, -4]) {
+        const all = [...labelsOf(bx, size).values()]
+        const half = (t: string) => ([...t].length * SIZES.labelCharacter) / 2
+        for (const a of all) {
+          expect(a.x - half(a.text)).toBeGreaterThan(0)
+          expect(a.x + half(a.text)).toBeLessThan(size.width)
+          for (const b of all)
+            if (a !== b)
+              expect(
+                Math.abs(a.x - b.x) >= half(a.text) + half(b.text) || Math.abs(a.y - b.y) >= 16,
+              ).toBe(true)
+        }
+      }
+  })
+
+  it('leaves out what has no room beside its segment, never the names of the points', () => {
+    const labels = labelsOf(4, { width: 320, height: 155 })
+    expect(labels.has('AH-label')).toBe(false)
+    expect(['A', 'B', 'H'].every((n) => labels.has(`${n}-label`))).toBe(true)
+  })
+
+  it('writes nothing beside a segment shrunk to a point', () => {
+    expect(labelsOf(0).has('AH-label')).toBe(false)
+    expect(labelsOf(0).has('HB-label')).toBe(true)
+  })
+})
+
+describe('drawing a whole line', () => {
+  const state = (visible: string[]): VisualState => ({
+    scene: 's',
+    visible,
+    highlighted: [],
+    classes: [],
+    roles: {},
+    labels: {},
+  })
+  const pathOf = (shapes: ReturnType<typeof draw>) => {
+    const s = shapes.find((x) => x.key === 'r')
+    return s?.type === 'path' ? s.d : ''
+  }
+  const numbers = (d: string) => d.match(/-?\d+(\.\d+)?/g)!.map(Number)
+
+  it('crosses the whole screen in the plane, however far the view has moved', () => {
+    const figure: Figure<ReturnType<typeof point>> = new Map([
+      ['r', { kind: 'line', a: point(0, 0), b: point(1, 0) }],
+    ])
+    for (const x of [0, 5000]) {
+      const view = { center: point(x, 0), scale: 50 }
+      const [x1, y1, x2, y2] = numbers(pathOf(draw(figure, state(['r']), view, SIZE)))
+      expect(Math.min(x1!, x2!)).toBeLessThan(0)
+      expect(Math.max(x1!, x2!)).toBeGreaterThan(SIZE.width)
+      expect([y1, y2]).toEqual([300, 300])
+    }
+  })
+
+  it('keeps the labels of its points off the line', () => {
+    const figure: Figure<ReturnType<typeof point>> = new Map([
+      ['A', { kind: 'point', at: point(-2, 0) }],
+      ['B', { kind: 'point', at: point(2, 0) }],
+      ['r', { kind: 'line', a: point(-2, 0), b: point(2, 0) }],
+    ])
+    const view = { center: point(0, 0), scale: 100 }
+    const labels = draw(figure, state(['A', 'B', 'r']), view, SIZE).filter(
+      (s) => s.type === 'label',
+    )
+    expect(labels.map((s) => s.text)).toEqual(['A', 'B'])
+    for (const s of labels) {
+      // The line runs along y = 300; the label stays near its point, above or below it
+      expect(Math.abs(s.y - 300)).toBeGreaterThan(9)
+      expect(Math.abs(s.x - (s.text === 'A' ? 200 : 600))).toBeLessThan(SIZES.labelOffset)
+    }
+  })
+
+  it('reaches the edge of the disk on both sides', () => {
+    const geometry = geometryOf('poincare-disk')
+    const figure = new Map([
+      [
+        'r',
+        {
+          kind: 'line' as const,
+          a: hyperbolic.fromScene([-0.5, -0.4]),
+          b: hyperbolic.fromScene([0.5, -0.4]),
+        },
+      ],
+    ])
+    const view = { center: point(0, 0), scale: 250 }
+    const n = numbers(pathOf(draw(figure, state(['r']), view, SIZE, geometry)))
+    const fromCentre = (x: number, y: number) => Math.hypot(x - 400, y - 300)
+    expect(fromCentre(n[0]!, n[1]!)).toBeCloseTo(250, 1)
+    expect(fromCentre(n.at(-2)!, n.at(-1)!)).toBeCloseTo(250, 1)
   })
 })
 
@@ -220,6 +376,7 @@ describe('drawing in the disk and on the sphere', () => {
       highlighted: [],
       classes: [{ members: ['BC', 'CA'], mark: { kind: 'tick', count: 2 } }],
       roles: {},
+      labels: {},
     }
     return { figure: e.figure, shapes: draw(e.figure, state, UNIT, SIZE, geometry) }
   }

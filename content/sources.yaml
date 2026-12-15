@@ -15,3 +15,11 @@ heath-1908-2:
   publisher: Cambridge University Press
   year: 1908
   url: https://archive.org/details/thirteenbookseu00heibgoog
+
+# CC BY-SA 4.0: the lessons cite its facts and adapt none of its text or figures. Pages are
+# those of version 25 (July 7, 2025).
+petrunin-2025:
+  author: A. Petrunin
+  title: 'Euclidean plane and its relatives: a minimalist introduction'
+  year: 2025
+  url: https://arxiv.org/abs/1302.1630v25

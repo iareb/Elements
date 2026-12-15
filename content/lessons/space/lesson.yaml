@@ -1,0 +1,164 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Lesson 0 · What a space is: the distance, the Euclidean plane, the taxicab plane as further
+# reading. Structure only: the text is in it.md.
+
+id: space
+order: 1
+
+entries:
+  - id: metric-space
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Definizione 1.1, p. 10' }, register: F-35 }
+      - { source: petrunin-2025, at: { it: 'esempi, p. 11' }, register: F-35 }
+  - id: euclidean-plane
+    target: plane
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 1, pp. 10–11' }, register: F-36 }
+  - id: taxicab
+    target: taxicab
+    sources:
+      - { source: petrunin-2025, at: { it: 'metriche sul piano, p. 11' }, register: F-36 }
+
+scenes:
+  # Two points and the corner between them: across, then up
+  right-triangle:
+    space: euclidean
+    points:
+      A: { at: [-2, -1], movable: true }
+      B: { at: [2, 2], movable: true }
+    objects:
+      H: { corner: [A, B] }
+      AH: { segment: [A, H], role: auxiliary }
+      HB: { segment: [H, B], role: auxiliary }
+      AB: { segment: [A, B] }
+
+  # Going from A to B by way of M
+  detour:
+    space: euclidean
+    points:
+      A: { at: [-2, -0.5], movable: true }
+      B: { at: [2, 0], movable: true }
+      M: { at: [0.5, 1.8], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      AM: { segment: [A, M] }
+      MB: { segment: [M, B] }
+
+  # A block of streets between A and B, with one more street halfway
+  streets:
+    space: euclidean
+    points:
+      A: { at: [-2, -1], movable: true }
+      B: { at: [2, 2], movable: true }
+    objects:
+      H: { corner: [A, B] }
+      K: { corner: [B, A] }
+      M: { along: { from: A, direction: [A, B], times: 0.5 } }
+      P: { corner: [A, M] }
+      Q: { corner: [B, M] }
+      AB: { segment: [A, B], role: auxiliary }
+      AH: { segment: [A, H] }
+      HB: { segment: [H, B] }
+      AK: { segment: [A, K] }
+      KB: { segment: [K, B] }
+      AP: { segment: [A, P] }
+      PQ: { segment: [P, Q] }
+      QB: { segment: [Q, B] }
+
+  # The points at taxicab distance 2 from O, and the ordinary circle with the same centre
+  taxicab-circle:
+    space: euclidean
+    points:
+      O: { at: [0, 0] }
+      N: { at: [0, 2] }
+      E: { at: [2, 0] }
+      S: { at: [0, -2] }
+      W: { at: [-2, 0] }
+      P: { at: [1.2, 0.8], movable: true }
+    objects:
+      H: { corner: [O, P] }
+      round: { circle: { center: O, radius: 2 }, role: auxiliary }
+      NE: { segment: [N, E] }
+      ES: { segment: [E, S] }
+      SW: { segment: [S, W] }
+      WN: { segment: [W, N] }
+      OH: { segment: [O, H] }
+      HP: { segment: [H, P] }
+
+sections:
+  - id: situation
+    kind: situation
+    level: 1
+    questions:
+      - { id: which-distance, choose: [air, streets, both], answer: both }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: squared-paper, number: { answer: 5 } }
+    register: [V-12]
+  - id: distance
+    kind: exploration
+    level: 2
+    scene: right-triangle
+    show: [AH, HB, AB]
+    measure:
+      - { sum: [AH, HB], at-least: AB }
+  - id: detour
+    kind: exploration
+    level: 2
+    scene: detour
+    show: [AB, AM, MB]
+    measure:
+      - { sum: [AM, MB], at-least: AB }
+    questions:
+      - { id: when-equal, choose: [never, between, line], answer: between }
+    register: [V-13]
+  - id: statement
+    kind: statement
+    level: 3
+    scene: detour
+    show: [AB, AM, MB]
+    measure:
+      - { sum: [AM, MB], at-least: AB }
+  - id: plane
+    kind: statement
+    level: 3
+    scene: right-triangle
+    show: [AH, HB, AB]
+    # With the bars: A and B can be dragged past each other, and a length is never negative
+    labels: { A: '(x₁, y₁)', B: '(x₂, y₂)', H: '(x₂, y₁)', AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' }
+    measure:
+      - { sum: [AH, HB], at-least: AB }
+  - id: taxicab
+    kind: exploration
+    level: 3
+    scene: streets
+    show: [AB, AH, HB, AK, KB, AP, PQ, QB]
+    measure:
+      - { sum: [AH, HB], equals: [AK, KB] }
+      - { sum: [AP, PQ, QB], equals: [AH, HB] }
+      - { sum: [AH, HB], at-least: AB }
+    questions:
+      - { id: which-path, choose: [one-turn, two-turns, same], answer: same, reveal: figure }
+    register: [V-05]
+  - id: taxicab-circle
+    kind: exploration
+    level: 3
+    scene: taxicab-circle
+    show: [round, NE, ES, SW, WN, OH, HP]
+    measure:
+      - { values: [OH, HP] }
+    questions:
+      - { id: what-shape, choose: [round, flat, tilted], answer: tilted, reveal: figure }
+    register: [V-14]
+  - id: return
+    kind: return
+    level: 2
+    sources: [{ source: petrunin-2025, at: { it: 'capitolo 16, p. 132' }, register: F-37 }]
+  - id: euclids-road
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 20, pp. 286–287' }, register: F-44 }

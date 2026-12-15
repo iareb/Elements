@@ -1,0 +1,328 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The foundations of Book I: definitions, common notions and the five postulates, with what
+# becomes of them on the sphere and in the hyperbolic plane. Structure only: the text is in it.md.
+
+id: foundations
+order: 2
+
+entries:
+  - id: point
+    target: definitions
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 1, 2 e 4, p. 153' }, register: F-02 }
+  - id: straight-line
+    target: definitions
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 1, 2 e 4, p. 153' }, register: F-02 }
+      - { source: heath-1908-1, at: { it: 'nota alla Def. 4, pp. 165–166' }, register: F-47 }
+  - id: right-angle
+    target: right-angle
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 10, p. 153' }, register: F-02 }]
+  - id: postulate-1
+    target: postulate-1
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Post. 1, p. 154' }, register: F-03 }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 1, pp. 195–196' }, register: F-45 }
+  - id: postulate-2
+    target: postulate-2
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Post. 2, p. 154' }, register: F-03 }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 2, p. 196' }, register: F-45 }
+  - id: postulate-3
+    target: postulate-3
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Post. 3, p. 154' }, register: F-03 }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 3, pp. 199–200' }, register: F-45 }
+      - { source: heath-1908-1, at: { it: 'nota a I.2, p. 246' }, register: F-07 }
+  - id: circle
+    target: postulate-3
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 15, p. 153' }, register: F-02 }]
+  - id: postulate-4
+    target: postulate-4
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Post. 4, p. 154' }, register: F-03 }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 4, pp. 200–201' }, register: F-12 }
+  - id: postulate-5
+    target: postulate-5
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 5, p. 155' }, register: F-03 }]
+  - id: parallel-lines
+    target: parallels
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 23, p. 154' }, register: F-02 }
+      - { source: heath-1908-1, at: { it: 'Prop. 28 e 29, pp. 309–312' }, register: F-09 }
+  - id: common-notions
+    target: common-notions
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Nozioni comuni, p. 155' }, register: F-01 }
+      - {
+          source: heath-1908-1,
+          at: { it: 'note alle Nozioni comuni, pp. 221–232' },
+          register: F-01,
+        }
+
+scenes:
+  # MC stands on AB and makes equal angles on its two sides
+  perpendicular:
+    space: euclidean
+    points:
+      A: { at: [-2, 0], movable: true }
+      B: { at: [2, 0], movable: true }
+    objects:
+      AB: { segment: [A, B], role: given }
+      cA: { circle: { center: A, through: B } }
+      cB: { circle: { center: B, through: A } }
+      C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
+      M: { along: { from: A, direction: [A, B], times: 0.5 } }
+      MC: { segment: [M, C] }
+      AMC: { angle: [A, M, C] }
+      CMB: { angle: [C, M, B] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+
+  segment:
+    space: euclidean
+    points:
+      A: { at: [-2, -0.6], movable: true }
+      B: { at: [2, 0.6], movable: true }
+    objects:
+      r: { line: [A, B], role: auxiliary }
+      AB: { segment: [A, B] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+
+  # A circle with two of its radii
+  circle:
+    space: euclidean
+    points:
+      O: { at: [0, 0], movable: true }
+      P: { at: [2, 0], movable: true }
+    objects:
+      c: { circle: { center: O, through: P } }
+      c2: { circle: { center: P, through: O } }
+      Q: { intersection: [c, c2], pick: { left-of: [O, P] } }
+      OP: { segment: [O, P] }
+      OQ: { segment: [O, Q] }
+    degenerate:
+      - { when: { coincident: [O, P] }, response: keep-last-valid }
+
+  # Two right angles, in two places and turned two ways
+  two-right-angles:
+    space: euclidean
+    points:
+      A: { at: [-4, -1], movable: true }
+      B: { at: [-1, -1], movable: true }
+      P: { at: [1, -1], movable: true }
+      Q: { at: [2.6, 0.4], movable: true }
+    objects:
+      cA: { circle: { center: A, through: B } }
+      cB: { circle: { center: B, through: A } }
+      C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
+      M: { along: { from: A, direction: [A, B], times: 0.5 } }
+      AB: { segment: [A, B] }
+      MC: { segment: [M, C] }
+      CMB: { angle: [C, M, B] }
+      cP: { circle: { center: P, through: Q } }
+      cQ: { circle: { center: Q, through: P } }
+      R: { intersection: [cP, cQ], pick: { left-of: [P, Q] } }
+      N: { along: { from: P, direction: [P, Q], times: 0.5 } }
+      PQ: { segment: [P, Q] }
+      NR: { segment: [N, R] }
+      RNQ: { angle: [R, N, Q] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [P, Q] }, response: keep-last-valid }
+
+  # The line through P and Q cuts two others, which meet on the side of the smaller angles
+  fifth-postulate:
+    space: euclidean
+    points:
+      P: { at: [-1.5, 1] }
+      Q: { at: [-1.5, -1] }
+      R: { at: [1, 0.3], movable: true }
+      S: { at: [1, -0.5] }
+    objects:
+      t: { line: [P, Q] }
+      r: { line: [P, R] }
+      s: { line: [Q, S] }
+      RPQ: { angle: [R, P, Q] }
+      PQS: { angle: [P, Q, S] }
+      X: { intersection: [r, s], optional: true }
+    degenerate:
+      - { when: { coincident: [P, R] }, response: keep-last-valid }
+
+  # The line through Q takes the direction of PR, so the two angles make two right angles
+  parallels:
+    space: euclidean
+    points:
+      P: { at: [-1.5, 1], movable: true }
+      Q: { at: [-1.5, -1], movable: true }
+      R: { at: [1, 1.4], movable: true }
+    objects:
+      S: { along: { from: Q, direction: [P, R] } }
+      t: { line: [P, Q] }
+      r: { line: [P, R] }
+      s: { line: [Q, S] }
+      RPQ: { angle: [R, P, Q] }
+      PQS: { angle: [P, Q, S] }
+    degenerate:
+      - { when: { coincident: [P, R] }, response: keep-last-valid }
+      - { when: { coincident: [P, Q] }, response: keep-last-valid }
+      - { when: { collinear: [P, Q, R] }, response: suspend-measures }
+
+  # AB = CD, and BC in the middle belongs to both AC and BD
+  equal-parts:
+    space: euclidean
+    points:
+      A: { at: [-3, 0], movable: true }
+      B: { at: [-1.5, 0], movable: true }
+    objects:
+      C: { along: { from: B, direction: [A, B], times: 1.4 } }
+      D: { along: { from: C, direction: [A, B] } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      AC: { segment: [A, C] }
+      BD: { segment: [B, D] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+
+  # Three of the "straight lines" that join the poles
+  poles:
+    space: sphere
+    points:
+      N: { at: [90, 0] }
+      S: { at: [-90, 0] }
+      A: { at: [0, -50], movable: true }
+      B: { at: [0, 0], movable: true }
+      C: { at: [0, 50], movable: true }
+    objects:
+      NA: { segment: [N, A] }
+      AS: { segment: [A, S] }
+      NB: { segment: [N, B] }
+      BS: { segment: [B, S] }
+      NC: { segment: [N, C] }
+      CS: { segment: [C, S] }
+
+  # Two lines through P that do not meet the line AB
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.5, -0.4] }
+      B: { at: [0.5, -0.4] }
+      P: { at: [0, 0.25] }
+      C: { at: [0.5, 0.42], movable: true }
+      D: { at: [-0.5, 0.42], movable: true }
+    objects:
+      a: { line: [A, B] }
+      m: { line: [P, C] }
+      n: { line: [P, D] }
+      X: { intersection: [a, m], optional: true }
+      Y: { intersection: [a, n], optional: true }
+    degenerate:
+      - { when: { coincident: [P, C] }, response: keep-last-valid }
+      - { when: { coincident: [P, D] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    sources:
+      - { source: heath-1908-1, at: { it: 'Introduzione, pp. 117–119' }, register: F-46 }
+  - id: definitions
+    kind: statement
+    level: 2
+    sources:
+      - { source: heath-1908-1, at: { it: 'Introduzione, p. 119' }, register: F-46 }
+    register: [F-01]
+  - id: right-angle
+    kind: statement
+    level: 2
+    scene: perpendicular
+    show: [AB, MC]
+    equal: [[AMC, CMB]]
+    measure:
+      - equal: [AMC, CMB]
+      - { sum: [AMC, CMB], equals: 180 }
+  - id: postulate-1
+    kind: statement
+    level: 2
+    scene: segment
+    show: [AB]
+  - id: postulate-2
+    kind: statement
+    level: 2
+    scene: segment
+    show: [r, AB]
+  - id: postulate-3
+    kind: statement
+    level: 2
+    scene: circle
+    show: [c, OP, OQ]
+    equal: [[OP, OQ]]
+    measure:
+      - equal: [OP, OQ]
+  - id: postulate-4
+    kind: statement
+    level: 2
+    scene: two-right-angles
+    show: [AB, MC, PQ, NR]
+    equal: [[CMB, RNQ]]
+    measure:
+      - equal: [CMB, RNQ]
+  - id: postulate-5
+    kind: statement
+    level: 2
+    scene: fifth-postulate
+    show: [t, r, s, RPQ, PQS, X]
+    measure:
+      - { values: [RPQ, PQS] }
+    questions:
+      - { id: which-side, choose: [right, left, nowhere], answer: left }
+  - id: parallels
+    kind: statement
+    level: 2
+    scene: parallels
+    show: [t, r, s, RPQ, PQS]
+    measure:
+      - { sum: [RPQ, PQS], equals: 180 }
+  - id: common-notions
+    kind: statement
+    level: 2
+    scene: equal-parts
+    show: [AB, BC, CD]
+    equal: [[AB, CD]]
+    measure:
+      - equal: [AB, CD]
+      - equal: [AC, BD]
+    questions:
+      - { id: which-notion, choose: [first, second, third], answer: second }
+  - id: on-the-sphere
+    kind: exploration
+    level: 4
+    scene: poles
+    show: [NA, AS, NB, BS, NC, CS]
+    measure:
+      - { sum: [NA, AS], equals: [NB, BS] }
+      - { sum: [NC, CS], equals: [NB, BS] }
+    sources: [{ source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }]
+    register: [V-05, V-08]
+  - id: in-the-disk
+    kind: exploration
+    level: 4
+    scene: disk
+    show: [a, m, n, X, Y]
+    sources: [{ source: petrunin-2025, at: { it: 'Affermazione 12.20, p. 101' }, register: F-48 }]
+    register: [V-15]
+  - id: history
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 202–220' }, register: F-13 }
+      - { source: heath-1908-1, at: { it: 'Introduzione, p. 124' }, register: F-08 }
+  - id: return
+    kind: return
+    level: 2
+    questions:
+      - { id: which-postulate, choose: [first, second, third], answer: third }
+    register: [F-04, F-12]

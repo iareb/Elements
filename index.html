@@ -4,6 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light dark" />
+    <!-- The theme chosen on this device (src/theme.ts), before anything is painted -->
+    <style>
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      try {
+        const theme = localStorage.getItem('elements.theme')
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme
+      } catch {
+        // No storage: the system decides
+      }
+    </script>
     <meta
       name="description"
       content="Lezioni di geometria a passi, dalla realtà quotidiana alle dimostrazioni di Euclide e oltre."

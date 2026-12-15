@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import type { Content, Lesson } from '../engine/lesson/load.ts'
 import type { SectionDef } from '../engine/lesson/schema.ts'
-import { addressOf } from '../engine/lesson/state.ts'
+import { addressOfReference } from '../engine/lesson/state.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { Markdown } from './Markdown.tsx'
@@ -11,8 +11,8 @@ interface Cited {
   label: string
   title: string
   text: string
-  /** The lesson to open, for a proposition that has one (other than this lesson) */
-  lesson?: string
+  /** The section to open, for a reference with a lesson other than this one */
+  address?: string
 }
 
 /** What a step rests on, as buttons; each opens its text in a box below, and focus stays on the button. */
@@ -55,11 +55,11 @@ export function Citations({
             <h3>{shown.title}</h3>
             <Markdown text={shown.text} />
             <p className="citation-actions">
-              {shown.lesson && (
+              {shown.address && (
                 <a
                   href={hrefOf({
                     page: 'lesson',
-                    address: addressOf({ lesson: shown.lesson, section: 'statement' }),
+                    address: shown.address,
                     highlight: true,
                   })}
                 >
@@ -116,7 +116,7 @@ function resolve(ref: string, lesson: Lesson, section: SectionDef, content: Cont
         label: r?.label[LANG] ?? ref,
         title: b?.fields.title ?? ref,
         text: b?.body ?? '',
-        lesson: r?.lesson && r.lesson !== lesson.def.id ? r.lesson : undefined,
+        address: r && r.lesson !== lesson.def.id ? addressOfReference(r) : undefined,
       }
     }
   }

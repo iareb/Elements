@@ -58,6 +58,8 @@ export const pointDef = z.strictObject({
 
 export const objectDef = z.union([
   z.strictObject({ segment: pair, role }),
+  /** The whole line through two points, drawn from one edge of the view to the other */
+  z.strictObject({ line: pair, role }),
   z.strictObject({
     circle: z.union([
       z.strictObject({ center: objectName, through: objectName }),
@@ -66,20 +68,31 @@ export const objectDef = z.union([
     role,
   }),
   z.strictObject({
-    /** Two circles, or segments standing for their whole lines */
+    /** Two circles, or lines, or segments standing for their whole lines */
     intersection: pair,
-    pick: z.union([z.strictObject({ 'left-of': pair }), z.strictObject({ 'right-of': pair })]),
+    /** Which of two points; two lines meet in one point at most (not on the sphere), so they need no pick */
+    pick: z
+      .union([z.strictObject({ 'left-of': pair }), z.strictObject({ 'right-of': pair })])
+      .optional(),
     optional: z.boolean().optional(),
     role,
   }),
   z.strictObject({
-    along: z.strictObject({
-      from: objectName,
-      direction: pair,
-      length: z.number().positive().optional(),
-    }),
+    along: z
+      .strictObject({
+        from: objectName,
+        direction: pair,
+        /** How far to go: a length, or so many times the distance between the two points of direction (once, when neither is given) */
+        length: z.number().positive().optional(),
+        times: z.number().optional(),
+      })
+      .refine((a) => a.length === undefined || a.times === undefined, {
+        message: 'use either length or times, not both',
+      }),
     role,
   }),
+  /** In the plane: the point level with the first and straight above or below the second */
+  z.strictObject({ corner: pair, role }),
   z.strictObject({ angle: z.tuple([objectName, objectName, objectName]), role }),
   z.strictObject({ polygon: z.array(objectName).min(3), role }),
 ])
@@ -117,26 +130,34 @@ export const sceneDef = z.strictObject({
 })
 
 const comparison = {
-  equals: z.union([z.number(), objectName]).optional(),
+  equals: z.union([z.number(), objectName, z.array(objectName).min(2)]).optional(),
   'less-than': z.number().optional(),
   'greater-than': z.number().optional(),
+  'at-least': objectName.optional(),
 }
+const COMPARISONS = ['equals', 'less-than', 'greater-than', 'at-least'] as const
 
 export const measureDef = z.union([
   z.strictObject({ scene: id.optional(), equal: z.array(objectName).min(2) }),
   z
     .strictObject({ scene: id.optional(), sum: z.array(objectName).min(2), ...comparison })
     .refine(
-      (m) =>
-        [m.equals, m['less-than'], m['greater-than']].filter((v) => v !== undefined).length === 1,
-      'a sum needs exactly one of: equals, less-than, greater-than',
+      (m) => COMPARISONS.filter((c) => m[c] !== undefined).length === 1,
+      `a sum needs exactly one of: ${COMPARISONS.join(', ')}`,
     ),
+  /** No claim: values the reader watches while moving the figure */
+  z.strictObject({ scene: id.optional(), values: z.array(objectName).min(1) }),
 ])
 
 const visualState = {
   show: z.array(objectName).min(1),
   highlight: z.array(objectName).optional(),
   equal: z.array(z.array(objectName).min(1)).optional(),
+  /**
+   * What to write beside a segment or after the name of a point: |x₂ − x₁|, (x₁, y₁).
+   * Mathematical notation only, the same in every language: words belong to the text.
+   */
+  labels: z.record(objectName, z.string().min(1).max(16)).optional(),
 }
 
 export const stepDef = z.strictObject({
@@ -209,9 +230,12 @@ export const sectionDef = z
     show: visualState.show.optional(),
     highlight: visualState.highlight,
     equal: visualState.equal,
+    labels: visualState.labels,
     measure: z.array(measureDef).optional(),
     steps: z.array(stepDef).min(1).optional(),
     questions: z.array(questionDef).min(1).optional(),
+    /** Where the section's text takes its facts from, beyond its steps and entries */
+    sources: z.array(citation).min(1).optional(),
     /** Facts the section's text states beyond its steps and entries, by their register entry */
     register: z.array(registerId).min(1).optional(),
   })
@@ -248,6 +272,8 @@ export const entryDef = z.strictObject({
 
 export const lessonDef = z.strictObject({
   id,
+  /** Its place in the list of lessons: the foundations from 1, proposition n of Book I at 100 + n */
+  order: z.number().int().positive(),
   euclid: refId.optional(),
   entries: z.array(entryDef).min(1),
   givens: z.array(id).optional(),
@@ -261,7 +287,9 @@ export const referenceDef = z.strictObject({
   kind: z.enum(['definition', 'postulate', 'common-notion', 'proposition']),
   /** How a step names it, short: "Post. 3", "I.31" */
   label: localized,
+  /** The lesson it opens, at a section: "statement" unless another is given */
   lesson: id.optional(),
+  section: id.optional(),
   uses: z.array(refId).optional(),
   sources: z.array(citation).min(1),
 })

@@ -46,15 +46,32 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     const p = ['objects', name]
     if (defined.has(name)) report(p, `the name ${name} is used twice in this scene`)
     if ('segment' in def) def.segment.forEach((n) => need(p, n, ['point'], 'the endpoint'))
-    else if ('circle' in def) {
+    else if ('line' in def) def.line.forEach((n) => need(p, n, ['point'], 'the point'))
+    else if ('corner' in def) {
+      def.corner.forEach((n) => need(p, n, ['point'], 'the point'))
+      if (scene.space !== 'euclidean')
+        report(
+          p,
+          `${name}: only the plane has corners, with its horizontal and vertical directions`,
+        )
+    } else if ('circle' in def) {
       need(p, def.circle.center, ['point'], 'the centre')
       if ('through' in def.circle) need(p, def.circle.through, ['point'], 'the point')
     } else if ('intersection' in def) {
-      def.intersection.forEach((n) => need(p, n, ['circle', 'segment'], 'the curve'))
+      def.intersection.forEach((n) => need(p, n, ['circle', 'segment', 'line'], 'the curve'))
       if (def.intersection[0] === def.intersection[1])
         report(p, `${name} is where ${def.intersection[0]} meets itself: name two different curves`)
-      const by = 'left-of' in def.pick ? def.pick['left-of'] : def.pick['right-of']
-      by.forEach((n) => need(p, n, ['point'], 'the point'))
+      if (def.pick) {
+        const by = 'left-of' in def.pick ? def.pick['left-of'] : def.pick['right-of']
+        by.forEach((n) => need(p, n, ['point'], 'the point'))
+      } else if (
+        scene.space === 'sphere' ||
+        def.intersection.some((n) => kinds.get(n) === 'circle')
+      )
+        report(
+          p,
+          `${name}: these curves can meet in two points, so say which one (pick: left-of or right-of)`,
+        )
     } else if ('along' in def) {
       need(p, def.along.from, ['point'], 'the point')
       def.along.direction.forEach((n) => need(p, n, ['point'], 'the point'))

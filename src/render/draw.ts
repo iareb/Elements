@@ -24,6 +24,10 @@ export const SIZES = {
   arcGap: 5,
   label: 16,
   labelOffset: 14,
+  /** Farther for a text longer than a letter, clear of the ring of a movable point */
+  textOffset: 18,
+  /** Average width of a character of a label, for the room it takes */
+  labelCharacter: 7.5,
 } as const
 
 export type Shape =
@@ -55,6 +59,8 @@ const PIECES = 16
 /** How far the drawing may stray from the curve, in screen pixels */
 const TOLERANCE = 0.25
 const MAX_DEPTH = 10
+/** How far from its first point a whole line is followed in the disk, where the edge is at infinity: 12 ends within 1e-5 of it */
+const DISK_REACH = 12
 /** Halvings to find where a curve goes behind the sphere */
 const HORIZON_DEPTH = 40
 
@@ -218,19 +224,6 @@ export function draw<P>(
             className: 'halo-fill',
           })
         points.push({ type: 'point', key: name, name, cx: p.x, cy: p.y, r, className: 'point' })
-        // The label goes away from the middle of the figure, so it does not sit on a line
-        const dx = p.x - centroid.x
-        const dy = p.y - centroid.y
-        const len = Math.hypot(dx, dy)
-        const [ux, uy] = len < 1 ? [0.6, -0.8] : [dx / len, dy / len]
-        labels.push({
-          type: 'label',
-          key: `${name}-label`,
-          x: f(p.x + ux * SIZES.labelOffset),
-          y: f(p.y + uy * SIZES.labelOffset),
-          text: name,
-          className: 'label',
-        })
         break
       }
       case 'segment': {
@@ -252,6 +245,29 @@ export function draw<P>(
         const ahead = middle === undefined ? b : toward(middle, v.to)
         if (m.visible && Math.hypot(b.x - a.x, b.y - a.y) >= 1)
           marks.push(...ticks(name, m, ahead, state.classes[cls]!.mark.count))
+        break
+      }
+      case 'line': {
+        if (flat) {
+          // From side to side of the screen, and past it: the line has no ends
+          const a = place(v.a)
+          const b = place(v.b)
+          const len = Math.hypot(b.x - a.x, b.y - a.y)
+          if (!(len > 0)) break
+          const ux = (b.x - a.x) / len
+          const uy = (b.y - a.y) / len
+          const middle = (size.width / 2 - a.x) * ux + (size.height / 2 - a.y) * uy
+          const reach = size.width + size.height
+          const [t0, t1] = [middle - reach, middle + reach]
+          stroke(`M${f(a.x + ux * t0)} ${f(a.y + uy * t0)}L${f(a.x + ux * t1)} ${f(a.y + uy * t1)}`)
+          break
+        }
+        // A great circle closes on itself after 2π; a line of the disk goes on toward the edge
+        const d = space.distance(v.a, v.b)
+        const [t0, t1] =
+          space.curvature === 1 ? [0, (2 * Math.PI) / d] : [-DISK_REACH / d, DISK_REACH / d]
+        const path = pathOf(trace((t) => space.along(v.a, v.b, t), t0, t1, place))
+        if (path) stroke(path)
         break
       }
       case 'circle': {
@@ -328,7 +344,141 @@ export function draw<P>(
       }
     }
   }
+  // Labels last, once every line is known: away from the middle of the figure, off the lines,
+  // off each other and inside the screen
+  const distance = distanceToLines(lines)
+  const taken: { at: Point; half: number }[] = []
+  /**
+   * Writes a text at the first of the places that is clear. When none is, a point keeps its name,
+   * at the clearest; what would be beside a segment is left out, since it would cross a line.
+   */
+  const write = (key: string, text: string, places: Point[], own?: Point) => {
+    const half = spineOf(text)
+    const others = visiblePoints.filter((q) => !own || Math.hypot(q.x - own.x, q.y - own.y) > 1)
+    const clearance = (c: Point) => {
+      const inside =
+        c.x - half > LABEL_CLEAR &&
+        c.x + half < size.width - LABEL_CLEAR &&
+        c.y > LABEL_CLEAR &&
+        c.y < size.height - LABEL_CLEAR
+      const overlaps = taken.some(
+        (t) =>
+          Math.abs(t.at.x - c.x) < t.half + half + 2 * LABEL_CLEAR - 4 &&
+          Math.abs(t.at.y - c.y) < SIZES.label,
+      )
+      // Along the middle of the text, from its first letter to its last
+      const steps = Math.ceil((2 * half) / 6)
+      let least = Infinity
+      for (let i = 0; i <= steps; i++) {
+        const q = { x: c.x - half + (steps ? (2 * half * i) / steps : 0), y: c.y }
+        // A long text keeps clear of its own point too, ring included; a letter is placed off it
+        const fromOwn = own && half > 0 ? Math.hypot(own.x - q.x, own.y - q.y) - RING : Infinity
+        least = Math.min(
+          least,
+          distance(q),
+          fromOwn,
+          ...others.map((o) => Math.hypot(o.x - q.x, o.y - q.y) - SIZES.point),
+        )
+      }
+      return least - (inside ? 0 : 100) - (overlaps ? 50 : 0)
+    }
+    let best = { place: places[0]!, clear: -Infinity }
+    for (const p of places) {
+      const clear = clearance(p)
+      if (clear > best.clear + 1e-6) best = { place: p, clear }
+      if (clear >= LABEL_CLEAR) break
+    }
+    if (!own && best.clear < LABEL_CLEAR) return
+    const { x, y } = best.place
+    taken.push({ at: best.place, half })
+    labels.push({ type: 'label', key, x: f(x), y: f(y), text, className: 'label' })
+  }
+  for (const p of points) {
+    if (p.type !== 'point') continue
+    const at = { x: p.cx, y: p.cy }
+    const away = Math.hypot(at.x - centroid.x, at.y - centroid.y)
+    const wanted = away < 1 ? -0.93 : Math.atan2(at.y - centroid.y, at.x - centroid.x)
+    const written = state.labels[p.name]
+    const text = written ? `${p.name} ${written}` : p.name
+    const half = spineOf(text)
+    const offset = half > 0 ? SIZES.textOffset : SIZES.labelOffset
+    const directions = Array.from({ length: LABEL_DIRECTIONS }, (_, i) => {
+      // 0, +1, −1, +2, −2 … steps away from the wanted direction
+      const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * ((2 * Math.PI) / LABEL_DIRECTIONS)
+      return beside(at, Math.cos(wanted + turn), Math.sin(wanted + turn), half, offset)
+    })
+    write(`${p.name}-label`, text, directions, at)
+  }
+  // Beside a segment: on the side away from the middle of the figure, at its middle or near it
+  for (const name of state.visible) {
+    const text = state.labels[name]
+    const v = figure.get(name)
+    if (!text || v?.kind !== 'segment') continue
+    const a = place(v.from)
+    const b = place(v.to)
+    const len = Math.hypot(b.x - a.x, b.y - a.y)
+    if (!a.visible || !b.visible || len < SHORTEST_WRITTEN) continue
+    const [nx, ny] = [-(b.y - a.y) / len, (b.x - a.x) / len]
+    const half = spineOf(text)
+    const spots = [0.5, 0.4, 0.6, 0.3, 0.7].map((t) =>
+      flat
+        ? { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }
+        : place(space.along(v.from, v.to, t)),
+    )
+    const out = (spots[0]!.x - centroid.x) * nx + (spots[0]!.y - centroid.y) * ny < 0 ? -1 : 1
+    const candidates = [out, -out].flatMap((side) =>
+      spots.map((m) => beside(m, nx * side, ny * side, half, SIZES.labelOffset)),
+    )
+    write(`${name}-label`, text, candidates)
+  }
   return [...fills, ...halos, ...lines, ...marks, ...points, ...labels]
+}
+
+/** Directions tried for a label, and how far its middle must stay from lines and points, in pixels */
+const LABEL_DIRECTIONS = 24
+const LABEL_CLEAR = 9.5
+
+/** Radius of the ring around a movable point, in pixels */
+const RING = SIZES.point + 3
+
+/** A segment shorter than this, in pixels, gets nothing written beside it */
+const SHORTEST_WRITTEN = 12
+
+/** Half the width of a text between the middles of its first and last letters: 0 for a single letter */
+const spineOf = (text: string) => (([...text].length - 1) * SIZES.labelCharacter) / 2
+
+/** The middle of a text beside a point, in a direction: as far as a letter's, plus the text's own width */
+const beside = (at: Point, dx: number, dy: number, half: number, offset: number): Point => ({
+  x: at.x + dx * offset + Math.max(-1, Math.min(1, dx * 1.5)) * half,
+  y: at.y + dy * offset,
+})
+
+/** How far a screen point is from the lines drawn: circles, and paths of straight pieces (not the arcs of the angles). */
+function distanceToLines(lines: Shape[]): (p: Point) => number {
+  const circles = lines.flatMap((s) => (s.type === 'circle' ? [s] : []))
+  const pieces: [Point, Point][] = []
+  for (const s of lines) {
+    if (s.type !== 'path' || s.d.includes('A')) continue
+    let last: Point | undefined
+    for (const [, command, x, y] of s.d.matchAll(/([ML])(\S+) ([^ML]+)/g)) {
+      const p = { x: Number(x), y: Number(y) }
+      if (command === 'L' && last) pieces.push([last, p])
+      last = p
+    }
+  }
+  return (p) => {
+    let least = Infinity
+    for (const c of circles)
+      least = Math.min(least, Math.abs(Math.hypot(p.x - c.cx, p.y - c.cy) - c.r))
+    for (const [a, b] of pieces) {
+      const dx = b.x - a.x
+      const dy = b.y - a.y
+      const l2 = dx * dx + dy * dy
+      const t = l2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0
+      least = Math.min(least, Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy))
+    }
+    return least
+  }
 }
 
 /** One, two or three short strokes across a segment at its middle m, which runs toward `ahead`, in its class's colour. */

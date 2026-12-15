@@ -15,6 +15,9 @@ import { backdrop, draw } from './draw.ts'
 import {
   boundsOf,
   fit,
+  FIT_MARGIN,
+  FIT_SIDE_LABELS,
+  FIT_TOP,
   gridLines,
   pan,
   toScene,
@@ -31,6 +34,8 @@ export interface FigureViewProps<P> {
   state: VisualState
   /** What the view fits: everything the section shows in any of its steps, so it does not jump between steps */
   fitNames: readonly string[]
+  /** Points where two lines meet, which can run far away: the view follows them only while they are near */
+  roaming: ReadonlySet<string>
   /** Free points the reader may move */
   movable: readonly string[]
   /** Asks to move a point; the caller recomputes the figure, or refuses and says why */
@@ -62,6 +67,7 @@ export function FigureView<P>({
   geometry,
   state,
   fitNames,
+  roaming,
   movable,
   onMove,
   title,
@@ -86,13 +92,19 @@ export function FigureView<P>({
     return () => observer.disconnect()
   }, [])
 
+  const written = Object.keys(state.labels).length > 0
   const fitted = useMemo(
     () =>
       fit(
-        model ? MODEL_BOUNDS : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames),
+        model
+          ? MODEL_BOUNDS
+          : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
         size,
+        // A disk or a sphere is round: it leaves the corner with the buttons free by itself
+        model ? FIT_MARGIN : FIT_TOP,
+        written ? FIT_SIDE_LABELS : FIT_MARGIN,
       ),
-    [model, figure, fitNames, size],
+    [model, figure, fitNames, roaming, size, written],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
   const shapes = useMemo(

@@ -9,7 +9,7 @@ import { loadContent, type Content, type ContentFiles, type Lesson } from './loa
 import { checkMeasures } from './measure.ts'
 import { evaluate } from './scene.ts'
 import { lessonDef } from './schema.ts'
-import { lookup, resolveAddress, sectionSources, visualState } from './state.ts'
+import { addressOfReference, lookup, resolveAddress, sectionSources, visualState } from './state.ts'
 import { readTextFile } from './textfile.ts'
 
 const ROOT = join(import.meta.dirname, '../../../content')
@@ -36,17 +36,28 @@ function edit(text: string, from: string, to: string): string {
 const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'))!
 
 describe('the content', () => {
-  it('loads with no problems: lesson I.1, its references, sources and register', () => {
+  it('loads with no problems, its lessons in the order of the path, not of their folders', () => {
     const content = load()
-    expect([...content.lessons.keys()]).toEqual(['i1'])
-    expect(Object.keys(content.references)).toEqual([
-      'def.15',
-      'def.20',
-      'post.1',
-      'post.3',
-      'cn.1',
-      'prop.I.1',
-    ])
+    expect([...content.lessons.keys()]).toEqual(['space', 'foundations', 'i1'])
+    const ids = Object.keys(content.references)
+    for (const n of [1, 2, 3, 4, 5]) {
+      expect(ids).toContain(`post.${n}`)
+      expect(ids).toContain(`cn.${n}`)
+    }
+  })
+
+  it('opens every reference at a section that exists', () => {
+    const content = load()
+    for (const [id, ref] of Object.entries(content.references))
+      expect(resolveAddress(content, addressOfReference(ref)!), id).toBeDefined()
+    expect(addressOfReference(content.references['post.5']!)).toBe('foundations/postulate-5')
+    expect(addressOfReference(content.references['def.20']!)).toBe('i1/statement')
+  })
+
+  it('passes every measurable claim of every lesson on 1,000 figures', () => {
+    for (const lesson of load().lessons.values())
+      for (const r of checkMeasures(lesson))
+        expect([r.where, r.claim, r.status, r.figures]).toEqual([r.where, r.claim, 'passed', 1000])
   })
 
   it('passes every measurable claim of I.1 on 1,000 figures', () => {
@@ -89,6 +100,7 @@ describe('visual state', () => {
     // A made-up lesson, to have classes of segments and of angles in one step
     const def = lessonDef.parse({
       id: 'marks',
+      order: 1,
       entries: [{ id: 'e', target: 'p', sources: [{ source: 's', at: { it: 'x' } }] }],
       scenes: {
         s: {
@@ -167,10 +179,44 @@ describe('lookup ("Consulta")', () => {
     expect(lookup(load(), 'noz. com. 1', 'it').map((r) => r.title)).toEqual(['Nozione comune 1'])
   })
 
-  it('finds a definition with no lesson of its own, with its text and nothing to open', () => {
-    const [result] = lookup(load(), 'cerchio', 'it')
+  it('finds a definition with no lesson yet, with its text and nothing to open', () => {
+    const f = files()
+    f.references.text = edit(
+      f.references.text,
+      'label: { it: Def. 15 }\n  lesson: foundations\n  section: postulate-3',
+      'label: { it: Def. 15 }',
+    )
+    const { content, problems } = loadContent(f)
+    expect(problems).toEqual([])
+    const [result] = lookup(content!, 'def. 15', 'it')
     expect(result).toMatchObject({ kind: 'reference', address: '' })
     expect(result?.text).toContain('centro')
+  })
+
+  it('opens each postulate at its own section, once', () => {
+    const content = load()
+    expect(lookup(content, 'quinto postulato', 'it').map((r) => r.address)).toEqual([
+      'foundations/postulate-5',
+    ])
+    expect(lookup(content, 'postulato', 'it').map((r) => r.address)).toEqual(
+      [1, 2, 3, 4, 5].map((n) => `foundations/postulate-${n}`),
+    )
+  })
+
+  it('finds what has several names by any of them', () => {
+    const content = load()
+    const first = (q: string) => lookup(content, q, 'it')[0]?.address
+    expect(first('spazio metrico')).toBe('space/statement')
+    expect(first('disuguaglianza triangolare')).toBe('space/statement')
+    expect(first('manhattan')).toBe('space/taxicab')
+    expect(first('parallele')).toBe('foundations/parallels')
+    expect(first('perpendicolare')).toBe('foundations/right-angle')
+    expect(first('assiomi')).toBe('foundations/common-notions')
+    // The thing itself comes before what only mentions it
+    expect(lookup(content, 'cerchio', 'it').map((r) => r.title)).toEqual([
+      'Cerchio',
+      'Postulato 3 · Il cerchio',
+    ])
   })
 })
 
@@ -192,6 +238,41 @@ describe('sources of a section', () => {
 })
 
 describe('readable problems in broken content', () => {
+  it('refuses a reference that opens a section its lesson does not have', () => {
+    const problems = problemsAfter((f) => {
+      f.references.text = edit(f.references.text, 'section: postulate-5', 'section: postulate-6')
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      'post.5 opens the section "postulate-6" of lesson "foundations", which has none',
+    ])
+  })
+
+  it('refuses a label on something that is not shown, or that takes none', () => {
+    const plane = (f: ContentFiles) => f.lessons.find((l) => l.yaml.text.includes('\nid: space'))!
+    const hidden = problemsAfter((f) => {
+      const l = plane(f)
+      l.yaml.text = l.yaml.text.replace(/(id: plane[\s\S]*?show: )\[AH, HB, AB\]/, '$1[AH, AB]')
+    })
+    expect(hidden.map((p) => p.message)).toEqual([
+      'HB has a label but is not shown: add it to show',
+    ])
+    const unknown = problemsAfter((f) => {
+      const l = plane(f)
+      l.yaml.text = edit(l.yaml.text, "HB: '|y₂", "HQ: '|y₂")
+    })
+    expect(unknown.map((p) => p.message)).toEqual(['HQ is not in scene "right-triangle"'])
+  })
+
+  it('refuses two lessons at the same place in the list', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, 'order: 101', 'order: 2')
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      'lesson "foundations" already has the place 2 in the list',
+    ])
+  })
+
   it('asks for the language a source locator lacks', () => {
     const problems = problemsAfter((f) => {
       const l = i1(f)
@@ -205,8 +286,8 @@ describe('readable problems in broken content', () => {
 
   it('says which step cites something missing, and where', () => {
     const problems = problemsAfter((f) => {
-      f.references.text = edit(f.references.text, 'post.3:', 'post.4:')
-      f.referenceTexts.it.text = edit(f.referenceTexts.it.text, '## ref post.3', '## ref post.4')
+      f.references.text = edit(f.references.text, 'post.3:', 'post.9:')
+      f.referenceTexts.it.text = edit(f.referenceTexts.it.text, '## ref post.3', '## ref post.9')
     })
     expect(problems[0]).toMatchObject({
       where: 'section proof › step circle-a › reference #1',
@@ -261,7 +342,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, circle, intersection, along, angle, polygon; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, angle, polygon; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

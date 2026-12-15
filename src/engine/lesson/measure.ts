@@ -38,19 +38,26 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
       ),
     ]
     for (const { where, m } of all) {
+      if ('values' in m) continue // shown to the reader, with no claim to check
       const sceneName = sceneOf(m)!
       const scene = lesson.def.scenes![sceneName]!
-      reports.push(checkOne(where, sceneName, scene, m, runs, seed))
+      // Points the reader cannot move stay where they are written: with none to move, one figure is all there is
+      const moves = Object.values(scene.points).some((p) => p.movable)
+      reports.push(checkOne(where, sceneName, scene, m, moves ? runs : 1, seed))
     }
   }
   return reports
 }
 
-function describe(m: MeasureDef): string {
+type Claim = Exclude<MeasureDef, { values: string[] }>
+
+function describe(m: Claim): string {
   if ('equal' in m) return m.equal.join(' = ')
   const sum = m.sum.join(' + ')
+  if (Array.isArray(m.equals)) return `${sum} = ${m.equals.join(' + ')}`
   if (m.equals !== undefined)
     return `${sum} = ${m.equals}${typeof m.equals === 'number' ? '°' : ''}`
+  if (m['at-least'] !== undefined) return `${sum} ≥ ${m['at-least']}`
   if (m['less-than'] !== undefined) return `${sum} < ${m['less-than']}°`
   return `${sum} > ${m['greater-than']}°`
 }
@@ -59,7 +66,7 @@ function checkOne(
   where: string,
   sceneName: string,
   scene: SceneDef,
-  m: MeasureDef,
+  m: Claim,
   runs: number,
   seed: number,
 ): MeasureReport {
@@ -82,7 +89,12 @@ function checkOne(
     const positions: Record<string, unknown> =
       run === 0
         ? written
-        : Object.fromEntries(Object.keys(scene.points).map((n) => [n, space.random(random)]))
+        : Object.fromEntries(
+            Object.entries(scene.points).map(([n, p]) => [
+              n,
+              p.movable ? space.random(random) : written[n],
+            ]),
+          )
     const evaluation = evaluate(space, scene, positions)
     if (!evaluation.ok || evaluation.degenerate) {
       report.skipped++
@@ -113,12 +125,20 @@ function valueOf(figure: Figure<unknown>, name: string): number | undefined {
   return undefined
 }
 
+/** Every segment and angle a measure reads, once each, in the order it is written. */
+export function namesIn(m: MeasureDef): string[] {
+  if ('values' in m) return m.values
+  if ('equal' in m) return m.equal
+  const others = [m.equals, m['at-least']].flat().filter((n) => typeof n === 'string')
+  return [...new Set([...m.sum, ...others])]
+}
+
 function close(a: number, b: number): boolean {
   return Math.abs(a - b) <= RELATIVE_TOLERANCE * Math.max(1, Math.abs(a), Math.abs(b))
 }
 
 /** Why the claim fails on this figure, or undefined when it holds. */
-function test(m: MeasureDef, figure: Figure<unknown>): string | undefined {
+function test(m: Claim, figure: Figure<unknown>): string | undefined {
   const read = (n: string) => {
     const v = valueOf(figure, n)
     if (v === undefined) throw new Error(`${n} has no measure in this figure`)
@@ -130,10 +150,15 @@ function test(m: MeasureDef, figure: Figure<unknown>): string | undefined {
       ? undefined
       : `${m.equal.map((n, i) => `${n}=${values[i]}`).join(', ')}`
   }
-  const sum = m.sum.map(read).reduce((a, b) => a + b, 0)
+  const total = (names: string[]) => names.map(read).reduce((a, b) => a + b, 0)
+  const sum = total(m.sum)
   if (m.equals !== undefined) {
-    const target = typeof m.equals === 'number' ? m.equals : read(m.equals)
+    const target = typeof m.equals === 'number' ? m.equals : total([m.equals].flat())
     return close(sum, target) ? undefined : `sum=${sum}, expected ${target}`
+  }
+  if (m['at-least'] !== undefined) {
+    const least = read(m['at-least'])
+    return sum > least || close(sum, least) ? undefined : `sum=${sum}, below ${least}`
   }
   if (m['less-than'] !== undefined) return sum < m['less-than'] ? undefined : `sum=${sum}`
   return sum > m['greater-than']! ? undefined : `sum=${sum}`

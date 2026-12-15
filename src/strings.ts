@@ -16,7 +16,7 @@ export const strings = {
   tagline:
     'Lezioni di geometria a passi, dalla realtà quotidiana alle dimostrazioni di Euclide e oltre.',
   status:
-    'Prima versione del lettore (M1), con una lezione. Il percorso completo arriva con le prossime tappe.',
+    'Elements è in costruzione: ci sono le due lezioni di partenza e la prima proposizione di Euclide. Le altre arrivano con le prossime tappe.',
   lessonsHeading: 'Lezioni',
   sourceLink: 'Codice sorgente',
   roadmapLink: 'Piano di lavoro',
@@ -25,6 +25,7 @@ export const strings = {
   notFoundAddress: (address: string) =>
     `Nessuna lezione, sezione o passo all’indirizzo «${address}».`,
   backHome: 'Torna all’inizio',
+  switchTheme: { light: 'Passa al tema chiaro', dark: 'Passa al tema scuro' },
 
   // Reader
   sections: 'Sezioni della lezione',
@@ -93,9 +94,9 @@ export const strings = {
   },
   measuredClaims: (n: number) =>
     n === 1
-      ? 'L’uguaglianza misurata in questa sezione è controllata su 1.000 figure casuali a ogni modifica dei contenuti.'
-      : `Le ${n} uguaglianze misurate in questa sezione sono controllate su 1.000 figure casuali a ogni modifica dei contenuti.`,
-  scan: 'scansione',
+      ? 'L’affermazione misurata in questa sezione è controllata su 1.000 figure casuali a ogni modifica dei contenuti.'
+      : `Le ${n} affermazioni misurate in questa sezione sono controllate su 1.000 figure casuali a ogni modifica dei contenuti.`,
+  openSource: 'apri la fonte',
 
   // Consulta
   consulta: 'Consulta',

@@ -16,9 +16,10 @@ export function SourcesBox({
   section: SectionDef
 }) {
   const { sources, checks } = sectionSources(content, lesson, section, LANG)
-  const measured =
-    (section.measure?.length ?? 0) +
-    (section.steps ?? []).reduce((n, s) => n + (s.measure?.length ?? 0), 0)
+  // Values only shown to the reader claim nothing
+  const measured = [section, ...(section.steps ?? [])]
+    .flatMap((s) => s.measure ?? [])
+    .filter((m) => !('values' in m)).length
   const empty = sources.length === 0 && checks.length === 0 && measured === 0
 
   return (
@@ -33,7 +34,7 @@ export function SourcesBox({
               {s.url && (
                 <>
                   {' · '}
-                  <a href={s.url}>{strings.scan}</a>
+                  <a href={s.url}>{strings.openSource}</a>
                 </>
               )}
             </li>

@@ -1,33 +1,131 @@
 # yaml-language-server: $schema=schema/references.schema.json
 # Everything a proof step can cite from Euclid: definitions, postulates, common notions and
-# propositions. Their text, per language, is in references.<lang>.md. A proposition with a
-# lesson opens it; one without a lesson yet opens only its short text.
+# propositions. Their text, per language, is in references.<lang>.md. A reference with a lesson
+# opens it, at the section named or at the lesson's statement; one without a lesson yet shows
+# only its short text.
+
+def.1:
+  kind: definition
+  label: { it: Def. 1 }
+  lesson: foundations
+  section: definitions
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 1, p. 153' }, register: F-02 }]
+
+def.2:
+  kind: definition
+  label: { it: Def. 2 }
+  lesson: foundations
+  section: definitions
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 2, p. 153' }, register: F-02 }]
+
+def.4:
+  kind: definition
+  label: { it: Def. 4 }
+  lesson: foundations
+  section: definitions
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 4, p. 153' }, register: F-02 }]
+
+def.10:
+  kind: definition
+  label: { it: Def. 10 }
+  lesson: foundations
+  section: right-angle
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 10, p. 153' }, register: F-02 }]
 
 def.15:
   kind: definition
   label: { it: Def. 15 }
+  lesson: foundations
+  section: postulate-3
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 15, p. 153' }, register: F-02 }]
 
 def.20:
   kind: definition
   label: { it: Def. 20 }
+  lesson: i1
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 20, p. 154' }, register: F-02 }]
+
+def.23:
+  kind: definition
+  label: { it: Def. 23 }
+  lesson: foundations
+  section: parallels
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 23, p. 154' }, register: F-02 }]
 
 post.1:
   kind: postulate
   label: { it: Post. 1 }
+  lesson: foundations
+  section: postulate-1
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 1, p. 154' }, register: F-03 }]
+
+post.2:
+  kind: postulate
+  label: { it: Post. 2 }
+  lesson: foundations
+  section: postulate-2
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 2, p. 154' }, register: F-03 }]
 
 post.3:
   kind: postulate
   label: { it: Post. 3 }
+  lesson: foundations
+  section: postulate-3
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 3, p. 154' }, register: F-03 }]
+
+post.4:
+  kind: postulate
+  label: { it: Post. 4 }
+  lesson: foundations
+  section: postulate-4
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 4, p. 154' }, register: F-03 }]
+
+post.5:
+  kind: postulate
+  label: { it: Post. 5 }
+  lesson: foundations
+  section: postulate-5
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 5, p. 155' }, register: F-03 }]
 
 cn.1:
   kind: common-notion
   label: { it: Noz. com. 1 }
+  lesson: foundations
+  section: common-notions
   sources:
     [{ source: heath-1908-1, at: { it: 'Libro I, Nozione comune 1, p. 155' }, register: F-01 }]
+
+cn.2:
+  kind: common-notion
+  label: { it: Noz. com. 2 }
+  lesson: foundations
+  section: common-notions
+  sources:
+    [{ source: heath-1908-1, at: { it: 'Libro I, Nozione comune 2, p. 155' }, register: F-01 }]
+
+cn.3:
+  kind: common-notion
+  label: { it: Noz. com. 3 }
+  lesson: foundations
+  section: common-notions
+  sources:
+    [{ source: heath-1908-1, at: { it: 'Libro I, Nozione comune 3, p. 155' }, register: F-01 }]
+
+cn.4:
+  kind: common-notion
+  label: { it: Noz. com. 4 }
+  lesson: foundations
+  section: common-notions
+  sources:
+    [{ source: heath-1908-1, at: { it: 'Libro I, Nozione comune 4, p. 155' }, register: F-01 }]
+
+cn.5:
+  kind: common-notion
+  label: { it: Noz. com. 5 }
+  lesson: foundations
+  section: common-notions
+  sources:
+    [{ source: heath-1908-1, at: { it: 'Libro I, Nozione comune 5, p. 155' }, register: F-01 }]
 
 prop.I.1:
   kind: proposition

@@ -3,7 +3,7 @@
 
 import { kindsOf } from './scene.ts'
 import type { Content, Language, Lesson } from './load.ts'
-import type { Citation, SceneDef, SectionDef, StepDef } from './schema.ts'
+import type { Citation, ReferenceDef, SceneDef, SectionDef, StepDef } from './schema.ts'
 
 export interface Mark {
   kind: 'tick' | 'arc'
@@ -17,6 +17,23 @@ export interface VisualState {
   highlighted: string[]
   classes: { members: string[]; mark: Mark }[]
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
+  /** What to write beside a segment, or after the name of a point */
+  labels: Record<string, string>
+}
+
+/** Every object a section or a step draws: what it shows, what its marks and highlights need, and their points. */
+export function namesShown(
+  scene: SceneDef,
+  source: Pick<SectionDef, 'show' | 'highlight' | 'equal'>,
+): Set<string> {
+  const wanted = new Set<string>([
+    ...(source.show ?? []),
+    ...(source.highlight ?? []),
+    ...(source.equal ?? []).flat(),
+  ])
+  // A segment, an angle or a polygon brings its points with it
+  for (const n of [...wanted]) for (const p of pointsOf(scene, n)) wanted.add(p)
+  return wanted
 }
 
 /** The full state of a section (or of one of its steps) on one of its scenes. Nothing is inherited from earlier steps. */
@@ -31,13 +48,7 @@ export function visualState(
   const source = step ?? section
   if (!name || !scene || !source.show) return undefined
 
-  const wanted = new Set<string>([
-    ...source.show,
-    ...(source.highlight ?? []),
-    ...(source.equal ?? []).flat(),
-  ])
-  // A segment, an angle or a polygon brings its points with it
-  for (const n of [...wanted]) for (const p of pointsOf(scene, n)) wanted.add(p)
+  const wanted = namesShown(scene, source)
   const order = [...Object.keys(scene.points), ...Object.keys(scene.objects)]
 
   const kinds = kindsOf(scene)
@@ -58,6 +69,7 @@ export function visualState(
     highlighted: source.highlight ?? [],
     classes,
     roles,
+    labels: source.labels ?? {},
   }
 }
 
@@ -65,6 +77,7 @@ function pointsOf(scene: SceneDef, name: string): string[] {
   const def = scene.objects[name]
   if (!def) return []
   if ('segment' in def) return def.segment
+  if ('line' in def) return def.line
   if ('angle' in def) return def.angle
   if ('polygon' in def) return def.polygon
   return []
@@ -103,11 +116,24 @@ export interface LookupResult {
   kind: 'entry' | 'reference'
 }
 
-/** Looks up a definition or a statement by term, synonym or proposition number. */
+/** Where a reference with a lesson opens: its own section, or the lesson's statement. */
+export function addressOfReference(ref: ReferenceDef): string | undefined {
+  return ref.lesson && addressOf({ lesson: ref.lesson, section: ref.section ?? 'statement' })
+}
+
+/** How well the best of some terms answers a search: 0 is the term itself, 1 starts with it, 2 holds it; none: undefined. */
+function rankOf(terms: string[], q: string): number | undefined {
+  const ranks = terms.flatMap((t) =>
+    t === q ? [0] : t.startsWith(q) ? [1] : t.includes(q) ? [2] : [],
+  )
+  return ranks.length ? Math.min(...ranks) : undefined
+}
+
+/** Looks up a definition or a statement by term, synonym or proposition number, the closest names first. */
 export function lookup(content: Content, query: string, lang: Language): LookupResult[] {
   const q = normalize(query)
   if (q === '') return []
-  const results: LookupResult[] = []
+  const found: { rank: number; result: LookupResult }[] = []
   for (const lesson of content.lessons.values()) {
     for (const entry of lesson.def.entries) {
       const block = lesson.texts[lang].blocks.get(`entry ${entry.id}`)
@@ -115,31 +141,39 @@ export function lookup(content: Content, query: string, lang: Language): LookupR
       const terms = [block.fields.title ?? '', ...(block.fields.search ?? '').split(';')].map(
         normalize,
       )
-      if (terms.some((t) => t.includes(q)))
-        results.push({
-          title: block.fields.title ?? '',
-          text: block.body,
-          address: addressOf({ lesson: lesson.def.id, section: entry.target }),
-          kind: 'entry',
+      const rank = rankOf(terms, q)
+      if (rank !== undefined)
+        found.push({
+          rank,
+          result: {
+            title: block.fields.title ?? '',
+            text: block.body,
+            address: addressOf({ lesson: lesson.def.id, section: entry.target }),
+            kind: 'entry',
+          },
         })
     }
   }
+  // A reference whose section an entry already opens would say the same thing twice
+  const opened = new Set(found.map((f) => f.result.address))
   for (const [id, ref] of Object.entries(content.references)) {
     const block = content.referenceTexts[lang].get(`ref ${id}`)
     if (!block) continue
     const terms = [ref.label[lang], block.fields.title ?? ''].map(normalize)
-    if (
-      terms.some((t) => t.includes(q)) &&
-      !results.some((r) => ref.lesson && r.address.startsWith(`${ref.lesson}/`))
-    )
-      results.push({
-        title: block.fields.title ?? ref.label[lang],
-        text: block.body,
-        address: ref.lesson ? addressOf({ lesson: ref.lesson, section: 'statement' }) : '',
-        kind: 'reference',
+    const address = addressOfReference(ref) ?? ''
+    const rank = rankOf(terms, q)
+    if (rank !== undefined && !opened.has(address))
+      found.push({
+        rank,
+        result: {
+          title: block.fields.title ?? ref.label[lang],
+          text: block.body,
+          address,
+          kind: 'reference',
+        },
       })
   }
-  return results
+  return found.sort((a, b) => a.rank - b.rank).map((f) => f.result)
 }
 
 function normalize(s: string): string {
@@ -162,7 +196,7 @@ export interface SectionCheck {
 }
 
 /**
- * What "Fonti e verifiche" lists for a section: the places in the sources behind its entries,
+ * What "Fonti e verifiche" lists for a section: its own sources, those behind its entries, behind
  * the references its steps cite and the assumptions they make, and every register entry
  * involved, including those the section names itself.
  */
@@ -172,7 +206,7 @@ export function sectionSources(
   section: SectionDef,
   lang: Language,
 ): { sources: SectionSource[]; checks: SectionCheck[] } {
-  const citations: Citation[] = []
+  const citations: Citation[] = [...(section.sources ?? [])]
   for (const e of lesson.def.entries) if (e.target === section.id) citations.push(...e.sources)
   for (const step of section.steps ?? [])
     for (const ref of step.refs) {

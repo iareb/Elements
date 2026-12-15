@@ -166,6 +166,67 @@ describe('lines and segments', () => {
   })
 })
 
+describe('whole lines, corners and multiples', () => {
+  const scene = (objects: object, space = 'euclidean') =>
+    sceneDef.parse({
+      space,
+      points: { A: { at: [0, 0] }, B: { at: [4, 2] }, C: { at: [0, 3] }, D: { at: [4, 3] } },
+      objects,
+    })
+  const run = (objects: object, at: Record<string, [number, number]> = {}) => {
+    const s = scene(objects)
+    const moved = Object.fromEntries(Object.entries(at).map(([n, p]) => [n, point(...p)]))
+    return evaluate(E, s, { ...defaultPositions(E, s), ...moved })
+  }
+  const pointIn = (r: ReturnType<typeof run>, name: string) => {
+    const v = r.ok ? r.figure.get(name) : undefined
+    return v?.kind === 'point' ? v.at : undefined
+  }
+
+  it('meet wherever the two lines do, on either side, with no pick', () => {
+    const objects = {
+      r: { line: ['A', 'B'] },
+      s: { line: ['C', 'D'] },
+      X: { intersection: ['r', 's'], optional: true },
+    }
+    expect(pointIn(run(objects), 'X')).toEqual(point(6, 3))
+    expect(pointIn(run(objects, { B: [4, -2] }), 'X')).toEqual(point(-6, 3))
+    // Parallel: the point is left out
+    const parallel = run(objects, { B: [4, 0] })
+    expect(parallel.ok && [...parallel.figure.keys()]).toEqual(['A', 'B', 'C', 'D', 'r', 's'])
+  })
+
+  it('cannot draw a line through one point only', () => {
+    expect(run({ r: { line: ['A', 'B'] } }, { B: [0, 0] })).toMatchObject({ ok: false })
+  })
+
+  it('put a corner level with the first point and in line with the second', () => {
+    const r = run({ H: { corner: ['A', 'B'] }, K: { corner: ['B', 'A'] } })
+    expect(pointIn(r, 'H')).toEqual(point(4, 0))
+    expect(pointIn(r, 'K')).toEqual(point(0, 2))
+  })
+
+  it('go a number of times the distance, and stay put when it is nothing', () => {
+    const objects = { M: { along: { from: 'A', direction: ['A', 'B'], times: 0.5 } } }
+    expect(pointIn(run(objects), 'M')).toEqual(point(2, 1))
+    expect(pointIn(run(objects, { B: [0, 0] }), 'M')).toEqual(point(0, 0))
+  })
+
+  it('ask which point when there can be two, and for the plane when there is a corner', () => {
+    const lines = { r: { line: ['A', 'B'] }, s: { line: ['C', 'D'] } }
+    const X = { intersection: ['r', 's'] }
+    expect(checkScene(scene({ ...lines, X }))).toEqual([])
+    expect(checkScene(scene({ ...lines, X }, 'sphere')).map((p) => p.message)).toEqual([
+      'X: these curves can meet in two points, so say which one (pick: left-of or right-of)',
+    ])
+    const c = { circle: { center: 'A', through: 'B' } }
+    expect(
+      checkScene(scene({ ...lines, c, X: { intersection: ['r', 'c'] } })).map((p) => p.message),
+    ).toHaveLength(1)
+    expect(checkScene(scene({ H: { corner: ['A', 'B'] } }, 'sphere'))).toHaveLength(1)
+  })
+})
+
 describe('degenerate configurations', () => {
   const triangle = (response: 'keep-last-valid' | 'suspend-measures') =>
     scene({

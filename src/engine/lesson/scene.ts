@@ -11,6 +11,8 @@ import type { SceneDef, SpaceName } from './schema.ts'
 export type Value<P> =
   | { kind: 'point'; at: P }
   | { kind: 'segment'; from: P; to: P; length: number }
+  /** The whole line through two points */
+  | { kind: 'line'; a: P; b: P }
   | { kind: 'circle'; center: P; radius: number }
   /** The angle from-vertex-to, in degrees, in [0, 180] */
   | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number }
@@ -54,8 +56,9 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
   for (const [name, def] of Object.entries(scene.objects)) {
     if (kinds.has(name)) continue
     if ('segment' in def) kinds.set(name, 'segment')
+    else if ('line' in def) kinds.set(name, 'line')
     else if ('circle' in def) kinds.set(name, 'circle')
-    else if ('intersection' in def || 'along' in def) kinds.set(name, 'point')
+    else if ('intersection' in def || 'along' in def || 'corner' in def) kinds.set(name, 'point')
     else if ('angle' in def) kinds.set(name, 'angle')
     else kinds.set(name, 'polygon')
   }
@@ -100,11 +103,12 @@ export function evaluate<P>(
   }
   if (degenerate === 'keep-last-valid') return { ok: true, figure, degenerate }
 
-  /** A circle, or the whole line through a segment */
+  /** A circle, a line, or the whole line through a segment */
   const curveOf = (name: string): Curve<P> | undefined => {
     const v = figure.get(name)
     if (v?.kind === 'circle') return { kind: 'circle', center: v.center, radius: v.radius }
     if (v?.kind === 'segment') return line(v.from, v.to)
+    if (v?.kind === 'line') return line(v.a, v.b)
     return undefined
   }
 
@@ -113,6 +117,17 @@ export function evaluate<P>(
       const [a, b] = def.segment.map(pointOf)
       if (a === undefined || b === undefined) continue
       figure.set(name, { kind: 'segment', from: a, to: b, length: space.distance(a, b) })
+    } else if ('line' in def) {
+      const [a, b] = def.line.map(pointOf)
+      if (a === undefined || b === undefined) continue
+      if (space.distance(a, b) < DEGENERATE_EPSILON)
+        return { ok: false, reason: `${name}: ${def.line.join(' and ')} coincide, so no one line` }
+      figure.set(name, { kind: 'line', a, b })
+    } else if ('corner' in def) {
+      const [level, above] = def.corner.map(pointOf)
+      if (level === undefined || above === undefined) continue
+      const at = space.fromScene([space.toScene(above)[0], space.toScene(level)[1]])
+      figure.set(name, { kind: 'point', at })
     } else if ('circle' in def) {
       const c = pointOf(def.circle.center)
       if (c === undefined) continue
@@ -126,24 +141,29 @@ export function evaluate<P>(
     } else if ('intersection' in def) {
       const [n1, n2] = def.intersection
       const [c1, c2] = [curveOf(n1), curveOf(n2)]
-      const [side, by] =
-        'left-of' in def.pick
-          ? (['left', def.pick['left-of']] as const)
-          : (['right', def.pick['right-of']] as const)
-      const [p, q] = by.map(pointOf)
-      if (c1 === undefined || c2 === undefined || p === undefined || q === undefined) continue
+      if (c1 === undefined || c2 === undefined) continue
       for (const [n, c] of [
         [n1, c1],
         [n2, c2],
       ] as const)
         if (c.kind === 'line' && space.distance(c.a, c.b) < DEGENERATE_EPSILON)
           return { ok: false, reason: `${name}: ${n} has no length, so it has no line` }
-      const sign = side === 'left' ? 1 : -1
-      const found = space.meet(c1, c2).find((x) => sign * space.side(p, q, x) > 0)
+      let found: P | undefined
+      let where = ''
+      if (def.pick) {
+        const [side, by] =
+          'left-of' in def.pick
+            ? (['left', def.pick['left-of']] as const)
+            : (['right', def.pick['right-of']] as const)
+        const [p, q] = by.map(pointOf)
+        if (p === undefined || q === undefined) continue
+        const sign = side === 'left' ? 1 : -1
+        found = space.meet(c1, c2).find((x) => sign * space.side(p, q, x) > 0)
+        where = ` to the ${side} of ${by.join('')}`
+      } else found = space.meet(c1, c2)[0]
       if (found === undefined) {
         if (def.optional) continue
-        const reason = `${name}: ${n1} and ${n2} do not meet to the ${side} of ${by.join('')}`
-        return { ok: false, reason }
+        return { ok: false, reason: `${name}: ${n1} and ${n2} do not meet${where}` }
       }
       figure.set(name, { kind: 'point', at: found })
     } else if ('along' in def) {
@@ -151,6 +171,11 @@ export function evaluate<P>(
       const [d1, d2] = def.along.direction.map(pointOf)
       if (from === undefined || d1 === undefined || d2 === undefined) continue
       const length = space.distance(d1, d2)
+      if (length < DEGENERATE_EPSILON && def.along.times !== undefined) {
+        // So many times nothing: the starting point itself
+        figure.set(name, { kind: 'point', at: from })
+        continue
+      }
       if (length < DEGENERATE_EPSILON)
         return {
           ok: false,
@@ -158,7 +183,8 @@ export function evaluate<P>(
         }
       // Carry the direction to the starting point, then walk the length wanted along it
       const ahead = space.apply(space.translation(d1, from), d2)
-      const at = space.along(from, ahead, (def.along.length ?? length) / length)
+      const times = def.along.times ?? (def.along.length ?? length) / length
+      const at = space.along(from, ahead, times)
       figure.set(name, { kind: 'point', at })
     } else if ('angle' in def) {
       const [a, v, b] = def.angle.map(pointOf)

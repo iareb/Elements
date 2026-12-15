@@ -3,8 +3,10 @@
 // files' text, so the same code runs in tests, in the command line check and in the browser.
 
 import { checkScene } from './check.ts'
+import { namesIn } from './measure.ts'
 import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
+import { namesShown } from './state.ts'
 import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
 import {
   LANGUAGES,
@@ -134,12 +136,25 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
     checkCitations(entry.sources, { sources, register }, registerFile, [id, 'sources'], problems)
   const known = { sources, register }
   checkReferences(references, referencesFile, known, referenceTexts, files, lessonIds, problems)
+  checkReferenceSections(references, referencesFile, lessons, problems)
+  // In the order of the list of lessons, whatever the names of their folders
+  const ordered = new Map([...lessons].sort(([, a], [, b]) => a.def.order - b.def.order))
+  const places = new Map<number, string>()
+  for (const [id, { def }] of ordered) {
+    const other = places.get(def.order)
+    if (other) {
+      const yaml = lessonFiles.get(id)!
+      const message = `lesson "${other}" already has the place ${def.order} in the list`
+      problems.push({ file: yaml.path, line: yaml.lineOf(['order']), where: 'order', message })
+    }
+    places.set(def.order, id)
+  }
   for (const [id, lesson] of lessons) {
     const ctx = { sources, register, references, lessons }
     checkLesson(lesson, lessonFiles.get(id)!, ctx, files, problems)
   }
 
-  const content: Content = { sources, register, references, referenceTexts, lessons }
+  const content: Content = { sources, register, references, referenceTexts, lessons: ordered }
   return problems.length === 0 ? { content, problems } : { problems }
 }
 
@@ -266,6 +281,31 @@ function checkReferences(
         })
 }
 
+/** A reference with a lesson opens one of its sections, "statement" when it names none. */
+function checkReferenceSections(
+  references: ReferencesDef,
+  file: YamlFile,
+  lessons: Map<string, Lesson>,
+  problems: Problem[],
+) {
+  for (const [id, ref] of Object.entries(references)) {
+    const report = (key: string, message: string) =>
+      problems.push({ file: file.path, line: file.lineOf([id, key]), message })
+    if (!ref.lesson) {
+      if (ref.section) report('section', `${id} has a section, so it needs its lesson`)
+      continue
+    }
+    // A lesson that did not load has its own problems
+    const lesson = lessons.get(ref.lesson)
+    const section = ref.section ?? 'statement'
+    if (lesson && !lesson.def.sections.some((s) => s.id === section))
+      report(
+        ref.section ? 'section' : 'lesson',
+        `${id} opens the section "${section}" of lesson "${ref.lesson}", which has none`,
+      )
+  }
+}
+
 interface Context extends Known {
   references: ReferencesDef
   lessons: Map<string, Lesson>
@@ -301,6 +341,7 @@ function checkLesson(
   def.sections.forEach((s, i) => {
     if (sectionIds.has(s.id)) report(['sections', i, 'id'], `two sections are called "${s.id}"`)
     sectionIds.add(s.id)
+    checkCitations(s.sources, ctx, file, ['sections', i, 'sources'], problems)
     s.register?.forEach((r, j) => {
       if (!(r in ctx.register))
         report(
@@ -413,10 +454,27 @@ function checkSection(
 
   const checkState = (
     statePath: Path,
-    state: { show?: string[]; highlight?: string[]; equal?: string[][] },
+    state: {
+      show?: string[]
+      highlight?: string[]
+      equal?: string[][]
+      labels?: Record<string, string>
+    },
   ) => {
     for (const field of ['show', 'highlight'] as const)
       state[field]?.forEach((n, i) => checkName([...statePath, field, i], n, scenes, report))
+    for (const n of Object.keys(state.labels ?? {}))
+      for (const [sceneName, scene] of scenes) {
+        const kind = kindsOf(scene).get(n)
+        const message = !kind
+          ? `${n} is not in scene "${sceneName}"`
+          : kind !== 'segment' && kind !== 'point'
+            ? `${n} is a ${kind}: only segments and points take a label`
+            : !namesShown(scene, state).has(n)
+              ? `${n} has a label but is not shown: add it to show`
+              : undefined
+        if (message) report([...statePath, 'labels', n], message)
+      }
     const seen = new Set<string>()
     const perKind = new Map<string, number>()
     state.equal?.forEach((cls, ci) => {
@@ -456,17 +514,14 @@ function checkSection(
         target = found
       } else if (scenes.length > 1)
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
-      const names =
-        'equal' in m ? m.equal : [...m.sum, ...(typeof m.equals === 'string' ? [m.equals] : [])]
+      const field = 'values' in m ? 'values' : 'equal' in m ? 'equal' : 'sum'
       const kinds = new Set(
-        names.map((n, j) =>
-          checkName([...p, 'equal' in m ? 'equal' : 'sum', j], n, target, report, [
-            'segment',
-            'angle',
-          ]),
+        namesIn(m).map((n, j) =>
+          checkName([...p, field, j], n, target, report, ['segment', 'angle']),
         ),
       )
-      if (kinds.size > 1) report(p, 'a measure compares segments with angles')
+      // Values are only shown, so lengths and angles can stand side by side
+      if (kinds.size > 1 && !('values' in m)) report(p, 'a measure compares segments with angles')
     })
 
   checkState(path, section)

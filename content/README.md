@@ -27,6 +27,48 @@ post.3:
 
 `pnpm lessons` refuses a text that lacks a language. The register stays in English only: it is a working document of the repository, which the reader links but does not show.
 
+## Order and places
+
+`order` in `lesson.yaml` gives the lesson its place in the list: the foundations count from 1, proposition n of Book I is 100 + n. Two lessons cannot share a place.
+
+A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
+
+```yaml
+post.3:
+  lesson: foundations
+  section: postulate-3
+```
+
+## Figures
+
+Besides segments, circles, angles and intersections, a scene can hold:
+
+```yaml
+objects:
+  r: { line: [A, B] } # the whole line through A and B, also on the sphere and in the disk
+  H: { corner: [A, B] } # level with A, in line above or below B; in the plane only
+  M: { along: { from: A, direction: [A, B], times: 0.5 } } # times: a multiple of AB
+  X: { intersection: [r, s] } # two lines meet once: pick is needed with a circle or on the sphere
+```
+
+A measure can claim something, checked on the random figures, or only show values:
+
+```yaml
+measure:
+  - { sum: [AK, KB], equals: [AH, HB] } # or a number, or one name
+  - { sum: [AM, MB], at-least: AB }
+  - { values: [RPQ, PQS] } # shown, with no claim
+```
+
+A section or a step can write beside a segment, or after the name of a point, with `labels`. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
+
+```yaml
+show: [AH, HB, AB]
+labels: { A: '(x₁, y₁)', AH: '|x₂ − x₁|' }
+```
+
+Only the points marked `movable` change in the random figures; the others stay where they are written, as they do for the reader.
+
 ## Questions
 
 A section can ask questions, answered before the explanation is shown. In `lesson.yaml`:
