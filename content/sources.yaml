@@ -16,6 +16,14 @@ heath-1908-2:
   year: 1908
   url: https://archive.org/details/thirteenbookseu00heibgoog
 
+# The English translation by E. J. Townsend, authorised by Hilbert (copyright 1902); the copy read
+# is the 1950 reprint, with the same page numbers as cited. Facts are cited, nothing is copied.
+hilbert-1902:
+  author: D. Hilbert
+  title: The Foundations of Geometry (translated by E. J. Townsend)
+  publisher: The Open Court Publishing Company
+  year: 1902
+
 # CC BY-SA 4.0: the lessons cite its facts and adapt none of its text or figures. Pages are
 # those of version 25 (July 7, 2025).
 petrunin-2025:

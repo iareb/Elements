@@ -44,6 +44,14 @@ title: Più avanti
 
 Approfondimenti previsti dopo la versione 1.0.
 
+## card hilbert
+title: Gli assiomi di Hilbert
+
+Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta: dice come stanno fra loro, con cinque gruppi di assiomi. Così diventa esplicito anche ciò che Euclide leggeva dalla figura, per esempio che cosa vuol dire «fra».
+
+### how
+Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
+
 ## card figures
 title: Figure, lati e angoli
 
@@ -74,7 +82,7 @@ title: Lato, angolo, lato
 Se due triangoli hanno due lati uguali, e uguale l’angolo compreso fra quei lati, sono uguali in tutto: anche nel terzo lato e negli altri due angoli. È la I.4 di Euclide.
 
 ### how
-La dimostrazione mette un triangolo sopra l’altro. Una nota critica spiegherà perché questo metodo fa discutere: secondo Heath, Euclide stesso lo usava controvoglia.
+La dimostrazione mette un triangolo sopra l’altro. Una nota critica spiegherà perché questo metodo fa discutere: secondo Heath, Euclide stesso lo usava controvoglia, e Hilbert ha preferito mettere quasi tutto l’enunciato fra gli assiomi.
 
 ## card i5
 title: Gli angoli alla base

@@ -351,6 +351,41 @@ F-57:
     - { source: heath-1908-1, at: 'note on the porism of I.15, p. 279' }
     - { source: petrunin-2025, at: 'chapter 12, the figure on p. 91' }
 
+F-58:
+  claim: >-
+    Hilbert proves that all right angles are congruent (Theorem 15) from his axioms of connection,
+    order and congruence, and says that Euclid was wrong to hold it an axiom.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter I, § 7, Theorem 15, pp. 13–14' }
+
+F-59:
+  claim: >-
+    Hilbert starts from five groups of axioms: connection, order, parallels, congruence,
+    continuity. Points, lines and planes are not defined: the axioms say how they stand to each
+    other, “between” included, which Euclid leaves to the figure. The work appeared in June 1899,
+    for the unveiling of the Gauss–Weber monument in Göttingen.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'preface; chapter I, §§ 1–8, pp. 2–16' }
+
+F-60:
+  claim: >-
+    Hilbert takes nearly all of I.4 as an axiom (IV, 6: two sides and the angle between them equal
+    make the other angles equal) and proves from it that the third sides are equal (Theorem 10).
+    With another way of measuring lengths all his other axioms can hold and this one fail.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter I, §§ 6–7, pp. 10–11; chapter II, § 11, pp. 20–21' }
+
+F-61:
+  claim: >-
+    Hilbert shows that his axioms do not contradict each other if arithmetic does not, and that
+    the second half of the axiom of parallels, the uniqueness, cannot be derived from the others.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter II, §§ 9–10, pp. 17–20' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two

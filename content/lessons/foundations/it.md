@@ -170,6 +170,8 @@ Sembra ovvio, ma dice qualcosa sullo spazio. Per confrontare due angoli retti bi
 
 Viene prima del quinto per una ragione: il quinto usa «due angoli retti» come misura, e una misura deve essere sempre la stessa.
 
+*Storia documentata.* Nel 1899 David Hilbert ha riscritto i punti di partenza della geometria. Fra i suoi assiomi questo non c’è: lo dimostra, e osserva che Euclide ha sbagliato a metterlo fra i postulati.
+
 ## section postulate-5
 title: Postulato 5
 

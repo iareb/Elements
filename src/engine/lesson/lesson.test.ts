@@ -320,7 +320,7 @@ describe('the catalogue', () => {
       problemsAfter((f) => {
         f.catalogue.text = edit(f.catalogue.text, from, to)
       }).map((p) => p.message)
-    expect(messages('items: [space, foundations]', 'items: [space]')).toEqual([
+    expect(messages('items: [space, foundations, hilbert]', 'items: [space, hilbert]')).toEqual([
       'lesson "foundations" is in no theme',
     ])
     expect(messages('start: [i1/again]', 'start: [i1/again-and-again]')).toEqual([
