@@ -18,7 +18,7 @@ import type {
   SectionDef,
   StepDef,
 } from '../engine/lesson/schema.ts'
-import { answerFor } from '../engine/lesson/question.ts'
+import { answerFor, rightTouch } from '../engine/lesson/question.ts'
 import { addressOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
@@ -204,6 +204,28 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   // "Predict, then look": the figure waits for the answer
   const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answerTo(q))
   const hasFigure = Boolean(figure && state && !waiting)
+  // "Touch it in the figure": the first question still open, or the last one answered
+  const touches = step ? [] : (section.questions ?? []).filter((q) => 'touch' in q)
+  const touch = touches.find((q) => !answerTo(q)) ?? touches.at(-1)
+  const touched = touch && answerTo(touch)
+  // On a phone the question can be below the fold: a touch given before reading it is no answer
+  const [read, setRead] = useState<ReadonlySet<string>>(new Set())
+  const targets =
+    touch && figure && (touched || read.has(touch.id))
+      ? {
+          names: touch.touch,
+          picked: touched?.kind === 'touch' ? touched.object : undefined,
+          right: touched ? rightTouch(touch, figure) : undefined,
+          onPick: (object: string) =>
+            updateProgress((p) =>
+              setAnswer(p, `${def.id}/${touch.id}`, {
+                kind: 'touch',
+                object,
+                correct: object === rightTouch(touch, figure),
+              }),
+            ),
+        }
+      : undefined
 
   return (
     <div className={`reader layout-${layout}`}>
@@ -249,6 +271,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <FigureView
               key={sceneName}
               figure={figure!}
+              scene={scene!}
+              stateKey={`${here} ${sceneName}`}
+              targets={targets}
               geometry={geometry!}
               state={state!}
               fitNames={fitNames}
@@ -353,6 +378,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                     figure={figure}
                     suspended={Boolean(suspended)}
                     answer={answerTo(q)}
+                    onSeen={() => setRead((s) => (s.has(q.id) ? s : new Set([...s, q.id])))}
                     onAnswer={(a) => updateProgress((p) => setAnswer(p, `${def.id}/${q.id}`, a))}
                   />
                 )

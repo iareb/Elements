@@ -6,7 +6,7 @@ import { checkScene } from './check.ts'
 import { namesIn } from './measure.ts'
 import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
-import { namesShown, resolveAddress } from './state.ts'
+import { namesShown, pointsOf, resolveAddress } from './state.ts'
 import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
 import {
   catalogueDef,
@@ -561,8 +561,30 @@ function checkSection(
       highlight?: string[]
       equal?: string[][]
       labels?: Record<string, string>
+      quiet?: string[]
+      arrive?: Record<string, string>
     },
   ) => {
+    state.quiet?.forEach((n, i) => {
+      const kind = checkName([...statePath, 'quiet', i], n, scenes, report)
+      if (kind && kind !== 'point')
+        report([...statePath, 'quiet', i], `${n} is a ${kind}: only points can be left out`)
+    })
+    for (const [target, source] of Object.entries(state.arrive ?? {})) {
+      const p = [...statePath, 'arrive', target]
+      const a = checkName(p, target, scenes, report, ['point', 'segment', 'polygon', 'angle'])
+      const b = checkName(p, source, scenes, report)
+      if (!a || !b) continue
+      if (a !== b) report(p, `${target} is a ${a} and ${source} a ${b}: they must be of one kind`)
+      else if (a === 'polygon' || a === 'segment')
+        for (const [, scene] of scenes) {
+          const [m, n] = [pointsOf(scene, target).length, pointsOf(scene, source).length]
+          if (m !== n) report(p, `${target} has ${m} corners and ${source} ${n}`)
+        }
+      for (const [, scene] of scenes)
+        if (!namesShown(scene, state).has(target))
+          report(p, `${target} arrives but is not shown: add it to show`)
+    }
     for (const field of ['show', 'highlight'] as const)
       state[field]?.forEach((n, i) => checkName([...statePath, field, i], n, scenes, report))
     for (const n of Object.keys(state.labels ?? {}))
@@ -632,6 +654,22 @@ function checkSection(
     const qp = [...path, 'questions', i]
     if (questionIds.has(q.id)) report([...qp, 'id'], `two questions are called "${q.id}"`)
     questionIds.add(q.id)
+    if ('touch' in q) {
+      if (scenes.length !== 1)
+        return report([...qp, 'touch'], 'a question to touch needs the section to show one scene')
+      const shown = namesShown(scenes[0]![1], section)
+      q.touch.forEach((n, j) => {
+        const p = [...qp, 'touch', j]
+        const kind = checkName(p, n, scenes, report)
+        if (!kind) return
+        if (kind === 'line') report(p, `${n} is a line: it has no place to touch`)
+        else if (!shown.has(n)) report(p, `${n} is not shown: add it to show`)
+        const measured = { longest: 'segment', shortest: 'segment' }[q.is as string] ?? 'angle'
+        if (q.is && kind !== measured)
+          report(p, `${n} is a ${kind}: "${q.is}" compares ${measured}s`)
+      })
+      return
+    }
     if (!('number' in q)) return
     const names = measuredNames(q)
     if (names.length === 0) return

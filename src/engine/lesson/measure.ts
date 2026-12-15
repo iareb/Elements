@@ -3,6 +3,7 @@
 
 import { seededRandom } from '../random.ts'
 import type { Lesson } from './load.ts'
+import { rightTouch } from './question.ts'
 import { defaultPositions, evaluate, spaceOf, type Figure } from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
 
@@ -46,12 +47,40 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
       reports.push(checkOne(where, sceneName, scene, m, moves ? runs : 1, seed))
     }
   }
+  // What a scene claims by itself: an angle said to be right is, on every figure
+  for (const [name, scene] of Object.entries(lesson.def.scenes ?? {})) {
+    const moves = Object.values(scene.points).some((p) => p.movable)
+    for (const [object, def] of Object.entries(scene.objects))
+      if ('angle' in def && def.right)
+        reports.push(
+          checkOne(`scene ${name}`, name, scene, { right: object }, moves ? runs : 1, seed),
+        )
+  }
+  // And a question to touch has one right answer on the figure written
+  for (const section of lesson.def.sections)
+    for (const q of section.questions ?? []) {
+      if (!('touch' in q) || !q.is) continue
+      const scene = lesson.def.scenes![section.scene!]!
+      const space = spaceOf(scene.space)
+      const e = evaluate(space, scene, defaultPositions(space, scene))
+      const right = e.ok ? rightTouch(q, e.figure) : undefined
+      reports.push({
+        where: `question ${q.id}`,
+        scene: section.scene!,
+        claim: `${q.answer} is the ${q.is}${q.is === 'right' ? ' one' : ''}`,
+        status: right === q.answer ? 'passed' : 'failed',
+        figures: 1,
+        skipped: 0,
+        ...(right === q.answer ? {} : { counterexample: `it is ${right}` }),
+      })
+    }
   return reports
 }
 
-type Claim = Exclude<MeasureDef, { values: string[] }>
+type Claim = Exclude<MeasureDef, { values: string[] }> | { right: string }
 
 function describe(m: Claim): string {
+  if ('right' in m) return `${m.right} = 90°`
   if ('equal' in m) return m.equal.join(' = ')
   const sum = m.sum.join(' + ')
   if (Array.isArray(m.equals)) return `${sum} = ${m.equals.join(' + ')}`
@@ -162,6 +191,10 @@ function test(m: Claim, figure: Figure<unknown>): string | undefined {
     const v = valueOf(figure, n)
     if (v === undefined) throw new Error(`${n} has no measure in this figure`)
     return v
+  }
+  if ('right' in m) {
+    const v = read(m.right)
+    return close(v, 90) ? undefined : `${m.right}=${v}`
   }
   if ('equal' in m) {
     const values = m.equal.map(read)

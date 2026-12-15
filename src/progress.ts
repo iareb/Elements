@@ -33,6 +33,7 @@ function isMeasured(x: unknown): x is Measured {
 function isAnswer(x: unknown): x is Answer {
   if (!isRecord(x)) return false
   if (x.kind === 'choice') return typeof x.option === 'string'
+  if (x.kind === 'touch') return typeof x.object === 'string' && typeof x.correct === 'boolean'
   return (
     x.kind === 'number' &&
     Number.isFinite(x.reply) &&

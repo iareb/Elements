@@ -42,6 +42,21 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       report(path, `${what} ${name} should be a ${ok.join(' or ')}, but it is a ${kinds.get(name)}`)
   }
 
+  // A point bound to a curve can be named only after it
+  const bound = new Map<string, string[]>()
+  for (const [name, p] of Object.entries(scene.points)) {
+    if (p.on === undefined) continue
+    defined.delete(name)
+    const kind = kinds.get(p.on)
+    if (!(p.on in scene.objects)) report(['points', name, 'on'], `${p.on} is not in this scene`)
+    else if (kind !== 'segment' && kind !== 'line' && kind !== 'circle')
+      report(
+        ['points', name, 'on'],
+        `${name} can stay on a segment, a line or a circle, but ${p.on} is a ${kind}`,
+      )
+    bound.set(p.on, [...(bound.get(p.on) ?? []), name])
+  }
+
   for (const [name, def] of Object.entries(scene.objects)) {
     const p = ['objects', name]
     if (defined.has(name)) report(p, `the name ${name} is used twice in this scene`)
@@ -75,9 +90,17 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('along' in def) {
       need(p, def.along.from, ['point'], 'the point')
       def.along.direction.forEach((n) => need(p, n, ['point'], 'the point'))
+    } else if ('turn' in def) {
+      need(p, def.turn.point, ['point'], 'the point')
+      need(p, def.turn.around, ['point'], 'the centre')
+      if (typeof def.turn.by === 'string') need(p, def.turn.by, ['angle'], 'the angle')
+    } else if ('mirror' in def) {
+      need(p, def.mirror.point, ['point'], 'the point')
+      def.mirror.in.forEach((n) => need(p, n, ['point'], 'the point'))
     } else if ('angle' in def) def.angle.forEach((n) => need(p, n, ['point'], 'the point'))
     else def.polygon.forEach((n) => need(p, n, ['point'], 'the vertex'))
     defined.add(name)
+    for (const point of bound.get(name) ?? []) defined.add(point)
   }
 
   scene.degenerate?.forEach((rule, i) => {

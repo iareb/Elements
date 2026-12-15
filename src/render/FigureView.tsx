@@ -7,11 +7,14 @@ import {
   type PointerEvent,
 } from 'react'
 import type { Point } from '../engine/plane.ts'
-import type { Figure } from '../engine/lesson/scene.ts'
+import { arriving } from '../engine/lesson/motion.ts'
+import type { Figure, Value } from '../engine/lesson/scene.ts'
+import type { SceneDef } from '../engine/lesson/schema.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { strings } from '../strings.ts'
 import type { Geometry } from './chart.ts'
-import { backdrop, draw } from './draw.ts'
+import { backdrop, draw, type Shape } from './draw.ts'
+import { useArrival } from './useArrival.ts'
 import {
   boundsOf,
   fit,
@@ -27,8 +30,22 @@ import {
   type View,
 } from './view.ts'
 
+/** Objects the reader is asked to touch, until one is picked */
+export interface Targets {
+  names: readonly string[]
+  /** What was picked, and what was right: shown once there is an answer */
+  picked?: string
+  right?: string
+  onPick: (name: string) => void
+}
+
 export interface FigureViewProps<P> {
   figure: Figure<P>
+  /** The scene the figure comes from: a movement recomputes part of it */
+  scene: SceneDef
+  /** Names the section or step shown: a new one plays its movement */
+  stateKey: string
+  targets?: Targets
   /** The space of the figure and where it is drawn: the plane, the disk, the hemisphere */
   geometry: Geometry<P>
   state: VisualState
@@ -64,6 +81,9 @@ type Drag =
 
 export function FigureView<P>({
   figure,
+  scene,
+  stateKey,
+  targets,
   geometry,
   state,
   fitNames,
@@ -110,10 +130,17 @@ export function FigureView<P>({
     [model, figure, fitNames, roaming, size, written],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
-  const shapes = useMemo(
-    () => draw(figure, state, view, size, geometry),
-    [figure, state, view, size, geometry],
+  const play = useArrival(state.arrival && stateKey)
+  const onTheWay = useMemo(
+    () => state.arrival && arriving(geometry.space, scene, figure, state.arrival),
+    [geometry, scene, figure, state.arrival],
   )
+  const drawn = play.t < 1 && onTheWay ? onTheWay(play.t) : figure
+  const shapes = useMemo(
+    () => draw(drawn, state, view, size, geometry),
+    [drawn, state, view, size, geometry],
+  )
+  const press = useRef<{ name: string; x: number; y: number } | undefined>(undefined)
   const behind = useMemo(() => backdrop(chart.kind, view, size), [chart.kind, view, size])
   // The grid of the plane only: in a model it would suggest Euclidean measures
   const grid = useMemo(
@@ -134,6 +161,9 @@ export function FigureView<P>({
 
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
     if (drag || e.button !== 0) return
+    play.stop()
+    const pick = (e.target as Element).closest('[data-target]')?.getAttribute('data-target')
+    press.current = pick ? { name: pick, x: e.clientX, y: e.clientY } : undefined
     const target = (e.target as Element).closest('[data-point]')
     const name = target?.getAttribute('data-point')
     const at = local(e)
@@ -163,6 +193,11 @@ export function FigureView<P>({
   const endDrag = (e: PointerEvent<SVGSVGElement>) => {
     if (drag?.id !== e.pointerId) return
     setDrag(undefined)
+    // A touch, not a drag of the view that began there
+    const p = press.current
+    press.current = undefined
+    if (e.type === 'pointerup' && p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 8)
+      targets?.onPick(p.name)
   }
 
   const onPointKey = (name: string) => (e: KeyboardEvent) => {
@@ -230,6 +265,9 @@ export function FigureView<P>({
                 }
               })}
             </g>
+            {targets && (
+              <TargetLayer targets={targets} shapes={shapes} figure={figure as Figure<unknown>} />
+            )}
             {shapes.map((s) =>
               s.type === 'point' ? (
                 movableSet.has(s.name) ? (
@@ -263,6 +301,11 @@ export function FigureView<P>({
         )}
       </div>
       <div className="view-controls" role="toolbar" aria-label={strings.viewControls}>
+        {play.replay && (
+          <button type="button" onClick={play.replay}>
+            ↻ {strings.replay}
+          </button>
+        )}
         <button
           type="button"
           onClick={() => change(zoom(view, size, 1 / ZOOM_STEP))}
@@ -282,5 +325,70 @@ export function FigureView<P>({
         </button>
       </div>
     </div>
+  )
+}
+
+/** Small things above large ones, so each can be reached */
+const DEPTH: Value<unknown>['kind'][] = ['polygon', 'circle', 'line', 'segment', 'angle', 'point']
+
+/** What the reader can touch, with room for a finger around it; with the keyboard, Tab and Enter */
+function TargetLayer({
+  targets,
+  shapes,
+  figure,
+}: {
+  targets: Targets
+  shapes: Shape[]
+  figure: Figure<unknown>
+}) {
+  const kindOf = (n: string) => figure.get(n)?.kind ?? 'point'
+  const names = [...targets.names].sort(
+    (a, b) => DEPTH.indexOf(kindOf(a)) - DEPTH.indexOf(kindOf(b)),
+  )
+  const answered = targets.picked !== undefined
+  return (
+    <g className={answered ? 'targets answered' : 'targets'}>
+      {names.map((name) => {
+        const kind = kindOf(name)
+        const s = shapes.find((x) => x.key === (kind === 'angle' ? `${name}-sector` : name))
+        if (!s || s.type === 'label') return null
+        const label = strings.target(kind, name, targets.names.indexOf(name) + 1)
+        const open = kind === 'segment' || kind === 'circle'
+        const className = [
+          'target',
+          open ? 'open' : '',
+          name === targets.right ? 'right' : name === targets.picked ? 'wrong' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')
+        const geometry = { className: open ? 'reach open' : 'reach' }
+        const outline = { className: 'outline' }
+        const shape = (props: { className: string }) =>
+          s.type === 'path' ? (
+            <path d={s.d} {...props} />
+          ) : (
+            <circle cx={s.cx} cy={s.cy} r={s.r} {...props} />
+          )
+        return (
+          <g
+            key={name}
+            className={className}
+            data-target={answered ? undefined : name}
+            role="button"
+            aria-label={label}
+            aria-disabled={answered || undefined}
+            tabIndex={answered ? -1 : 0}
+            onKeyDown={(e) => {
+              if (answered || (e.key !== 'Enter' && e.key !== ' ')) return
+              e.preventDefault()
+              targets.onPick(name)
+            }}
+          >
+            {shape(geometry)}
+            {shape(outline)}
+          </g>
+        )
+      })}
+    </g>
   )
 }

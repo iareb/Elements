@@ -257,6 +257,37 @@ describe('writing beside the figure', () => {
   })
 })
 
+describe('marks that say what a thing is', () => {
+  const [O, A, B] = [point(0, 0), point(2, 0), point(0, 2)]
+  const figure: Figure<typeof O> = new Map<string, Value<typeof O>>([
+    ['AOB', { kind: 'angle', vertex: O, from: A, to: B, degrees: 90, right: true }],
+    ['OAB', { kind: 'polygon', vertices: [O, A, B] }],
+    ['OA', { kind: 'segment', from: O, to: A, length: 2 }],
+  ])
+  const draws = (visible: string[]) =>
+    draw(
+      figure,
+      { scene: 's', visible, highlighted: [], classes: [], roles: {}, labels: {} },
+      { center: point(1, 1), scale: 100 },
+      SIZE,
+    )
+
+  it('marks a right angle with a square, not with an arc', () => {
+    const mark = draws(['AOB']).find((s) => s.key === 'AOB-arc1')
+    expect(mark?.type === 'path' && mark.d).not.toContain('A')
+    expect(mark?.type === 'path' && mark.d.match(/L/g)).toHaveLength(2)
+  })
+
+  it('outlines a figure whose sides are not drawn one by one', () => {
+    const fill = (visible: string[]) => {
+      const s = draws(visible).find((x) => x.key === 'OAB')
+      return s?.type === 'path' ? s.className : ''
+    }
+    expect(fill(['OAB'])).toContain('outlined')
+    expect(fill(['OAB', 'OA'])).not.toContain('outlined')
+  })
+})
+
 describe('writing inside the angles', () => {
   // The last steps of I.32: at C, the exterior angle ACD around its two parts
   const [A, B, C, D, E] = [

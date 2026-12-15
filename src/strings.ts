@@ -114,6 +114,16 @@ export const strings = {
   zoomIn: 'Ingrandisci',
   zoomOut: 'Rimpicciolisci',
   fit: 'Adatta',
+  replay: 'Rivedi',
+  /** Something to touch, for who hears the page: shapes by their place in the list, not to give the answer away */
+  target: (kind: string, name: string, n: number) =>
+    kind === 'segment'
+      ? `Lato ${name}`
+      : kind === 'angle'
+        ? `Angolo ${name}`
+        : kind === 'point'
+          ? `Punto ${name}`
+          : `Figura ${n}`,
   movablePoint: (name: string) =>
     `Punto ${name}, si può spostare: trascinalo, oppure usa le frecce (con Maiuscole per passi piccoli)`,
   measures: 'Misure della figura',
@@ -133,6 +143,9 @@ export const strings = {
   workItOut: 'Calcola',
   options: 'Risposte possibili',
   yourAnswer: 'La tua risposta',
+  touchIt: 'Tocca nella figura',
+  touchHint:
+    'Tocca la risposta nella figura. Con la tastiera: Tab per scegliere, Invio per rispondere.',
   check: 'Controlla',
   notANumber: 'Scrivi un numero, per esempio 65 oppure 65,5.',
   right: 'Giusto.',

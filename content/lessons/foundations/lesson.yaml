@@ -3,7 +3,7 @@
 # becomes of them on the sphere and in the hyperbolic plane. Structure only: the text is in it.md.
 
 id: foundations
-order: 2
+order: 52
 
 entries:
   - id: point
@@ -86,8 +86,8 @@ scenes:
       C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
       M: { along: { from: A, direction: [A, B], times: 0.5 } }
       MC: { segment: [M, C] }
-      AMC: { angle: [A, M, C] }
-      CMB: { angle: [C, M, B] }
+      AMC: { angle: [A, M, C], right: true }
+      CMB: { angle: [C, M, B], right: true }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
 
@@ -132,14 +132,14 @@ scenes:
       M: { along: { from: A, direction: [A, B], times: 0.5 } }
       AB: { segment: [A, B] }
       MC: { segment: [M, C] }
-      CMB: { angle: [C, M, B] }
+      CMB: { angle: [C, M, B], right: true }
       cP: { circle: { center: P, through: Q } }
       cQ: { circle: { center: Q, through: P } }
       R: { intersection: [cP, cQ], pick: { left-of: [P, Q] } }
       N: { along: { from: P, direction: [P, Q], times: 0.5 } }
       PQ: { segment: [P, Q] }
       NR: { segment: [N, R] }
-      RNQ: { angle: [R, N, Q] }
+      RNQ: { angle: [R, N, Q], right: true }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
       - { when: { coincident: [P, Q] }, response: keep-last-valid }

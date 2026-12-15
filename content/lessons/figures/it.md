@@ -1,0 +1,145 @@
+<!--
+Testo italiano della lezione "Figure, lati e angoli", livello 1: frasi brevi, parole di tutti i
+giorni, ogni nome nuovo in grassetto la prima volta.
+-->
+
+# Figure, lati e angoli
+
+## entry polygon
+title: Poligono, lato e vertice
+search: poligoni; lati; vertici; triangolo; quadrilatero; pentagono
+
+Un poligono è una figura chiusa, fatta di segmenti. Ogni segmento è un lato, ogni punto in cui due lati si incontrano è un vertice. Con tre lati è un triangolo, con quattro un quadrilatero.
+
+## section situation
+title: Situazione
+
+Guardati intorno in cucina. Il piatto è rotondo, la piastrella è quadrata, la fetta di pizza ha una punta.
+
+Se devi descrivere una di queste forme al telefono, a una persona che non la vede, che cosa dici?
+
+## section try-it
+title: Provalo
+
+Cerca in casa un oggetto con tre lati dritti, uno con quattro e uno senza nessun lato dritto.
+
+Passa il dito lungo il bordo di ognuno e conta le punte.
+
+## question five-sides
+
+Una casetta disegnata di profilo, con il tetto a punta, ha cinque lati dritti: il pavimento, due muri e due falde del tetto. Quanti angoli ha?
+
+### answer
+Ne ha 5. Seguendo il bordo, dove finisce un lato comincia il successivo, e lì c’è un angolo. Quindi gli angoli sono tanti quanti i lati, in ogni figura di questo tipo.
+
+## section parts
+title: Lati e vertici
+
+Questo è un **triangolo**. Ha tre **lati**, che sono segmenti, e tre **vertici**, che sono le punte: A, B e C.
+
+Un lato prende il nome dai suoi estremi: quello fra A e B si chiama AB. Trascina i vertici: il triangolo cambia forma, ma resta un triangolo.
+
+### more
+Una figura chiusa fatta di segmenti si chiama **poligono**. Con quattro lati è un quadrilatero, con cinque un pentagono, con sei un esagono.
+
+## question facing-side
+
+Il vertice A sta fra due lati. Il terzo gli sta di fronte, e non lo tocca. Qual è?
+
+### answer
+È BC: unisce gli altri due vertici. Ogni vertice ha di fronte un lato solo.
+
+## section angles
+title: Angoli
+
+Un **angolo** dice quanto sono aperte due linee che partono dallo stesso punto. Conta l’apertura, non la lunghezza delle linee.
+
+In mezzo c’è l’**angolo retto**: è quello dell’angolo di un foglio, e si segna con un quadratino. Se l’apertura è minore l’angolo è **acuto**, se è maggiore è **ottuso**.
+
+### more
+Per controllare un angolo retto basta l’angolo di un foglio: appoggialo e guarda se combacia.
+
+## question obtuse-one
+
+Uno di questi tre angoli è ottuso. Qual è?
+
+### answer
+Quello a destra: è più aperto dell’angolo retto. Quello a sinistra è acuto.
+
+## section triangles
+title: Tre tipi di triangolo
+
+I trattini segnano i lati uguali: stesso numero di trattini, stessa lunghezza.
+
+Un triangolo è **equilatero** se ha tre lati uguali, **isoscele** se ne ha due, **scaleno** se i lati sono tutti diversi.
+
+### more
+Si può guardare anche agli angoli. Un triangolo è **rettangolo** se ha un angolo retto, **ottusangolo** se ne ha uno ottuso, **acutangolo** se sono tutti e tre acuti.
+
+## question isosceles-one
+
+Quale di questi tre è un triangolo isoscele?
+
+### answer
+Quello in mezzo: due lati hanno lo stesso segno, il terzo no. A sinistra i lati sono uguali tutti e tre, a destra non ce ne sono di uguali.
+
+## section quadrilaterals
+title: Figure con quattro lati
+
+Un **quadrato** ha i quattro lati uguali e gli angoli retti. Un **rettangolo** ha gli angoli retti. Un **rombo** ha i quattro lati uguali.
+
+In tutte queste figure tranne una i lati di fronte sono uguali a due a due: si chiamano **parallelogrammi**.
+
+### more
+Un quadrato ha gli angoli retti, quindi è anche un rettangolo. Ha i lati uguali, quindi è anche un rombo. Per Euclide invece no: chiama rettangolo solo quello che non ha tutti i lati uguali, e rombo solo quello che non ha gli angoli retti.
+
+## question rhombus-one
+
+Una di queste figure è un rombo, ma non è un quadrato. Qual è?
+
+### answer
+Quella in alto a destra: i quattro lati sono uguali, gli angoli non sono retti. Sembra un quadrato spinto di lato.
+
+## section circle
+title: Il cerchio
+
+Il cerchio non ha lati né vertici. Ha un **centro**, il punto O, e tutti i punti del bordo sono alla stessa distanza da lui. Quella distanza è il **raggio**, r.
+
+Trascina P lungo il bordo. Il segmento PQ passa per il centro: è un **diametro**, ed è lungo due raggi.
+
+### more
+Il bordo del cerchio si chiama circonferenza.
+
+## question plate
+
+Un piatto ha il raggio di 6 centimetri. Quanti centimetri è lungo il diametro?
+
+### answer
+È lungo 12 centimetri: due raggi, uno di seguito all’altro.
+
+## section same-figure
+title: La stessa figura, altrove
+
+Guarda il triangolo: gira e va a mettersi dall’altra parte. Adesso si chiama DEF, ma i suoi lati sono lunghi come prima, e anche gli angoli sono gli stessi.
+
+Trascina A, B o C: l’altro triangolo fa la stessa cosa.
+
+### more
+Due figure che si possono portare una sull’altra, facendole scorrere, girare o ribaltare, si dicono **congruenti**. In geometria spesso si dice semplicemente *uguali*.
+
+## question what-changes
+slide: Farlo scorrere sul tavolo
+turn: Girarlo
+stretch: Allungare un lato
+
+Hai un triangolo di cartone. Quale di queste cose lo trasforma in un’altra figura?
+
+### answer
+Allungare un lato. Se lo fai scorrere o lo giri, cambia il posto, non la forma né la grandezza.
+
+## section return
+title: Dove lo ritrovi
+
+Si è rotta una piastrella triangolare e devi farne tagliare una uguale. Non puoi portare il muro dal piastrellista: puoi portargli solo delle misure.
+
+Un triangolo ha tre lati e tre angoli, quindi sei misure. Ma servono tutte? No: due lati e l’angolo fra loro bastano. Il perché lo racconta la lezione «Lato, angolo, lato».

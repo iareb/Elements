@@ -30,11 +30,14 @@ export type Answer =
       expected: number
       measures: Record<string, Measured>
     }
+  | { kind: 'touch'; object: string; correct: boolean }
 
 /** A saved answer, if it still fits the question: the lesson may have changed since */
 export function answerFor(q: QuestionDef, saved: Answer | undefined): Answer | undefined {
   if (saved?.kind === 'choice')
     return 'choose' in q && q.choose.includes(saved.option) ? saved : undefined
+  if (saved?.kind === 'touch')
+    return 'touch' in q && q.touch.includes(saved.object) ? saved : undefined
   if (saved?.kind === 'number')
     return 'number' in q && measuredNames(q).every((n) => n in saved.measures) ? saved : undefined
   return undefined
@@ -91,6 +94,21 @@ export function judgeNumber(
     correct: Math.abs(reply - exact) <= tolerance + 1e-9,
     expected: measured ? rounded(exact, digits) : exact,
   }
+}
+
+type TouchQuestion = Extract<QuestionDef, { touch: unknown }>
+
+/** The right object to touch, on the figure as it is now; the one written, when nothing can be compared */
+export function rightTouch(q: TouchQuestion, figure: Figure<unknown> | undefined): string {
+  if (!q.is || !figure) return q.answer
+  const size = (name: string) => {
+    const v = figure.get(name)
+    const n = v?.kind === 'segment' ? v.length : v?.kind === 'angle' ? v.degrees : Number.NaN
+    if (q.is === 'right') return -Math.abs(n - 90)
+    return q.is === 'shortest' || q.is === 'narrowest' ? -n : n
+  }
+  // The one written wins a tie, so an answer is never wrong by a rounding
+  return q.touch.reduce((best, n) => (size(n) > size(best) + 1e-9 ? n : best), q.answer)
 }
 
 /** The text with each {name} replaced by its value, written by `format`. */

@@ -188,6 +188,7 @@ sections:
         show: [AB, BC, CA, CD, CE]
         equal: [[BAC, ACE]]
         labels: { BAC: α, ACE: α }
+        arrive: { ACE: BAC }
         refs: [prop.I.29, step.parallel]
         measure:
           - equal: [BAC, ACE]
@@ -195,6 +196,7 @@ sections:
         show: [AB, BC, CA, CD, CE]
         equal: [[BAC, ACE], [ABC, ECD]]
         labels: { BAC: α, ACE: α, ABC: β, ECD: β }
+        arrive: { ECD: ABC }
         refs: [prop.I.29, step.parallel]
         measure:
           - equal: [ABC, ECD]
@@ -220,6 +222,7 @@ sections:
     show: [AB, BC, CA, DE]
     equal: [[BAC], [ABC, DAB], [ACB, EAC]]
     labels: { BAC: α, ABC: β, DAB: β, ACB: γ, EAC: γ }
+    arrive: { DAB: ABC, EAC: ACB }
     measure:
       - equal: [ABC, DAB]
       - equal: [ACB, EAC]

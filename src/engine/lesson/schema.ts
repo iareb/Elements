@@ -54,6 +54,8 @@ const role = z.enum(['given', 'constructed', 'auxiliary', 'conclusion']).optiona
 export const pointDef = z.strictObject({
   at: z.tuple([z.number(), z.number()]),
   movable: z.boolean().optional(),
+  /** Stays on a segment, a line or a circle of the scene, at the place nearest to where it is put */
+  on: objectName.optional(),
 })
 
 export const objectDef = z.union([
@@ -93,7 +95,24 @@ export const objectDef = z.union([
   }),
   /** In the plane: the point level with the first and straight above or below the second */
   z.strictObject({ corner: pair, role }),
-  z.strictObject({ angle: z.tuple([objectName, objectName, objectName]), role }),
+  /** A point turned around another: so many degrees, or as much as an angle above; to the left unless clockwise */
+  z.strictObject({
+    turn: z.strictObject({
+      point: objectName,
+      around: objectName,
+      by: z.union([z.number(), objectName]),
+      clockwise: z.literal(true).optional(),
+    }),
+    role,
+  }),
+  /** The mirror image of a point in the line through two others */
+  z.strictObject({ mirror: z.strictObject({ point: objectName, in: pair }), role }),
+  z.strictObject({
+    angle: z.tuple([objectName, objectName, objectName]),
+    /** A right angle by construction: marked with a small square, and checked on the random figures */
+    right: z.literal(true).optional(),
+    role,
+  }),
   z.strictObject({ polygon: z.array(objectName).min(3), role }),
 ])
 
@@ -163,6 +182,13 @@ const visualState = {
    * Mathematical notation only, the same in every language: words belong to the text.
    */
   labels: z.record(objectName, z.string().min(1).max(16)).optional(),
+  /** Points left out of the drawing, names included: those that only hold up a figure */
+  quiet: z.array(objectName).min(1).optional(),
+  /**
+   * What comes into its place by moving, from where another object of its kind is: { ACE: BAC }.
+   * The state is complete without it: the movement only shows where the thing comes from.
+   */
+  arrive: z.record(objectName, objectName).optional(),
 }
 
 export const stepDef = z.strictObject({
@@ -195,6 +221,22 @@ export const questionDef = z.union([
         })
       if (new Set(q.choose).size !== q.choose.length)
         ctx.addIssue({ code: 'custom', path: ['choose'], message: 'an option is listed twice' })
+    }),
+  /**
+   * Touch it in the figure: one of some objects of the section's scene. `is` says what makes the
+   * answer right, so it can be checked, and judged on the figure as the reader moved it.
+   */
+  z
+    .strictObject({
+      id,
+      touch: z.array(objectName).min(2),
+      answer: objectName,
+      is: z.enum(['longest', 'shortest', 'widest', 'narrowest', 'right']).optional(),
+      reveal: z.undefined().optional(),
+    })
+    .refine((q) => q.touch.includes(q.answer), {
+      path: ['answer'],
+      message: 'the answer must be one of the objects to touch',
     }),
   /**
    * A number to work out. The answer is a number, or an angle or segment of the section's
@@ -236,6 +278,8 @@ export const sectionDef = z
     highlight: visualState.highlight,
     equal: visualState.equal,
     labels: visualState.labels,
+    quiet: visualState.quiet,
+    arrive: visualState.arrive,
     measure: z.array(measureDef).optional(),
     steps: z.array(stepDef).min(1).optional(),
     questions: z.array(questionDef).min(1).optional(),
@@ -281,7 +325,7 @@ export const entryDef = z.strictObject({
 
 export const lessonDef = z.strictObject({
   id,
-  /** Its place in the list of lessons: the foundations from 1, proposition n of Book I at 100 + n */
+  /** Its place in the list of lessons: first steps from 1, foundations from 51, proposition n of Book I at 100 + n */
   order: z.number().int().positive(),
   euclid: refId.optional(),
   entries: z.array(entryDef).min(1),

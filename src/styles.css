@@ -1115,6 +1115,67 @@ select {
   fill-opacity: 0.06;
 }
 
+/* A figure whose sides are not drawn one by one */
+.fill.outlined {
+  stroke: var(--ink);
+  stroke-linejoin: round;
+}
+
+/* What can be touched to answer: room for a finger, and an outline when it is reached or judged */
+.targets .reach {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 18;
+  pointer-events: all;
+}
+
+.targets .reach.open {
+  fill: none;
+  stroke-width: 34;
+  pointer-events: stroke;
+}
+
+.target {
+  cursor: pointer;
+}
+
+.target:focus {
+  outline: none;
+}
+
+.target .outline {
+  fill: none;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 5;
+  pointer-events: none;
+}
+
+.target:hover .outline,
+.target:focus-visible .outline {
+  stroke: var(--link);
+  stroke-opacity: 0.55;
+}
+
+.target.right .outline {
+  stroke: var(--link);
+  stroke-opacity: 1;
+}
+
+.target.wrong .outline {
+  stroke: var(--muted);
+  stroke-dasharray: 2 9;
+}
+
+.targets.answered .reach {
+  pointer-events: none;
+}
+
+.targets.answered .target {
+  cursor: inherit;
+}
+
 /* The slice of an angle, in the colour of its class: the arcs over it stay the clear mark */
 .sector {
   fill-opacity: 0.28;

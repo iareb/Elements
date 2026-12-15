@@ -329,17 +329,20 @@ export function draw<P>(
       case 'angle': {
         const a = angleOf(name)
         if (!a) break
-        // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs
+        // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs. A right
+        // angle is a square instead, the mark everybody knows
         const cls = classOf.get(name)
+        const mark = v.right ? corner : arc
+        const slice = v.right ? corner(a.vertex, a.from, a.to, a.outer, true) : undefined
         fills.push({
           type: 'path',
           key: `${name}-sector`,
-          d: sector(a.vertex, a.from, a.to, a.outer),
+          d: slice ?? sector(a.vertex, a.from, a.to, a.outer),
           width: 0,
           className: cls === undefined ? 'fill' : `sector ${colourOf(cls)}`,
         })
         for (let i = 0; i < a.count; i++)
-          stroke(arc(a.vertex, a.from, a.to, a.inner + i * SIZES.arcGap), `${name}-arc${i + 1}`)
+          stroke(mark(a.vertex, a.from, a.to, a.inner + i * SIZES.arcGap), `${name}-arc${i + 1}`)
         break
       }
       case 'polygon': {
@@ -362,12 +365,22 @@ export function draw<P>(
               .map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`)
               .join('') + 'Z'
         }
+        // With no side drawn as a segment of its own, the figure has its outline
+        const sided = state.visible.some((n) => {
+          const side = figure.get(n)
+          return (
+            side?.kind === 'segment' &&
+            [side.from, side.to].every((e) => v.vertices.some((p) => space.distance(p, e) < 1e-9))
+          )
+        })
         fills.push({
           type: 'path',
           key: name,
           d,
-          width: 0,
-          className: highlighted.has(name) ? 'fill highlight' : 'fill',
+          width: sided ? 0 : s.width,
+          className: ['fill', highlighted.has(name) ? 'highlight' : '', sided ? '' : 'outlined']
+            .filter(Boolean)
+            .join(' '),
         })
         break
       }
@@ -568,6 +581,16 @@ function arc(vertex: Point, from: Point, to: Point, r: number): string {
   const s = { x: vertex.x + u.x * r, y: vertex.y + u.y * r }
   const e = { x: vertex.x + w.x * r, y: vertex.y + w.y * r }
   return `M${f(s.x)} ${f(s.y)}A${r} ${r} 0 0 ${sweep} ${f(e.x)} ${f(e.y)}`
+}
+
+/** The square in a right angle, as high as an arc of radius r is far: its two outer sides, or all of it */
+function corner(vertex: Point, from: Point, to: Point, r: number, whole = false): string {
+  const s = r * 0.72
+  const u = unit(vertex, from)
+  const w = unit(vertex, to)
+  const at = (a: number, b: number) =>
+    `${f(vertex.x + (a * u.x + b * w.x) * s)} ${f(vertex.y + (a * u.y + b * w.y) * s)}`
+  return `M${at(1, 0)}L${at(1, 1)}L${at(0, 1)}${whole ? `L${at(0, 0)}Z` : ''}`
 }
 
 /** The slice between the two sides of an angle, up to a radius */

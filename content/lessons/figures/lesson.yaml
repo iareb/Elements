@@ -1,0 +1,225 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Figures, sides and angles: level 1. The names of things, learned by touching them, and the idea
+# that a figure moved is still the same figure, which lesson I.4 will rest on. Text in it.md.
+
+id: figures
+order: 1
+
+entries:
+  - id: polygon
+    kind: definition
+    target: parts
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 14 e 19, pp. 153–154' }, register: F-02 }
+
+scenes:
+  parts:
+    space: euclidean
+    points:
+      A: { at: [-0.6, 1.8], movable: true }
+      B: { at: [-2, -0.4], movable: true }
+      C: { at: [2, 0.2], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      ABC: { polygon: [A, B, C] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+
+  # One narrower than a right angle, the right angle, one wider
+  openings:
+    space: euclidean
+    points:
+      O: { at: [-4.2, 0] }
+      A: { at: [-2, 0] }
+      P: { at: [-1, 0] }
+      C: { at: [1.2, 0] }
+      Q: { at: [3.4, 0] }
+      E: { at: [5.6, 0] }
+    objects:
+      B: { turn: { point: A, around: O, by: 42 } }
+      D: { turn: { point: C, around: P, by: 90 } }
+      F: { turn: { point: E, around: Q, by: 128 } }
+      OA: { segment: [O, A] }
+      OB: { segment: [O, B] }
+      PC: { segment: [P, C] }
+      PD: { segment: [P, D] }
+      QE: { segment: [Q, E] }
+      QF: { segment: [Q, F] }
+      AOB: { angle: [A, O, B] }
+      CPD: { angle: [C, P, D], right: true }
+      EQF: { angle: [E, Q, F] }
+
+  # Equilateral, isosceles, scalene. The apex of the second is on the perpendicular at the middle
+  triangles:
+    space: euclidean
+    points:
+      A: { at: [-4.6, 0] }
+      B: { at: [-2.4, 0] }
+      D: { at: [-1.3, 0] }
+      E: { at: [0.5, 0] }
+      F: { at: [-0.4, 2.6] }
+      G: { at: [1.5, 0] }
+      H: { at: [4.6, 0] }
+      K: { at: [2.4, 1.5] }
+    objects:
+      C: { turn: { point: B, around: A, by: 60 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      FD: { segment: [F, D] }
+      GH: { segment: [G, H] }
+      HK: { segment: [H, K] }
+      KG: { segment: [K, G] }
+      ABC: { polygon: [A, B, C] }
+      DEF: { polygon: [D, E, F] }
+      GHK: { polygon: [G, H, K] }
+
+  # A square, a rectangle, a rhombus, a rhomboid, and one with no name of its own
+  quadrilaterals:
+    space: euclidean
+    points:
+      A: { at: [-5, 1.1] }
+      B: { at: [-3, 1.1] }
+      E: { at: [-1.6, 1.1] }
+      F: { at: [1.6, 1.1] }
+      G: { at: [1.6, 2.7] }
+      H: { at: [-1.6, 2.7] }
+      I: { at: [3, 1.1] }
+      J: { at: [5.1, 1.1] }
+      M: { at: [-3.6, -2] }
+      N: { at: [-0.8, -2] }
+      P: { at: [-2.6, -0.4] }
+      Q: { at: [0.7, -2] }
+      R: { at: [4.2, -2] }
+      S: { at: [3.4, -0.4] }
+      T: { at: [1.4, -0.8] }
+    objects:
+      C: { turn: { point: A, around: B, by: 90, clockwise: true } }
+      D: { turn: { point: B, around: A, by: 90 } }
+      L: { turn: { point: J, around: I, by: 62 } }
+      K: { along: { from: L, direction: [I, J] } }
+      O: { along: { from: P, direction: [M, N] } }
+      square: { polygon: [A, B, C, D] }
+      rectangle: { polygon: [E, F, G, H] }
+      rhombus: { polygon: [I, J, K, L] }
+      rhomboid: { polygon: [M, N, O, P] }
+      other: { polygon: [Q, R, S, T] }
+
+  # P stays on the circle; Q is the other end of its diameter
+  circle:
+    space: euclidean
+    points:
+      O: { at: [0, 0] }
+      P: { at: [1.7, 1.05], movable: true, on: c }
+    objects:
+      c: { circle: { center: O, radius: 2 } }
+      Q: { turn: { point: P, around: O, by: 180 } }
+      OP: { segment: [O, P] }
+      OQ: { segment: [O, Q] }
+      PQ: { segment: [P, Q] }
+
+  # DEF is ABC turned about a point that is not shown: the same figure, elsewhere
+  moved:
+    space: euclidean
+    points:
+      A: { at: [-3.9, 1.2], movable: true }
+      B: { at: [-4.4, -0.8], movable: true }
+      C: { at: [-1.4, 0.2], movable: true }
+      O: { at: [0, -2.2] }
+    objects:
+      D: { turn: { point: A, around: O, by: 75, clockwise: true } }
+      E: { turn: { point: B, around: O, by: 75, clockwise: true } }
+      F: { turn: { point: C, around: O, by: 75, clockwise: true } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      FD: { segment: [F, D] }
+      ABC: { polygon: [A, B, C] }
+      DEF: { polygon: [D, E, F] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: five-sides, number: { answer: 5 } }
+    register: [V-19]
+  - id: parts
+    kind: exploration
+    level: 1
+    scene: parts
+    show: [AB, BC, CA, ABC]
+    questions:
+      - { id: facing-side, touch: [AB, BC, CA], answer: BC }
+  - id: angles
+    kind: exploration
+    level: 1
+    scene: openings
+    show: [OA, OB, PC, PD, QE, QF, AOB, CPD, EQF]
+    quiet: [A, B, C, D, E, F, O, P, Q]
+    questions:
+      - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 8–12, p. 153' }, register: F-02 }
+  - id: triangles
+    kind: exploration
+    level: 1
+    scene: triangles
+    show: [AB, BC, CA, DE, EF, FD, GH, HK, KG, ABC, DEF, GHK]
+    quiet: [A, B, C, D, E, F, G, H, K]
+    equal: [[AB, BC, CA], [EF, FD]]
+    questions:
+      - { id: isosceles-one, touch: [ABC, DEF, GHK], answer: DEF }
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 20 e 21, p. 154' }, register: F-02 }
+  - id: quadrilaterals
+    kind: exploration
+    level: 1
+    scene: quadrilaterals
+    show: [square, rectangle, rhombus, rhomboid, other]
+    quiet: [A, B, C, D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T]
+    questions:
+      - id: rhombus-one
+        touch: [square, rectangle, rhombus, rhomboid, other]
+        answer: rhombus
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 22, p. 154' }, register: F-02 }
+    register: [V-21]
+  - id: circle
+    kind: exploration
+    level: 1
+    scene: circle
+    show: [c, OP, OQ]
+    equal: [[OP, OQ]]
+    labels: { OP: r, OQ: r }
+    measure:
+      - { sum: [OP, OQ], equals: PQ }
+    questions:
+      - { id: plate, number: { answer: 12 } }
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Def. 15–17, pp. 153–154' }, register: F-02 }
+  - id: same-figure
+    kind: exploration
+    level: 1
+    scene: moved
+    show: [AB, BC, CA, DE, EF, FD, ABC, DEF]
+    quiet: [O]
+    equal: [[AB, DE], [BC, EF], [CA, FD]]
+    arrive: { DEF: ABC }
+    measure:
+      - equal: [AB, DE]
+      - equal: [BC, EF]
+      - equal: [CA, FD]
+    questions:
+      - { id: what-changes, choose: [slide, turn, stretch], answer: stretch }
+    register: [V-20]
+  - { id: return, kind: return, level: 1, register: [F-52] }

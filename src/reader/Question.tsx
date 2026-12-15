@@ -1,4 +1,4 @@
-import { useId, useState, type FormEvent } from 'react'
+import { useEffect, useId, useRef, useState, type FormEvent } from 'react'
 import {
   fill,
   judgeNumber,
@@ -23,10 +23,26 @@ interface Props {
   suspended: boolean
   answer?: Answer
   onAnswer: (answer: Answer | undefined) => void
+  /** The question came on screen: a touch on the figure means something only from then on */
+  onSeen?: () => void
 }
 
-export function Question({ question, text, figure, suspended, answer, onAnswer }: Props) {
+export function Question({ question, text, figure, suspended, answer, onAnswer, onSeen }: Props) {
   const id = useId()
+  const box = useRef<HTMLElement>(null)
+  const seen = useRef(onSeen)
+  useEffect(() => {
+    seen.current = onSeen
+  })
+  useEffect(() => {
+    if (!box.current) return
+    const observer = new IntersectionObserver(
+      (entries) => entries.some((e) => e.isIntersecting) && seen.current?.(),
+      { threshold: 0.6 },
+    )
+    observer.observe(box.current)
+    return () => observer.disconnect()
+  }, [])
   const [draft, setDraft] = useState('')
   const [invalid, setInvalid] = useState(false)
   const digits = 'number' in question ? (question.number.digits ?? 0) : 0
@@ -61,9 +77,13 @@ export function Question({ question, text, figure, suspended, answer, onAnswer }
   const unreadable = 'number' in question && !answer && (!live || (suspended && hasAngle(live)))
 
   return (
-    <section className="question" aria-labelledby={`${id}-q`}>
+    <section className="question" aria-labelledby={`${id}-q`} ref={box}>
       <h2 className="kicker" id={`${id}-q`}>
-        {'choose' in question ? strings.predict : strings.workItOut}
+        {'choose' in question
+          ? strings.predict
+          : 'touch' in question
+            ? strings.touchIt
+            : strings.workItOut}
       </h2>
       <Markdown text={fill(text.body, format)} />
 
@@ -90,6 +110,8 @@ export function Question({ question, text, figure, suspended, answer, onAnswer }
           })}
         </div>
       )}
+
+      {'touch' in question && !answer && <p className="note">{strings.touchHint}</p>}
 
       {'number' in question &&
         !answer &&

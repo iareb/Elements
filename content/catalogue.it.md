@@ -52,14 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card figures
-title: Figure, lati e angoli
-
-Riconoscere triangoli, quadrilateri e cerchi negli oggetti di tutti i giorni, e dare un nome alle loro parti.
-
-### how
-Si parte da oggetti e carta, poi si passa a figure da trascinare.
-
 ## card symmetries
 title: Simmetrie
 

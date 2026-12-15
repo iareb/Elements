@@ -1,6 +1,7 @@
 // What the reader needs from loaded content: the complete visual state of a section or a
 // step, stable addresses, and the lookup of definitions and statements ("Consulta").
 
+import type { Arrival } from './motion.ts'
 import { kindsOf } from './scene.ts'
 import type { Content, Language, Lesson } from './load.ts'
 import type {
@@ -27,6 +28,8 @@ export interface VisualState {
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
   /** What to write beside a segment, or after the name of a point */
   labels: Record<string, string>
+  /** What moves into place when the state opens */
+  arrival?: Arrival
 }
 
 /** Every object a section or a step draws: what it shows, what its marks and highlights need, and their points. */
@@ -71,17 +74,35 @@ export function visualState(
   for (const n of wanted)
     roles[n] = scene.objects[n]?.role ?? (n in scene.points ? 'given' : 'constructed')
 
+  const quiet = new Set(source.quiet)
   return {
     scene: name,
-    visible: order.filter((n) => wanted.has(n)),
+    visible: order.filter((n) => wanted.has(n) && !quiet.has(n)),
     highlighted: source.highlight ?? [],
     classes,
     roles,
     labels: source.labels ?? {},
+    ...(source.arrive && { arrival: arrivalOf(scene, source.arrive) }),
   }
 }
 
-function pointsOf(scene: SceneDef, name: string): string[] {
+/** A segment or a polygon arrives with its ends or its corners, in the order they are written */
+function arrivalOf(scene: SceneDef, arrive: Record<string, string>): Arrival {
+  const kinds = kindsOf(scene)
+  const arrival: Arrival = { points: {}, angles: {} }
+  for (const [target, source] of Object.entries(arrive)) {
+    const kind = kinds.get(target)
+    if (kind === 'angle') arrival.angles[target] = source
+    else if (kind === 'point') arrival.points[target] = source
+    else {
+      const from = pointsOf(scene, source)
+      pointsOf(scene, target).forEach((p, i) => (arrival.points[p] = from[i]!))
+    }
+  }
+  return arrival
+}
+
+export function pointsOf(scene: SceneDef, name: string): string[] {
   const def = scene.objects[name]
   if (!def) return []
   if ('segment' in def) return def.segment

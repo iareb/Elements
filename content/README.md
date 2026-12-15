@@ -30,7 +30,7 @@ post.3:
 
 ## Order and places
 
-`order` in `lesson.yaml` gives the lesson its place in the list: the foundations count from 1, proposition n of Book I is 100 + n. Two lessons cannot share a place.
+`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n. Two lessons cannot share a place.
 
 A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
 
@@ -60,7 +60,12 @@ objects:
   H: { corner: [A, B] } # level with A, in line above or below B; in the plane only
   M: { along: { from: A, direction: [A, B], times: 0.5 } } # times: a multiple of AB
   X: { intersection: [r, s] } # two lines meet once: pick is needed with a circle or on the sphere
+  D: { turn: { point: B, around: A, by: 60 } } # to the left, in degrees or by an angle above; clockwise: true for the right
+  E: { mirror: { point: C, in: [A, B] } } # the mirror image of C in the line AB
+  ABC: { angle: [A, B, C], right: true } # marked with a square, and checked on the random figures
 ```
+
+A free point can be bound to a segment, a line or a circle: `P: { at: [1, 2], movable: true, on: c }` stays at the place of `c` nearest to where it is put.
 
 A measure can claim something, checked on the random figures, or only show values:
 
@@ -78,6 +83,15 @@ A section or a step can write beside a segment, inside an angle or after the nam
 ```yaml
 show: [AH, HB, AB]
 labels: { A: '(x₁, y₁)', AH: '|x₂ − x₁|' }
+```
+
+`quiet` leaves points out of the drawing, names included: those that only hold up a figure.
+
+`arrive` makes something come into place by moving, from where another object of its kind is. A figure that keeps its shape moves as a sheet of paper would: it slides and turns, or is folded over. The state is complete without it, a button plays it again, and who prefers less motion sees the figure in place at once.
+
+```yaml
+arrive: { ACE: BAC } # the angle BAC travels to ACE
+arrive: { DEF: ABC } # a polygon brings its corners, in the order written
 ```
 
 Only the points marked `movable` change in the random figures; the others stay where they are written, as they do for the reader.
@@ -103,6 +117,9 @@ questions:
   # A number to work out on the figure in front of the reader: the given angles are shown
   # rounded to whole degrees (digits: 0), the answer is the third angle measured on the figure
   - { id: missing-angle, number: { given: [aA, aB], answer: aC }, reveal: figure }
+  # Touch it in the figure. `is` (longest, shortest, widest, narrowest, right) makes the answer
+  # checkable, and judged on the figure as the reader moved it
+  - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
 ```
 
 `reveal: figure` keeps the section's figure hidden until the question is answered. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that.

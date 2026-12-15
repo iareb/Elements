@@ -7,6 +7,7 @@ import { point } from '../plane.ts'
 import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, readings } from './measure.ts'
+import { rightTouch } from './question.ts'
 import { evaluate } from './scene.ts'
 import { lessonDef } from './schema.ts'
 import { addressOfReference, lookup, resolveAddress, sectionSources, visualState } from './state.ts'
@@ -38,7 +39,7 @@ const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'
 describe('the content', () => {
   it('loads with no problems, its lessons in the order of the path, not of their folders', () => {
     const content = load()
-    expect([...content.lessons.keys()]).toEqual(['space', 'foundations', 'i1', 'i32'])
+    expect([...content.lessons.keys()]).toEqual(['figures', 'space', 'foundations', 'i1', 'i32'])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
       expect(ids).toContain(`post.${n}`)
@@ -51,13 +52,19 @@ describe('the content', () => {
     for (const [id, ref] of Object.entries(content.references))
       if (ref.lesson) expect(resolveAddress(content, addressOfReference(ref)!), id).toBeDefined()
     expect(addressOfReference(content.references['post.5']!)).toBe('foundations/postulate-5')
-    expect(addressOfReference(content.references['def.20']!)).toBe('i1/statement')
+    expect(addressOfReference(content.references['def.20']!)).toBe('figures/triangles')
   })
 
   it('passes every measurable claim of every lesson on 1,000 figures', () => {
     for (const lesson of load().lessons.values())
       for (const r of checkMeasures(lesson))
-        expect([r.where, r.claim, r.status, r.figures]).toEqual([r.where, r.claim, 'passed', 1000])
+        // A scene with nothing to move, or a question to touch, is checked on its one figure
+        expect([r.where, r.claim, r.status, [1, 1000].includes(r.figures)]).toEqual([
+          r.where,
+          r.claim,
+          'passed',
+          true,
+        ])
   })
 
   it('compares I.32 in three spaces, each with its own claim and its own text', () => {
@@ -377,7 +384,10 @@ describe('readable problems in broken content', () => {
     const plane = (f: ContentFiles) => f.lessons.find((l) => l.yaml.text.includes('\nid: space'))!
     const hidden = problemsAfter((f) => {
       const l = plane(f)
-      l.yaml.text = l.yaml.text.replace(/(id: plane[\s\S]*?show: )\[AH, HB, AB\]/, '$1[AH, AB]')
+      l.yaml.text = l.yaml.text.replace(
+        /(id: plane[\s\S]*?show: )\[AH, HB, AB, AHB\]/,
+        '$1[AH, AB]',
+      )
     })
     expect(hidden.map((p) => p.message)).toEqual([
       'HB has a label but is not shown: add it to show',
@@ -404,13 +414,33 @@ describe('readable problems in broken content', () => {
     ])
   })
 
+  it('refuses what cannot arrive or cannot be touched', () => {
+    const after = (from: string, to: string) =>
+      problemsAfter((f) => {
+        const l = f.lessons.find((x) => x.yaml.text.includes('\nid: figures'))!
+        l.yaml.text = edit(l.yaml.text, from, to)
+      }).map((p) => p.message)
+    expect(after('arrive: { DEF: ABC }', 'arrive: { DEF: AB }')).toEqual([
+      'DEF is a polygon and AB a segment: they must be of one kind',
+    ])
+    expect(after('touch: [AB, BC, CA], answer: BC', 'touch: [AB, BC, OP], answer: BC')).toEqual([
+      'OP is not in scene "parts"',
+    ])
+    expect(after('answer: EQF, is: widest', 'answer: EQF, is: longest')).toEqual(
+      ['AOB', 'CPD', 'EQF'].map((n) => `${n} is a angle: "longest" compares segments`),
+    )
+    expect(after('movable: true, on: c', 'movable: true, on: O')).toContain(
+      'O is not in this scene',
+    )
+  })
+
   it('refuses two lessons at the same place in the list', () => {
     const problems = problemsAfter((f) => {
       const l = i1(f)
-      l.yaml.text = edit(l.yaml.text, 'order: 101', 'order: 2')
+      l.yaml.text = edit(l.yaml.text, 'order: 101', 'order: 52')
     })
     expect(problems.map((p) => p.message)).toEqual([
-      'lesson "foundations" already has the place 2 in the list',
+      'lesson "foundations" already has the place 52 in the list',
     ])
   })
 
@@ -483,7 +513,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, angle, polygon; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })
@@ -761,5 +791,30 @@ describe('what the reader sees of the measures', () => {
   it('adds the sum of values that claim nothing only when asked', () => {
     expect(readings([{ values: ['a', 'b'] }])).toEqual([['a'], ['b']])
     expect(readings([{ values: ['a', 'b'], total: true }])).toEqual([['a'], ['b'], ['a', 'b']])
+  })
+})
+
+describe('a question to touch', () => {
+  const q = {
+    id: 'q',
+    touch: ['a', 'b', 'c'],
+    answer: 'a',
+    is: 'longest' as const,
+  }
+  const sides = (a: number, b: number, c: number) =>
+    new Map(
+      Object.entries({ a, b, c }).map(([n, length]) => [
+        n,
+        { kind: 'segment' as const, from: 0, to: 0, length },
+      ]),
+    )
+
+  it('is judged on the figure as it is now', () => {
+    expect(rightTouch(q, sides(3, 2, 1))).toBe('a')
+    expect(rightTouch(q, sides(1, 2, 3))).toBe('c')
+    expect(rightTouch({ ...q, is: 'shortest' }, sides(3, 2, 1))).toBe('c')
+    // A tie goes to the one written
+    expect(rightTouch(q, sides(2, 2, 2))).toBe('a')
+    expect(rightTouch({ ...q, is: undefined }, sides(1, 2, 3))).toBe('a')
   })
 })

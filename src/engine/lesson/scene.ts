@@ -15,7 +15,7 @@ export type Value<P> =
   | { kind: 'line'; a: P; b: P }
   | { kind: 'circle'; center: P; radius: number }
   /** The angle from-vertex-to, in degrees, in [0, 180] */
-  | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number }
+  | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true }
   | { kind: 'polygon'; vertices: P[] }
 
 /** The figure for one position of the free points. An absent optional object, and whatever depends on it, is missing. */
@@ -58,7 +58,14 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     if ('segment' in def) kinds.set(name, 'segment')
     else if ('line' in def) kinds.set(name, 'line')
     else if ('circle' in def) kinds.set(name, 'circle')
-    else if ('intersection' in def || 'along' in def || 'corner' in def) kinds.set(name, 'point')
+    else if (
+      'intersection' in def ||
+      'along' in def ||
+      'corner' in def ||
+      'turn' in def ||
+      'mirror' in def
+    )
+      kinds.set(name, 'point')
     else if ('angle' in def) kinds.set(name, 'angle')
     else kinds.set(name, 'polygon')
   }
@@ -85,23 +92,29 @@ export function evaluate<P>(
   for (const name of Object.keys(scene.points)) {
     const at = positions[name]
     if (at === undefined) return { ok: false, reason: `no position for point ${name}` }
-    figure.set(name, { kind: 'point', at })
+    // A point bound to a curve waits for it
+    if (scene.points[name]!.on === undefined) figure.set(name, { kind: 'point', at })
   }
 
   // Degenerate configurations are judged on the free points, before building on them
-  let degenerate: Degenerate | undefined
-  for (const rule of scene.degenerate ?? []) {
-    const names = 'coincident' in rule.when ? rule.when.coincident : rule.when.collinear
-    const pts = names.map(pointOf)
-    if (pts.some((p) => p === undefined)) continue
-    const ps = pts as P[]
-    const hit =
-      'coincident' in rule.when
-        ? ps.some((p, i) => ps.some((q, j) => j > i && space.distance(p, q) < DEGENERATE_EPSILON))
-        : collinear(space, ps[0]!, ps[1]!, ps[2]!)
-    if (hit && degenerate !== 'keep-last-valid') degenerate = rule.response
-  }
-  if (degenerate === 'keep-last-valid') return { ok: true, figure, degenerate }
+  const verdict: { degenerate?: Degenerate } = {}
+  const halted = () => verdict.degenerate === 'keep-last-valid'
+  const judged = new Set<number>()
+  const judge = () =>
+    scene.degenerate?.forEach((rule, i) => {
+      const names = 'coincident' in rule.when ? rule.when.coincident : rule.when.collinear
+      const pts = names.map(pointOf)
+      if (judged.has(i) || pts.some((p) => p === undefined)) return
+      judged.add(i)
+      const ps = pts as P[]
+      const hit =
+        'coincident' in rule.when
+          ? ps.some((p, i) => ps.some((q, j) => j > i && space.distance(p, q) < DEGENERATE_EPSILON))
+          : collinear(space, ps[0]!, ps[1]!, ps[2]!)
+      if (hit && !halted()) verdict.degenerate = rule.response
+    })
+  judge()
+  if (halted()) return { ok: true, figure, ...verdict }
 
   /** A circle, a line, or the whole line through a segment */
   const curveOf = (name: string): Curve<P> | undefined => {
@@ -112,7 +125,21 @@ export function evaluate<P>(
     return undefined
   }
 
+  /** The points bound to a curve, once it is there */
+  const settle = (track: string) => {
+    for (const [name, p] of Object.entries(scene.points)) {
+      const v = figure.get(track)
+      if (p.on !== track || !v) continue
+      figure.set(name, { kind: 'point', at: nearest(space, v, positions[name]!) })
+    }
+    judge()
+  }
+
+  let done: string | undefined
   for (const [name, def] of Object.entries(scene.objects)) {
+    if (done !== undefined) settle(done)
+    if (halted()) return { ok: true, figure, ...verdict }
+    done = name
     if ('segment' in def) {
       const [a, b] = def.segment.map(pointOf)
       if (a === undefined || b === undefined) continue
@@ -186,18 +213,105 @@ export function evaluate<P>(
       const times = def.along.times ?? (def.along.length ?? length) / length
       const at = space.along(from, ahead, times)
       figure.set(name, { kind: 'point', at })
+    } else if ('turn' in def) {
+      const [p, o] = [pointOf(def.turn.point), pointOf(def.turn.around)]
+      const by = def.turn.by
+      const angle = typeof by === 'string' ? figure.get(by) : undefined
+      if (p === undefined || o === undefined) continue
+      if (typeof by === 'string' && angle?.kind !== 'angle') continue
+      const degrees = typeof by === 'number' ? by : angle?.kind === 'angle' ? angle.degrees : 0
+      const theta = ((def.turn.clockwise ? -degrees : degrees) * Math.PI) / 180
+      figure.set(name, { kind: 'point', at: space.apply(space.rotation(o, theta), p) })
+    } else if ('mirror' in def) {
+      const p = pointOf(def.mirror.point)
+      const [a, b] = def.mirror.in.map(pointOf)
+      if (p === undefined || a === undefined || b === undefined) continue
+      if (space.distance(a, b) < DEGENERATE_EPSILON)
+        return { ok: false, reason: `${name}: ${def.mirror.in.join(' and ')} coincide, so no line` }
+      figure.set(name, { kind: 'point', at: space.apply(space.reflection(a, b), p) })
     } else if ('angle' in def) {
       const [a, v, b] = def.angle.map(pointOf)
       if (a === undefined || v === undefined || b === undefined) continue
       const degrees = (space.angle(v, a, b) * 180) / Math.PI
-      figure.set(name, { kind: 'angle', vertex: v, from: a, to: b, degrees })
+      figure.set(name, {
+        kind: 'angle',
+        vertex: v,
+        from: a,
+        to: b,
+        degrees,
+        ...(def.right && { right: true }),
+      })
     } else {
       const vertices = def.polygon.map(pointOf)
       if (vertices.some((p) => p === undefined)) continue
       figure.set(name, { kind: 'polygon', vertices: vertices as P[] })
     }
   }
-  return { ok: true, figure, degenerate }
+  if (done !== undefined) settle(done)
+  return { ok: true, figure, ...verdict }
+}
+
+/** The point of a segment, a line or a circle nearest to a given one */
+function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
+  if (v.kind === 'circle') {
+    const d = space.distance(v.center, p)
+    // From the centre every point of the circle is as near: straight up, as a reader would expect
+    const toward = d < DEGENERATE_EPSILON ? space.fromScene(offCentre(space, v.center)) : p
+    const reach = space.distance(v.center, toward)
+    return space.along(v.center, toward, v.radius / reach)
+  }
+  if (v.kind !== 'line' && v.kind !== 'segment') return p
+  const [a, b] = v.kind === 'line' ? [v.a, v.b] : [v.from, v.to]
+  if (space.distance(a, b) < DEGENERATE_EPSILON) return a
+  // The foot of the perpendicular: halfway to the mirror image
+  const foot = space.along(p, space.apply(space.reflection(a, b), p), 0.5)
+  if (v.kind === 'line') return foot
+  const length = space.distance(a, b)
+  const inside = space.distance(a, foot) <= length && space.distance(foot, b) <= length
+  return inside ? foot : space.distance(a, p) <= space.distance(b, p) ? a : b
+}
+
+function offCentre<P>(space: Space<P>, centre: P): [number, number] {
+  const [x, y] = space.toScene(centre)
+  return space.kind === 'spherical' ? [x > 0 ? x - 1 : x + 1, y] : [x, y + (y > 0 ? -0.1 : 0.1)]
+}
+
+/**
+ * The figure with some points and angles elsewhere, and whatever is drawn on them following:
+ * what a movement shows on its way. Points found by a construction stay where they are.
+ */
+export function withMoved<P>(
+  space: Space<P>,
+  scene: SceneDef,
+  figure: Figure<P>,
+  moved: ReadonlyMap<string, Value<P>>,
+): Figure<P> {
+  const out: Figure<P> = new Map(figure)
+  for (const [name, v] of moved) out.set(name, v)
+  const at = (name: string): P | undefined => {
+    const v = out.get(name)
+    return v?.kind === 'point' ? v.at : undefined
+  }
+  for (const [name, def] of Object.entries(scene.objects)) {
+    const names =
+      'segment' in def
+        ? def.segment
+        : 'polygon' in def
+          ? def.polygon
+          : 'angle' in def
+            ? def.angle
+            : undefined
+    if (!names || moved.has(name) || !names.some((n) => moved.has(n))) continue
+    const v = figure.get(name)
+    const p = names.map(at)
+    if (!v || p.some((x) => x === undefined)) continue
+    const [a, b, c] = p as P[]
+    if (v.kind === 'segment')
+      out.set(name, { ...v, from: a!, to: b!, length: space.distance(a!, b!) })
+    else if (v.kind === 'angle') out.set(name, { ...v, from: a!, vertex: b!, to: c! })
+    else if (v.kind === 'polygon') out.set(name, { ...v, vertices: p as P[] })
+  }
+  return out
 }
 
 /**

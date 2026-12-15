@@ -401,3 +401,111 @@ describe('checking a scene', () => {
     )
   })
 })
+
+describe('points turned, mirrored, and bound to a curve', () => {
+  const SPACES: [string, SceneDef['space']][] = [
+    ['plane', 'euclidean'],
+    ['sphere', 'sphere'],
+    ['disk', 'poincare-disk'],
+  ]
+  const at = (f: Figure<unknown>, n: string) => {
+    const v = f.get(n)
+    if (v?.kind !== 'point') throw new Error(`no point ${n}`)
+    return v.at
+  }
+
+  it.each(SPACES)('turn by degrees or by an angle, and mirror in a line: %s', (_, name) => {
+    const space = spaceOf(name)
+    const s = scene({
+      space: name,
+      points: { A: { at: [0, 0] }, B: { at: [0, 0] }, C: { at: [0, 0] } },
+      objects: {
+        CAB: { angle: ['B', 'A', 'C'] },
+        D: { turn: { point: 'B', around: 'A', by: 90 } },
+        E: { turn: { point: 'B', around: 'A', by: 'CAB' } },
+        F: { turn: { point: 'B', around: 'A', by: 'CAB', clockwise: true } },
+        M: { mirror: { point: 'C', in: ['A', 'B'] } },
+        BAD: { angle: ['B', 'A', 'D'], right: true },
+      },
+    })
+    const next = seededRandom(21)
+    for (let i = 0; i < 300; i++) {
+      const [A, B, C] = [space.random(next), space.random(next), space.random(next)]
+      if (space.distance(A, B) < 0.1 || space.distance(A, C) < 0.1) continue
+      if (name === 'sphere' && (space.distance(A, B) > 3 || space.distance(A, C) > 3)) continue
+      const e = evaluate(space, s, { A, B, C })
+      if (!e.ok) throw new Error(e.reason)
+      const angle = space.angle(A, B, C)
+      expect(space.angle(A, B, at(e.figure, 'D'))).toBeCloseTo(Math.PI / 2, 6)
+      for (const n of ['E', 'F']) {
+        expect(space.distance(A, at(e.figure, n))).toBeCloseTo(space.distance(A, B), 6)
+        expect(space.angle(A, B, at(e.figure, n))).toBeCloseTo(angle, 6)
+      }
+      // One of the two lies on the side of C, the other is its mirror image
+      const m = at(e.figure, 'M')
+      expect(space.distance(A, m)).toBeCloseTo(space.distance(A, C), 6)
+      expect(space.distance(B, m)).toBeCloseTo(space.distance(B, C), 6)
+      const right = e.figure.get('BAD')
+      expect(right?.kind === 'angle' && right.right).toBe(true)
+    }
+  })
+
+  it.each(SPACES)('keep a bound point on its curve, at the nearest place: %s', (_, name) => {
+    const space = spaceOf(name)
+    const bound = scene({
+      space: name,
+      points: {
+        O: { at: [0, 0] },
+        A: { at: [0, 0] },
+        P: { at: [0, 0], movable: true, on: 'c' },
+        Q: { at: [0, 0], movable: true, on: 'r' },
+        S: { at: [0, 0], movable: true, on: 'OA' },
+      },
+      objects: {
+        c: { circle: { center: 'O', through: 'A' } },
+        r: { line: ['O', 'A'] },
+        OA: { segment: ['O', 'A'] },
+        OP: { segment: ['O', 'P'] },
+      },
+    })
+    expect(checkScene(bound)).toEqual([])
+    const next = seededRandom(22)
+    for (let i = 0; i < 300; i++) {
+      const [O, A, P] = [space.random(next), space.random(next), space.random(next)]
+      const r = space.distance(O, A)
+      if (r < 0.1 || r > 1.5) continue
+      const e = evaluate(space, bound, { O, A, P, Q: P, S: P })
+      if (!e.ok) throw new Error(e.reason)
+      const [p, q, s] = ['P', 'Q', 'S'].map((n) => at(e.figure, n))
+      expect(space.distance(O, p)).toBeCloseTo(r, 6)
+      // On a line the mirror leaves it where it is
+      expect(space.distance(q, space.apply(space.reflection(O, A), q))).toBeLessThan(1e-6)
+      expect(space.distance(O, s) + space.distance(s, A)).toBeCloseTo(r, 6)
+      // Nothing else on the circle, the line or the segment is nearer
+      for (const t of [0, 0.25, 0.5, 0.75, 1]) {
+        const other = space.along(O, A, t)
+        expect(space.distance(P, s)).toBeLessThan(space.distance(P, other) + 1e-6)
+      }
+      const around = space.apply(space.rotation(O, next() * 6), A)
+      if (name !== 'sphere')
+        expect(space.distance(P, p)).toBeLessThan(space.distance(P, around) + 1e-6)
+    }
+  })
+
+  it('judge a bound point that falls on another as a degenerate figure', () => {
+    const s = scene({
+      space: 'euclidean',
+      points: { O: { at: [0, 0] }, A: { at: [1, 0] }, P: { at: [0, 1], on: 'c' } },
+      objects: {
+        c: { circle: { center: 'O', through: 'A' } },
+        OAP: { angle: ['O', 'A', 'P'] },
+      },
+      degenerate: [{ when: { coincident: ['A', 'P'] }, response: 'keep-last-valid' }],
+    })
+    const place = (x: number, y: number) =>
+      evaluate(E, s, { O: point(0, 0), A: point(1, 0), P: point(x, y) })
+    expect(place(0, 3)).toMatchObject({ ok: true })
+    expect(place(0, 3)).not.toHaveProperty('degenerate')
+    expect(place(5, 0)).toMatchObject({ ok: true, degenerate: 'keep-last-valid' })
+  })
+})

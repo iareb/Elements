@@ -48,11 +48,15 @@ def.7:
 def.8:
   kind: definition
   label: { it: Def. 8 }
+  lesson: figures
+  section: angles
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 8, p. 153' }, register: F-02 }]
 
 def.9:
   kind: definition
   label: { it: Def. 9 }
+  lesson: figures
+  section: angles
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 9, p. 153' }, register: F-02 }]
 
 def.10:
@@ -65,11 +69,15 @@ def.10:
 def.11:
   kind: definition
   label: { it: Def. 11 }
+  lesson: figures
+  section: angles
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 11, p. 153' }, register: F-02 }]
 
 def.12:
   kind: definition
   label: { it: Def. 12 }
+  lesson: figures
+  section: angles
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 12, p. 153' }, register: F-02 }]
 
 def.13:
@@ -80,6 +88,8 @@ def.13:
 def.14:
   kind: definition
   label: { it: Def. 14 }
+  lesson: figures
+  section: parts
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 14, p. 153' }, register: F-02 }]
 
 def.15:
@@ -99,6 +109,8 @@ def.16:
 def.17:
   kind: definition
   label: { it: Def. 17 }
+  lesson: figures
+  section: circle
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 17, p. 154' }, register: F-02 }]
 
 def.18:
@@ -109,22 +121,29 @@ def.18:
 def.19:
   kind: definition
   label: { it: Def. 19 }
+  lesson: figures
+  section: parts
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 19, p. 154' }, register: F-02 }]
 
 def.20:
   kind: definition
   label: { it: Def. 20 }
-  lesson: i1
+  lesson: figures
+  section: triangles
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 20, p. 154' }, register: F-02 }]
 
 def.21:
   kind: definition
   label: { it: Def. 21 }
+  lesson: figures
+  section: triangles
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 21, p. 154' }, register: F-02 }]
 
 def.22:
   kind: definition
   label: { it: Def. 22 }
+  lesson: figures
+  section: quadrilaterals
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 22, p. 154' }, register: F-02 }]
 
 def.23:

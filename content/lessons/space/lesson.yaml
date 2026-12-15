@@ -3,7 +3,7 @@
 # reading. Structure only: the text is in it.md.
 
 id: space
-order: 1
+order: 51
 
 entries:
   - id: metric-space
@@ -35,6 +35,7 @@ scenes:
       AH: { segment: [A, H], role: auxiliary }
       HB: { segment: [H, B], role: auxiliary }
       AB: { segment: [A, B] }
+      AHB: { angle: [A, H, B], right: true }
 
   # Going from A to B by way of M
   detour:
@@ -105,7 +106,7 @@ sections:
     kind: exploration
     level: 2
     scene: right-triangle
-    show: [AH, HB, AB]
+    show: [AH, HB, AB, AHB]
     measure:
       - { sum: [AH, HB], at-least: AB }
   - id: detour
@@ -129,7 +130,7 @@ sections:
     kind: statement
     level: 3
     scene: right-triangle
-    show: [AH, HB, AB]
+    show: [AH, HB, AB, AHB]
     # With the bars: A and B can be dragged past each other, and a length is never negative
     labels: { A: '(x₁, y₁)', B: '(x₂, y₂)', H: '(x₂, y₁)', AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' }
     measure:

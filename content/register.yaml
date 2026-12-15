@@ -492,6 +492,33 @@ V-17:
     By F-41 the excess is the area over the square of the radius. With an Earth of radius about
     6,400 km: 1,000 / (6.4 × 10⁶)² ≈ 2.4 × 10⁻¹¹ radians, about 1.4 × 10⁻⁹ degrees.
 
+V-19:
+  claim: >-
+    A closed figure made of segments, whose border does not cross itself, has as many angles as
+    sides.
+  status: checked
+  how: >-
+    Going round the border, each side ends where the next begins, and there is one vertex, with
+    its angle, for each such passage: as many as the sides.
+
+V-20:
+  claim: >-
+    A figure slid, turned or turned over keeps the lengths of its sides and its angles.
+  status: checked
+  how: >-
+    Translations, rotations and reflections keep distances and angles: checked on 1,000 random
+    figures in the plane, on the sphere and in the hyperbolic plane by the tests of the spaces
+    (src/engine/space/space.test.ts), and on the lesson's figures by pnpm lessons.
+
+V-21:
+  claim: >-
+    A quadrilateral whose border does not cross itself, with opposite sides equal in pairs, is a
+    parallelogram.
+  status: checked
+  how: >-
+    A diagonal cuts it into two triangles with the three sides equal, so with equal angles (I.8);
+    the alternate angles at the diagonal are then equal, and opposite sides are parallel (I.27).
+
 V-18:
   claim: >-
     On the sphere the triangle with three right angles (V-10) is an exception to I.16: its
