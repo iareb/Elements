@@ -7,16 +7,16 @@ euclid: prop.I.1
 entries:
   - id: equilateral-triangle
     target: statement
-    sources: [{ source: heath-1908-1, at: 'Book I, Def. 20, p. 154', register: F-02 }]
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 20, p. 154' }, register: F-02 }]
   - id: proposition
     target: statement
-    sources: [{ source: heath-1908-1, at: 'Book I, Prop. 1, pp. 241–242', register: F-04 }]
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 1, pp. 241–242' }, register: F-04 }]
 
 givens: [segment]
 
 assumptions:
   circles-meet:
-    sources: [{ source: heath-1908-1, at: 'commentary on I.1, pp. 242–243', register: F-05 }]
+    sources: [{ source: heath-1908-1, at: { it: 'commento a I.1, pp. 242–243' }, register: F-05 }]
 
 scenes:
   construction:

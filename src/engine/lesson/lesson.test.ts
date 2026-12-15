@@ -9,7 +9,7 @@ import { loadContent, type Content, type ContentFiles, type Lesson } from './loa
 import { checkMeasures } from './measure.ts'
 import { evaluate } from './scene.ts'
 import { lessonDef } from './schema.ts'
-import { lookup, resolveAddress, visualState } from './state.ts'
+import { lookup, resolveAddress, sectionSources, visualState } from './state.ts'
 import { readTextFile } from './textfile.ts'
 
 const ROOT = join(import.meta.dirname, '../../../content')
@@ -89,7 +89,7 @@ describe('visual state', () => {
     // A made-up lesson, to have classes of segments and of angles in one step
     const def = lessonDef.parse({
       id: 'marks',
-      entries: [{ id: 'e', target: 'p', sources: [{ source: 's', at: 'x' }] }],
+      entries: [{ id: 'e', target: 'p', sources: [{ source: 's', at: { it: 'x' } }] }],
       scenes: {
         s: {
           space: 'euclidean',
@@ -164,6 +164,7 @@ describe('lookup ("Consulta")', () => {
 
   it('finds the proposition by its number', () => {
     expect(lookup(load(), 'I.1', 'it').map((r) => r.title)).toContain('Proposizione I.1')
+    expect(lookup(load(), 'noz. com. 1', 'it').map((r) => r.title)).toEqual(['Nozione comune 1'])
   })
 
   it('finds a definition with no lesson of its own, with its text and nothing to open', () => {
@@ -173,7 +174,35 @@ describe('lookup ("Consulta")', () => {
   })
 })
 
+describe('sources of a section', () => {
+  it('says where in the source in the language of the reader', () => {
+    const content = load()
+    const { lesson, section } = resolveAddress(content, 'i1/proof')!
+    const { sources, checks } = sectionSources(content, lesson, section, 'it')
+    expect(sources.map((s) => s.at)).toEqual([
+      'Libro I, Post. 3, p. 154',
+      'commento a I.1, pp. 242–243',
+      'Libro I, Post. 1, p. 154',
+      'Libro I, Def. 15, p. 153',
+      'Libro I, Nozione comune 1, p. 155',
+      'Libro I, Def. 20, p. 154',
+    ])
+    expect(checks.map((c) => c.id)).toEqual(['F-01', 'F-02', 'F-03', 'F-05'])
+  })
+})
+
 describe('readable problems in broken content', () => {
+  it('asks for the language a source locator lacks', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.yaml.text = edit(l.yaml.text, "at: { it: 'commento a I.1", "at: { en: 'commentary on I.1")
+    })
+    expect(problems.map((p) => [p.where, p.message])).toContainEqual([
+      'assumptions › circles-meet › sources #1 › at › it',
+      'this field is required (string)',
+    ])
+  })
+
   it('says which step cites something missing, and where', () => {
     const problems = problemsAfter((f) => {
       f.references.text = edit(f.references.text, 'post.3:', 'post.4:')

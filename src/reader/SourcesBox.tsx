@@ -1,7 +1,7 @@
 import type { Content, Lesson } from '../engine/lesson/load.ts'
 import type { SectionDef } from '../engine/lesson/schema.ts'
 import { sectionSources } from '../engine/lesson/state.ts'
-import { strings } from '../strings.ts'
+import { LANG, strings } from '../strings.ts'
 
 const REGISTER = 'https://github.com/iareb/Elements/blob/main/content/register.yaml'
 
@@ -15,7 +15,7 @@ export function SourcesBox({
   lesson: Lesson
   section: SectionDef
 }) {
-  const { sources, checks } = sectionSources(content, lesson, section)
+  const { sources, checks } = sectionSources(content, lesson, section, LANG)
   const measured =
     (section.measure?.length ?? 0) +
     (section.steps ?? []).reduce((n, s) => n + (s.measure?.length ?? 0), 0)

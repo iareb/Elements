@@ -34,9 +34,17 @@ export const registerId = z
   .string()
   .regex(/^[FV]-\d{2}$/, 'a register entry looks like F-04 or V-10')
 
+/** Languages every text must exist in. English joins in M7. */
+export const LANGUAGES = ['it'] as const
+export type Language = (typeof LANGUAGES)[number]
+
+/** A short text of the data files that the reader sees, in every language */
+const localized = z.record(z.enum(LANGUAGES), z.string().min(1))
+
 export const citation = z.strictObject({
   source: id,
-  at: z.string().min(1),
+  /** Where in the source, as "Fonti e verifiche" shows it */
+  at: localized,
   register: registerId.optional(),
 })
 
@@ -251,7 +259,8 @@ export const lessonDef = z.strictObject({
 
 export const referenceDef = z.strictObject({
   kind: z.enum(['definition', 'postulate', 'common-notion', 'proposition']),
-  label: z.string().min(1),
+  /** How a step names it, short: "Post. 3", "I.31" */
+  label: localized,
   lesson: id.optional(),
   uses: z.array(refId).optional(),
   sources: z.array(citation).min(1),
@@ -275,7 +284,8 @@ export const registerEntryDef = z
     claim: z.string().min(1),
     status: z.enum(['checked', 'checked-with-reserve', 'to-check']),
     sources: z
-      .array(citation.omit({ register: true }))
+      // The register is in English, like the rest of the repository: the reader does not show it
+      .array(z.strictObject({ source: id, at: z.string().min(1) }))
       .min(1)
       .optional(),
     /** For a V entry: how it was checked */

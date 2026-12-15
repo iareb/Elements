@@ -18,8 +18,20 @@
         ]
       },
       "label": {
-        "type": "string",
-        "minLength": 1
+        "type": "object",
+        "propertyNames": {
+          "type": "string",
+          "enum": [
+            "it"
+          ]
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": [
+          "it"
+        ]
       },
       "lesson": {
         "type": "string",
@@ -43,8 +55,20 @@
               "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
             },
             "at": {
-              "type": "string",
-              "minLength": 1
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "enum": [
+                  "it"
+                ]
+              },
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required": [
+                "it"
+              ]
             },
             "register": {
               "type": "string",

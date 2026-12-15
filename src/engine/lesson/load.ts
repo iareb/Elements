@@ -7,11 +7,13 @@ import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
 import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
 import {
+  LANGUAGES,
   lessonDef,
   referencesDef,
   registerDef,
   sourcesDef,
   type Citation,
+  type Language,
   type LessonDef,
   type MeasureDef,
   type QuestionDef,
@@ -23,9 +25,7 @@ import {
 } from './schema.ts'
 import { readTextFile, type TextBlock, type TextFile } from './textfile.ts'
 
-/** Languages every text must exist in. English joins in M7. */
-export const LANGUAGES = ['it'] as const
-export type Language = (typeof LANGUAGES)[number]
+export { LANGUAGES, type Language }
 
 export interface SourceFile {
   path: string
@@ -193,7 +193,7 @@ interface Known {
 }
 
 function checkCitations(
-  cites: (Omit<Citation, 'register'> & { register?: string })[] | undefined,
+  cites: Pick<Citation, 'source' | 'register'>[] | undefined,
   known: Known,
   file: YamlFile,
   path: Path,

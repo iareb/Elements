@@ -5,7 +5,7 @@ import { Consulta } from './reader/Consulta.tsx'
 import { LessonReader } from './reader/LessonReader.tsx'
 import { useRoute } from './navigation.ts'
 import { hrefOf } from './route.ts'
-import { strings } from './strings.ts'
+import { LANG, strings } from './strings.ts'
 
 const REPO = 'https://github.com/iareb/Elements'
 
@@ -47,7 +47,7 @@ function Home() {
         {[...content.lessons.values()].map((l) => (
           <li key={l.def.id}>
             <a href={hrefOf({ page: 'lesson', address: l.def.id, highlight: false })}>
-              {l.texts.it.title}
+              {l.texts[LANG].title}
             </a>
           </li>
         ))}

@@ -3,10 +3,8 @@ import type { Content, Lesson } from '../engine/lesson/load.ts'
 import type { SectionDef } from '../engine/lesson/schema.ts'
 import { addressOf } from '../engine/lesson/state.ts'
 import { hrefOf } from '../route.ts'
-import { strings } from '../strings.ts'
+import { LANG, strings } from '../strings.ts'
 import { Markdown } from './Markdown.tsx'
-
-const LANG = 'it'
 
 interface Cited {
   ref: string
@@ -115,7 +113,7 @@ function resolve(ref: string, lesson: Lesson, section: SectionDef, content: Cont
       const b = content.referenceTexts[LANG].get(`ref ${ref}`)
       return {
         ref,
-        label: r?.label ?? ref,
+        label: r?.label[LANG] ?? ref,
         title: b?.fields.title ?? ref,
         text: b?.body ?? '',
         lesson: r?.lesson && r.lesson !== lesson.def.id ? r.lesson : undefined,

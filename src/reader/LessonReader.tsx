@@ -8,7 +8,7 @@ import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
 import { go } from '../navigation.ts'
 import { hrefOf } from '../route.ts'
-import { strings } from '../strings.ts'
+import { LANG, strings } from '../strings.ts'
 import { Citations } from './Citations.tsx'
 import { Markdown } from './Markdown.tsx'
 import { Question, type Answer } from './Question.tsx'
@@ -16,7 +16,6 @@ import { SourcesBox } from './SourcesBox.tsx'
 
 export type Layout = keyof typeof strings.layouts
 const LAYOUT_KEY = 'elements.layout'
-const LANG = 'it'
 
 function savedLayout(): Layout {
   const saved = localStorage.getItem(LAYOUT_KEY)

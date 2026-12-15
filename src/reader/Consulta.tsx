@@ -3,14 +3,14 @@ import { content } from '../content.ts'
 import { lookup } from '../engine/lesson/state.ts'
 import { go } from '../navigation.ts'
 import { hrefOf } from '../route.ts'
-import { strings } from '../strings.ts'
+import { LANG, strings } from '../strings.ts'
 import { Markdown } from './Markdown.tsx'
 
 /** Quick lookup: a term, a synonym or a proposition number, with the essential text in the result. */
 export function Consulta({ query }: { query: string }) {
   const input = useRef<HTMLInputElement>(null)
   const inputId = useId()
-  const results = lookup(content, query, 'it')
+  const results = lookup(content, query, LANG)
 
   useEffect(() => {
     document.title = `${strings.consulta} · ${strings.appName}`

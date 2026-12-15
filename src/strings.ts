@@ -1,6 +1,11 @@
 // All interface text lives here, never inline in components.
 // Italian first; English arrives with M7 (see docs/roadmap.md).
 
+import type { Language } from './engine/lesson/schema.ts'
+
+/** The language the app is shown in: interface, lessons, citations and sources alike */
+export const LANG: Language = 'it'
+
 const decimal = new Intl.NumberFormat('it-IT', {
   maximumFractionDigits: 2,
   minimumFractionDigits: 2,

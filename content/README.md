@@ -15,6 +15,18 @@ Every lesson follows [the principles](../docs/principles.md): it starts from an 
 | `register.yaml` | The register of checks: every fact a citation rests on (F-xx, checked on a source) or every calculation (V-xx), with where or how it was checked |
 | `schema/` | JSON Schemas for editors, written by `pnpm schemas` from `src/engine/lesson/schema.ts` |
 
+## Languages
+
+Everything the reader sees exists in every language of `LANGUAGES` (`src/engine/lesson/schema.ts`): Italian now, English from M7. Long texts have one file per language. The short ones in the data files, the label of a reference and where a source says something, are written per language in place:
+
+```yaml
+post.3:
+  label: { it: Post. 3 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Post. 3, p. 154' }, register: F-03 }]
+```
+
+`pnpm lessons` refuses a text that lacks a language. The register stays in English only: it is a working document of the repository, which the reader links but does not show.
+
 ## Questions
 
 A section can ask questions, answered before the explanation is shown. In `lesson.yaml`:

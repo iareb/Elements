@@ -3,7 +3,7 @@
 
 import { kindsOf } from './scene.ts'
 import type { Content, Language, Lesson } from './load.ts'
-import type { SceneDef, SectionDef, StepDef } from './schema.ts'
+import type { Citation, SceneDef, SectionDef, StepDef } from './schema.ts'
 
 export interface Mark {
   kind: 'tick' | 'arc'
@@ -127,13 +127,13 @@ export function lookup(content: Content, query: string, lang: Language): LookupR
   for (const [id, ref] of Object.entries(content.references)) {
     const block = content.referenceTexts[lang].get(`ref ${id}`)
     if (!block) continue
-    const terms = [ref.label, block.fields.title ?? ''].map(normalize)
+    const terms = [ref.label[lang], block.fields.title ?? ''].map(normalize)
     if (
       terms.some((t) => t.includes(q)) &&
       !results.some((r) => ref.lesson && r.address.startsWith(`${ref.lesson}/`))
     )
       results.push({
-        title: block.fields.title ?? ref.label,
+        title: block.fields.title ?? ref.label[lang],
         text: block.body,
         address: ref.lesson ? addressOf({ lesson: ref.lesson, section: 'statement' }) : '',
         kind: 'reference',
@@ -170,8 +170,9 @@ export function sectionSources(
   content: Content,
   lesson: Lesson,
   section: SectionDef,
+  lang: Language,
 ): { sources: SectionSource[]; checks: SectionCheck[] } {
-  const citations: { source: string; at: string; register?: string }[] = []
+  const citations: Citation[] = []
   for (const e of lesson.def.entries) if (e.target === section.id) citations.push(...e.sources)
   for (const step of section.steps ?? [])
     for (const ref of step.refs) {
@@ -183,7 +184,7 @@ export function sectionSources(
 
   const sources: SectionSource[] = []
   for (const c of citations) {
-    if (sources.some((s) => s.source === c.source && s.at === c.at)) continue
+    if (sources.some((s) => s.source === c.source && s.at === c.at[lang])) continue
     const def = content.sources[c.source]
     if (!def) continue
     sources.push({
@@ -192,7 +193,7 @@ export function sectionSources(
       title: def.title,
       year: def.year,
       url: def.url,
-      at: c.at,
+      at: c.at[lang],
     })
   }
   const ids = [
