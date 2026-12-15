@@ -203,6 +203,16 @@ The lesson (`content/lessons/space`, M2 step 2.4) starts from two distances betw
 
 The engine's contract lists explicitly the operations each model supports.
 
+## The look
+
+Decided on December 15, 2026, after the maintainer asked for a nicer app. The model is the book Elements takes its colours from, Byrne's Euclid of 1847: paper, ink, a book face, solid shapes.
+
+- **Type.** EB Garamond (SIL Open Font License) for titles, statements and the letters of the figures, served with the site, Latin only. Greek letters and subscripts come from the next face of the stack, where δ and x₁ are easier to tell. The text to read stays in the device's own face.
+- **Grounds.** The page is paper (or ink-blue night), figures and cards are sheets lying on it. Tests check that every line of a figure keeps 3:1 and every text 4.5:1 on each ground, in both themes.
+- **Angles are shapes.** The slice of an angle is filled, faint, in the colour of its class; the arcs over it stay the clear mark.
+- **Drawings.** The home page opens on the Pythagorean proof of I.32: the three angles come together along a straight edge. Every lesson, written or to come, has a small drawing (`src/art/Glyph.tsx`). Colour keeps its meaning there too: in the drawing of I.47 the two parts of the large square have the colours of the squares they equal.
+- **Ornament never borrows the colours of equality.** Buttons, tabs and marks of level use ink; links and progress use the link colour.
+
 ## Colour as meaning
 
 - **Colour = equality, not identity.** Elements with the same measure (equal angles, congruent sides) share a colour. In every lesson colours are assigned by equivalence classes declared in the lesson file.
@@ -395,6 +405,7 @@ The code is written by Claude Code; the maintainer does not know the stack and v
 2. **History and commentary:** Heath **and** a modern source: Heath wrote in 1908 and some of his statements are outdated (for example on what the Egyptians and Babylonians knew). Where the two differ, it is said.
 3. **Primary sources** when they exist in a reliable translation (for example Herodotus on Perseus).
 4. **Modern geometry** (chosen December 15, 2026): **A. Petrunin, *Euclidean plane and its relatives*** ([arXiv:1302.1630](https://arxiv.org/abs/1302.1630), version 25, July 7, 2025), a university textbook that builds the Euclidean plane on metric spaces, then the plane without the fifth postulate, the hyperbolic plane and the sphere. It is the source for what Euclid does not have: the metric space (Def. 1.1, p. 10), the taxicab distance (p. 11), the defect, the disk model, the area of a spherical triangle. It is under CC BY-SA 4.0 and the lessons under CC BY 4.0: facts are cited and written in our own words, and no passage or figure is adapted. Two Italian texts support it: R. Dossena, *Le geometrie non euclidee* (slides, 2017), for the history, the statements equivalent to the fifth postulate and the Italian terms; C. Sopio and C. Villani, *Elementi di Topologia* (2017/2018), as a second check on metric spaces only, since they are students' notes that warn of possible mistakes. Neither states a licence, so nothing is copied from them.
+   **Axiomatics:** **D. Hilbert, *The Foundations of Geometry*** (translated by E. J. Townsend, 1902; read on December 15, 2026), a primary source: the five groups of axioms, the proof that right angles are all equal (Theorem 15), I.4 taken almost whole as an axiom, the independence of the axiom of parallels. Facts are cited, nothing is copied.
 5. **Wikipedia and the like** help to orient oneself and to cross-check, **never as the only source** of a fact that ends up in the app (marked ⚠️ in the register).
 6. **Mathematical facts:** checked by a computation or an argument, and recorded.
 

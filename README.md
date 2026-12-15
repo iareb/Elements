@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** version 0.1, the first one to try, in Italian: https://iareb.github.io/Elements/. Four lessons: what a space is, Euclid's definitions and postulates, the equilateral triangle (I.1) and the angles of a triangle (I.32), which crosses all four levels, from torn paper to the sphere and the hyperbolic plane. The other 23 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
+> **Status:** version 0.1, the first one to try, in Italian: https://iareb.github.io/Elements/. Four lessons: what a space is, Euclid's definitions and postulates, the equilateral triangle (I.1) and the angles of a triangle (I.32), which crosses all four levels, from torn paper to the sphere and the hyperbolic plane. The other 24 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -39,4 +39,4 @@ Found a mistake in a lesson? Open an issue with the "Content error" form.
 
 ## License
 
-Code: [MIT](LICENSE). Lessons (text and figures, in [content/](content/)): [CC BY 4.0](content/LICENSE).
+Code: [MIT](LICENSE). Lessons (text and figures, in [content/](content/)): [CC BY 4.0](content/LICENSE). The typeface is EB Garamond, under the [SIL Open Font License](public/EB-Garamond-OFL.txt).
