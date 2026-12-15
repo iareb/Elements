@@ -177,7 +177,7 @@ A numerical test on a figure, a justification on the drawing and a proof are dif
 
 ### Trial 0
 
-**Status (December 13, 2026): postponed by the maintainer.** It resumes from the first testable version (0.1). The protocol stays available.
+**Status (December 15, 2026): still postponed by the maintainer, with no date.** It could resume from version 0.1, which is online. The protocol stays available. Until then the didactic choices stay hypotheses (P9).
 
 When the trial resumes: use I.32 with a small group of people with different competences. For minors, the agreed condition on parental consent applies. Only behaviour and aggregate outcomes are recorded, with no personal data.
 
@@ -466,9 +466,9 @@ Confirmed on December 13, 2026.
 
 ### Open questions
 
-- **Extending levels 1–2:** which figures, measures and movements to add after the sample path, and which language registers to try.
+- **Extending levels 1–2:** answered for M3 (December 15, 2026): figures and their parts, symmetries, measuring and areas, each before the theorem it prepares (I.4, I.5, I.47). Which language registers to try stays open.
 - **Suggested starting point:** try the level labels and assess an optional "Where do I start?".
-- **Exercises:** after the prediction and transfer question, assess when to add "order the steps", "find the mistake" and constructions.
+- **Exercises:** M3 adds "touch it in the figure"; after the first lessons, assess when to add "order the steps", "find the mistake" and constructions.
 - **Syncing progress:** assess whether export and import cover moving between devices.
 
 **Points to keep in mind during development**
