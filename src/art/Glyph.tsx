@@ -1,0 +1,543 @@
+import type { ReactNode } from 'react'
+import { diskLine, onCircle, path, regular, slice, type P } from './geometry.ts'
+
+// A small drawing for every lesson, written or to come, by its id. Colour means what it means in
+// the lessons: things with the same colour are equal.
+
+const O: P = [32, 32]
+const R = 26
+const line = (d: string, className = 'thin') => <path className={className} d={d} />
+const fill = (d: string, n: 1 | 2 | 3) => <path className={`solid equal-${n}`} d={d} />
+const stroke = (d: string, n: 1 | 2 | 3) => <path className={`coloured equal-${n}`} d={d} />
+const dot = ([x, y]: P, r = 2.4) => <circle className="dot" cx={x} cy={y} r={r} />
+const round = (r = R) => <circle className="thin" cx={32} cy={32} r={r} />
+
+/** The sphere seen from the front: its outline and the equator */
+const ball = (
+  <>
+    {round()}
+    <ellipse className="faint" cx={32} cy={32} rx={R} ry={7} />
+  </>
+)
+
+/** The squares on the three sides of a right triangle; the largest is cut as Euclid cuts it in I.47 */
+function pythagoras() {
+  const A: P = [26.6, 22.8]
+  const B: P = [17, 35.6]
+  const C: P = [43.667, 35.6]
+  const square = (p: P, q: P): P[] => {
+    const [dx, dy] = [q[0] - p[0], q[1] - p[1]]
+    return [p, q, [q[0] + dy, q[1] - dx], [p[0] + dy, p[1] - dx]]
+  }
+  const depth = B[1] + (C[0] - B[0])
+  return (
+    <>
+      {fill(path(square(B, A), true), 1)}
+      {fill(path(square(A, C), true), 2)}
+      {fill(path([B, [A[0], B[1]], [A[0], depth], [B[0], depth]], true), 1)}
+      {fill(path([[A[0], B[1]], C, [C[0], depth], [A[0], depth]], true), 2)}
+      {line(path([A, B, C], true))}
+    </>
+  )
+}
+
+const DRAWINGS: Record<string, () => ReactNode> = {
+  // Two ways along the streets, equally long, and the straight one
+  space: () => (
+    <>
+      {stroke(
+        path([
+          [12, 52],
+          [52, 52],
+          [52, 14],
+        ]),
+        1,
+      )}
+      {stroke(
+        path([
+          [12, 52],
+          [12, 14],
+          [52, 14],
+        ]),
+        1,
+      )}
+      {line(
+        path([
+          [12, 52],
+          [52, 14],
+        ]),
+        'dashed',
+      )}
+      {dot([12, 52])}
+      {dot([52, 14])}
+    </>
+  ),
+  foundations: () => (
+    <>
+      {round()}
+      {stroke(path([O, onCircle(O, R, 0)]), 1)}
+      {stroke(path([O, onCircle(O, R, 60)]), 1)}
+      {dot(O)}
+    </>
+  ),
+  hilbert: () => (
+    <>
+      {line(
+        path(
+          [
+            [4, 46],
+            [20, 22],
+            [60, 22],
+            [44, 46],
+          ],
+          true,
+        ),
+      )}
+      {line(
+        path([
+          [10, 40],
+          [54, 28],
+        ]),
+      )}
+      {dot([22, 36.73])}
+      {dot([42, 31.27])}
+    </>
+  ),
+  figures: () => (
+    <>
+      <circle className="thin" cx={22} cy={40} r={14} />
+      <rect className="thin" x={30} y={28} width={26} height={26} />
+      {line(
+        path(
+          [
+            [32, 8],
+            [46, 34],
+            [14, 30],
+          ],
+          true,
+        ),
+      )}
+    </>
+  ),
+  symmetries: () => (
+    <>
+      {fill(
+        path(
+          [
+            [32, 10],
+            [32, 54],
+            [12, 54],
+          ],
+          true,
+        ),
+        1,
+      )}
+      {fill(
+        path(
+          [
+            [32, 10],
+            [32, 54],
+            [52, 54],
+          ],
+          true,
+        ),
+        1,
+      )}
+      {line(
+        path([
+          [32, 4],
+          [32, 60],
+        ]),
+        'dashed',
+      )}
+    </>
+  ),
+  measuring: () => (
+    <>
+      {stroke(
+        path([
+          [8, 20],
+          [44, 20],
+        ]),
+        1,
+      )}
+      {stroke(
+        path([
+          [20, 34],
+          [56, 34],
+        ]),
+        1,
+      )}
+      {line(
+        path(
+          [
+            [6, 46],
+            [58, 46],
+            [58, 56],
+            [6, 56],
+          ],
+          true,
+        ),
+      )}
+      {line(
+        [12, 20, 28, 36, 44, 52]
+          .map((x) =>
+            path([
+              [x, 46],
+              [x, 51],
+            ]),
+          )
+          .join(''),
+      )}
+    </>
+  ),
+  i1: () => (
+    <>
+      <circle className="thin" cx={23} cy={36} r={18} />
+      <circle className="thin" cx={41} cy={36} r={18} />
+      {stroke(
+        path(
+          [
+            [23, 36],
+            [41, 36],
+            [32, 36 - 9 * Math.sqrt(3)],
+          ],
+          true,
+        ),
+        1,
+      )}
+    </>
+  ),
+  i4: () => (
+    <>
+      {fill(slice([6, 48], [14, 22], [28, 48], 11), 1)}
+      {line(
+        path(
+          [
+            [6, 48],
+            [14, 22],
+            [28, 48],
+          ],
+          true,
+        ),
+      )}
+      {fill(slice([36, 48], [44, 22], [58, 48], 11), 1)}
+      {line(
+        path(
+          [
+            [36, 48],
+            [44, 22],
+            [58, 48],
+          ],
+          true,
+        ),
+      )}
+    </>
+  ),
+  i5: () => (
+    <>
+      {fill(slice([14, 54], [32, 10], [50, 54], 12), 1)}
+      {fill(slice([50, 54], [32, 10], [14, 54], 12), 1)}
+      {line(
+        path(
+          [
+            [14, 54],
+            [32, 10],
+            [50, 54],
+          ],
+          true,
+        ),
+      )}
+    </>
+  ),
+  i15: () => (
+    <>
+      {fill(slice(O, [58, 18], [58, 46], 15), 1)}
+      {fill(slice(O, [6, 46], [6, 18], 15), 1)}
+      {fill(slice(O, [6, 18], [58, 18], 10), 2)}
+      {fill(slice(O, [6, 46], [58, 46], 10), 2)}
+      {line(
+        path([
+          [6, 46],
+          [58, 18],
+        ]),
+      )}
+      {line(
+        path([
+          [6, 18],
+          [58, 46],
+        ]),
+      )}
+    </>
+  ),
+  i16: () => (
+    <>
+      {fill(slice([38, 50], [22, 14], [60, 50], 13), 1)}
+      {line(
+        path(
+          [
+            [6, 50],
+            [22, 14],
+            [38, 50],
+          ],
+          true,
+        ),
+      )}
+      {line(
+        path([
+          [38, 50],
+          [60, 50],
+        ]),
+        'dashed',
+      )}
+    </>
+  ),
+  i27: () => (
+    <>
+      {fill(slice([39, 20], [6, 20], [25, 44], 11), 1)}
+      {fill(slice([25, 44], [58, 44], [39, 20], 11), 1)}
+      {line(
+        path([
+          [6, 20],
+          [58, 20],
+        ]),
+      )}
+      {line(
+        path([
+          [6, 44],
+          [58, 44],
+        ]),
+      )}
+      {line(
+        path([
+          [46, 8],
+          [18, 56],
+        ]),
+      )}
+    </>
+  ),
+  i32: () => (
+    <>
+      {fill(slice([24, 12], [6, 52], [58, 52], 12), 1)}
+      {fill(slice([6, 52], [24, 12], [58, 52], 12), 2)}
+      {fill(slice([58, 52], [24, 12], [6, 52], 12), 3)}
+      {line(
+        path(
+          [
+            [24, 12],
+            [6, 52],
+            [58, 52],
+          ],
+          true,
+        ),
+      )}
+    </>
+  ),
+  i47: pythagoras,
+  // The cord with twelve equal parts: sides 3, 4 and 5
+  i48: () => {
+    const [A, B, C]: P[] = [
+      [14, 52],
+      [14, 22],
+      [54, 52],
+    ]
+    const knots = [
+      ...[0, 1, 2].map((k): P => [A![0], A![1] - 10 * k]),
+      ...[0, 1, 2, 3, 4].map((k): P => [B![0] + 8 * k, B![1] + 6 * k]),
+      ...[0, 1, 2, 3].map((k): P => [C![0] - 10 * k, C![1]]),
+    ]
+    return (
+      <>
+        {line(
+          path([
+            [14, 46],
+            [20, 46],
+            [20, 52],
+          ]),
+        )}
+        {line(path([A!, B!, C!], true))}
+        {knots.map((k) => (
+          <circle key={k.join()} className="dot" cx={k[0]} cy={k[1]} r={2} />
+        ))}
+      </>
+    )
+  },
+  iii31: () => {
+    const [a, b, c] = [
+      onCircle([32, 46], R, 180),
+      onCircle([32, 46], R, 0),
+      onCircle([32, 46], R, 115),
+    ]
+    return (
+      <>
+        {fill(slice(c, a, b, 10), 1)}
+        {line(`M6 46A${R} ${R} 0 0 1 58 46Z`)}
+        {line(path([a, c, b]))}
+      </>
+    )
+  },
+  'great-circles': () => (
+    <>
+      {ball}
+      <path className="coloured equal-1" d={`M32 6A16 ${R} 0 0 1 32 58`} />
+      {dot([32, 6])}
+      {dot([32, 58])}
+    </>
+  ),
+  // From the pole to the equator, a quarter of it, and back (V-10)
+  'spherical-triangles': () => (
+    <>
+      {round()}
+      {fill('M32 6A18.38 26 0 0 0 13.62 32L50.38 32A18.38 26 0 0 0 32 6Z', 1)}
+      {line('M32 6A18.38 26 0 0 0 13.62 32L50.38 32A18.38 26 0 0 0 32 6Z')}
+    </>
+  ),
+  'euclid-on-the-sphere': () => (
+    <>
+      {ball}
+      {line(`M32 6A12 ${R} 0 0 0 32 58`)}
+      {line(`M32 6A12 ${R} 0 0 1 32 58`)}
+      {dot([32, 6])}
+      {dot([32, 58])}
+    </>
+  ),
+  'hyperbolic-plane': () => (
+    <>
+      {round()}
+      {line(diskLine(O, R, 205, 335))}
+      {line(diskLine(O, R, 20, 170))}
+      {line(diskLine(O, R, 10, 160))}
+    </>
+  ),
+  'hyperbolic-triangles': () => (
+    <>
+      {fill(
+        `${diskLine(O, R, 90, 210)}${diskLine(O, R, 210, 330).replace(/^M[^A]+/, '')}${diskLine(O, R, 330, 450).replace(/^M[^A]+/, '')}Z`,
+        1,
+      )}
+      {round()}
+      {line(diskLine(O, R, 90, 210))}
+      {line(diskLine(O, R, 210, 330))}
+      {line(diskLine(O, R, 330, 450))}
+    </>
+  ),
+  // Both share a point of the edge with the line below
+  'hyperbolic-parallels': () => (
+    <>
+      {round()}
+      {line(diskLine(O, R, 215, 325))}
+      {line(diskLine(O, R, 325, 495), 'dashed')}
+      {line(diskLine(O, R, 45, 215), 'dashed')}
+    </>
+  ),
+  'fifth-postulate': () => (
+    <>
+      {line(
+        path([
+          [16, 6],
+          [16, 58],
+        ]),
+      )}
+      {line(
+        path([
+          [6, 15],
+          [60, 30],
+        ]),
+      )}
+      {line(
+        path([
+          [6, 49],
+          [60, 34],
+        ]),
+      )}
+    </>
+  ),
+  // The disk as a map inside the plane
+  consistency: () => (
+    <>
+      <rect className="thin" x={5} y={5} width={54} height={54} />
+      {round(20)}
+      {line(diskLine(O, 20, 200, 320))}
+      {line(diskLine(O, 20, 60, 190))}
+    </>
+  ),
+  curvature: () => (
+    <>
+      {line('M32 4Q22 8 20 22Q32 26 44 22Q42 8 32 4Z')}
+      {line(
+        path(
+          [
+            [16, 34],
+            [6, 54],
+            [27, 54],
+          ],
+          true,
+        ),
+      )}
+      {line('M48 32Q46 48 37 55Q48 51 60 55Q50 48 48 32Z')}
+    </>
+  ),
+  'parallel-transport': () => (
+    <>
+      {round()}
+      {line('M32 6A18.38 26 0 0 0 13.62 32L50.38 32A18.38 26 0 0 0 32 6Z')}
+      {line(
+        path([
+          [13.62, 32],
+          [13.62, 20],
+        ]) +
+          path([
+            [11, 23.5],
+            [13.62, 20],
+            [16.2, 23.5],
+          ]),
+        'thin',
+      )}
+      {line(
+        path([
+          [50.38, 32],
+          [50.38, 20],
+        ]) +
+          path([
+            [47.8, 23.5],
+            [50.38, 20],
+            [53, 23.5],
+          ]),
+        'thin',
+      )}
+    </>
+  ),
+  'gauss-bonnet': () => (
+    <>
+      {line('M8 40Q20 20 34 14Q50 22 58 36Q44 42 36 54Q20 50 8 40Z')}
+      {line('M20 26Q34 32 48 45', 'faint')}
+      {line('M47 22Q32 34 20 48', 'faint')}
+    </>
+  ),
+  tilings: () => {
+    const r = 11
+    const step = r * Math.sqrt(3)
+    const centres: P[] = [
+      [32, 32],
+      ...Array.from({ length: 6 }, (_, i) => onCircle([32, 32], step, 60 * i)),
+    ]
+    return (
+      <>
+        {centres.map((c, i) => (
+          <path key={i} className={i ? 'thin' : 'thin filled'} d={path(regular(c, r, 6), true)} />
+        ))}
+      </>
+    )
+  },
+}
+
+/** The drawing of a lesson; a lesson without one shows nothing */
+export function Glyph({ id }: { id: string }) {
+  const drawing = DRAWINGS[id]
+  if (!drawing) return null
+  return (
+    <svg className="glyph" viewBox="0 0 64 64" aria-hidden="true">
+      {drawing()}
+    </svg>
+  )
+}

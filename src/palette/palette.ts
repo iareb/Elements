@@ -11,14 +11,18 @@
 export type Theme = 'light' | 'dark'
 
 export interface Palette {
-  /** Page background */
+  /** Page background: paper, or ink-blue night */
   background: string
-  /** The sphere's surface, under the figure */
+  /** Sheets lying on the page: figures, cards */
+  raised: string
+  /** Wells in the page: fields, quiet buttons; the sphere's surface, under the figure */
   surface: string
   /** Text, points, and figure lines not in any class */
   ink: string
   /** Secondary text */
   muted: string
+  /** Borders that only separate: nothing is told by them alone */
+  line: string
   /** Construction lines: drawn dashed */
   auxiliary: string
   link: string
@@ -28,21 +32,25 @@ export interface Palette {
 
 export const PALETTE: Record<Theme, Palette> = {
   light: {
-    background: '#fbfaf7',
-    surface: '#f2f1ec',
-    ink: '#1d1d1f',
-    muted: '#5f5f66',
-    auxiliary: '#6e6e76',
-    link: '#0072b2',
+    background: '#faf6ec',
+    raised: '#fffdf8',
+    surface: '#f3eddf',
+    ink: '#221f1a',
+    muted: '#645d52',
+    line: '#dfd6c2',
+    auxiliary: '#756d60',
+    link: '#00639c',
     classes: ['#d55e00', '#0072b2', '#00986f'],
   },
   dark: {
-    background: '#17171a',
-    surface: '#202024',
-    ink: '#ececf0',
-    muted: '#a5a5ad',
-    auxiliary: '#8c8c94',
-    link: '#56b4e9',
+    background: '#15171d',
+    raised: '#1b1e26',
+    surface: '#20242d',
+    ink: '#ece8dd',
+    muted: '#aba79c',
+    line: '#383d4a',
+    auxiliary: '#8f8d86',
+    link: '#6fbdf0',
     classes: ['#d55e00', '#1975b3', '#009e73'],
   },
 }
@@ -64,9 +72,11 @@ export const MARKS = {
 
 const names = (p: Palette) => ({
   background: p.background,
+  raised: p.raised,
   surface: p.surface,
   ink: p.ink,
   muted: p.muted,
+  line: p.line,
   auxiliary: p.auxiliary,
   link: p.link,
   'equal-1': p.classes[0],

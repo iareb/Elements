@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { Glyph } from '../art/Glyph.tsx'
+import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
 import {
@@ -20,6 +22,7 @@ import { answerFor } from '../engine/lesson/question.ts'
 import { addressOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
+import { Level } from '../Level.tsx'
 import { go } from '../navigation.ts'
 import { setAnswer, toggleBookmark, visit } from '../progress.ts'
 import { updateProgress, useProgress } from '../progressStore.ts'
@@ -205,9 +208,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   return (
     <div className={`reader layout-${layout}`}>
       <header className="bar">
-        <a className="brand" href={hrefOf({ page: 'home' })}>
-          {strings.appName}
-        </a>
+        <Brand />
         <span className="lesson-title">{texts.title}</span>
         <a className="bar-link" href={hrefOf({ page: 'consulta', query: '' })}>
           {strings.consulta}
@@ -281,7 +282,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
           onPointerCancel={() => (swipe.current = undefined)}
         >
           <div className="text-top">
-            <p className="kicker">{strings.level(section.level)}</p>
+            <p className="kicker">
+              <Level level={section.level} />
+            </p>
             <button
               type="button"
               className="bookmark"
@@ -295,7 +298,10 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               </svg>
             </button>
           </div>
-          <h1>{sectionBlock?.fields.title}</h1>
+          <div className="text-title">
+            <h1>{sectionBlock?.fields.title}</h1>
+            {!hasFigure && <Glyph id={def.id} />}
+          </div>
           {section.scenes && hasFigure && (
             <div className="scene-choice">
               <div className="options" role="group" aria-label={strings.chooseScene}>
@@ -319,7 +325,13 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
           {(!steps || !step) && sectionBlock && (
             <Markdown
               text={sectionBlock.body}
-              className={highlight ? 'essential highlighted' : 'essential'}
+              className={[
+                'essential',
+                section.kind === 'statement' && 'statement',
+                highlight && 'highlighted',
+              ]
+                .filter(Boolean)
+                .join(' ')}
             />
           )}
           {sectionBlock?.parts.more && !step && (
@@ -403,7 +415,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             )}
             {next && (
               <a
-                className="button"
+                className="button primary"
                 href={hrefOf({ page: 'lesson', address: next, highlight: false })}
               >
                 {strings.next} →

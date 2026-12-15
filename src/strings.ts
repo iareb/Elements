@@ -20,6 +20,8 @@ export const strings = {
   reportError: 'Segnala un errore',
 
   // Home
+  emblem:
+    'Un triangolo con i tre angoli colorati. Gli stessi tre angoli, affiancati al vertice in alto, formano mezzo giro.',
   begin: (title: string) => `Comincia: ${title}`,
   resume: 'Riprendi da dove eri',
   bookmarks: 'Segnalibri',

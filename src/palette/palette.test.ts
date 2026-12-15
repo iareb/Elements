@@ -59,11 +59,18 @@ describe.each(THEMES)('the %s palette', (theme) => {
   const p = PALETTE[theme]
   const figure = [p.ink, p.auxiliary, ...p.classes]
 
-  it('draws every line at 3:1 or more on the background and on the sphere (WCAG 1.4.11)', () => {
-    for (const hex of figure) {
-      expect(contrast(fromHex(hex), fromHex(p.background))).toBeGreaterThanOrEqual(3)
-      expect(contrast(fromHex(hex), fromHex(p.surface))).toBeGreaterThanOrEqual(3)
-    }
+  const grounds = [p.background, p.raised, p.surface]
+
+  it('draws every line at 3:1 or more on every ground (WCAG 1.4.11)', () => {
+    for (const hex of figure)
+      for (const ground of grounds)
+        expect(contrast(fromHex(hex), fromHex(ground))).toBeGreaterThanOrEqual(3)
+  })
+
+  it('writes text at 4.5:1 or more on every ground (WCAG 1.4.3)', () => {
+    for (const hex of [p.ink, p.muted, p.link])
+      for (const ground of grounds)
+        expect(contrast(fromHex(hex), fromHex(ground))).toBeGreaterThanOrEqual(4.5)
   })
 
   it('keeps the three classes apart in every vision but achromatopsia, where marks do it', () => {

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
 import { lookup, LOOKUP_GROUPS } from '../engine/lesson/state.ts'
 import { go } from '../navigation.ts'
@@ -28,9 +29,7 @@ export function Consulta({ query, tools }: { query: string; tools?: ReactNode })
   return (
     <div className="page consulta">
       <header className="bar">
-        <a className="brand" href={hrefOf({ page: 'home' })}>
-          {strings.appName}
-        </a>
+        <Brand />
         <span className="lesson-title">{strings.consulta}</span>
         {tools}
       </header>

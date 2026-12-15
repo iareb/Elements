@@ -20,16 +20,16 @@ export const SIZES = {
   point: 4.5,
   tick: 6,
   tickGap: 5,
-  arc: 18,
+  arc: 22,
   arcGap: 5,
   /** The arc of an angle around others already marked at its vertex */
-  outerArc: 54,
-  label: 16,
-  labelOffset: 14,
+  outerArc: 60,
+  label: 19,
+  labelOffset: 17,
   /** Farther for a text longer than a letter, clear of the ring of a movable point */
-  textOffset: 18,
+  textOffset: 20,
   /** Average width of a character of a label, for the room it takes */
-  labelCharacter: 7.5,
+  labelCharacter: 8,
 } as const
 
 export type Shape =
@@ -329,6 +329,15 @@ export function draw<P>(
       case 'angle': {
         const a = angleOf(name)
         if (!a) break
+        // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs
+        const cls = classOf.get(name)
+        fills.push({
+          type: 'path',
+          key: `${name}-sector`,
+          d: sector(a.vertex, a.from, a.to, a.outer),
+          width: 0,
+          className: cls === undefined ? 'fill' : `sector ${colourOf(cls)}`,
+        })
         for (let i = 0; i < a.count; i++)
           stroke(arc(a.vertex, a.from, a.to, a.inner + i * SIZES.arcGap), `${name}-arc${i + 1}`)
         break
@@ -559,6 +568,11 @@ function arc(vertex: Point, from: Point, to: Point, r: number): string {
   const s = { x: vertex.x + u.x * r, y: vertex.y + u.y * r }
   const e = { x: vertex.x + w.x * r, y: vertex.y + w.y * r }
   return `M${f(s.x)} ${f(s.y)}A${r} ${r} 0 0 ${sweep} ${f(e.x)} ${f(e.y)}`
+}
+
+/** The slice between the two sides of an angle, up to a radius */
+function sector(vertex: Point, from: Point, to: Point, r: number): string {
+  return `${arc(vertex, from, to, r)}L${f(vertex.x)} ${f(vertex.y)}Z`
 }
 
 /** The direction from one screen point to another */

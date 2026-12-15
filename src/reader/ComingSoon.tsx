@@ -1,5 +1,7 @@
 import { useEffect, type ReactNode } from 'react'
+import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
+import { Glyph } from '../art/Glyph.tsx'
 import { cardSources } from '../engine/lesson/state.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
@@ -20,9 +22,7 @@ export function ComingSoon({ id, tools }: { id: string; tools?: ReactNode }) {
   return (
     <div className="page">
       <header className="bar">
-        <a className="brand" href={hrefOf({ page: 'home' })}>
-          {strings.appName}
-        </a>
+        <Brand />
         <span className="lesson-title">{strings.comingSoon}</span>
         <a className="bar-link" href={hrefOf({ page: 'consulta', query: '' })}>
           {strings.consulta}
@@ -33,8 +33,11 @@ export function ComingSoon({ id, tools }: { id: string; tools?: ReactNode }) {
         <p className="kicker">
           <span className="badge">{strings.comingSoon}</span> {strings.cardLevels(card.levels)}
         </p>
-        <h1>{title}</h1>
-        <Markdown text={text?.body ?? ''} />
+        <div className="card-top">
+          <h1>{title}</h1>
+          <Glyph id={id} />
+        </div>
+        <Markdown className="lead" text={text?.body ?? ''} />
         <h2>{strings.cardHow}</h2>
         <Markdown text={text?.parts.how ?? ''} />
         <h2>{strings.cardStart}</h2>

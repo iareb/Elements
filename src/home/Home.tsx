@@ -1,4 +1,6 @@
 import { useEffect, type ReactNode } from 'react'
+import { Emblem } from '../art/Emblem.tsx'
+import { Glyph } from '../art/Glyph.tsx'
 import { content } from '../content.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
 import { hrefOf } from '../route.ts'
@@ -27,21 +29,24 @@ export function Home({ tools }: { tools?: ReactNode }) {
     <main className="home">
       <div className="home-tools">{tools}</div>
       <header className="home-top">
-        <h1>{strings.appName}</h1>
-        <p className="tagline">{strings.tagline}</p>
-        <p className="home-actions">
-          <a className="button primary" href={open(sample.def.id)}>
-            {strings.begin(sampleTitle)}
-          </a>
-          <a className="button" href={hrefOf({ page: 'consulta', query: '' })}>
-            {strings.consulta}
-          </a>
-        </p>
-        {last && (
-          <p>
-            {strings.resume}: <a href={open(last)}>{titleOf(last)}</a>
+        <div>
+          <h1>{strings.appName}</h1>
+          <p className="tagline">{strings.tagline}</p>
+          <p className="home-actions">
+            <a className="button primary" href={open(sample.def.id)}>
+              {strings.begin(sampleTitle)}
+            </a>
+            <a className="button" href={hrefOf({ page: 'consulta', query: '' })}>
+              {strings.consulta}
+            </a>
           </p>
-        )}
+          {last && (
+            <p>
+              {strings.resume}: <a href={open(last)}>{titleOf(last)}</a>
+            </p>
+          )}
+        </div>
+        <Emblem label={strings.emblem} />
       </header>
 
       {bookmarks.length > 0 && (
@@ -63,8 +68,13 @@ export function Home({ tools }: { tools?: ReactNode }) {
         <ol className="levels">
           {LEVELS.map((level) => (
             <li key={level}>
-              <p className="kicker">{strings.level(level)}</p>
-              <h3>{strings.levels[level].name}</h3>
+              <p className="numeral" aria-hidden="true">
+                {level}
+              </p>
+              <h3>
+                <span className="visually-hidden">{strings.level(level)}: </span>
+                {strings.levels[level].name}
+              </h3>
               <p>{strings.levels[level].what}</p>
               <ul className="plain">
                 {sectionsAt(sample, level).map((s) => {
@@ -107,16 +117,19 @@ export function Home({ tools }: { tools?: ReactNode }) {
                   return (
                     <li key={id}>
                       <a className={lesson ? 'tile' : 'tile to-come'} href={open(id)}>
-                        <span className="tile-title">
-                          {lesson
-                            ? lesson.texts[LANG].title
-                            : content.catalogueTexts[LANG].get(`card ${id}`)?.fields.title}
+                        <Glyph id={id} />
+                        <span className="tile-text">
+                          <span className="tile-title">
+                            {lesson
+                              ? lesson.texts[LANG].title
+                              : content.catalogueTexts[LANG].get(`card ${id}`)?.fields.title}
+                          </span>
+                          {lesson ? (
+                            <Seen lesson={lesson} visited={progress.visited} />
+                          ) : (
+                            <span className="tile-state">{strings.comingSoon}</span>
+                          )}
                         </span>
-                        {lesson ? (
-                          <Seen lesson={lesson} visited={progress.visited} />
-                        ) : (
-                          <span className="tile-state">{strings.comingSoon}</span>
-                        )}
                       </a>
                     </li>
                   )

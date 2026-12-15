@@ -1,5 +1,12 @@
-/* Colours live in src/palette/palette.ts, which main.tsx writes as custom properties. */
+/* Colours live in src/palette/palette.ts, which main.tsx writes as custom properties; the book
+   face in src/fonts.css. Borders in --line only separate: what can be pressed has a stronger one. */
 :root {
+  /* Cambria next, for the Greek and for x₁: the subscripts of Georgia look like plain digits */
+  --book: 'EB Garamond', Cambria, 'Times New Roman', serif;
+  --radius: 0.75rem;
+  --shadow: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 14px rgb(0 0 0 / 5%);
+  --shadow-up: 0 2px 4px rgb(0 0 0 / 8%), 0 10px 26px rgb(0 0 0 / 10%);
+
   color-scheme: light dark;
   font-family:
     system-ui,
@@ -7,7 +14,7 @@
     'Segoe UI',
     Roboto,
     sans-serif;
-  line-height: 1.5;
+  line-height: 1.55;
   background: var(--background);
   color: var(--ink);
 }
@@ -18,12 +25,26 @@ body {
 
 a {
   color: var(--link);
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-color: currentColor;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--book);
+  font-weight: 600;
+  line-height: 1.15;
+  text-wrap: balance;
 }
 
 h1 {
   margin: 0;
   font-size: 2.5rem;
-  letter-spacing: 0.02em;
 }
 
 .visually-hidden {
@@ -54,26 +75,43 @@ button,
   align-items: center;
   justify-content: center;
   min-height: 2.5rem;
-  padding: 0.25rem 0.9rem;
+  padding: 0.25rem 1rem;
   border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  border-radius: 1.5rem;
+  background: var(--raised);
+  text-align: center;
   text-decoration: none;
   cursor: pointer;
 }
 
+button:hover:not(:disabled),
+.button:hover {
+  border-color: var(--ink);
+}
+
 .button.primary {
-  border-color: var(--link);
-  color: var(--link);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--background);
   font-weight: 600;
+}
+
+.button.primary:hover {
+  border-color: var(--link);
+  background: var(--link);
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 
 select {
   min-height: 2.5rem;
-  padding: 0 0.5rem;
+  padding: 0 0.6rem;
   border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  border-radius: 1.5rem;
+  background: var(--raised);
 }
 
 /* Light or dark: an icon, a sun or a moon */
@@ -91,6 +129,85 @@ select {
   stroke-width: 1.6;
 }
 
+/* Drawings: the emblem of the home page and the small one of each lesson. Solid colours, after
+   Byrne's Euclid; the same colour says equal, as in the figures */
+
+.solid.equal-1 {
+  fill: var(--equal-1);
+}
+
+.solid.equal-2 {
+  fill: var(--equal-2);
+}
+
+.solid.equal-3 {
+  fill: var(--equal-3);
+}
+
+.solid {
+  stroke: none;
+}
+
+.thin,
+.faint,
+.dashed,
+.thick,
+.coloured {
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.faint {
+  stroke: var(--auxiliary);
+  stroke-width: 1.2;
+}
+
+.dashed {
+  stroke: var(--auxiliary);
+  stroke-dasharray: 4 4;
+}
+
+.coloured {
+  stroke-width: 3.2;
+}
+
+.coloured.equal-1 {
+  stroke: var(--equal-1);
+}
+
+.thick {
+  stroke-width: 4;
+}
+
+.dot {
+  fill: var(--ink);
+}
+
+.sheet {
+  fill: var(--raised);
+}
+
+.thin.filled {
+  fill: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+
+.emblem {
+  display: block;
+  width: 100%;
+  max-width: 27rem;
+  height: auto;
+}
+
+.glyph {
+  display: block;
+  flex: none;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
 /* Home and simple pages */
 
 .home-tools {
@@ -100,30 +217,70 @@ select {
 }
 
 .home {
-  max-width: 62rem;
+  max-width: 66rem;
   margin: 0 auto;
-  padding: 3rem 1.25rem;
+  padding: 3.5rem 1.25rem 2rem;
 }
 
 .home-top {
-  text-align: center;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem 3.5rem;
+  align-items: center;
+}
+
+.home-top > div {
+  min-width: 0;
+}
+
+.home-top h1 {
+  font-size: clamp(3.6rem, 9vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+
+.tagline {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--muted);
+  font-family: var(--book);
+  font-size: 1.45rem;
+  line-height: 1.35;
+}
+
+@media (max-width: 760px) {
+  .home {
+    padding-top: 2.5rem;
+  }
+
+  .home-top {
+    grid-template-columns: 1fr;
+  }
+
+  .home-top .emblem {
+    max-width: 21rem;
+    margin: 0 auto;
+  }
+
+  .tagline {
+    font-size: 1.3rem;
+  }
 }
 
 .home h2 {
-  margin: 2.5rem 0 0.25rem;
-  font-size: 1.5rem;
+  margin: 3.5rem 0 0.25rem;
+  font-size: 2.1rem;
 }
 
 .home h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.4rem;
 }
 
 .home-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
-  justify-content: center;
 }
 
 .plain {
@@ -136,40 +293,50 @@ select {
   padding: 0.2rem 0;
 }
 
-/* The four levels, side by side where there is room */
+/* The four levels, side by side where there is room, each with its large numeral */
 .levels {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(13.5rem, 1fr));
   gap: 1rem;
-  margin: 1rem 0;
+  margin: 1.25rem 0;
   padding: 0;
   list-style: none;
 }
 
 .levels > li {
-  padding: 0.9rem 1rem;
-  border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  padding: 1rem 1.15rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
 }
 
 .levels p {
-  margin: 0.35rem 0;
+  margin: 0.4rem 0;
+}
+
+.levels .numeral {
+  margin: 0;
+  font-family: var(--book);
+  font-size: 3.6rem;
+  font-weight: 500;
+  font-variant-numeric: lining-nums;
+  line-height: 0.95;
 }
 
 .also {
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
   padding-top: 0.5rem;
-  border-top: 1px dashed var(--auxiliary);
+  border-top: 1px solid var(--line);
   font-size: 0.9rem;
 }
 
-/* The map: a tile for each lesson, dashed for those to come */
+/* The map: a tile for each lesson, with its drawing; those to come lie flat on the page */
 .map {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(17rem, 100%), 1fr));
-  gap: 0.75rem;
-  margin: 0.5rem 0 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr));
+  gap: 0.85rem;
+  margin: 0.75rem 0 2rem;
   padding: 0;
   list-style: none;
 }
@@ -177,36 +344,59 @@ select {
 .tile {
   display: flex;
   box-sizing: border-box;
-  flex-direction: column;
-  gap: 0.4rem;
-  justify-content: space-between;
+  gap: 0.9rem;
+  align-items: center;
   height: 100%;
-  padding: 0.75rem 0.9rem;
-  border: 1px solid var(--ink);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
   color: var(--ink);
   text-decoration: none;
 }
 
+.tile:hover {
+  border-color: var(--auxiliary);
+  box-shadow: var(--shadow-up);
+}
+
+.tile-text {
+  flex: 1;
+  min-width: 0;
+}
+
 .tile-title {
+  display: block;
+  font-family: var(--book);
+  font-size: 1.25rem;
   font-weight: 600;
+  line-height: 1.2;
 }
 
 .tile:hover .tile-title {
   text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .tile.to-come {
-  border: 1px dashed var(--auxiliary);
+  border-style: dashed;
   background: none;
+  box-shadow: none;
 }
 
 .tile.to-come .tile-title {
-  font-weight: 400;
+  font-weight: 500;
+}
+
+.tile.to-come .glyph {
+  opacity: 0.8;
 }
 
 .tile-state {
+  display: block;
+  margin-top: 0.2rem;
   color: var(--muted);
   font-size: 0.85rem;
 }
@@ -214,9 +404,9 @@ select {
 .bar-track {
   display: block;
   height: 0.3rem;
-  margin-top: 0.3rem;
+  margin-top: 0.35rem;
   border-radius: 0.15rem;
-  background: color-mix(in srgb, var(--auxiliary) 30%, transparent);
+  background: var(--line);
 }
 
 .bar-fill {
@@ -244,37 +434,51 @@ select {
   margin: 0;
 }
 
-button:disabled {
-  opacity: 0.55;
-  cursor: default;
+.home footer {
+  margin-top: 3.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
 }
 
 /* The card of a lesson to come */
+.card-top {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-top .glyph {
+  width: 7rem;
+  height: 7rem;
+}
+
 .card-page h1 {
-  font-size: 1.8rem;
-  letter-spacing: 0;
+  font-size: 2.4rem;
 }
 
 .card-page h2 {
-  margin: 1.5rem 0 0;
-  font-size: 1.15rem;
+  margin: 1.75rem 0 0;
+  font-size: 1.4rem;
 }
 
 .card-page li {
   padding: 0.2rem 0;
 }
 
+.lead {
+  font-family: var(--book);
+  font-size: 1.3rem;
+  line-height: 1.4;
+}
+
 .badge {
   display: inline-block;
   margin-right: 0.4rem;
-  padding: 0.05rem 0.5rem;
+  padding: 0.05rem 0.6rem;
   border: 1px dashed var(--auxiliary);
   border-radius: 1rem;
-}
-
-.tagline {
-  color: var(--muted);
-  font-size: 1.125rem;
 }
 
 .status,
@@ -285,7 +489,7 @@ button:disabled {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.5rem;
+  gap: 0.5rem 1.5rem;
   justify-content: center;
 }
 
@@ -298,8 +502,9 @@ button:disabled {
 /* The filter stays in sight while the list scrolls under it */
 .filter {
   position: sticky;
+  z-index: 1;
   top: 0;
-  padding: 0.75rem 0 0.25rem;
+  padding: 0.75rem 0 0.4rem;
   background: var(--background);
 }
 
@@ -309,33 +514,40 @@ button:disabled {
 }
 
 .consulta .page-body {
+  max-width: 62rem;
   padding-top: 0.5rem;
 }
 
 .group {
-  margin: 1.5rem 0 0;
-  font-size: 1.3rem;
+  margin: 2rem 0 0.75rem;
+  font-size: 1.9rem;
 }
 
 .consulta input {
   box-sizing: border-box;
   width: 100%;
-  min-height: 2.75rem;
+  min-height: 2.9rem;
   margin: 0.4rem 0;
-  padding: 0 0.75rem;
+  padding: 0 1.1rem;
   border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  border-radius: 1.5rem;
+  background: var(--raised);
 }
 
 .results {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(22rem, 100%), 1fr));
+  gap: 0.85rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .results li {
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--surface);
+  padding: 0.85rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
 }
 
 .results p {
@@ -344,7 +556,7 @@ button:disabled {
 
 .results h3 {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 1.3rem;
 }
 
 /* The reader: a bar, the section tabs, then figure and text */
@@ -361,13 +573,30 @@ button:disabled {
   gap: 0.75rem;
   align-items: center;
   padding: 0.4rem 1rem;
-  border-bottom: 1px solid var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .brand {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
   color: inherit;
-  font-weight: 700;
+  font-family: var(--book);
+  font-size: 1.35rem;
+  font-weight: 600;
   text-decoration: none;
+}
+
+.brand svg {
+  fill: none;
+  stroke: var(--auxiliary);
+  stroke-width: 0.24;
+}
+
+.brand path {
+  stroke: var(--equal-1);
+  stroke-linejoin: round;
+  stroke-width: 0.42;
 }
 
 .lesson-title {
@@ -389,6 +618,10 @@ button:disabled {
     visibility: hidden;
   }
 
+  .reader .brand svg {
+    display: none;
+  }
+
   .layout-choice {
     min-width: 0;
   }
@@ -403,8 +636,8 @@ button:disabled {
   position: relative;
   flex: none;
   overflow-x: auto;
-  border-bottom: 1px solid var(--surface);
-  scrollbar-width: thin;
+  border-bottom: 1px solid var(--line);
+  scrollbar-width: none;
 }
 
 .tabs ol {
@@ -418,10 +651,14 @@ button:disabled {
 
 .tabs a {
   display: inline-block;
-  padding: 0.55rem 0.7rem;
+  padding: 0.6rem 0.75rem 0.5rem;
   border-bottom: 3px solid transparent;
   color: var(--muted);
   text-decoration: none;
+}
+
+.tabs a:hover {
+  color: var(--ink);
 }
 
 .tabs a[aria-current='page'] {
@@ -436,28 +673,40 @@ button:disabled {
   min-height: 0;
 }
 
+/* The figure lies on its own sheet */
 .figure-pane {
   display: flex;
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  background: var(--raised);
 }
 
 .text-pane {
   box-sizing: border-box;
   min-width: 0;
-  padding: 1rem 1.25rem 2rem;
+  padding: 1.1rem 1.5rem 2rem;
   overflow-y: auto;
 }
 
 .text-pane h1 {
-  font-size: 1.6rem;
-  letter-spacing: 0;
+  font-size: 2rem;
 }
 
 .text-pane h2 {
   margin: 0.25rem 0;
-  font-size: 1.3rem;
+  font-size: 1.5rem;
+}
+
+/* A statement reads like a page of the book */
+.essential.statement {
+  font-family: var(--book);
+  font-size: 1.22rem;
+  line-height: 1.4;
+}
+
+.essential.statement p {
+  margin: 0.7rem 0;
 }
 
 /* The level and, at the other end, the bookmark of this section or step */
@@ -465,6 +714,30 @@ button:disabled {
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.level {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.level-marks {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.level-marks span {
+  box-sizing: border-box;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 50%;
+}
+
+.level-marks .on {
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .bookmark {
@@ -503,11 +776,12 @@ button:disabled {
 
 .layout-side .figure-pane {
   flex: 1 1 55%;
+  border-right: 1px solid var(--line);
 }
 
 .layout-side .text-pane {
   flex: 1 1 45%;
-  max-width: 36rem;
+  max-width: 38rem;
 }
 
 /* Figure on top, and side by side on a narrow screen */
@@ -517,6 +791,7 @@ button:disabled {
 
 .layout-top .figure-pane {
   flex: 0 0 46%;
+  border-bottom: 1px solid var(--line);
 }
 
 .layout-top .text-pane {
@@ -533,11 +808,26 @@ button:disabled {
 
   .layout-side .figure-pane {
     flex: 0 0 46%;
+    border-right: none;
+    border-bottom: 1px solid var(--line);
   }
 
   .layout-side .text-pane {
     flex: 1;
     max-width: none;
+  }
+
+  .text-pane {
+    padding: 0.8rem 1.25rem 2rem;
+  }
+
+  .text-pane h1 {
+    font-size: 1.75rem;
+  }
+
+  .essential.statement {
+    font-size: 1.15rem;
+    line-height: 1.35;
   }
 }
 
@@ -551,12 +841,31 @@ button:disabled {
 
 .layout-classic .figure-pane {
   flex: 1 1 50%;
+  border-top: 1px solid var(--line);
 }
 
 .layout-classic .text-pane {
   flex: 0 1 auto;
   max-height: 55%;
-  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.layout-classic .text-pane .essential {
+  font-family: var(--book);
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+/* Beside the title, in a section with no figure of its own */
+.text-title {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.text-title .glyph {
+  width: 5rem;
+  height: 5rem;
 }
 
 /* A section with no figure: the text alone, centred */
@@ -569,8 +878,9 @@ button:disabled {
 
 .essential.highlighted {
   margin: 0.5rem 0;
-  padding: 0.1rem 0.75rem;
+  padding: 0.1rem 0.9rem;
   border-left: 4px solid var(--equal-1);
+  border-radius: 0 var(--radius) var(--radius) 0;
   background: var(--surface);
 }
 
@@ -587,7 +897,7 @@ button:disabled {
 .step-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem;
+  gap: 0.3rem;
   margin: 0.5rem 0 0.75rem;
   padding: 0;
   list-style: none;
@@ -598,12 +908,21 @@ button:disabled {
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  box-sizing: border-box;
+  width: 2.35rem;
+  height: 2.35rem;
   border: 1px solid var(--auxiliary);
   border-radius: 50%;
+  background: var(--raised);
   color: inherit;
+  font-family: var(--book);
+  font-size: 1.2rem;
+  font-variant-numeric: lining-nums;
   text-decoration: none;
+}
+
+.step-bar a:hover {
+  border-color: var(--ink);
 }
 
 .step-bar a[aria-current='step'] {
@@ -620,9 +939,8 @@ button:disabled {
 .citation {
   min-height: 2rem;
   margin: 0.15rem 0.25rem 0.15rem 0;
-  padding: 0.1rem 0.7rem;
+  padding: 0.1rem 0.75rem;
   border-color: var(--link);
-  border-radius: 1rem;
   color: var(--link);
 }
 
@@ -633,15 +951,16 @@ button:disabled {
 
 .citation-box {
   margin: 0.5rem 0;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
 }
 
 .citation-box h3 {
   margin: 0.25rem 0;
-  font-size: 1rem;
+  font-size: 1.25rem;
 }
 
 .citation-actions {
@@ -653,13 +972,13 @@ button:disabled {
 .pager {
   display: flex;
   justify-content: space-between;
-  margin: 1rem 0;
+  margin: 1.25rem 0 1rem;
 }
 
 .sources {
   margin-top: 1.5rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--surface);
+  border-top: 1px solid var(--line);
   font-size: 0.9rem;
 }
 
@@ -697,8 +1016,7 @@ button:disabled {
 
 .view-controls button {
   min-width: 2.5rem;
-  padding: 0 0.6rem;
-  background: var(--background);
+  padding: 0 0.8rem;
 }
 
 .view-controls button[aria-pressed='true'] {
@@ -718,13 +1036,15 @@ button:disabled {
 
 .measures {
   flex: none;
-  padding: 0.25rem 1rem 0.5rem;
+  padding: 0.35rem 1rem 0.5rem;
+  border-top: 1px solid var(--line);
   font-size: 0.85rem;
 }
 
 .measures h2 {
   display: inline;
   margin: 0 0.5rem 0 0;
+  font-family: inherit;
   font-size: 0.85rem;
 }
 
@@ -749,8 +1069,8 @@ button:disabled {
 }
 
 .grid line {
-  stroke: var(--auxiliary);
-  stroke-opacity: 0.2;
+  stroke: var(--line);
+  stroke-opacity: 0.6;
   stroke-width: 1;
 }
 
@@ -782,17 +1102,35 @@ button:disabled {
 
 .halo {
   fill: none;
-  stroke: var(--background);
+  stroke: var(--raised);
   stroke-linecap: round;
 }
 
 .halo-fill {
-  fill: var(--background);
+  fill: var(--raised);
 }
 
 .fill {
   fill: var(--ink);
   fill-opacity: 0.06;
+}
+
+/* The slice of an angle, in the colour of its class: the arcs over it stay the clear mark */
+.sector {
+  fill-opacity: 0.28;
+  stroke: none;
+}
+
+.sector.equal-1 {
+  fill: var(--equal-1);
+}
+
+.sector.equal-2 {
+  fill: var(--equal-2);
+}
+
+.sector.equal-3 {
+  fill: var(--equal-3);
 }
 
 .fill.highlight {
@@ -805,12 +1143,14 @@ button:disabled {
 
 .label {
   fill: var(--ink);
-  font-size: 16px;
+  font-family: var(--book);
+  font-size: 19px;
   font-style: italic;
+  font-weight: 500;
   text-anchor: middle;
   dominant-baseline: central;
   paint-order: stroke;
-  stroke: var(--background);
+  stroke: var(--raised);
   stroke-width: 4px;
   pointer-events: none;
   user-select: none;
@@ -845,6 +1185,24 @@ button:disabled {
   .essential {
     animation: appear 0.2s ease-out;
   }
+
+  button,
+  .button,
+  .tile {
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      box-shadow 0.15s;
+  }
+
+  /* The other two angles join the first at the vertex */
+  .arrives {
+    animation: appear 0.7s ease-out 0.5s backwards;
+  }
+
+  .arrives.later {
+    animation-delay: 1s;
+  }
 }
 
 @keyframes appear {
@@ -868,14 +1226,16 @@ button:disabled {
 /* Questions: predict, then look; work out a number */
 .question {
   margin: 1rem 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
-  background: var(--surface);
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
 }
 
 .question h2.kicker {
   margin: 0;
+  font-family: inherit;
   font-size: 0.85rem;
 }
 
@@ -913,9 +1273,9 @@ button:disabled {
 .reply input {
   width: 6rem;
   min-height: 2.5rem;
-  padding: 0 0.5rem;
+  padding: 0 0.9rem;
   border: 1px solid var(--auxiliary);
-  border-radius: 0.5rem;
+  border-radius: 1.5rem;
   background: var(--background);
 }
 
