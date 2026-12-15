@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** just started. The repository holds the project skeleton: a home page published at https://iareb.github.io/Elements/ and the first piece of the geometry engine, with its tests. The first lesson comes with M1, the first testable version (0.1) with M2. An earlier single-file prototype answered the main design questions. Progress is tracked in the [roadmap](docs/roadmap.md).
+> **Status:** version 0.1, the first one to try, in Italian: https://iareb.github.io/Elements/. Four lessons: what a space is, Euclid's definitions and postulates, the equilateral triangle (I.1) and the angles of a triangle (I.32), which crosses all four levels, from torn paper to the sphere and the hyperbolic plane. The other 23 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -17,13 +17,17 @@ Elements starts from three gaps its author met in school geometry: proofs given 
 
 For learners of every age: the path is organised by level of competence (looking and recognising, understanding why, proving, rigour and beyond), not by school year, and every lesson is open to everyone.
 
-## Planned features
+## What it does
 
-- Lessons in steps with semantic colour, citations that open the result they use, points you can drag to try your own triangle
-- A quick lookup for definitions and statements, and a stable link to every step
-- A map of the path, with prerequisites and suggested next sections
-- The plane, the Poincaré disk and the sphere side by side
-- Italian first, then English; works on a phone, offline once installed; no account and no tracking
+- Lessons in steps with semantic colour, citations that open the result they use and what that rests on, points you can drag to try your own triangle, with a mouse, a finger or the keyboard
+- Questions before the explanation: predict, then look; or work out a number on the figure in front of you
+- The same triangle in the plane, in the Poincaré disk and on the sphere
+- "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
+- A map of the whole path, with the lessons to come
+- Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
+- Light and dark themes, three layouts, sources and checks in every section
+
+Still to come: more lessons, a globe to turn, English, offline use once installed.
 
 Built with [React](https://react.dev), TypeScript, [Vite](https://vite.dev) and SVG; three.js for the sphere. See the [design document](docs/design.md) for the full plan and the [principles](docs/principles.md) every lesson follows.
 
