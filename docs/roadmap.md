@@ -24,7 +24,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M0.5 — Risk check | **Done** (Dec 14, 2026): four spikes, four yes, with conditions in their reports; one check left to the maintainer's own hands, dragging the sphere with a finger | |
 | M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026), CI green, I.1 online; to close: the maintainer's reading of I.1 | |
 | M2 — Sample path | Steps 2.1–2.7 built (Dec 15, 2026); tried on the maintainer's phone (Dec 15, 2026): what was tried works. To close: the reading of the four lessons | **0.1**, first testable version |
-| M3 — Book I and levels 1–2 | Planned in detail (Dec 15, 2026) | 0.2 |
+| M3 — Book I and levels 1–2 | Steps 3.1–3.2 done (Dec 15, 2026) | 0.2 |
 | M4 — Sphere | | 0.3 |
 | M5 — Hyperbolic geometry | | 0.4 |
 | M6 — Fifth postulate and curvature | | |
@@ -106,8 +106,8 @@ Short citations to add, with no lesson of their own: I.3, I.8, I.10, I.11, I.14,
 
 | Step | Content |
 | --- | --- |
-| 3.1 Figures that move | New objects: a point turned around another (by degrees, or by an angle of the figure), a point mirrored in a line, a movable point bound to a line or a circle; the small square that marks a right angle. The step from one state to the next becomes a movement when the same object changes place, as the design asks since the start; with reduced motion it jumps. The laws of the new objects are tested on random figures in the three spaces, and a spike-sized trial on the phone comes first: a triangle that slides, turns and lies on another |
-| 3.2 Figures, sides and angles (level 1) | `figures`: triangles, quadrilaterals and circles found in a kitchen or a street, and the names of their parts. A new kind of question, "touch it in the figure" (the right angle, the longest side) |
+| 3.1 Figures that move **(done)** | New objects: a point turned around another (by degrees, or by an angle of the figure), a point mirrored in a line, a movable point bound to a segment, a line or a circle; the small square that marks a right angle, checked on the random figures. A state can say what comes into place by moving, and from where (`arrive`, `src/engine/lesson/motion.ts`): the figure keeps its shape all the way, in the three spaces, or is folded over; with reduced motion it is in place at once. In I.32 the angles now travel to C, and to A in the Pythagorean proof, as the corners of paper do. The trial on the phone is left to the maintainer, on the site |
+| 3.2 Figures, sides and angles (level 1) **(done)** | `figures`: triangles, quadrilaterals and circles from a kitchen, the names of their parts, and a triangle that moves and stays the same, which I.4 will need. A new kind of question, "touch it in the figure", by finger, mouse or keyboard; on a phone it counts only once the question has been on screen. Level 1 now comes first in the list of lessons. Nine of Euclid's definitions open here from "Consulta". Still to come: the maintainer's reading |
 | 3.3 I.4 — Two sides and the angle between | `i4`: a broken tile to replace, with the fewest measures. One triangle is laid on the other. Critical note: superposition, which Euclid uses with reluctance (F-14), and Hilbert's axiom (F-60). Level 4: with the taxicab distance it fails (V-04) |
 | 3.4 Symmetries (level 1) | `symmetries`: folding and turning paper, predicting, then checking on the figure with the mirror |
 | 3.5 I.5 — The angles at the base | `i5`: a coat hanger, a roof truss. Euclid's proof in steps, then the one Proclus reports from Pappus, with no construction (F-15), which is the fold of 3.4 |

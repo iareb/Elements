@@ -287,6 +287,10 @@ sections:
 
 **Questions (M2, step 2.3).** A section can ask questions before its explanation: "predict, then look" with options, or a number to work out, possibly measured on the figure the reader has in front of them, so that "find the missing angle" asks about the triangle just dragged, in the plane or in another model. A question can keep the figure hidden until it is answered. The format is described in [content/README.md](../content/README.md#questions).
 
+**Movement (M3, step 3.1).** A state can say that an object comes into its place from where another is. The movement only shows where the thing comes from: the state is complete without it, and nothing is proved by it. A figure that keeps its shape slides and turns as a whole, in every space; one turned over is folded, as a page seen from above.
+
+**Touching the answer (M3, step 3.2).** A question can be answered in the figure. What can be touched has room for a finger, is reached with the keyboard, and is named for a screen reader without giving the answer away.
+
 **Several spaces (M2, step 2.5).** A section can compare scenes with the same names in different spaces. The reader shows one at a time, with a button and a short text for each, and each scene has its own claims: in I.32 the sum is 180° in the plane, less in the disk, more on the sphere.
 
 **Places and citations (M2, step 2.4).** Every lesson declares its place in the list. A reference names the lesson and the section that explain it, so a citation opens exactly there; in "Consulta" a reference whose section an entry already opens is not listed twice, and results come with the exact term first. A measure either claims something, which is checked on random figures, or only shows values. A section or a step can write mathematical notation beside a segment, inside an angle or after the name of a point, such as |x₂ − x₁| and (x₁, y₁) in the Euclidean plane or α, β and γ in I.32, where equal angles share their letter as they share their colour; on the screen each text looks for a place clear of lines and of the others, and one beside a segment is left out when there is none.
