@@ -291,6 +291,10 @@ sections:
 
 **Touching the answer (M3, step 3.2).** A question can be answered in the figure. What can be touched has room for a finger, is reached with the keyboard, and is named for a screen reader without giving the answer away.
 
+**What comes before, what comes after (M3, step 3.11).** The first section of a lesson lists the lessons its proofs rest on, with the results cited; the last one lists where it is used. The home page draws the same ties as a map: each lesson stands under those it needs, and a line that other lines already imply is left out. Pointing at a lesson lights up all that comes before it. Everything is computed from the citations of the steps, so it cannot drift from the proofs. A lesson that no proof cites, like the one on symmetries, is not on the map.
+
+**Starting from zero (M3, step 3.11).** The first button of the home page opens the first lesson of the path. Who knows the basics enters the sample lesson at the level of their choice, just below.
+
 **One way on (M3, step 3.5).** A section ends with "Indietro" and "Avanti" only: the link that repeated the title of the next section said the same thing twice (the maintainer, December 16, 2026). The last section names the next lesson.
 
 **One way in (M3, step 3.4).** On the home page each of the four levels has one link, to the first section of the sample lesson at that level. The first version listed every section and every other lesson: the maintainer found it confusing at first sight. Which levels a lesson touches is said on its own tile.
@@ -477,7 +481,7 @@ Confirmed on December 13, 2026.
 ### Open questions
 
 - **Extending levels 1–2:** answered for M3 (December 15, 2026): figures and their parts, symmetries, measuring and areas, each before the theorem it prepares (I.4, I.5, I.47). Which language registers to try stays open.
-- **Suggested starting point:** try the level labels and assess an optional "Where do I start?".
+- **Suggested starting point:** answered in M3 (step 3.11) with "Parti da zero", beside the four levels. To be tried with learners.
 - **Exercises:** M3 adds "touch it in the figure"; after the first lessons, assess when to add "order the steps", "find the mistake" and constructions.
 - **Syncing progress:** assess whether export and import cover moving between devices.
 

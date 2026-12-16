@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** version 0.1, the first one to try, in Italian: https://iareb.github.io/Elements/. Four lessons: what a space is, Euclid's definitions and postulates, the equilateral triangle (I.1) and the angles of a triangle (I.32), which crosses all four levels, from torn paper to the sphere and the hyperbolic plane. The other 24 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
+> **Status:** version 0.2, in Italian: https://iareb.github.io/Elements/. Fifteen lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Many go on to the sphere and the hyperbolic plane, to see what stays true there. The other 13 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -20,10 +20,13 @@ For learners of every age: the path is organised by level of competence (looking
 ## What it does
 
 - Lessons in steps with semantic colour, citations that open the result they use and what that rests on, points you can drag to try your own triangle, with a mouse, a finger or the keyboard
-- Questions before the explanation: predict, then look; or work out a number on the figure in front of you
+- Questions before the explanation: predict, then look; work out a number on the figure in front of you; or touch the answer in it
+- Figures that move as paper does: a triangle turns, folds or slides into its place, and keeps its shape on the way
+- Equal areas marked by a colour and a pattern, as equal sides are by ticks and equal angles by arcs
 - The same triangle in the plane, in the Poincaré disk and on the sphere
 - "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
-- A map of the whole path, with the lessons to come
+- A map of what comes before what, drawn from the citations of the proofs; every lesson says what it rests on and where it is used
+- The whole path, with the lessons to come
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section
 
