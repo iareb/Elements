@@ -1,0 +1,206 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.16 · The exterior angle is greater than either of the two far from it, from a walk round a
+# flower bed to the sphere, where the same construction fails. Structure only: the text is in
+# it.md. E is the middle of AC, and F is as far beyond it as B is before.
+
+id: i16
+order: 116
+euclid: prop.I.16
+
+entries:
+  - id: exterior-angle
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 16, pp. 279–280' }, register: F-52 }]
+
+givens: [triangle]
+
+assumptions:
+  inside:
+    sources: [{ source: heath-1908-1, at: { it: 'commento a I.16, p. 280' }, register: F-10 }]
+
+scenes:
+  plane:
+    space: euclidean
+    points:
+      A: { at: [-1, 1.7], movable: true }
+      B: { at: [-2.4, -0.9], movable: true }
+      C: { at: [0.7, -0.9], movable: true }
+    objects:
+      D: { along: { from: C, direction: [B, C], times: 0.7 } }
+      E: { along: { from: A, direction: [A, C], times: 0.5 } }
+      F: { along: { from: E, direction: [B, E], times: 1 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CD: { segment: [C, D] }
+      BE: { segment: [B, E], role: auxiliary }
+      EF: { segment: [E, F], role: auxiliary }
+      FC: { segment: [F, C], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACD: { angle: [A, C, D] }
+      ECF: { angle: [E, C, F] }
+      G: { along: { from: C, direction: [A, C], times: 0.35 } }
+      CG: { segment: [C, G], role: auxiliary }
+      AE: { segment: [A, E] }
+      EC: { segment: [E, C] }
+      AEB: { angle: [A, E, B] }
+      CEF: { angle: [C, E, F] }
+      BCG: { angle: [B, C, G] }
+      part: { polygon: [A, B, E] }
+      turned: { polygon: [C, F, E] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.35, 0.5], movable: true }
+      B: { at: [-0.6, -0.3], movable: true }
+      C: { at: [0.1, -0.25], movable: true }
+    objects:
+      D: { along: { from: C, direction: [B, C], times: 0.5 } }
+      E: { along: { from: A, direction: [A, C], times: 0.5 } }
+      F: { along: { from: E, direction: [B, E], times: 1 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CD: { segment: [C, D] }
+      BE: { segment: [B, E], role: auxiliary }
+      EF: { segment: [E, F], role: auxiliary }
+      FC: { segment: [F, C], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACD: { angle: [A, C, D] }
+      ECF: { angle: [E, C, F] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # From the pole to the equator, with B and C a quarter of the equator apart: F is opposite to B,
+  # so it falls on the line BC, and the exterior angle is only equal to the one at A (V-18, V-29)
+  sphere:
+    space: sphere
+    points:
+      A: { at: [90, 0], movable: true }
+      B: { at: [0, -80], movable: true }
+      C: { at: [0, 10], movable: true }
+    objects:
+      D: { along: { from: C, direction: [B, C], times: 0.5 } }
+      E: { along: { from: A, direction: [A, C], times: 0.5 } }
+      F: { along: { from: E, direction: [B, E], times: 1 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CD: { segment: [C, D] }
+      BE: { segment: [B, E], role: auxiliary }
+      EF: { segment: [E, F], role: auxiliary }
+      FC: { segment: [F, C], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACD: { angle: [A, C, D] }
+      ECF: { angle: [E, C, F] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 2
+    questions:
+      - { id: does-it-fit, choose: [always, sometimes, never], answer: always }
+    register: [F-52]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: plane
+    show: [AB, BC, AC, CD, BAC, ABC, ACD]
+    labels: { BAC: α, ABC: β, ACD: δ }
+    measure:
+      - greater: [ACD, BAC, ABC]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: plane
+    steps:
+      - id: middle
+        show: [AB, BC, AC, CD, BAC, ACD, AE, EC]
+        equal: [[AE, EC]]
+        highlight: [E]
+        labels: { BAC: α, ACD: δ }
+        refs: [given.triangle, prop.I.10]
+        measure:
+          - equal: [AE, EC]
+      - id: beyond
+        show: [AB, BC, AC, CD, AE, EC, BE, EF, FC]
+        equal: [[AE, EC], [BE, EF]]
+        highlight: [F]
+        refs: [post.2, prop.I.3, post.1]
+        measure:
+          - equal: [BE, EF]
+      - id: turned
+        show: [AB, BC, AC, CD, AE, EC, BE, EF, FC, part, turned]
+        equal: [[AE, EC], [BE, EF], [BAC, ECF], [AEB, CEF]]
+        labels: { BAC: α, ECF: α }
+        arrive: { turned: part }
+        refs: [step.middle, step.beyond, prop.I.15, prop.I.4]
+        measure:
+          - equal: [AEB, CEF]
+          - equal: [BAC, ECF]
+      - id: part-of-it
+        show: [AB, BC, AC, CD, EF, FC, ACD]
+        equal: [[BAC, ECF]]
+        labels: { BAC: α, ECF: α, ACD: δ }
+        refs: [step.turned, assume.inside, cn.5]
+        measure:
+          - greater: [ACD, ECF]
+          - greater: [ACD, BAC]
+      - id: the-other
+        show: [AB, BC, AC, CD, CG, ABC]
+        equal: [[ACD, BCG]]
+        labels: { ACD: δ, BCG: δ, ABC: β }
+        refs: [prop.I.10, step.part-of-it, prop.I.15]
+        measure:
+          - equal: [ACD, BCG]
+          - greater: [BCG, ABC]
+  - id: without-parallels
+    kind: note
+    level: 3
+    sources:
+      - {
+          source: heath-1908-1,
+          at: { it: 'Libro I, Prop. 27, pp. 307–308, e Prop. 29, pp. 311–312' },
+          register: F-72,
+        }
+    register: [F-09, F-34]
+  - id: in-the-disk
+    kind: exploration
+    level: 4
+    scene: disk
+    show: [AB, BC, AC, CD, BE, EF, FC, BAC, ACD, ECF]
+    measure:
+      - greater: [ACD, BAC, ABC]
+    register: [V-30]
+  - id: on-the-sphere
+    kind: exploration
+    level: 4
+    scene: sphere
+    show: [AB, BC, AC, CD, BE, EF, FC, BAC, ACD]
+    measure:
+      - { values: [ACD, BAC, ABC] }
+    questions:
+      - { id: on-a-ball, choose: [always, not-always], answer: not-always, reveal: figure }
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.16, p. 280' }, register: F-10 }
+    register: [V-18, V-29]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: which-turn, choose: [small, middling, large], answer: large }
+    register: [F-52]

@@ -82,6 +82,7 @@ type Claim = Exclude<MeasureDef, { values: string[] }> | { right: string }
 function describe(m: Claim): string {
   if ('right' in m) return `${m.right} = 90°`
   if ('equal' in m) return m.equal.join(' = ')
+  if ('greater' in m) return `${m.greater[0]} > ${m.greater.slice(1).join(', ')}`
   const sum = m.sum.join(' + ')
   if (Array.isArray(m.equals)) return `${sum} = ${m.equals.join(' + ')}`
   if (m.equals !== undefined)
@@ -158,6 +159,7 @@ function valueOf(figure: Figure<unknown>, name: string): number | undefined {
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
   if ('equal' in m) return m.equal
+  if ('greater' in m) return m.greater
   const others = [m.equals, m['at-least']].flat().filter((n) => typeof n === 'string')
   return [...new Set([...m.sum, ...others])]
 }
@@ -171,6 +173,7 @@ export function readings(measures: readonly MeasureDef[]): string[][] {
     const each = (names: string[]) => names.map((n) => [n])
     if ('values' in m) return [...each(m.values), ...(m.total ? [m.values] : [])]
     if ('equal' in m) return each(m.equal)
+    if ('greater' in m) return each(m.greater)
     if (Array.isArray(m.equals)) return [m.sum, m.equals]
     return [...each(m.sum), m.sum, ...each(namesIn(m).filter((n) => !m.sum.includes(n)))]
   })
@@ -201,6 +204,13 @@ function test(m: Claim, figure: Figure<unknown>): string | undefined {
     return values.every((v) => close(v, values[0]!))
       ? undefined
       : `${m.equal.map((n, i) => `${n}=${values[i]}`).join(', ')}`
+  }
+  if ('greater' in m) {
+    const [first, ...others] = m.greater.map(read)
+    // Equal but for rounding is not greater
+    return others.every((v) => first! > v && !close(first!, v))
+      ? undefined
+      : m.greater.map((n, i) => `${n}=${[first, ...others][i]}`).join(', ')
   }
   const total = (names: string[]) => names.map(read).reduce((a, b) => a + b, 0)
   const sum = total(m.sum)

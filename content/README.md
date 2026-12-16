@@ -68,7 +68,7 @@ objects:
 
 A free point can be bound to a segment, a line or a circle: `P: { at: [1, 2], movable: true, on: c }` stays at the place of `c` nearest to where it is put.
 
-A measure can claim something, checked on the random figures, or only show values:
+A measure can claim something (`equal`, `greater`, or a `sum` with its comparison), checked on the random figures, or only show values:
 
 ```yaml
 measure:

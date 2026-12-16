@@ -55,6 +55,8 @@ describe('the content', () => {
       'i1',
       'i4',
       'i5',
+      'i15',
+      'i16',
       'i32',
     ])
     const ids = Object.keys(content.references)
@@ -346,7 +348,7 @@ describe('"Consulta" with nothing typed', () => {
     const numbers = titles('proposition').flatMap(
       (t) => t.match(/(?:Proposizione |\()(I+\.\d+)/)?.[1] ?? [],
     )
-    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.13'])
+    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.10'])
     expect(numbers.at(-1)).toBe('III.31')
   })
 
@@ -369,6 +371,7 @@ describe('"Consulta" with nothing typed', () => {
     // Cited by the steps, with no lesson planned of their own
     expect(closed.map((r) => r.title)).toEqual([
       'Proposizione I.3',
+      'Proposizione I.10',
       'Proposizione I.13',
       'Proposizione I.23',
       'Proposizione I.31',
@@ -863,6 +866,32 @@ describe('what the reader sees of the measures', () => {
   it('adds the sum of values that claim nothing only when asked', () => {
     expect(readings([{ values: ['a', 'b'] }])).toEqual([['a'], ['b']])
     expect(readings([{ values: ['a', 'b'], total: true }])).toEqual([['a'], ['b'], ['a', 'b']])
+  })
+})
+
+describe('saying that something is greater', () => {
+  const i16 = (edited?: [string, string]) => {
+    const f = files()
+    if (edited) {
+      const l = f.lessons.find((x) => x.yaml.text.includes('\nid: i16'))!
+      l.yaml.text = edit(l.yaml.text, ...edited)
+    }
+    return loadContent(f).content!.lessons.get('i16')!
+  }
+
+  it('is checked against each of the others', () => {
+    const claims = checkMeasures(i16(), 200)
+    expect(claims.find((c) => c.claim === 'ACD > BAC, ABC')).toMatchObject({ status: 'passed' })
+    const wrong = checkMeasures(i16(['greater: [BCG, ABC]', 'greater: [ABC, BCG]']), 200)
+    expect(wrong.find((c) => c.claim === 'ABC > BCG')).toMatchObject({ status: 'failed' })
+  })
+
+  it('fails on the sphere: there the exterior angle can equal the one far from it', () => {
+    const wrong = checkMeasures(i16(['values: [ACD, BAC, ABC]', 'greater: [ACD, BAC]']), 1)
+    const claim = wrong.find((c) => c.scene === 'sphere')
+    // On the figure of the lesson itself, where both are right angles
+    expect(claim).toMatchObject({ status: 'failed', figures: 1 })
+    expect(claim?.counterexample).toMatch(/^ACD=(90|89\.99)/)
   })
 })
 

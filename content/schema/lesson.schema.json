@@ -915,6 +915,27 @@
                       "type": "string",
                       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
                     },
+                    "greater": {
+                      "minItems": 2,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "greater"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
                     "sum": {
                       "minItems": 2,
                       "type": "array",
@@ -1083,6 +1104,27 @@
                         },
                         "required": [
                           "equal"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scene": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                          },
+                          "greater": {
+                            "minItems": 2,
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                            }
+                          }
+                        },
+                        "required": [
+                          "greater"
                         ],
                         "additionalProperties": false
                       },

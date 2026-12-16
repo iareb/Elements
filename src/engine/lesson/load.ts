@@ -657,7 +657,7 @@ function checkSection(
         target = found
       } else if (scenes.length > 1)
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
-      const field = 'values' in m ? 'values' : 'equal' in m ? 'equal' : 'sum'
+      const field = (['values', 'equal', 'greater'] as const).find((f) => f in m) ?? 'sum'
       const kinds = new Set(
         namesIn(m).map((n, j) =>
           checkName([...p, field, j], n, target, report, ['segment', 'angle']),

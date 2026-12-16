@@ -60,22 +60,6 @@ Che cosa vuol dire che due lunghezze o due angoli sono uguali, e quando serve un
 ### how
 Prima si confronta senza misurare, con una striscia di carta o una squadra; poi si misura.
 
-## card i15
-title: Angoli opposti al vertice
-
-Due rette che si incrociano formano quattro angoli, uguali a due a due. È la I.15 di Euclide.
-
-### how
-Si aprono e si chiudono le forbici, poi si dimostra con la I.13.
-
-## card i16
-title: L’angolo esterno è maggiore
-
-L’angolo esterno di un triangolo è maggiore di ciascuno dei due interni e opposti. È la I.16 di Euclide, e non vale in ogni spazio: sulla sfera può fallire.
-
-### how
-La dimostrazione a passi nel piano, poi un triangolo sulla sfera che fa eccezione.
-
 ## card i27
 title: Riconoscere le parallele
 

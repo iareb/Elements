@@ -180,6 +180,11 @@ title: Proposizione I.3
 
 Dati due segmenti disuguali, dal maggiore si può togliere una parte uguale al minore.
 
+## ref prop.I.10
+title: Proposizione I.10
+
+Un segmento dato si può dividere a metà.
+
 ## ref prop.I.13
 title: Proposizione I.13
 

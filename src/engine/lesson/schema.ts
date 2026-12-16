@@ -162,6 +162,8 @@ const COMPARISONS = ['equals', 'less-than', 'greater-than', 'at-least'] as const
 
 export const measureDef = z.union([
   z.strictObject({ scene: id.optional(), equal: z.array(objectName).min(2) }),
+  /** The first is greater than each of the others */
+  z.strictObject({ scene: id.optional(), greater: z.array(objectName).min(2) }),
   z
     .strictObject({ scene: id.optional(), sum: z.array(objectName).min(2), ...comparison })
     .refine(

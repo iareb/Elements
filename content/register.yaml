@@ -469,6 +469,29 @@ F-69:
   sources:
     - { source: petrunin-2025, at: 'Theorem 4.2 and Exercise 4.3, p. 32' }
 
+F-70:
+  claim: >-
+    I.10: a given finite straight line can be bisected.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.10, pp. 267–268' }
+
+F-71:
+  claim: >-
+    Proclus reports from Eudemus that Thales first discovered I.15, and that its scientific
+    demonstration is Euclid's.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.15, p. 278' }
+
+F-72:
+  claim: >-
+    Euclid rests I.27, the first proposition on parallels, on I.16, before the fifth postulate is
+    used for the first time in I.29.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.27, pp. 307–308; I.29, pp. 311–312' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -668,6 +691,34 @@ V-27:
   how: >-
     Pappus' proof uses I.4 only, which holds in both (F-64, V-23). Checked on 1,000 random
     triangles in each by pnpm lessons.
+
+V-28:
+  claim: >-
+    Half a turn about a point carries every line through it onto itself, in the plane, in the
+    hyperbolic plane and on the sphere; so vertical angles are equal in all three.
+  status: checked
+  how: >-
+    Each half line from the point goes to the opposite one. The equalities are checked on 1,000
+    random figures in each space by pnpm lessons.
+
+V-29:
+  claim: >-
+    On the sphere, with A at the pole and B and C on the equator a quarter apart, the construction
+    of I.16 gives an F opposite to B: CF lies along BC produced, and the exterior angle equals
+    the angle at A. With C farther from B it is smaller.
+  status: checked
+  how: >-
+    B is a quarter of a circle from every point of the meridian of C, so BE is a quarter and BF a
+    half. With the pole at A the exterior angle stays 90° while the angle at A is the arc BC.
+
+V-30:
+  claim: >-
+    I.16 holds in the hyperbolic plane.
+  status: checked
+  how: >-
+    Its proof rests on nothing that depends on the fifth postulate: I.4 holds there (F-64), I.15
+    too (V-28), and lines do not return on themselves. Checked on 1,000 random triangles by pnpm
+    lessons.
 
 V-18:
   claim: >-

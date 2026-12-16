@@ -356,6 +356,53 @@ describe('writing inside the angles', () => {
   })
 })
 
+describe('naming a point where angles are marked', () => {
+  const E0 = point(0, 0)
+  const [A, B, C, D] = [point(-2.4, -1), point(2.4, 1), point(-2.2, 1.2), point(2.2, -1.2)]
+  const angle = (from: typeof A, to: typeof A) =>
+    ({ kind: 'angle', from, vertex: E0, to, degrees: 0 }) as const
+  const figure: Figure<typeof A> = new Map<string, Value<typeof A>>([
+    ['E', { kind: 'point', at: E0 }],
+    ['AB', { kind: 'segment', from: A, to: B, length: 5.2 }],
+    ['CD', { kind: 'segment', from: C, to: D, length: 5 }],
+    ['AEC', angle(A, C)],
+    ['CEB', angle(C, B)],
+    ['DEB', angle(D, B)],
+    ['AED', angle(A, D)],
+  ])
+  const far = (angles: string[]) => {
+    const state: VisualState = {
+      scene: 's',
+      visible: ['E', 'AB', 'CD', ...angles],
+      highlighted: [],
+      classes: [],
+      roles: {},
+      labels: Object.fromEntries(angles.map((n) => [n, 'α'])),
+    }
+    const view = { center: E0, scale: 60 }
+    const e = toScreen(view, SIZE, E0)
+    const shapes = draw(figure, state, view, SIZE)
+    const at = (key: string) => {
+      const s = shapes.find((x) => x.key === key)
+      return s?.type === 'label' ? { x: s.x - e.x, y: s.y - e.y } : undefined
+    }
+    return { name: at('E-label')!, letters: angles.map((n) => at(`${n}-label`)) }
+  }
+
+  it('goes out of the marked angles when it can, past their arcs when it cannot', () => {
+    const one = far(['CEB']).name
+    // CEB is the angle above: the name is not in it, and as near as any other
+    expect(one.y).toBeGreaterThan(0)
+    expect(Math.hypot(one.x, one.y)).toBeLessThan(SIZES.arc)
+    const all = far(['AEC', 'CEB', 'DEB', 'AED'])
+    expect(Math.hypot(all.name.x, all.name.y)).toBeGreaterThan(SIZES.arc + 6)
+    // And leaves room for the letter of the angle it is in
+    for (const l of all.letters)
+      if (l) expect(Math.hypot(l.x - all.name.x, l.y - all.name.y)).toBeGreaterThan(9)
+    expect(all.letters.filter(Boolean)).toHaveLength(4)
+  })
+})
+
 describe('writing in an angle with little room', () => {
   const [A, B, C] = [point(0, 1), point(-0.8, -0.6), point(0.8, -0.6)]
   const figure: Figure<typeof A> = new Map<string, Value<typeof A>>([

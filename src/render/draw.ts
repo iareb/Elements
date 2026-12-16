@@ -456,9 +456,24 @@ export function draw<P>(
     const directions = Array.from({ length: LABEL_DIRECTIONS }, (_, i) => {
       // 0, +1, −1, +2, −2 … steps away from the wanted direction
       const turn = (i % 2 ? 1 : -1) * Math.ceil(i / 2) * ((2 * Math.PI) / LABEL_DIRECTIONS)
-      return beside(at, Math.cos(wanted + turn), Math.sin(wanted + turn), half, offset)
+      return { x: Math.cos(wanted + turn), y: Math.sin(wanted + turn) }
     })
-    write(`${p.name}-label`, text, directions, at)
+    // Where angles are marked, not on their arcs: out of those angles, or else past the last arc
+    const marked = state.visible.flatMap((n) => {
+      const a = angleOf(n)
+      return a && Math.hypot(a.vertex.x - at.x, a.vertex.y - at.y) < 1 ? [a] : []
+    })
+    const free = directions.filter((d) => !marked.some((a) => within(a, d)))
+    const past = Math.max(0, ...marked.map((a) => a.outer)) + ANGLE_LABEL_GAP
+    write(
+      `${p.name}-label`,
+      text,
+      [
+        ...free.map((d) => beside(at, d.x, d.y, half, offset)),
+        ...(marked.length ? directions.map((d) => beside(at, d.x, d.y, half, past)) : []),
+      ],
+      at,
+    )
   }
   // Inside an angle: past its arcs, along its middle, farther out the narrower the angle
   for (const name of state.visible) {
@@ -548,6 +563,14 @@ function piecesOf(lines: Shape[]): [Point, Point][] {
     }
   }
   return pieces
+}
+
+/** Whether a direction from the vertex of an angle points between its two sides */
+function within(a: { vertex: Point; from: Point; to: Point }, d: Point): boolean {
+  const u = unit(a.vertex, a.from)
+  const w = unit(a.vertex, a.to)
+  const opening = u.x * w.x + u.y * w.y
+  return d.x * u.x + d.y * u.y >= opening && d.x * w.x + d.y * w.y >= opening
 }
 
 /** Whether the way from a vertex to a place meets a piece of line, other than the sides that leave the vertex */

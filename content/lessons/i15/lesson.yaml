@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.15 · Angles that face each other where two lines cross, from a pair of scissors to the other
+# spaces. Structure only: the text is in it.md. α is the angle on the left and whatever equals it,
+# β the one above.
+
+id: i15
+order: 115
+euclid: prop.I.15
+
+entries:
+  - id: vertical-angles
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 15, pp. 277–278' }, register: F-52 }]
+
+givens: [crossing-lines]
+
+scenes:
+  # B and D are as far from E as A and C, on the other side: only A, C and E are free
+  crossing:
+    space: euclidean
+    points:
+      A: { at: [-2.4, -1], movable: true }
+      C: { at: [-2.2, 1.2], movable: true }
+      E: { at: [0, 0], movable: true }
+    objects:
+      B: { along: { from: E, direction: [A, E], times: 1 } }
+      D: { along: { from: E, direction: [C, E], times: 1 } }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      AEC: { angle: [A, E, C] }
+      DEB: { angle: [D, E, B] }
+      CEB: { angle: [C, E, B] }
+      AED: { angle: [A, E, D] }
+    degenerate:
+      - { when: { coincident: [A, E, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, E, C] }, response: suspend-measures }
+
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.55, -0.3], movable: true }
+      C: { at: [-0.35, 0.5], movable: true }
+      E: { at: [0.15, 0.05], movable: true }
+    objects:
+      B: { along: { from: E, direction: [A, E], times: 1 } }
+      D: { along: { from: E, direction: [C, E], times: 1 } }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      AEC: { angle: [A, E, C] }
+      DEB: { angle: [D, E, B] }
+      CEB: { angle: [C, E, B] }
+      AED: { angle: [A, E, D] }
+    degenerate:
+      - { when: { coincident: [A, E, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, E, C] }, response: suspend-measures }
+
+  sphere:
+    space: sphere
+    points:
+      A: { at: [-25, -45], movable: true }
+      C: { at: [40, -35], movable: true }
+      E: { at: [5, 0], movable: true }
+    objects:
+      B: { along: { from: E, direction: [A, E], times: 1 } }
+      D: { along: { from: E, direction: [C, E], times: 1 } }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      AEC: { angle: [A, E, C] }
+      DEB: { angle: [D, E, B] }
+      CEB: { angle: [C, E, B] }
+      AED: { angle: [A, E, D] }
+    degenerate:
+      - { when: { coincident: [A, E, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, E, C] }, response: suspend-measures }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: handles, choose: [less, same, more], answer: same }
+    register: [F-52]
+  - id: half-turn
+    kind: activity
+    level: 2
+    scene: crossing
+    show: [AB, CD, AEC, CEB]
+    labels: { AEC: α, CEB: '?' }
+    questions:
+      - { id: neighbour, number: { given: [AEC], answer: CEB } }
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 13, pp. 275–276' }, register: F-49 }
+  - id: statement
+    kind: statement
+    level: 2
+    scene: crossing
+    show: [AB, CD]
+    equal: [[AEC, DEB], [CEB, AED]]
+    labels: { AEC: α, DEB: α, CEB: β, AED: β }
+    arrive: { DEB: AEC, AED: CEB }
+    measure:
+      - equal: [AEC, DEB]
+      - equal: [CEB, AED]
+    register: [V-28]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: crossing
+    steps:
+      - id: first-half-turn
+        show: [AB, CD, AEC, AED]
+        highlight: [CD]
+        labels: { AEC: α, AED: β }
+        refs: [given.crossing-lines, prop.I.13]
+        measure:
+          - { sum: [AEC, AED], equals: 180 }
+      - id: second-half-turn
+        show: [AB, CD, AED, DEB]
+        highlight: [AB]
+        labels: { AED: β, DEB: '?' }
+        refs: [given.crossing-lines, prop.I.13]
+        measure:
+          - { sum: [AED, DEB], equals: 180 }
+      - id: same-sum
+        show: [AB, CD, AEC, AED, DEB]
+        labels: { AEC: α, AED: β, DEB: '?' }
+        refs: [step.first-half-turn, step.second-half-turn, cn.1]
+        measure:
+          - { sum: [AEC, AED], equals: [AED, DEB] }
+      - id: take-away
+        show: [AB, CD]
+        equal: [[AEC, DEB]]
+        labels: { AEC: α, DEB: α }
+        refs: [step.same-sum, cn.3]
+        measure:
+          - equal: [AEC, DEB]
+      - id: other-pair
+        show: [AB, CD]
+        equal: [[AEC, DEB], [CEB, AED]]
+        labels: { AEC: α, DEB: α, CEB: β, AED: β }
+        refs: [prop.I.13, cn.1, cn.3]
+        measure:
+          - equal: [CEB, AED]
+  - id: who-proved-it
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.15, p. 278' }, register: F-71 }
+  - id: other-spaces
+    kind: exploration
+    level: 4
+    scenes: [disk, sphere]
+    show: [AB, CD]
+    equal: [[AEC, DEB], [CEB, AED]]
+    measure:
+      - { scene: disk, equal: [AEC, DEB] }
+      - { scene: disk, equal: [CEB, AED] }
+      - { scene: sphere, equal: [AEC, DEB] }
+      - { scene: sphere, equal: [CEB, AED] }
+    questions:
+      - {
+          id: where-it-holds,
+          choose: [everywhere, disk-only, plane-only],
+          answer: everywhere,
+          reveal: figure,
+        }
+    register: [V-28]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: corner-of-a-house, number: { answer: 105 } }
+    register: [F-52]
