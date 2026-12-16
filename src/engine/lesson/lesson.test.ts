@@ -62,6 +62,7 @@ describe('the content', () => {
       'i32',
       'i47',
       'i48',
+      'iii31',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -273,7 +274,7 @@ describe('lookup ("Consulta")', () => {
       'Centro del cerchio (Def. 16)',
       'Semicerchio (Def. 18)',
       'Postulato 3 · Il cerchio',
-      'Proposizione III.31 · L’angolo nel semicerchio',
+      'L’angolo nel semicerchio (III.31)',
     ])
   })
 })
@@ -419,7 +420,7 @@ describe('the catalogue', () => {
     ])
     expect(messages('items: [iii31]', 'items: [iii32]')).toEqual([
       '"iii32" is neither a lesson nor a card',
-      'card "iii31" is in no theme',
+      'lesson "iii31" is in no theme',
     ])
   })
 

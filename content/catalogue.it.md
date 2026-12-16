@@ -52,14 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card iii31
-title: L’angolo nel semicerchio
-
-Unisci un punto di una circonferenza ai due estremi di un diametro: ottieni sempre un angolo retto. È la III.31 di Euclide.
-
-### how
-Un punto da trascinare lungo la circonferenza, la dimostrazione e una nota storica: si racconta che la scoperta sia di Talete, ma per Heath è più che dubbio.
-
 ## card great-circles
 title: La strada più breve sulla sfera
 

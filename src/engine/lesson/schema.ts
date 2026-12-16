@@ -356,7 +356,7 @@ export const entryDef = z.strictObject({
 
 export const lessonDef = z.strictObject({
   id,
-  /** Its place in the list of lessons: first steps from 1, foundations from 51, proposition n of Book I at 100 + n */
+  /** Its place in the list of lessons: first steps from 1, foundations from 51, proposition n of Book I at 100 + n, of Book III at 300 + n */
   order: z.number().int().positive(),
   euclid: refId.optional(),
   entries: z.array(entryDef).min(1),

@@ -24,14 +24,6 @@ cards:
       - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
     register: [F-58]
 
-  iii31:
-    levels: [3]
-    euclid: [prop.III.31]
-    start: [i32/statement, foundations/postulate-3]
-    sources:
-      - { source: heath-1908-2, at: { it: 'Libro III, Prop. 31, pp. 61–63' }, register: F-52 }
-      - { source: heath-1908-1, at: { it: 'commento a I.32, pp. 317–319' }, register: F-17 }
-
   great-circles:
     levels: [4]
     start: [foundations/on-the-sphere, space/return]

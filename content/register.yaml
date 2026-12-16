@@ -620,6 +620,24 @@ F-85:
   sources:
     - { source: heath-1908-1, at: 'II.12, pp. 403–404; II.13, p. 406' }
 
+F-86:
+  claim: >-
+    The theorem is older than Euclid: Aristotle refers to it twice, asking why the angle in a
+    semicircle is right, and one passage points to a proof by the angle sum of a triangle, on the
+    middle point of the semicircle. Euclid's text goes on to the angles in segments greater and less
+    than a semicircle, less and greater than a right angle.
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'III.31 and its note, pp. 61–64' }
+
+F-87:
+  claim: >-
+    Given a circle of diameter AB, a triangle ABC has a right angle at C if and only if C is on the
+    circle.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Corollary 9.8, p. 67' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -909,6 +927,26 @@ V-37:
   status: checked
   how: >-
     9 + 16 = 25; 36 + 64 = 100; 25 + 144 = 169; 3,600 + 6,400 = 10,000.
+
+V-38:
+  claim: >-
+    Seen from a point inside the circle a diameter makes an obtuse angle, from a point outside it,
+    and off its line, an acute one.
+  status: checked
+  how: >-
+    Where the line from B through the point meets the circle the angle is right (F-87). Inside, the
+    angle is exterior to the triangle made by the point, that one and C, so it is greater (I.16);
+    outside the other way round. Checked on 1,000 figures by pnpm lessons.
+
+V-39:
+  claim: >-
+    On the sphere and in the hyperbolic plane the angle in a semicircle is still the sum of the other
+    two of its triangle; so it is greater than 90° on the sphere and less in the hyperbolic plane.
+  status: checked
+  how: >-
+    The radii are equal and I.5 holds in both (V-27), so the angle is half the sum of the three,
+    which is above 180° on the sphere and below it in the hyperbolic plane (F-40, F-41). Checked on
+    1,000 figures in each by pnpm lessons.
 
 V-18:
   claim: >-

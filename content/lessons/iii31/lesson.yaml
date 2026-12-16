@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# III.31 · The angle in a semicircle is right, from the corner of a sheet on the edge of a plate to
+# the spaces where it is not. Structure only: the text is in it.md. The letters are Euclid's: BC the
+# diameter, E the centre, A on the circle and F beyond it on BA.
+
+id: iii31
+order: 331
+euclid: prop.III.31
+
+entries:
+  - id: semicircle-angle
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-2, at: { it: 'Libro III, Prop. 31, pp. 61–63' }, register: F-52 }]
+
+givens: [diameter]
+
+scenes:
+  circle:
+    space: euclidean
+    grid: none
+    points:
+      B: { at: [-2, 0], movable: true }
+      C: { at: [2, 0], movable: true }
+      A: { at: [-0.7, 1.9], movable: true, on: c }
+    objects:
+      E: { along: { from: B, direction: [B, C], times: 0.5 } }
+      c: { circle: { center: E, through: B } }
+      BC: { segment: [B, C] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      EB: { segment: [E, B] }
+      EC: { segment: [E, C] }
+      EA: { segment: [E, A], role: auxiliary }
+      F: { along: { from: A, direction: [B, A], times: 0.45 } }
+      AF: { segment: [A, F], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      right: { angle: [B, A, C], right: true }
+      outer: { angle: [F, A, C], right: true }
+      FAC: { angle: [F, A, C] }
+      ABE: { angle: [A, B, E] }
+      BAE: { angle: [B, A, E] }
+      ACE: { angle: [A, C, E] }
+      CAE: { angle: [C, A, E] }
+    degenerate:
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+
+  # On the ray from B through A: G before the circle, H beyond it (V-38)
+  depth:
+    space: euclidean
+    grid: none
+    points:
+      B: { at: [-2, 0] }
+      C: { at: [2, 0] }
+      A: { at: [-0.2, 1.99], movable: true, on: c }
+    objects:
+      E: { along: { from: B, direction: [B, C], times: 0.5 } }
+      c: { circle: { center: E, through: B } }
+      BC: { segment: [B, C] }
+      G: { along: { from: B, direction: [B, A], times: 0.5 } }
+      H: { along: { from: B, direction: [B, A], times: 1.5 } }
+      BH: { segment: [B, H] }
+      GC: { segment: [G, C] }
+      AC: { segment: [A, C] }
+      HC: { segment: [H, C] }
+      BGC: { angle: [B, G, C] }
+      BAC: { angle: [B, A, C] }
+      BHC: { angle: [B, H, C] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # Two corners of a sheet laid on the edge: each gives a diameter, and they cross in the centre.
+  # The far end of each diameter is found with O, which the reader meets only at the end
+  plate:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      P: { at: [-1.7, 1.05], movable: true, on: c }
+      Q: { at: [1.8, -0.87], movable: true, on: c }
+      X: { at: [-1.5, -1.32], movable: true, on: c }
+      Z: { at: [0.3, -1.98], movable: true, on: c }
+    objects:
+      c: { circle: { center: O, radius: 2 } }
+      Y: { turn: { point: X, around: O, by: 180 } }
+      W: { turn: { point: Z, around: O, by: 180 } }
+      PX: { segment: [P, X] }
+      PY: { segment: [P, Y] }
+      QZ: { segment: [Q, Z] }
+      QW: { segment: [Q, W] }
+      XY: { segment: [X, Y], role: auxiliary }
+      ZW: { segment: [Z, W], role: auxiliary }
+      XPY: { angle: [X, P, Y], right: true }
+      ZQW: { angle: [Z, Q, W], right: true }
+      sheetP: { polygon: [X, P, Y] }
+      sheetQ: { polygon: [Z, Q, W] }
+    degenerate:
+      - { when: { coincident: [P, X] }, response: keep-last-valid }
+      - { when: { coincident: [Q, Z] }, response: keep-last-valid }
+
+  disk:
+    space: poincare-disk
+    points:
+      B: { at: [-0.6, -0.15], movable: true }
+      C: { at: [0.6, -0.15], movable: true }
+      A: { at: [-0.2, 0.5], movable: true, on: c }
+    objects:
+      E: { along: { from: B, direction: [B, C], times: 0.5 } }
+      c: { circle: { center: E, through: B } }
+      BC: { segment: [B, C] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      EA: { segment: [E, A], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABE: { angle: [A, B, E] }
+      ACE: { angle: [A, C, E] }
+    degenerate:
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+
+  sphere:
+    space: sphere
+    points:
+      B: { at: [5, -50], movable: true }
+      C: { at: [5, 50], movable: true }
+      A: { at: [50, -15], movable: true, on: c }
+    objects:
+      E: { along: { from: B, direction: [B, C], times: 0.5 } }
+      c: { circle: { center: E, through: B } }
+      BC: { segment: [B, C] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      EA: { segment: [E, A], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABE: { angle: [A, B, E] }
+      ACE: { angle: [A, C, E] }
+    degenerate:
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: through-what, choose: [centre, edge, anywhere], answer: centre }
+    register: [F-87]
+  - id: running-point
+    kind: exploration
+    level: 2
+    scene: circle
+    show: [c, BC, AB, AC, BAC]
+    measure:
+      - { values: [BAC] }
+    questions:
+      - { id: how-it-changes, choose: [narrower, never, wider], answer: never }
+    register: [F-52]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: circle
+    show: [c, BC, AB, AC, right, E]
+  - id: why
+    kind: exploration
+    level: 2
+    scene: circle
+    show: [c, EB, EC, AB, AC, EA]
+    equal: [[EA, EB, EC], [ABE, BAE], [ACE, CAE]]
+    labels: { ABE: α, BAE: α, ACE: β, CAE: β }
+    questions:
+      - { id: alpha-and-beta, number: { answer: 90 } }
+    register: [F-34, F-86]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: circle
+    steps:
+      - id: three-radii
+        show: [c, EB, EC, AB, AC, EA]
+        equal: [[EA, EB, EC]]
+        refs: [given.diameter, post.1, def.15]
+        measure:
+          - equal: [EA, EB, EC]
+      - id: two-pairs
+        show: [c, EB, EC, AB, AC, EA]
+        equal: [[EA, EB, EC], [ABE, BAE], [ACE, CAE]]
+        labels: { ABE: α, BAE: α, ACE: β, CAE: β }
+        refs: [step.three-radii, prop.I.5]
+        measure:
+          - equal: [ABE, BAE]
+          - equal: [ACE, CAE]
+      - id: whole-angle
+        show: [c, BC, AB, AC, BAC]
+        equal: [[ABE], [ACE]]
+        highlight: [BAC]
+        labels: { ABE: α, ACE: β, BAC: α + β }
+        refs: [step.two-pairs, cn.2]
+        measure:
+          - { sum: [ABE, ACE], equals: BAC }
+      - id: outside
+        show: [c, BC, AB, AC, AF, FAC]
+        equal: [[ABE], [ACE]]
+        highlight: [FAC]
+        labels: { ABE: α, ACE: β, FAC: α + β }
+        refs: [post.2, prop.I.32]
+        measure:
+          - { sum: [ABE, ACE], equals: FAC }
+      - id: so-right
+        show: [c, BC, AB, AC, AF, right, outer]
+        refs: [step.whole-angle, step.outside, def.10]
+        measure:
+          - equal: [BAC, FAC]
+  - id: inside-outside
+    kind: exploration
+    level: 3
+    scene: depth
+    show: [c, BC, BH, GC, AC, HC, BGC, BAC, BHC]
+    measure:
+      - greater: [BGC, BAC]
+      - greater: [BAC, BHC]
+    questions:
+      - { id: obtuse-one, touch: [BGC, BAC, BHC], answer: BGC, is: widest }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Corollario 9.8, p. 67' }, register: F-87 }
+    register: [V-38]
+  - id: whose
+    kind: note
+    level: 2
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.32, pp. 317–319' }, register: F-17 }
+      - { source: heath-1908-2, at: { it: 'commento a III.31, p. 63' }, register: F-86 }
+  - id: other-spaces
+    kind: exploration
+    level: 4
+    scenes: [sphere, disk]
+    show: [c, BC, AB, AC, EA, BAC, ABE, ACE]
+    labels: { ABE: α, ACE: β }
+    measure:
+      - { scene: sphere, sum: [ABE, ACE], equals: BAC }
+      - { scene: sphere, sum: [ABE, ACE], greater-than: 90 }
+      - { scene: disk, sum: [ABE, ACE], equals: BAC }
+      - { scene: disk, sum: [ABE, ACE], less-than: 90 }
+    questions:
+      - { id: on-a-ball, choose: [acute, still-right, obtuse], answer: obtuse, reveal: figure }
+    register: [V-39]
+  - id: centre
+    kind: return
+    level: 2
+    scene: plate
+    show: [c, sheetP, sheetQ, PX, PY, QZ, QW, XY, ZW, XPY, ZQW]
+    quiet: [O, X, Y, Z, W]
+    questions:
+      - { id: how-many, number: { answer: 2 } }
+    register: [F-87]

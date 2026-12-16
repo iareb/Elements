@@ -30,7 +30,7 @@ post.3:
 
 ## Order and places
 
-`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n. Two lessons cannot share a place.
+`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n. Two lessons cannot share a place.
 
 A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
 
@@ -79,7 +79,7 @@ measure:
 
 The reader sees the parts of a sum and the sum; two sums compared with each other are shown as sums only.
 
-A section or a step can write beside a segment, inside an angle or a polygon, or after the name of a point, with `labels`. An angle or a polygon with a label is called by it in the measures too, unless two share the label; a label can then go on something measured and not shown. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
+A section or a step can write beside a segment, inside an angle or a polygon, or after the name of a point, with `labels`. An angle or a polygon with a label is called by it in the measures too, unless two share the label or it is a sum, like α + β; a label can then go on something measured and not shown. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
 
 ```yaml
 show: [AH, HB, AB]
@@ -136,7 +136,7 @@ questions:
   - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
 ```
 
-`reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that. Until it is answered, the measures under the figure are not shown.
+`reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that. Until it is answered, the measures under the figure are not shown; nor are they for a question to touch that compares sizes.
 
 In the language file each question has a block: one line per option, the question as its body, the explanation under `### answer`. `{name}` shows a measure of the question.
 

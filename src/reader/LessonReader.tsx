@@ -200,11 +200,14 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     localStorage.setItem(LAYOUT_KEY, l)
   }
 
-  // A measure to work out is not written under the figure meanwhile
+  // A measure to work out, or to compare by eye, is not written under the figure meanwhile
   const workingOut =
     !step &&
     section.questions?.some(
-      (q) => 'number' in q && typeof q.number.answer === 'string' && !answerTo(q),
+      (q) =>
+        !answerTo(q) &&
+        (('number' in q && typeof q.number.answer === 'string') ||
+          ('touch' in q && q.is !== undefined)),
     )
   const measures = workingOut
     ? undefined
@@ -523,7 +526,9 @@ function Measures({
   const letters = [...new Set(shown.flat())].map((n) => labels[n])
   const callOf = (n: string) => {
     const kind = figure.get(n)?.kind
-    const letter = kind === 'angle' || kind === 'polygon' ? labels[n] : undefined
+    const written = kind === 'angle' || kind === 'polygon' ? labels[n] : undefined
+    // A sum written in the figure, α + β, is no name: beside the sum of α and β it would say nothing
+    const letter = written?.includes(' ') ? undefined : written
     if (letter && letters.filter((l) => l === letter).length === 1) return letter
     // An area with nothing written in it is called by the corners of its figure
     return kind === 'polygon' ? strings.area(pointsOf(scene, n).join('')) : n
@@ -548,8 +553,8 @@ function Measures({
     <div className="measures" aria-live="polite">
       <h2>{strings.measures}</h2>
       <p className="values">
-        {values.map((v) => (
-          <span key={v}>{v}</span>
+        {values.map((v, i) => (
+          <span key={i}>{v}</span>
         ))}
       </p>
       <p className="note">{strings.measuresNote}</p>
