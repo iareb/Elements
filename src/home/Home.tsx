@@ -7,17 +7,19 @@ import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { titleOf } from '../titles.ts'
 import { useProgress } from '../progressStore.ts'
+import { PathMap } from './PathMap.tsx'
 import { ProgressPanel } from './ProgressPanel.tsx'
 
 const REPO = 'https://github.com/iareb/Elements'
 const LEVELS = [1, 2, 3, 4] as const
 const open = (address: string) => hrefOf({ page: 'lesson', address, highlight: false })
 
-/** Where to begin or resume, one way into each level of the sample lesson, then the whole map, written or to come. */
+/** Where to begin or resume, one way into each level of the sample lesson, the map of what rests on what, then every lesson, written or to come. */
 export function Home({ tools }: { tools?: ReactNode }) {
   const progress = useProgress()
   const sample = content.lessons.get(content.catalogue.sample)!
   const sampleTitle = sample.texts[LANG].title
+  const first = [...content.lessons.keys()][0]!
   const last = progress.last && titleOf(progress.last) ? progress.last : undefined
   const bookmarks = progress.bookmarks.filter((b) => titleOf(b)).reverse()
 
@@ -33,17 +35,19 @@ export function Home({ tools }: { tools?: ReactNode }) {
           <h1>{strings.appName}</h1>
           <p className="tagline">{strings.tagline}</p>
           <p className="home-actions">
-            <a className="button primary" href={open(sample.def.id)}>
-              {strings.begin(sampleTitle)}
+            <a className="button primary" href={open(first)}>
+              {strings.beginFromZero}
             </a>
             <a className="button" href={hrefOf({ page: 'consulta', query: '' })}>
               {strings.consulta}
             </a>
           </p>
-          {last && (
+          {last ? (
             <p>
               {strings.resume}: <a href={open(last)}>{titleOf(last)}</a>
             </p>
+          ) : (
+            <p className="note">{strings.beginNote}</p>
           )}
         </div>
         <Emblem label={strings.emblem} />
@@ -86,6 +90,12 @@ export function Home({ tools }: { tools?: ReactNode }) {
             )
           })}
         </ol>
+      </section>
+
+      <section aria-labelledby="home-path">
+        <h2 id="home-path">{strings.pathHeading}</h2>
+        <p>{strings.pathIntro}</p>
+        <PathMap />
       </section>
 
       <section aria-labelledby="home-map">

@@ -205,7 +205,7 @@ Ci sono due affermazioni diverse. Se la somma è 180°, le rette sono parallele:
 ## section common-notions
 title: Nozioni comuni
 
-Sono regole che valgono per ogni grandezza: lunghezze, angoli e aree, ma anche numeri, velocità e durate.
+Valgono per ogni tipo di grandezza.
 
 **1.** Cose uguali a una stessa cosa sono uguali anche fra loro.
 
@@ -213,11 +213,11 @@ Sono regole che valgono per ogni grandezza: lunghezze, angoli e aree, ma anche n
 
 **3.** Se da cose uguali si tolgono cose uguali, i resti sono uguali.
 
-**4.** Cose che coincidono sono uguali fra loro.
-
-**5.** Il tutto è maggiore della parte.
+**4.** Cose che coincidono sono uguali fra loro. **5.** Il tutto è maggiore della parte.
 
 ### more
+Valgono per lunghezze, angoli e aree, ma anche per numeri, velocità e durate.
+
 Sulle ultime due c’è un dubbio: forse non le ha scritte Euclide. Erone ne riporta solo tre, Proclo tutte e cinque. Per Heath le prime tre erano già nel testo di Euclide, mentre la quarta e la quinta sono più probabilmente aggiunte successive.
 
 Le nozioni comuni sono spesso chiamate *assiomi*.

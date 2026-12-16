@@ -345,6 +345,87 @@ select {
   content: '';
 }
 
+/* What rests on what: the lessons in rows, each under those its proofs use, and the lines between */
+.path-map {
+  position: relative;
+  max-width: 50rem;
+  margin: 1rem auto 2rem;
+}
+
+.path-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.path-map ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path-map li {
+  position: absolute;
+  width: min(31%, 13.5rem);
+  transform: translate(-50%, -50%);
+}
+
+.path-line {
+  fill: none;
+  stroke: var(--auxiliary);
+  stroke-width: 1.75;
+  vector-effect: non-scaling-stroke;
+}
+
+.path-line.on {
+  stroke: var(--link);
+  stroke-width: 3;
+}
+
+.path-line.off {
+  stroke-opacity: 0.35;
+}
+
+.path-node {
+  display: block;
+  padding: 0.45rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-family: var(--book);
+  font-size: 1.15rem;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.path-node:hover,
+.path-node.on {
+  border-color: var(--link);
+}
+
+.path-number {
+  display: block;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-variant-numeric: lining-nums;
+}
+
+.path-title {
+  font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+  .path-node {
+    padding: 0.35rem 0.25rem;
+    font-size: 1rem;
+  }
+}
+
 /* The map: a tile for each lesson, with its drawing; those to come lie flat on the page */
 .map {
   display: grid;
@@ -905,6 +986,26 @@ select {
 .text-title .glyph {
   width: 5rem;
   height: 5rem;
+}
+
+/* The lessons this one rests on, and those that use it */
+.around {
+  margin-top: 1.25rem;
+}
+
+.around h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.around ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.around li {
+  padding: 0.2rem 0;
 }
 
 /* A section with no figure: the text alone, centred */

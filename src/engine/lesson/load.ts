@@ -4,6 +4,7 @@
 
 import { checkScene } from './check.ts'
 import { namesIn } from './measure.ts'
+import { parentsOf, ringOf } from './graph.ts'
 import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
 import { namesShown, pointsOf, resolveAddress } from './state.ts'
@@ -187,6 +188,13 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
   }
   // Only with every lesson loaded: a broken one would look missing here too
   if (lessons.size === files.lessons.length) checkCatalogue(content, catalogueFile, files, problems)
+  // The lessons cite one another: in a ring, none could come first
+  const ring = problems.length === 0 && ringOf(parentsOf(content))
+  if (ring)
+    problems.push({
+      file: files.references.path,
+      message: `the proofs of these lessons rest on one another in a ring: ${[...ring, ring[0]].join(' → ')}`,
+    })
   return problems.length === 0 ? { content, problems } : { problems }
 }
 

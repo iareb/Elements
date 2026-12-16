@@ -1,0 +1,84 @@
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+import { readContentFiles } from '../../../scripts/content-files.ts'
+import { ancestors, mapOf, parentsOf, restsOn, ringOf, usedBy } from './graph.ts'
+import { loadContent } from './load.ts'
+
+const ROOT = join(import.meta.dirname, '../../../content')
+const content = loadContent(readContentFiles(ROOT, join(ROOT, '..'))).content!
+const parents = parentsOf(content)
+
+describe('what a lesson rests on', () => {
+  it('is read off the citations of its steps, in the order of the path', () => {
+    expect([...restsOn(content, 'i5').keys()]).toEqual(['foundations', 'i4'])
+    expect(restsOn(content, 'i5').get('i4')).toEqual(['prop.I.4'])
+    expect(restsOn(content, 'figures').size).toBe(0)
+  })
+
+  it('goes through a result with no lesson of its own to those it rests on', () => {
+    const i47 = restsOn(content, 'i47')
+    expect(i47.get('measuring')).toEqual(['prop.I.41'])
+    expect(i47.get('i27')?.sort()).toEqual(['prop.I.31', 'prop.I.46'])
+  })
+
+  it('is never the lesson itself, though its steps cite its own results', () => {
+    expect(parents.get('i27')).not.toContain('i27')
+  })
+
+  it('says the other way round where a lesson is used', () => {
+    expect(usedBy(content, 'i4')).toEqual(['i5', 'i16', 'i47'])
+    expect(usedBy(content, 'iii31')).toEqual([])
+    for (const [id, ps] of parents) for (const p of ps) expect(usedBy(content, p)).toContain(id)
+  })
+
+  it('reaches all that comes before, near and far', () => {
+    expect([...ancestors(parents, 'iii31')].sort()).toEqual(
+      ['foundations', 'i4', 'i5', 'i15', 'i16', 'i27', 'i32'].sort(),
+    )
+  })
+
+  it('never goes round in a ring', () => {
+    expect(ringOf(parents)).toBeUndefined()
+    const ring = new Map([
+      ['a', ['b']],
+      ['b', ['c']],
+      ['c', ['b']],
+    ])
+    expect(ringOf(ring)).toEqual(['b', 'c'])
+  })
+})
+
+describe('the map of the lessons', () => {
+  const map = mapOf(parents)
+  const at = new Map(map.nodes.map((n) => [n.id, n]))
+
+  it('puts every lesson under all those it rests on', () => {
+    for (const n of map.nodes)
+      for (const p of parents.get(n.id)!) expect(at.get(p)!.row).toBeLessThan(n.row)
+  })
+
+  it('leaves out the lessons tied to no other, and none of the rest', () => {
+    expect(at.has('symmetries')).toBe(false)
+    const tied = [...parents].flatMap(([id, ps]) => (ps.length ? [id, ...ps] : []))
+    expect([...at.keys()].sort()).toEqual([...new Set(tied)].sort())
+  })
+
+  it('draws no line that other lines already imply, and loses no tie', () => {
+    const lines = new Map<string, string[]>(map.nodes.map((n) => [n.id, []]))
+    for (const e of map.edges) lines.get(e.to)!.push(e.from)
+    expect(lines.get('i47')!.sort()).toEqual(['i27', 'measuring'])
+    for (const n of map.nodes) expect(ancestors(lines, n.id)).toEqual(ancestors(parents, n.id))
+  })
+
+  it('crosses no lines, and gives each place of a row to one lesson or line', () => {
+    const pieces = map.edges.flatMap((e) => e.way.slice(1).map((b, i) => ({ a: e.way[i]!, b })))
+    for (const p of pieces)
+      for (const q of pieces)
+        if (p.a.row === q.a.row) expect((p.a.x - q.a.x) * (p.b.x - q.b.x)).toBeGreaterThanOrEqual(0)
+    const places = [
+      ...map.nodes.map((n) => `${n.row} ${n.x}`),
+      ...map.edges.flatMap((e) => e.way.slice(1, -1).map((w) => `${w.row} ${w.x}`)),
+    ]
+    expect(new Set(places).size).toBe(places.length)
+  })
+})

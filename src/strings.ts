@@ -22,7 +22,9 @@ export const strings = {
   // Home
   emblem:
     'Un triangolo con i tre angoli colorati. Gli stessi tre angoli, affiancati al vertice in alto, formano mezzo giro.',
-  begin: (title: string) => `Comincia: ${title}`,
+  beginFromZero: 'Parti da zero',
+  beginNote:
+    'Si comincia da figure, simmetrie e misure; le dimostrazioni vengono dopo. Se le basi le conosci già, scegli un livello qui sotto.',
   resume: 'Riprendi da dove eri',
   bookmarks: 'Segnalibri',
   levelsHeading: 'Un argomento, quattro livelli',
@@ -49,6 +51,13 @@ export const strings = {
     const whole = levels.length > 2 && last - first === levels.length - 1
     return whole ? `Livelli ${first}–${last}` : `Livelli ${levels.join(' e ')}`
   },
+  pathHeading: 'Che cosa viene prima',
+  pathIntro:
+    'Nelle dimostrazioni ogni lezione usa risultati di altre lezioni. Qui ciascuna sta sotto quelle che le servono: segui le linee verso l’alto per vedere da dove viene.',
+  lessonSeen: 'vista tutta',
+  /** What a lesson rests on and where it is used, read off the citations of the proofs */
+  restsOnLessons: 'Si appoggia su',
+  usedByLessons: 'Serve per',
   mapHeading: 'Tutte le lezioni',
   mapIntro:
     'Anche quelle in arrivo: ognuna ha una scheda che dice di che cosa parlerà e da dove puoi cominciare intanto.',

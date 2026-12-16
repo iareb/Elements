@@ -118,7 +118,7 @@ Anche BD taglia le due parallele. L’angolo ECD, esterno, è uguale ad ABC, int
 ## step exterior-angle
 title: L’angolo esterno
 
-ACE ed ECD insieme formano ACD. Il primo è uguale ad α, il secondo a β, quindi δ = α + β. È la parte dell’enunciato sull’angolo esterno.
+ACE ed ECD insieme formano ACD. Il primo è uguale ad α, il secondo a β: quindi δ = α + β, come dice l’enunciato.
 
 ## step sum
 title: La somma

@@ -56,7 +56,7 @@ title: La distanza
 Per andare da A a B puoi spostarti prima in orizzontale, fino ad H, e poi in verticale. Il segmento AB è la strada dritta. Trascina A e B e confronta le tre lunghezze: AB non supera mai AH e HB messi insieme.
 
 ### more
-Il teorema di Pitagora dà AB a partire dagli altri due: il quadrato di AB è la somma dei quadrati di AH e HB. Qui lo usiamo per misurare. La sua dimostrazione è la proposizione I.47 di Euclide.
+Il teorema di Pitagora dà AB a partire dagli altri due: il quadrato di AB è la somma dei quadrati di AH e HB. Qui lo usiamo per misurare. La dimostrazione è nella lezione «Il teorema di Pitagora», la I.47 di Euclide.
 
 ## section detour
 title: Una deviazione
@@ -76,15 +76,11 @@ Quando M sta sul segmento AB: ci passi comunque, e non allunghi. Se M sta sulla 
 ## section statement
 title: Spazio metrico
 
-Uno spazio metrico è un insieme non vuoto di punti con una distanza: a ogni coppia di punti è associato un numero, con quattro regole.
+Uno spazio metrico è un insieme non vuoto di punti con una distanza: un numero per ogni coppia, con quattro regole.
 
-**Mai negativa.** La distanza è zero oppure un numero positivo.
+**1.** Non è mai negativa. **2.** È zero solo fra un punto e se stesso. **3.** Da A a B è la stessa che da B ad A.
 
-**Zero solo da fermi.** È zero fra un punto e se stesso, e solo in quel caso.
-
-**Uguale nei due versi.** Da A a B è la stessa che da B ad A.
-
-**Nessuna scorciatoia.** Passare per un terzo punto M non accorcia: AM + MB non è mai minore di AB. Si chiama disuguaglianza triangolare.
+**4.** Passare per un terzo punto M non accorcia: AM + MB non è mai minore di AB (disuguaglianza triangolare).
 
 ### more
 Quattro regole sono poche, e lasciano entrare anche spazi strani. Per esempio, puoi dire che due punti diversi distano sempre 1: le regole valgono tutte, ma fra un punto e l’altro non c’è nessun punto intermedio da cui passare. Per parlare di percorsi più brevi e di angoli servono altre condizioni, che il piano euclideo rispetta.

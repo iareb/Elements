@@ -10,6 +10,7 @@ import {
   spaceOf,
   type Figure,
 } from '../engine/lesson/scene.ts'
+import { restsOn, usedBy } from '../engine/lesson/graph.ts'
 import { readings } from '../engine/lesson/measure.ts'
 import type {
   MeasureDef,
@@ -461,6 +462,22 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               </a>
             )}
           </nav>
+          {/* What the proofs rest on before they begin, and where they serve once they are over */}
+          {sectionIndex === 0 && (
+            <Around
+              heading={strings.restsOnLessons}
+              lessons={[...restsOn(content, def.id)].map(([id, refs]) => ({
+                id,
+                why: refs.map((r) => content.references[r]!.label[LANG]).join(', '),
+              }))}
+            />
+          )}
+          {!next && (
+            <Around
+              heading={strings.usedByLessons}
+              lessons={usedBy(content, def.id).map((id) => ({ id }))}
+            />
+          )}
           {!next && nextLesson && (
             <p className="next-section">
               <a href={hrefOf({ page: 'lesson', address: nextLesson.def.id, highlight: false })}>
@@ -481,6 +498,32 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         </article>
       </div>
     </div>
+  )
+}
+
+/** Other lessons this one is tied to, each with the results cited for it */
+function Around({
+  heading,
+  lessons,
+}: {
+  heading: string
+  lessons: { id: string; why?: string }[]
+}) {
+  if (lessons.length === 0) return null
+  return (
+    <section className="around">
+      <h2>{heading}</h2>
+      <ul>
+        {lessons.map(({ id, why }) => (
+          <li key={id}>
+            <a href={hrefOf({ page: 'lesson', address: id, highlight: false })}>
+              {content.lessons.get(id)!.texts[LANG].title}
+            </a>
+            {why && <span className="note"> ({why})</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

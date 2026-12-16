@@ -1,0 +1,199 @@
+// What every lesson rests on and where it is used, read off the citations of its proof steps and
+// never written by hand, and the map drawn from it. A step that cites a result with no lesson of
+// its own (I.41) rests on the lessons that result rests on (I.37, so the one on measuring).
+
+import type { Content } from './load.ts'
+
+/** The results cited that lead from a lesson to another one, by the other lesson's id */
+export type Support = Map<string, string[]>
+
+/** The lessons a lesson rests on, in the order of the path, each with the results its steps cite for it, in that of references.yaml. */
+export function restsOn(content: Pick<Content, 'lessons' | 'references'>, id: string): Support {
+  const found: Support = new Map()
+  const cited = new Set(
+    (content.lessons.get(id)?.def.sections ?? [])
+      .flatMap((s) => s.steps ?? [])
+      .flatMap((s) => s.refs),
+  )
+  for (const ref of cited) {
+    const seen = new Set<string>()
+    const follow = (r: string) => {
+      const def = content.references[r]
+      if (!def || seen.has(r)) return
+      seen.add(r)
+      if (def.lesson === id) return
+      if (def.lesson) found.set(def.lesson, [...new Set([...(found.get(def.lesson) ?? []), ref])])
+      else def.uses?.forEach(follow)
+    }
+    follow(ref)
+  }
+  const order = Object.keys(content.references)
+  return new Map(
+    [...content.lessons.keys()].flatMap((l) => {
+      const refs = found.get(l)
+      return refs ? [[l, order.filter((r) => refs.includes(r))] as const] : []
+    }),
+  )
+}
+
+/** The lessons whose steps rest on this one, in the order of the path. */
+export function usedBy(content: Pick<Content, 'lessons' | 'references'>, id: string): string[] {
+  return [...content.lessons.keys()].filter((l) => restsOn(content, l).has(id))
+}
+
+/** Lessons that rest on each other in a ring, if there are any: no order of reading would do */
+export function ringOf(parents: ReadonlyMap<string, readonly string[]>): string[] | undefined {
+  const done = new Set<string>()
+  const way: string[] = []
+  const visit = (id: string): string[] | undefined => {
+    if (done.has(id)) return undefined
+    const at = way.indexOf(id)
+    if (at >= 0) return way.slice(at)
+    way.push(id)
+    for (const p of parents.get(id) ?? []) {
+      const ring = visit(p)
+      if (ring) return ring
+    }
+    way.pop()
+    done.add(id)
+    return undefined
+  }
+  for (const id of parents.keys()) {
+    const ring = visit(id)
+    if (ring) return ring
+  }
+  return undefined
+}
+
+/** For every lesson, those its steps rest on */
+export function parentsOf(content: Pick<Content, 'lessons' | 'references'>): Map<string, string[]> {
+  return new Map([...content.lessons.keys()].map((id) => [id, [...restsOn(content, id).keys()]]))
+}
+
+/** Every lesson one needs before another, near and far */
+export function ancestors(
+  parents: ReadonlyMap<string, readonly string[]>,
+  id: string,
+): Set<string> {
+  const all = new Set<string>()
+  const add = (l: string) =>
+    parents.get(l)?.forEach((p) => {
+      if (!all.has(p)) {
+        all.add(p)
+        add(p)
+      }
+    })
+  add(id)
+  return all
+}
+
+export interface MapNode {
+  id: string
+  /** From 0, the top row */
+  row: number
+  /** The middle of the lesson across the map, from 0 to 1 */
+  x: number
+}
+
+export interface MapEdge {
+  from: string
+  to: string
+  /** Where the line passes, row by row, from the first lesson to the second */
+  way: { x: number; row: number }[]
+}
+
+export interface LessonMap {
+  rows: number
+  nodes: MapNode[]
+  edges: MapEdge[]
+}
+
+/**
+ * The lessons that rest on one another, in rows: each under all those it rests on. A line that
+ * another way already implies is left out, and a line that skips rows has a place kept in each,
+ * so that it passes beside the lessons and not behind them.
+ */
+export function mapOf(parents: ReadonlyMap<string, readonly string[]>): LessonMap {
+  const children = new Map<string, string[]>()
+  for (const [id, ps] of parents)
+    for (const p of ps) children.set(p, [...(children.get(p) ?? []), id])
+  const ids = [...parents.keys()].filter((id) => parents.get(id)!.length > 0 || children.has(id))
+
+  const rowOf = new Map<string, number>()
+  const row = (id: string): number => {
+    const known = rowOf.get(id)
+    if (known !== undefined) return known
+    const r = Math.max(-1, ...(parents.get(id) ?? []).map(row)) + 1
+    rowOf.set(id, r)
+    return r
+  }
+  ids.forEach(row)
+  // What rests on nothing goes just above the first lesson that needs it
+  for (const id of ids)
+    if (parents.get(id)!.length === 0)
+      rowOf.set(id, Math.min(...children.get(id)!.map((c) => rowOf.get(c)!)) - 1)
+
+  const kept = ids.flatMap((to) => {
+    const ps = parents.get(to)!
+    return ps
+      .filter((p) => !ps.some((q) => q !== p && ancestors(parents, q).has(p)))
+      .map((from) => ({ from, to }))
+  })
+
+  const rows: string[][] = Array.from({ length: Math.max(0, ...rowOf.values()) + 1 }, () => [])
+  for (const id of ids) rows[rowOf.get(id)!]!.push(id)
+  // A place in every row a line crosses
+  const ways = kept.map(({ from, to }) => {
+    const [a, b] = [rowOf.get(from)!, rowOf.get(to)!]
+    const between = Array.from({ length: b - a - 1 }, (_, i) => `${from} ${to} ${a + 1 + i}`)
+    between.forEach((place, i) => rows[a + 1 + i]!.push(place))
+    return { from, to, places: [from, ...between, to] }
+  })
+
+  const x = (r: number, name: string) => (rows[r]!.indexOf(name) + 0.5) / rows[r]!.length
+  /** Lines that cross count most, then how far aside the lines go */
+  const cost = () => {
+    let total = 0
+    const pieces = ways.flatMap((w) =>
+      w.places.slice(1).map((p, i) => {
+        const r = rowOf.get(w.from)! + i
+        return { r, top: x(r, w.places[i]!), bottom: x(r + 1, p) }
+      }),
+    )
+    pieces.forEach((p, i) => {
+      total += Math.abs(p.top - p.bottom)
+      for (const q of pieces.slice(i + 1))
+        if (p.r === q.r && (p.top - q.top) * (p.bottom - q.bottom) < 0) total += 100
+    })
+    return total
+  }
+  // Swap two places of a row while it helps
+  let best = cost()
+  for (let better = true; better;) {
+    better = false
+    for (const line of rows)
+      for (let i = 0; i < line.length; i++)
+        for (let j = i + 1; j < line.length; j++) {
+          const swap = () => ([line[i], line[j]] = [line[j]!, line[i]!])
+          swap()
+          const now = cost()
+          if (now < best - 1e-9) {
+            best = now
+            better = true
+          } else swap()
+        }
+  }
+
+  return {
+    rows: rows.length,
+    nodes: ids.map((id) => ({ id, row: rowOf.get(id)!, x: x(rowOf.get(id)!, id) })),
+    edges: ways.map((w) => ({
+      from: w.from,
+      to: w.to,
+      way: w.places.map((p, i) => {
+        const r = rowOf.get(w.from)! + i
+        return { x: x(r, p), row: r }
+      }),
+    })),
+  }
+}

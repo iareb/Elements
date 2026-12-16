@@ -42,6 +42,8 @@ post.3:
 
 A proposition can name what it `uses`: the results worth showing under its text, not the whole list of its proof. The reader opens them from there, so a step that cites I.29 shows that I.29 rests on the fifth postulate.
 
+From the citations of the steps the app works out which lessons each one rests on, where it is used, and the map on the home page (`src/engine/lesson/graph.ts`). A result with no `lesson` of its own leads on to what it `uses`: I.47 cites I.41, which uses I.37, so it rests on the lesson on measuring. Nothing is written by hand, so `uses` must be right. `pnpm lessons` refuses lessons that rest on one another in a ring.
+
 ## The catalogue
 
 Every lesson has its place in one theme of `catalogue.yaml`, also before it is written: then it has a card, which says what it will be about and, under `### how`, how it will be made, with its levels, the propositions it will treat (`euclid`) and where to `start` meanwhile. Its facts go through the register like a lesson's.
