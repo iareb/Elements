@@ -291,6 +291,8 @@ sections:
 
 **Touching the answer (M3, step 3.2).** A question can be answered in the figure. What can be touched has room for a finger, is reached with the keyboard, and is named for a screen reader without giving the answer away.
 
+**One way on (M3, step 3.5).** A section ends with "Indietro" and "Avanti" only: the link that repeated the title of the next section said the same thing twice (the maintainer, December 16, 2026). The last section names the next lesson.
+
 **One way in (M3, step 3.4).** On the home page each of the four levels has one link, to the first section of the sample lesson at that level. The first version listed every section and every other lesson: the maintainer found it confusing at first sight. Which levels a lesson touches is said on its own tile.
 
 **Nothing before the answer (M3, step 3.3).** When a question keeps its figure hidden, what goes deeper waits with it, and the main text does not give the answer away. A letter in an angle never goes past a line of the figure: with no room inside, it is left out.
