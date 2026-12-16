@@ -60,14 +60,6 @@ Che cosa vuol dire che due lunghezze o due angoli sono uguali, e quando serve un
 ### how
 Prima si confronta senza misurare, con una striscia di carta o una squadra; poi si misura.
 
-## card i27
-title: Riconoscere le parallele
-
-Dagli angoli si capisce se due rette sono parallele, e dalle parallele si ricavano gli angoli. Sono le proposizioni I.27, I.28 e I.29. Solo l’ultima ha bisogno del quinto postulato.
-
-### how
-Prima i binari e una traversa da trascinare, poi le tre dimostrazioni, con in evidenza il punto in cui entra il quinto postulato.
-
 ## card i47
 title: Il teorema di Pitagora
 

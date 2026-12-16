@@ -280,17 +280,22 @@ prop.I.23:
 prop.I.27:
   kind: proposition
   label: { it: I.27 }
+  lesson: i27
+  uses: [prop.I.16]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 27, pp. 307–308' }, register: F-49 }]
 
 prop.I.28:
   kind: proposition
   label: { it: I.28 }
+  lesson: i27
   uses: [prop.I.27, prop.I.13]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 28, pp. 309–310' }, register: F-09 }]
 
 prop.I.29:
   kind: proposition
   label: { it: I.29 }
+  lesson: i27
+  section: converse
   uses: [post.5, prop.I.13]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 29, pp. 311–312' }, register: F-09 }]
 

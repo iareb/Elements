@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.27, I.28 and I.29 · Parallels and the angles a line makes across them, from a railway to the
+# hyperbolic plane. Structure only: the text is in it.md. The line EF cuts the two others, AB
+# through E and CD through F. One figure, where they meet in G, serves I.27 and I.29: read from
+# the meeting to the angles, and from the angles to the meeting.
+
+id: i27
+order: 127
+euclid: prop.I.27
+
+entries:
+  - id: alternate-angles
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 27, pp. 307–308' }, register: F-49 }]
+  - id: other-angles
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 28, pp. 309–310' }, register: F-09 }]
+  - id: converse
+    kind: proposition
+    target: converse
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 29, pp. 311–312' }, register: F-09 }]
+
+givens: [equal-alternates, equal-corresponding, two-right-angles, parallel-lines]
+
+scenes:
+  # G is free, and A and C lie beyond E and F on the lines through it: so the lines always meet,
+  # on the right or on the left, and AEF is an exterior angle of the triangle EFG
+  meeting:
+    space: euclidean
+    points:
+      E: { at: [-0.9, 1], movable: true }
+      F: { at: [-0.3, -1], movable: true }
+      G: { at: [3.4, -0.3], movable: true }
+    objects:
+      A: { along: { from: E, direction: [G, E], length: 1.9 } }
+      C: { along: { from: F, direction: [G, F], length: 1.9 } }
+      B: { along: { from: E, direction: [E, G], times: 0.5 } }
+      D: { along: { from: F, direction: [F, G], times: 0.5 } }
+      P: { along: { from: E, direction: [F, E], times: 0.5 } }
+      Q: { along: { from: F, direction: [E, F], times: 0.5 } }
+      EG: { segment: [E, G] }
+      FG: { segment: [F, G] }
+      EB: { segment: [E, B] }
+      FD: { segment: [F, D] }
+      AE: { segment: [A, E] }
+      CF: { segment: [C, F] }
+      EF: { segment: [E, F] }
+      PE: { segment: [P, E] }
+      FQ: { segment: [F, Q] }
+      AEF: { angle: [A, E, F] }
+      BEF: { angle: [B, E, F] }
+      PEB: { angle: [P, E, B] }
+      PEA: { angle: [P, E, A] }
+      EFD: { angle: [E, F, D] }
+      EFC: { angle: [E, F, C] }
+      triangle: { polygon: [E, F, G] }
+      # The line through E whose alternate angle is equal to EFD
+      K: { along: { from: E, direction: [F, C], length: 1.9 } }
+      L: { along: { from: E, direction: [F, D], length: 1.9 } }
+      KL: { segment: [K, L] }
+      KEF: { angle: [K, E, F] }
+    degenerate:
+      - { when: { coincident: [E, F, G] }, response: keep-last-valid }
+      - { when: { collinear: [E, F, G] }, response: suspend-measures }
+
+  # AB and CD parallel: A is free, and D goes from F as A does from E, the other way
+  parallel:
+    space: euclidean
+    points:
+      E: { at: [-0.6, 1], movable: true }
+      F: { at: [0.5, -1], movable: true }
+      A: { at: [-3, 1], movable: true }
+    objects:
+      B: { along: { from: E, direction: [A, E], times: 1.2 } }
+      C: { along: { from: F, direction: [E, A], times: 1.2 } }
+      D: { along: { from: F, direction: [A, E], times: 1 } }
+      P: { along: { from: E, direction: [F, E], times: 0.5 } }
+      Q: { along: { from: F, direction: [E, F], times: 0.5 } }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      PQ: { segment: [P, Q] }
+      AEF: { angle: [A, E, F] }
+      BEF: { angle: [B, E, F] }
+      PEB: { angle: [P, E, B] }
+      EFD: { angle: [E, F, D] }
+    degenerate:
+      - { when: { coincident: [E, F, A] }, response: keep-last-valid }
+      - { when: { collinear: [E, F, A] }, response: suspend-measures }
+
+  # The line AB does not meet CD, and yet its alternate angles are not equal (V-31)
+  disk:
+    space: poincare-disk
+    points:
+      E: { at: [0, 0.3] }
+      F: { at: [0, -0.25] }
+      D: { at: [0.5, -0.4] }
+      A: { at: [-0.5, 0.2], movable: true }
+    objects:
+      B: { along: { from: E, direction: [A, E], times: 1 } }
+      m: { line: [A, E] }
+      n: { line: [F, D] }
+      EF: { segment: [E, F], role: auxiliary }
+      AEF: { angle: [A, E, F] }
+      EFD: { angle: [E, F, D] }
+      X: { intersection: [m, n], optional: true }
+    degenerate:
+      - { when: { coincident: [A, E] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: set-square, choose: [never, far-away, unknown], answer: never }
+    register: [F-49]
+  - id: names
+    kind: exploration
+    level: 2
+    scene: meeting
+    show: [AE, EB, CF, FD, PE, EF, FQ, AEF, PEB, BEF, EFC, EFD]
+    highlight: [AEF]
+    quiet: [P, Q]
+    labels: { AEF: α }
+    questions:
+      - { id: alternate-one, touch: [PEB, BEF, EFC, EFD], answer: EFD }
+    register: [F-49]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: parallel
+    show: [AB, CD, PQ, BEF]
+    quiet: [P, Q]
+    equal: [[AEF, EFD, PEB]]
+    labels: { AEF: α, EFD: α, PEB: α, BEF: β }
+    measure:
+      - equal: [AEF, EFD, PEB]
+      - { sum: [BEF, EFD], equals: 180 }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: meeting
+    steps:
+      - id: suppose
+        show: [AE, EG, CF, FG, EF, AEF, EFD]
+        highlight: [G]
+        labels: { AEF: α, EFD: α }
+        refs: [given.equal-alternates]
+      - id: a-triangle
+        show: [AE, EG, CF, FG, EF, AEF, EFD, triangle]
+        labels: { AEF: α, EFD: φ }
+        refs: [step.suppose, prop.I.16]
+        measure:
+          - greater: [AEF, EFD]
+      - id: impossible
+        show: [KL, CF, FD, EF]
+        equal: [[KEF, EFD]]
+        labels: { KEF: α, EFD: α }
+        refs: [step.suppose, step.a-triangle, def.23]
+        measure:
+          - equal: [KEF, EFD]
+  - id: other-signs
+    kind: proof
+    level: 3
+    scene: parallel
+    steps:
+      - id: corresponding
+        show: [AB, CD, PQ]
+        quiet: [P, Q]
+        equal: [[PEB, EFD, AEF]]
+        labels: { PEB: α, EFD: α, AEF: α }
+        refs: [given.equal-corresponding, prop.I.15, prop.I.27]
+        measure:
+          - equal: [PEB, AEF]
+      - id: same-side
+        show: [AB, CD, PQ, BEF]
+        quiet: [P, Q]
+        equal: [[AEF, EFD]]
+        labels: { AEF: α, EFD: α, BEF: β }
+        refs: [given.two-right-angles, prop.I.13, cn.3, prop.I.27]
+        measure:
+          - { sum: [BEF, EFD], equals: 180 }
+          - { sum: [AEF, BEF], equals: 180 }
+  - id: converse
+    kind: statement
+    level: 2
+    scene: parallel
+    show: [AB, CD, PQ, BEF]
+    quiet: [P, Q]
+    equal: [[AEF, EFD, PEB]]
+    labels: { AEF: α, EFD: α, PEB: α, BEF: β }
+    measure:
+      - equal: [AEF, EFD, PEB]
+      - { sum: [BEF, EFD], equals: 180 }
+  - id: fifth-postulate
+    kind: proof
+    level: 3
+    scene: meeting
+    steps:
+      - id: not-equal
+        show: [AE, EB, CF, FD, EF, AEF, EFD]
+        labels: { AEF: α, EFD: φ }
+        refs: [given.parallel-lines]
+        measure:
+          - greater: [AEF, EFD]
+      - id: less-than-two
+        show: [AE, EB, CF, FD, EF, BEF, EFD]
+        labels: { BEF: β, EFD: φ }
+        refs: [prop.I.13, step.not-equal]
+        measure:
+          - { sum: [BEF, EFD], less-than: 180 }
+      - id: they-meet
+        show: [AE, EG, CF, FG, EF, BEF, EFD]
+        highlight: [G]
+        labels: { BEF: β, EFD: φ }
+        refs: [post.5, step.less-than-two]
+      - id: so-equal
+        show: [KL, CF, FD, EF]
+        equal: [[KEF, EFD]]
+        labels: { KEF: α, EFD: α }
+        refs: [step.they-meet, given.parallel-lines]
+        measure:
+          - equal: [KEF, EFD]
+  - id: before-euclid
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.27, pp. 308–309' }, register: F-73 }
+  - id: in-the-disk
+    kind: exploration
+    level: 4
+    scene: disk
+    show: [m, n, EF, AEF, EFD, X]
+    measure:
+      - { values: [AEF, EFD] }
+    questions:
+      - {
+          id: which-one-fails,
+          choose: [both-hold, first-holds, none-holds],
+          answer: first-holds,
+          reveal: figure,
+        }
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'Affermazione 12.20, p. 101, e pp. 103–104' },
+          register: F-53,
+        }
+    register: [V-15, V-31]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: other-side, number: { answer: 110 } }
+    register: [F-09]

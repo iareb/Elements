@@ -8,7 +8,7 @@ import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
-import { evaluate } from './scene.ts'
+import { defaultPositions, evaluate, spaceOf } from './scene.ts'
 import { lookupTopic, lessonDef } from './schema.ts'
 import {
   addressOfReference,
@@ -57,6 +57,7 @@ describe('the content', () => {
       'i5',
       'i15',
       'i16',
+      'i27',
       'i32',
     ])
     const ids = Object.keys(content.references)
@@ -892,6 +893,44 @@ describe('saying that something is greater', () => {
     // On the figure of the lesson itself, where both are right angles
     expect(claim).toMatchObject({ status: 'failed', figures: 1 })
     expect(claim?.counterexample).toMatch(/^ACD=(90|89\.99)/)
+  })
+})
+
+describe('parallels in the hyperbolic plane', () => {
+  const scene = load().lessons.get('i27')!.def.scenes!.disk!
+  const space = spaceOf('poincare-disk')
+  const withA = (x: number, y: number) => {
+    const e = evaluate(space, scene, {
+      ...defaultPositions(space, scene),
+      A: space.fromScene([x, y]),
+    })
+    if (!e.ok) throw new Error(e.reason)
+    const degrees = (n: string) => {
+      const v = e.figure.get(n)
+      return v?.kind === 'angle' ? v.degrees : Number.NaN
+    }
+    return { meets: e.figure.has('X'), AEF: degrees('AEF'), EFD: degrees('EFD') }
+  }
+
+  it('do not need equal alternate angles, though equal ones are enough', () => {
+    const [x, y] = scene.points.A!.at
+    const written = withA(x, y)
+    expect(written.meets).toBe(false)
+    expect(written.AEF).toBeCloseTo(69.6, 0)
+    expect(written.EFD).toBeCloseTo(98.8, 0)
+    // Lower still, they meet
+    expect(withA(-0.5, -0.5).meets).toBe(true)
+    // With A all along an arc round E: no meeting where the two angles are within a degree
+    let close = 0
+    for (let i = 0; i < 2000; i++) {
+      const t = Math.PI / 2 + (Math.PI * i) / 2000
+      const f = withA(0.2 * Math.cos(t), 0.3 + 0.2 * Math.sin(t))
+      if (Math.abs(f.AEF - f.EFD) < 1) {
+        close++
+        expect(f.meets).toBe(false)
+      }
+    }
+    expect(close).toBeGreaterThan(0)
   })
 })
 

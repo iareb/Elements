@@ -28,14 +28,6 @@ cards:
     levels: [1, 2]
     start: [figures/same-figure, space/try-it, i32/to-the-drawing]
 
-  i27:
-    levels: [3]
-    euclid: [prop.I.27, prop.I.28, prop.I.29]
-    start: [i16/statement, foundations/parallels, foundations/postulate-5]
-    sources:
-      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 27–29, pp. 307–312' }, register: F-09 }
-    register: [F-49]
-
   i47:
     levels: [2, 3]
     euclid: [prop.I.47]

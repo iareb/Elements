@@ -492,6 +492,15 @@ F-72:
   sources:
     - { source: heath-1908-1, at: 'I.27, pp. 307–308; I.29, pp. 311–312' }
 
+F-73:
+  claim: >-
+    Aristotle was familiar with I.27 and I.28, so they are older than Euclid. He says that the
+    theory of parallels of his time begged the question; Heath infers that Euclid's own
+    contribution was Postulate 5, used in I.29.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.27, pp. 308–309' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -719,6 +728,16 @@ V-30:
     Its proof rests on nothing that depends on the fifth postulate: I.4 holds there (F-64), I.15
     too (V-28), and lines do not return on themselves. Checked on 1,000 random triangles by pnpm
     lessons.
+
+V-31:
+  claim: >-
+    In the hyperbolic plane two lines can miss each other though the alternate angles they make
+    with a line across them differ: on the figure of the lesson AEF is about 70° and EFD about
+    99°. I.27 still holds there.
+  status: checked
+  how: >-
+    Computed by the engine on the figure written, where the two lines have no point in common;
+    a test repeats it. I.27 rests on I.16, which holds (V-30).
 
 V-18:
   claim: >-
