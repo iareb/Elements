@@ -15,7 +15,7 @@ It is for learners of every age, in Italian first, English by version 1.0. Not i
 | Platform | Static web app on GitHub Pages; a PWA at the end (M7) |
 | UI | React 19 + TypeScript, built with Vite |
 | 2D figures | SVG, through a thin layer of our own |
-| 3D figures | three.js with React Three Fiber, loaded only by lessons that need it (from M0.5) |
+| 3D figures | three.js with React Three Fiber, loaded only by lessons that need it: none yet, to be settled in M5 for the hyperboloid |
 | Formulas | KaTeX (when the first lesson needs one) |
 | Tests | Vitest |
 | Lessons | `lesson.yaml` (structure) and one Markdown file per language, checked by a zod schema when the site is built and by `pnpm lessons`; format settled by the [`lesson-format` spike](docs/spikes/lesson-format.md), described in [content/README.md](content/README.md) |
@@ -26,7 +26,7 @@ Four layers with sharp borders, each depending only on the ones below:
 
 1. **Content** (`content/`): lessons as data and text, and the catalogue of those written and to come. No logic.
 2. **Engine** (`src/engine/`): the `Space` implementations (Euclidean plane, Poincaré disk, sphere…), the construction evaluator, the state of each step, the checks on measurable claims. **Plain TypeScript: no React, no DOM** (ESLint enforces it), so it runs and is tested on its own.
-3. **Renderers**: SVG for the plane, the 2D models of hyperbolic geometry and, until M4, the sphere as a fixed hemisphere; React Three Fiber for the rotating sphere (M4) and the hyperboloid; shaders later. They read a step's state and the palette.
+3. **Renderers**: SVG for the plane, the 2D models of hyperbolic geometry and the sphere (a fixed hemisphere, a globe that turns from M4); React Three Fiber for the hyperboloid and curved surfaces, if needed; shaders later. They read a step's state and the palette.
 4. **Interface** (React): lesson reader, map and paths, "Consulta" (quick lookup), citations, languages, progress.
 
 A lesson does not say "draw an SVG line", it says "the line through A and B". The **space** decides how to compute it, the space's **renderer** how to draw it, so the same construction can be run in another space to see what breaks.

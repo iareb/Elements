@@ -32,7 +32,7 @@ For learners of every age: the path is organised by level of competence (looking
 
 Still to come: more lessons, a globe to turn, English, offline use once installed.
 
-Built with [React](https://react.dev), TypeScript, [Vite](https://vite.dev) and SVG; three.js for the sphere. See the [design document](docs/design.md) for the full plan and the [principles](docs/principles.md) every lesson follows.
+Built with [React](https://react.dev), TypeScript, [Vite](https://vite.dev) and SVG. See the [design document](docs/design.md) for the full plan and the [principles](docs/principles.md) every lesson follows.
 
 ## Development
 

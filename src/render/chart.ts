@@ -6,8 +6,8 @@
 // - The hyperbolic plane is drawn in the Poincaré disk: the unit disk, where angles are the
 //   true ones and lines are arcs of circles meeting the edge at right angles.
 // - The sphere is drawn as the hemisphere seen from far away, in front of latitude 0 and
-//   longitude 0 (an orthographic view): the other hemisphere is hidden. The rotating globe
-//   comes in M4 (docs/roadmap.md).
+//   longitude 0 (an orthographic view): the other hemisphere is hidden. It turns
+//   from M4 (docs/roadmap.md).
 
 import { spaceOf } from '../engine/lesson/scene.ts'
 import type { SpaceName } from '../engine/lesson/schema.ts'

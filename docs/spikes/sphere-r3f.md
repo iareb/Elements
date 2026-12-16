@@ -2,6 +2,8 @@
 
 December 14, 2026. Branch `spike/sphere-r3f`.
 
+> **Note of December 16, 2026.** M4 draws the globe in SVG instead ([globe-svg](globe-svg.md)). This report stays valid for the figures that will need three.js.
+
 **Question.** Does a draggable geodesic triangle on a rotating sphere, with React Three Fiber, run smoothly on the maintainer's phone? How much does it weigh, loaded only by the lessons that use it?
 
 **Answer: yes. It weighs 247 kB compressed, in a file of its own that the home page never loads.**

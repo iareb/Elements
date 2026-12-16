@@ -333,14 +333,14 @@ Level 4 explores non-Euclidean geometries in depth. The sample path offers a fir
 |---|---|---|---|
 | Euclidean plane | SVG | low | none |
 | Poincaré disk (then Klein and half-plane) | SVG; "lines" are circular arcs perpendicular to the boundary; angles are true (conformal model) | medium-low | numerical precision near the boundary; heavy tilings (canvas or shader) |
-| Sphere | three.js with React Three Fiber | medium | free rotation, hidden parts, arcs and triangles lying on the surface, labels |
-| Hyperboloid and projections to the models | R3F | medium | there is no complete hyperbolic plane in R³ (Hilbert's theorem): that is why models are needed |
-| Parallel transport, Gaussian curvature | R3F + computation | medium-high | the most abstract part |
+| Sphere | SVG, turned by a rotation (decided December 16, 2026; three.js until then) | medium-low | smoothness on the phone, to be measured in step 4.1 |
+| Hyperboloid and projections to the models | three.js with React Three Fiber (R3F), to be settled in M5 | medium | there is no complete hyperbolic plane in R³ (Hilbert's theorem): that is why models are needed |
+| Parallel transport, Gaussian curvature | R3F + computation, to be settled in M6 | medium-high | the most abstract part |
 | The `Space` abstraction | plain TypeScript | medium | the main risk |
 
 Notes:
 
-- **The sphere in SVG** is possible, but clipping the hidden hemisphere costs as much as learning three.js, which is needed anyway for free rotation and solids. So three.js enters with the first release, loaded only by the lessons that use it. The [sphere-r3f spike](spikes/sphere-r3f.md) (December 14, 2026) confirmed it on the maintainer's phone: a draggable triangle on a turning sphere ran at the display's 90 Hz, and three.js with React Three Fiber weighs 247 kB compressed, in a file of its own.
+- **The sphere in SVG.** Until December 16, 2026 the choice was three.js: clipping the hidden hemisphere seemed to cost as much as learning it. M2 then wrote that clipping for the fixed hemisphere, and a [trial](spikes/globe-svg.md) showed the same renderer turning the globe for about 1 kB, with ticks, patterns, keyboard and touch answers already there. So the sphere stays in SVG (the maintainer, December 16, 2026), and three.js is left for solids and curved surfaces, loaded only by the lessons that use it. The [sphere-r3f spike](spikes/sphere-r3f.md) (December 14, 2026) confirmed it on the maintainer's phone: a draggable triangle on a turning sphere ran at the display's 90 Hz, and three.js with React Three Fiber weighs 247 kB compressed, in a file of its own.
 - **Precision in the disk** is a matter of formulas, not of language. Points are kept in **hyperboloid** coordinates and isometries as Lorentz transformations, but distances and angles are computed with the **disk's** formulas (Möbius maps): from the hyperboloid's coordinates they lose precision twice as fast and fail at distance 20 from the centre. Within the drawn disk (up to R ≈ 7) every error stays under 1e-10; the area matches the angular defect and Girard's excess within 1e-6 against an integration that uses no angles ([spike report](spikes/space-contract.md)).
 - **Hyperbolic tilings** with infinite detail near the boundary: a **fragment shader (GLSL)** draws them pixel by pixel; to be assessed as a spike after the basics.
 - **Order of work:** first the disk (cheap and rewarding), then the sphere, then the models and curvature.
@@ -369,7 +369,7 @@ Decided on December 13, 2026, after weighing alternatives.
 | Language and build | **TypeScript + Vite** | types, tests and instant feedback; an unmatched web ecosystem for text with formulas, accessibility, SVG and 3D |
 | Interface | **React** | the maintainer wants to learn it; its "interface = function of state" model matches steps as complete states |
 | 2D | **SVG**, a thin layer of our own | sharp at every zoom, styled with CSS, accessible; steps + colour are the heart of the product and a library would fight them |
-| 3D | **three.js** with React Three Fiber | sphere, hyperboloid, curvature; loaded only where needed |
+| 3D | **three.js** with React Three Fiber | hyperboloid, curvature; loaded only where needed, not used yet |
 | Formulas | **KaTeX** | |
 | Tests | **Vitest** | numerical checks of the claims |
 | Content | **YAML/JSON + Markdown**, validated by a schema | replaceable engine, contributions without code |
@@ -394,7 +394,7 @@ Four layers, with sharp borders:
 
 1. **Content:** YAML/JSON and Markdown files per language. No logic.
 2. **Engine:** the `Space`s, the construction evaluator, the state of each step, the checking of claims. Plain TypeScript, **without React**: it is tested from the command line.
-3. **Renderers:** SVG for the plane, the disk, Klein and the half-plane; R3F for the sphere and the hyperboloid; shaders later. All read the state of a step and the palette.
+3. **Renderers:** SVG for the plane, the sphere, the disk, Klein and the half-plane; R3F for the hyperboloid and curved surfaces, if M5 and M6 need it; shaders later. All read the state of a step and the palette.
 4. **Interface (React):** lesson, map and paths, citations, i18n, progress.
 
 The borders make every choice reversible: the engine can be rewritten without touching the content, a renderer changed without touching the engine.
@@ -462,7 +462,7 @@ Checked on the prototype: all sections and cards open in the three layouts at 13
 
 The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 English, PWA and polish.
 
-The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. In M2 the sphere is a fixed hemisphere drawn in SVG, as in the prototype, with the renderer of the plane and the disk; the rotating 3D globe comes with M4 (decided on December 14, 2026). (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
+The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. In M2 the sphere is a fixed hemisphere drawn in SVG, as in the prototype, with the renderer of the plane and the disk (decided on December 14, 2026); in M4 the same renderer turns it (decided on December 16, 2026). (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
 
 **First testable version (0.1, end of M2).** The complete sample path crosses the four levels in Italian, from paper to the comparison between plane, disk and sphere. It includes quick lookup, citations and shareable addresses. The map may show the rest of the catalogue as "coming soon" cards.
 
