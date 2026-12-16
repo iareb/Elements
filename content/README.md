@@ -79,7 +79,7 @@ measure:
 
 The reader sees the parts of a sum and the sum; two sums compared with each other are shown as sums only.
 
-A section or a step can write beside a segment, inside an angle or after the name of a point, with `labels`. An angle with a letter is called by it in the measures too, unless two angles share the letter. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
+A section or a step can write beside a segment, inside an angle or a polygon, or after the name of a point, with `labels`. An angle or a polygon with a label is called by it in the measures too, unless two share the label; a label can then go on something measured and not shown. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
 
 ```yaml
 show: [AH, HB, AB]

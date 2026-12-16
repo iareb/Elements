@@ -24,21 +24,6 @@ cards:
       - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
     register: [F-58]
 
-  i47:
-    levels: [2, 3]
-    euclid: [prop.I.47]
-    start: [space/try-it, space/distance, i4/statement]
-    sources:
-      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 47, pp. 349–350' }, register: F-52 }
-
-  i48:
-    levels: [3]
-    euclid: [prop.I.48]
-    start: [space/try-it]
-    sources:
-      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 48, pp. 368–369' }, register: F-52 }
-    register: [V-12]
-
   iii31:
     levels: [3]
     euclid: [prop.III.31]

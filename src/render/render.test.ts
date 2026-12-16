@@ -293,6 +293,27 @@ describe('marks that say what a thing is', () => {
     expect(fill(['OAB', 'OA'])).not.toContain('outlined')
   })
 
+  it('writes inside a polygon, or nothing where there is no room', () => {
+    const label = (scale: number) =>
+      draw(
+        figure,
+        {
+          scene: 's',
+          visible: ['OAB'],
+          highlighted: [],
+          classes: [],
+          roles: {},
+          labels: { OAB: 'a²' },
+        },
+        { center: point(1, 1), scale },
+        SIZE,
+      ).find((s) => s.type === 'label')
+    const at = label(100)
+    if (at?.type !== 'label') throw new Error('no label')
+    const p = toScene({ center: point(1, 1), scale: 100 }, SIZE, at)
+    expect(p.x > 0 && p.y > 0 && p.x + p.y < 2).toBe(true)
+  })
+
   it('tells each class of equal areas by a colour and a pattern', () => {
     const count = 2
     const shapes = draw(

@@ -541,6 +541,85 @@ F-77:
   sources:
     - { source: petrunin-2025, at: 'remark after Proposition 20.10, p. 170' }
 
+F-78:
+  claim: >-
+    Statements of I.8 (three sides), I.11 (a straight line at right angles from a point on
+    another), I.14 (two adjacent angles equal to two right angles put their outer sides in one
+    straight line), I.41 (a parallelogram is double of the triangle on the same base in the same
+    parallels) and I.46 (to describe a square on a given straight line).
+  status: checked
+  sources:
+    - {
+        source: heath-1908-1,
+        at: 'I.8, pp. 261–262; I.11, pp. 269–270; I.14, p. 276; I.41, p. 338; I.46, pp. 347–348',
+      }
+
+F-79:
+  claim: >-
+    The tradition refers I.47 to Pythagoras, with the sacrifice of an ox, in late witnesses that go
+    back to two lines of verse. Proclus, who reports it, marvels more at the author of the Elements
+    for his proof. There is no evidence of a proof by Pythagoras.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.47, pp. 350–352' }
+    - { source: huffman-2024, at: 'section 5' }
+  note: >-
+    Heath (1908) saw no sufficient reason to question that Pythagoras was the first Greek to prove
+    it; the lesson follows Huffman.
+
+F-80:
+  claim: >-
+    Long before Pythagoras the Babylonians knew the rule and triples of numbers such as 3, 4, 5.
+    Tablets between about 1900 and 1600 BC use it. No proof of theirs is known.
+  status: checked
+  sources:
+    - { source: huffman-2024, at: 'section 5' }
+    - { source: mactutor-2000, at: 'the whole article' }
+
+F-81:
+  claim: >-
+    In the hyperbolic plane and on the sphere there are no squares, and the theorem of Pythagoras
+    takes another form: ch c = ch a · ch b, and cos c = cos a · cos b. For small triangles the
+    hyperbolic one comes close to the usual one.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Theorem 13.16, pp. 112–113; Theorem 16.12, p. 137; p. 176' }
+
+F-82:
+  claim: >-
+    In a right triangle the side opposite the right angle is the hypotenuse, the other two are the
+    legs. A modern proof of the theorem goes through similar triangles.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'section 6B, pp. 46–47' }
+
+F-83:
+  claim: >-
+    The proof with four triangles moved inside a square: Bretschneider supposed it was that of
+    Pythagoras, and Heath finds in it nothing specifically Greek. Petrunin gives it in terms of
+    areas. Euclid could not use proportions in I.47, since their theory comes only in Books V and
+    VI.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.47, pp. 353–355' }
+    - { source: petrunin-2025, at: 'section 20H, p. 174' }
+
+F-84:
+  claim: >-
+    Vitruvius says that Pythagoras taught how to make a right angle with three lengths of 3, 4 and
+    5. That the Egyptians knew it is an inference of Cantor's, which Heath finds probable.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.47, p. 352' }
+
+F-85:
+  claim: >-
+    II.12 and II.13: the square on the side opposite an obtuse angle is greater than the squares on
+    the other two sides, the one on the side opposite an acute angle is less.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'II.12, pp. 403–404; II.13, p. 406' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -803,6 +882,33 @@ V-34:
   how: >-
     Half a turn carries each of the other two sides to one parallel to it and as long. The areas
     are checked on 1,000 random triangles by pnpm lessons.
+
+V-35:
+  claim: >-
+    In a square of side a + b four right triangles of legs a and b leave free a square of side c, or
+    the squares of sides a and b, according to how they are placed; from one place to the other they
+    only slide.
+  status: checked
+  how: >-
+    In P two acute angles of the triangle, 90° together, leave 90° for the free figure, whose sides
+    are all c. The right angle and the areas are checked on 1,000 figures by pnpm lessons; a test
+    checks that the triangles slide.
+
+V-36:
+  claim: >-
+    On the sphere the triangle with three right angles (V-10) has three equal sides, so the square
+    of one, as a number, is not the sum of the squares of the other two.
+  status: checked
+  how: >-
+    Each side is a quarter of a great circle; x² = x² + x² only for x = 0.
+
+V-37:
+  claim: >-
+    3, 4, 5; 6, 8, 10; 5, 12, 13; 60, 80, 100: the square of the last number is the sum of the
+    squares of the other two.
+  status: checked
+  how: >-
+    9 + 16 = 25; 36 + 64 = 100; 25 + 144 = 169; 3,600 + 6,400 = 10,000.
 
 V-18:
   claim: >-

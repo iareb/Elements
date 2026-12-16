@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.47 · Pythagoras' theorem. First with paper: four triangles moved inside a frame. Then Euclid's
+# proof, where two triangles carry each small square into its part of the large one. Structure
+# only: the text is in it.md. The letters of the proof are Euclid's, with M where AL crosses BC.
+
+id: i47
+order: 147
+euclid: prop.I.47
+
+entries:
+  - id: pythagoras
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 47, pp. 349–350' }, register: F-52 }]
+  - id: hypotenuse
+    kind: definition
+    topic: triangles
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema di Pitagora, p. 46' }, register: F-82 }
+
+givens: [triangle]
+
+scenes:
+  # A frame of side a + b, with P between the two. t1–t4 are in its corners; n2–n4 are t2–t4 after
+  # sliding, with corners of their own, so that nothing else moves with them
+  frame:
+    space: euclidean
+    grid: none
+    points:
+      I: { at: [0, 0] }
+      J: { at: [7, 0] }
+      K: { at: [7, 7] }
+      L: { at: [0, 7] }
+      I1: { at: [1.2, 0] }
+      I2: { at: [5.8, 0] }
+      P: { at: [2.7, 0], movable: true, on: track }
+    objects:
+      track: { segment: [I1, I2] }
+      a1: { segment: [I, P] }
+      b1: { segment: [P, J] }
+      Q: { along: { from: J, direction: [J, K], length: a1 } }
+      R: { along: { from: K, direction: [K, L], length: a1 } }
+      T: { along: { from: L, direction: [L, I], length: a1 } }
+      b2: { segment: [I, T] }
+      a2: { segment: [T, L] }
+      PQ: { segment: [P, Q] }
+      QR: { segment: [Q, R] }
+      RT: { segment: [R, T] }
+      TP: { segment: [T, P] }
+      QPT: { angle: [Q, P, T], right: true }
+      JK: { segment: [J, K] }
+      KL: { segment: [K, L] }
+      t1: { polygon: [I, P, T] }
+      t2: { polygon: [J, Q, P] }
+      t3: { polygon: [K, R, Q] }
+      t4: { polygon: [L, T, R] }
+      hole: { polygon: [P, Q, R, T] }
+      U: { along: { from: P, direction: [J, K], length: b1 } }
+      V: { along: { from: L, direction: [L, K], length: a1 } }
+      W: { along: { from: J, direction: [J, K], length: b1 } }
+      X2: { along: { from: W, direction: [I, J], times: 0 } }
+      Y2: { along: { from: K, direction: [I, J], times: 0 } }
+      Z2: { along: { from: U, direction: [I, J], times: 0 } }
+      X3: { along: { from: U, direction: [I, J], times: 0 } }
+      Y3: { along: { from: T, direction: [I, J], times: 0 } }
+      Z3: { along: { from: P, direction: [I, J], times: 0 } }
+      X4: { along: { from: V, direction: [I, J], times: 0 } }
+      Y4: { along: { from: U, direction: [I, J], times: 0 } }
+      Z4: { along: { from: K, direction: [I, J], times: 0 } }
+      n2: { polygon: [X2, Y2, Z2] }
+      n3: { polygon: [X3, Y3, Z3] }
+      n4: { polygon: [X4, Y4, Z4] }
+      small: { polygon: [T, U, V, L] }
+      large: { polygon: [P, J, W, U] }
+
+  # The legs along the lines of the grid: 3 and 4, and the squares can be counted
+  squares:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [0, 0] }
+      B1: { at: [0, 1] }
+      B2: { at: [0, 4.5] }
+      C1: { at: [1, 0] }
+      C2: { at: [5, 0] }
+      B: { at: [0, 3], movable: true, on: up }
+      C: { at: [4, 0], movable: true, on: across }
+    objects:
+      up: { segment: [B1, B2] }
+      across: { segment: [C1, C2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C], right: true }
+      D: { turn: { point: C, around: B, by: 90 } }
+      E: { turn: { point: B, around: C, by: 90, clockwise: true } }
+      F: { turn: { point: A, around: B, by: 90, clockwise: true } }
+      G: { turn: { point: B, around: A, by: 90 } }
+      H: { turn: { point: C, around: A, by: 90, clockwise: true } }
+      K: { turn: { point: A, around: C, by: 90 } }
+      BD: { segment: [B, D] }
+      DE: { segment: [D, E] }
+      CE: { segment: [C, E] }
+      BF: { segment: [B, F] }
+      FG: { segment: [F, G] }
+      GA: { segment: [G, A] }
+      AH: { segment: [A, H] }
+      HK: { segment: [H, K] }
+      CK: { segment: [C, K] }
+      onAB: { polygon: [A, B, F, G] }
+      onAC: { polygon: [A, C, K, H] }
+      onBC: { polygon: [B, C, E, D] }
+
+  # Euclid's figure. B and C run along the two sides of the right angle in A
+  euclid:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0] }
+      B1: { at: [-0.48, -0.64] }
+      B2: { at: [-1.2, -1.6] }
+      C1: { at: [0.72, -0.54] }
+      C2: { at: [1.92, -1.44] }
+      B: { at: [-0.9, -1.2], movable: true, on: left }
+      C: { at: [1.6, -1.2], movable: true, on: right }
+    objects:
+      left: { segment: [B1, B2] }
+      right: { segment: [C1, C2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      D: { turn: { point: C, around: B, by: 90, clockwise: true } }
+      E: { turn: { point: B, around: C, by: 90 } }
+      F: { turn: { point: A, around: B, by: 90 } }
+      G: { turn: { point: B, around: A, by: 90, clockwise: true } }
+      H: { turn: { point: C, around: A, by: 90 } }
+      K: { turn: { point: A, around: C, by: 90, clockwise: true } }
+      BAC: { angle: [B, A, C], right: true }
+      BAG: { angle: [B, A, G], right: true }
+      GC: { segment: [G, C] }
+      BD: { segment: [B, D] }
+      DE: { segment: [D, E] }
+      CE: { segment: [C, E] }
+      BF: { segment: [B, F] }
+      FG: { segment: [F, G] }
+      GA: { segment: [G, A] }
+      AH: { segment: [A, H] }
+      HK: { segment: [H, K] }
+      CK: { segment: [C, K] }
+      N: { along: { from: A, direction: [B, D] } }
+      parallel: { line: [A, N] }
+      M: { intersection: [parallel, BC] }
+      L: { intersection: [parallel, DE] }
+      AL: { segment: [A, L], role: auxiliary }
+      AD: { segment: [A, D], role: auxiliary }
+      FC: { segment: [F, C], role: auxiliary }
+      AE: { segment: [A, E], role: auxiliary }
+      BK: { segment: [B, K], role: auxiliary }
+      ABD: { polygon: [A, B, D] }
+      FBC: { polygon: [F, B, C] }
+      ACE: { polygon: [A, C, E] }
+      KCB: { polygon: [K, C, B] }
+      # ABD after a quarter of a turn about B, with corners of its own
+      X: { turn: { point: A, around: B, by: 90 } }
+      Y: { along: { from: B, direction: [B, C], times: 0 } }
+      Z: { turn: { point: D, around: B, by: 90 } }
+      turned: { polygon: [X, Y, Z] }
+      DBA: { angle: [D, B, A] }
+      CBF: { angle: [C, B, F] }
+      onAB: { polygon: [A, B, F, G] }
+      onAC: { polygon: [A, C, K, H] }
+      onBC: { polygon: [B, C, E, D] }
+      partB: { polygon: [B, D, L, M] }
+      partC: { polygon: [C, E, L, M] }
+
+  # A triangle with three right angles, and so three equal sides (V-36)
+  sphere:
+    space: sphere
+    points:
+      A: { at: [90, 0] }
+      B: { at: [0, -45] }
+      C: { at: [0, 45] }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C], right: true }
+      ABC: { angle: [A, B, C], right: true }
+      ACB: { angle: [A, C, B], right: true }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: what-hole, choose: [triangle, oblong, square], answer: square }
+    register: [V-35]
+  - id: one-hole
+    kind: exploration
+    level: 2
+    scene: frame
+    show: [t1, t2, t3, t4, a1, b1, a2, b2, JK, KL, PQ, QR, RT, TP, hole]
+    quiet: [I, J, K, L, Q, R, T]
+    equal: [[t1, t2, t3, t4]]
+    labels: { a1: a, b1: b, a2: a, b2: b, PQ: c, QR: c, RT: c, TP: c, hole: c² }
+    questions:
+      - { id: hole-angle, number: { answer: 90 } }
+    register: [F-34, V-35]
+  - id: two-holes
+    kind: exploration
+    level: 2
+    scene: frame
+    show: [t1, n2, n3, n4, a1, b1, a2, b2, JK, KL, small, large]
+    quiet: [I, J, K, L, T, U, V, W, X2, Y2, Z2, X3, Y3, Z3, X4, Y4, Z4]
+    equal: [[t1, n2, n3, n4]]
+    labels: { a1: a, b1: b, a2: a, b2: b, small: a², large: b², hole: c² }
+    arrive: { n2: t2, n3: t3, n4: t4 }
+    measure:
+      - { sum: [small, large], equals: hole }
+    questions:
+      - { id: uncovered, choose: [more, the-same, less], answer: the-same, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Il metodo delle aree, p. 174' }, register: F-83 }
+    register: [V-35]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: squares
+    show: [AB, AC, BC, BAC, BD, DE, CE, BF, FG, GA, AH, HK, CK, onAB, onAC, onBC]
+    quiet: [D, E, F, G, H, K]
+    labels: { onAB: a², onAC: b², onBC: c² }
+    measure:
+      - { sum: [onAB, onAC], equals: onBC }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: euclid
+    steps:
+      - id: squares
+        show: [AB, AC, BC, BAC, onAB, onAC, onBC, BD, DE, CE, BF, FG, GA, AH, HK, CK]
+        refs: [given.triangle, prop.I.46]
+      - id: one-line
+        show: [AB, BC, BAC, BAG, onAB, onAC, onBC, BD, DE, CE, BF, FG, AH, HK, CK, GC, A]
+        highlight: [GC]
+        refs: [step.squares, prop.I.14]
+        measure:
+          - { sum: [BAG, BAC], equals: 180 }
+      - id: parallel
+        show: [AB, AC, BC, onAB, onAC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AL, partB, partC, M]
+        highlight: [AL]
+        refs: [prop.I.31]
+      - id: two-triangles
+        show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, FC, M]
+        quiet: [X, Y, Z]
+        equal: [[ABD, turned]]
+        arrive: { turned: ABD }
+        refs: [step.squares, cn.2, prop.I.4]
+        measure:
+          - equal: [DBA, CBF]
+          - equal: [ABD, FBC]
+      - id: two-halves
+        show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, FC, M, onAB, partB]
+        equal: [[ABD, FBC]]
+        refs: [step.one-line, step.parallel, prop.I.41]
+        measure:
+          - { sum: [ABD, ABD], equals: partB }
+      - id: left-side
+        show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M]
+        equal: [[onAB, partB]]
+        refs: [step.two-triangles, step.two-halves, cn.2]
+        measure:
+          - equal: [onAB, partB]
+      - id: right-side
+        show: [AB, AC, BC, BD, DE, CE, AH, HK, CK, AL, AE, BK, M]
+        equal: [[ACE, KCB]]
+        refs: [step.left-side, prop.I.4, prop.I.41]
+        measure:
+          - equal: [ACE, KCB]
+          - equal: [onAC, partC]
+      - id: together
+        show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AL, M]
+        equal: [[onAB, partB], [onAC, partC]]
+        labels: { onAB: a², onAC: b², onBC: c² }
+        refs: [step.left-side, step.right-side, cn.2]
+        measure:
+          - { sum: [onAB, onAC], equals: onBC }
+  - id: two-roads
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.47, pp. 353–355' }, register: F-83 }
+    register: [F-82]
+  - id: whose
+    kind: note
+    level: 2
+    sources:
+      - { source: huffman-2024, at: { it: 'sezione 5' }, register: F-79 }
+      - { source: heath-1908-1, at: { it: 'commento a I.47, pp. 350–352' }, register: F-79 }
+      - { source: mactutor-2000, at: { it: 'tutto l’articolo' }, register: F-80 }
+  - id: on-the-sphere
+    kind: exploration
+    level: 4
+    scene: sphere
+    show: [AB, BC, CA, BAC, ABC, ACB]
+    equal: [[AB, BC, CA]]
+    measure:
+      - equal: [AB, BC, CA]
+    questions:
+      - { id: still-true, choose: [it-holds, it-fails], answer: it-fails, reveal: figure }
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'Teorema 13.16, pp. 112–113; Teorema 16.12, p. 137; p. 176' },
+          register: F-81,
+        }
+    register: [V-10, V-36]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: ladder, number: { answer: 5 } }
+    register: [V-12, V-37]

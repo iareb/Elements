@@ -191,7 +191,8 @@ const visualState = {
   /** Classes of equal things, each of one kind; polygons are equal when their areas are */
   equal: z.array(z.array(objectName).min(1)).optional(),
   /**
-   * What to write beside a segment, inside an angle or after the name of a point: |x₂ − x₁|, α, (x₁, y₁).
+   * What to write beside a segment, inside an angle or a polygon, or after the name of a point:
+   * |x₂ − x₁|, α, c², (x₁, y₁).
    * Mathematical notation only, the same in every language: words belong to the text.
    */
   labels: z.record(objectName, z.string().min(1).max(16)).optional(),

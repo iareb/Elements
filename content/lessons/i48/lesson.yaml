@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.48 · The converse of Pythagoras' theorem, from a cord with twelve equal parts to the proof,
+# which builds a second triangle with a right angle and finds it is the same one. Structure only:
+# the text is in it.md.
+
+id: i48
+order: 148
+euclid: prop.I.48
+
+entries:
+  - id: converse
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 48, pp. 368–369' }, register: F-52 }]
+  - id: triples
+    kind: definition
+    topic: triangles
+    target: cord
+    sources:
+      - { source: huffman-2024, at: { it: 'sezione 5' }, register: F-80 }
+
+givens: [squares]
+
+scenes:
+  # Sides 3, 4 and 5, carried by the compass: nothing says the angle in A is right
+  cord:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0] }
+      B: { at: [4, 0] }
+    objects:
+      cA: { circle: { center: A, radius: 3 } }
+      cB: { circle: { center: B, radius: 5 } }
+      C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      cord: { polygon: [A, B, C] }
+
+  # Two sides of 3 and 4 that open and close like a pair of compasses
+  hinge:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0] }
+      B: { at: [4, 0] }
+      C: { at: [-1.5, 2.6], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, radius: 3 }, role: auxiliary }
+      AB: { segment: [A, B] }
+      CA: { segment: [C, A] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      D: { turn: { point: B, around: C, by: 90 } }
+      E: { turn: { point: C, around: B, by: 90, clockwise: true } }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      BE: { segment: [B, E] }
+      onBC: { polygon: [B, C, D, E] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # AD is at right angles to AC and runs along a track; B is at the distance of D from A and of D
+  # from C, on the other side of AC: what the hypothesis of I.48 says, once I.47 has been read
+  proof:
+    space: euclidean
+    points:
+      A: { at: [-0.9, 0], movable: true }
+      C: { at: [1.1, 0], movable: true }
+      D: { at: [-0.9, -1.5], movable: true, on: track }
+    objects:
+      S: { turn: { point: C, around: A, by: 90, clockwise: true } }
+      T1: { along: { from: A, direction: [A, S], times: 0.3 } }
+      T2: { along: { from: A, direction: [A, S], times: 1.5 } }
+      track: { segment: [T1, T2] }
+      AC: { segment: [A, C] }
+      AD: { segment: [A, D], role: auxiliary }
+      DC: { segment: [D, C], role: auxiliary }
+      cA: { circle: { center: A, radius: AD } }
+      cC: { circle: { center: C, radius: DC } }
+      B: { intersection: [cA, cC], pick: { left-of: [A, C] } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      DAC: { angle: [D, A, C], right: true }
+      BAC: { angle: [B, A, C] }
+      found: { angle: [B, A, C], right: true }
+      # The same triangle as DAC, folded over AC
+      X: { mirror: { point: D, in: [A, C] } }
+      Y: { along: { from: A, direction: [A, C], times: 0 } }
+      Z: { along: { from: C, direction: [A, C], times: 0 } }
+      lower: { polygon: [D, A, C] }
+      folded: { polygon: [X, Y, Z] }
+    degenerate:
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: what-is-left, number: { answer: 5 } }
+    register: [V-37]
+  - id: cord
+    kind: exploration
+    level: 2
+    scene: cord
+    show: [AB, BC, CA, BAC, ABC, ACB, cord]
+    labels: { AB: '4', CA: '3', BC: '5' }
+    questions:
+      - { id: right-one, touch: [BAC, ABC, ACB], answer: BAC, is: right }
+    sources:
+      - { source: huffman-2024, at: { it: 'sezione 5' }, register: F-80 }
+    register: [V-37]
+  - id: open-and-close
+    kind: exploration
+    level: 2
+    scene: hinge
+    show: [c, AB, CA, BC, CD, DE, BE, BAC, onBC]
+    labels: { AB: '4', CA: '3' }
+    measure:
+      - { values: [BAC, onBC] }
+    questions:
+      - { id: twenty-five, number: { answer: 90, tolerance: 2 } }
+    sources:
+      - { source: heath-1908-1, at: { it: 'II.12 e II.13, pp. 403–406' }, register: F-85 }
+  - id: statement
+    kind: statement
+    level: 2
+    scene: proof
+    show: [AB, AC, BC, BAC]
+    labels: { BAC: '?' }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: proof
+    steps:
+      - id: another-triangle
+        show: [AB, AC, BC, AD, DC, DAC]
+        equal: [[AB, AD]]
+        refs: [prop.I.11, prop.I.3, post.1]
+        measure:
+          - equal: [AB, AD]
+      - id: same-squares
+        show: [AB, AC, BC, AD, DC, DAC]
+        equal: [[AB, AD]]
+        highlight: [AC]
+        refs: [step.another-triangle, cn.2]
+      - id: pythagoras
+        show: [AB, AC, BC, AD, DC, DAC]
+        equal: [[AB, AD]]
+        highlight: [DC]
+        refs: [step.another-triangle, prop.I.47]
+      - id: third-side
+        show: [AB, AC, BC, AD, DC, DAC]
+        equal: [[AB, AD], [BC, DC]]
+        refs: [given.squares, step.same-squares, step.pythagoras, cn.1]
+        measure:
+          - equal: [BC, DC]
+      - id: so-right
+        show: [AB, AC, BC, AD, DC, DAC, found, lower, folded]
+        quiet: [X, Y, Z]
+        equal: [[AB, AD], [BC, DC]]
+        arrive: { folded: lower }
+        refs: [step.another-triangle, step.third-side, prop.I.8]
+        measure:
+          - equal: [BAC, DAC]
+  - id: two-ways
+    kind: note
+    level: 3
+    register: [F-52]
+  - id: whose
+    kind: note
+    level: 2
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.47, p. 352' }, register: F-84 }
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: true-corner, number: { answer: 100 } }
+    register: [V-37]

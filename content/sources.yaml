@@ -32,6 +32,20 @@ petrunin-2025:
   year: 2025
   url: https://arxiv.org/abs/1302.1630v25
 
+# Encyclopedias on the web, for the history of Pythagoras' theorem. All rights reserved: cited for
+# facts, nothing is copied.
+huffman-2024:
+  author: C. Huffman
+  title: 'Pythagoras, in The Stanford Encyclopedia of Philosophy (revised February 5, 2024)'
+  year: 2024
+  url: https://plato.stanford.edu/entries/pythagoras/
+
+mactutor-2000:
+  author: J. J. O’Connor, E. F. Robertson
+  title: 'Pythagoras’s theorem in Babylonian mathematics, in MacTutor (University of St Andrews)'
+  year: 2000
+  url: https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_Pythagoras/
+
 # An edition on the web with notes of its own; all rights reserved. Cited for a fact, nothing is copied.
 joyce-1998:
   author: D. E. Joyce

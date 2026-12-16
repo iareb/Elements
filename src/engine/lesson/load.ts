@@ -582,6 +582,7 @@ function checkSection(
       labels?: Record<string, string>
       quiet?: string[]
       arrive?: Record<string, string>
+      measure?: MeasureDef[]
     },
   ) => {
     state.quiet?.forEach((n, i) => {
@@ -606,14 +607,16 @@ function checkSection(
     }
     for (const field of ['show', 'highlight'] as const)
       state[field]?.forEach((n, i) => checkName([...statePath, field, i], n, scenes, report))
+    // An angle or an area only measured can have a label too: the measures call it by that
+    const measured = new Set((state.measure ?? []).flatMap(namesIn))
     for (const n of Object.keys(state.labels ?? {}))
       for (const [sceneName, scene] of scenes) {
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : kind !== 'segment' && kind !== 'point' && kind !== 'angle'
-            ? `${n} is a ${kind}: only segments, angles and points take a label`
-            : !namesShown(scene, state).has(n)
+          : kind === 'line' || kind === 'circle'
+            ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
+            : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
               : undefined
         if (message) report([...statePath, 'labels', n], message)

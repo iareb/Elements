@@ -262,15 +262,31 @@ prop.I.3:
   label: { it: I.3 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 3, p. 246' }, register: F-67 }]
 
+prop.I.8:
+  kind: proposition
+  label: { it: I.8 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 8, pp. 261–262' }, register: F-78 }]
+
 prop.I.10:
   kind: proposition
   label: { it: I.10 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 10, pp. 267–268' }, register: F-70 }]
 
+prop.I.11:
+  kind: proposition
+  label: { it: I.11 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 11, pp. 269–270' }, register: F-78 }]
+
 prop.I.13:
   kind: proposition
   label: { it: I.13 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 13, pp. 275–276' }, register: F-49 }]
+
+prop.I.14:
+  kind: proposition
+  label: { it: I.14 }
+  uses: [prop.I.13]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 14, p. 276' }, register: F-78 }]
 
 prop.I.23:
   kind: proposition
@@ -340,16 +356,37 @@ prop.I.16:
   uses: [prop.I.4, prop.I.15]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 16, pp. 279–280' }, register: F-52 }]
 
+prop.I.37:
+  kind: proposition
+  label: { it: I.37 }
+  lesson: measuring
+  section: sliding
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 37, p. 332' }, register: F-75 }]
+
+prop.I.41:
+  kind: proposition
+  label: { it: I.41 }
+  uses: [prop.I.37]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 41, p. 338' }, register: F-78 }]
+
+prop.I.46:
+  kind: proposition
+  label: { it: I.46 }
+  uses: [prop.I.11, prop.I.31, prop.I.29]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 46, pp. 347–348' }, register: F-78 }]
+
 prop.I.47:
   kind: proposition
   label: { it: I.47 }
-  uses: [prop.I.4]
+  lesson: i47
+  uses: [prop.I.46, prop.I.4, prop.I.41]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 47, pp. 349–350' }, register: F-52 }]
 
 prop.I.48:
   kind: proposition
   label: { it: I.48 }
-  uses: [prop.I.47]
+  lesson: i48
+  uses: [prop.I.47, prop.I.8]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 48, pp. 368–369' }, register: F-52 }]
 
 prop.III.31:

@@ -28,7 +28,7 @@ export interface VisualState {
   highlighted: string[]
   classes: { members: string[]; mark: Mark }[]
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
-  /** What to write beside a segment, or after the name of a point */
+  /** What to write beside a segment, inside an angle or a polygon, or after the name of a point */
   labels: Record<string, string>
   /** What moves into place when the state opens */
   arrival?: Arrival

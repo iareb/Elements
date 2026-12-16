@@ -514,7 +514,7 @@ function Measures({
   measures: MeasureDef[]
   figure: Figure<unknown>
   scene: SceneDef
-  /** An angle with a letter in the figure is called by it */
+  /** An angle or an area with something written in the figure is called by it */
   labels: Record<string, string>
   suspended: boolean
 }) {
@@ -523,10 +523,10 @@ function Measures({
   const letters = [...new Set(shown.flat())].map((n) => labels[n])
   const callOf = (n: string) => {
     const kind = figure.get(n)?.kind
-    // An area is called by the corners of its figure, as in the drawing
-    if (kind === 'polygon') return strings.area(pointsOf(scene, n).join(''))
-    const letter = kind === 'angle' ? labels[n] : undefined
-    return letter && letters.filter((l) => l === letter).length === 1 ? letter : n
+    const letter = kind === 'angle' || kind === 'polygon' ? labels[n] : undefined
+    if (letter && letters.filter((l) => l === letter).length === 1) return letter
+    // An area with nothing written in it is called by the corners of its figure
+    return kind === 'polygon' ? strings.area(pointsOf(scene, n).join('')) : n
   }
   const values = shown.flatMap((names) => {
     let total = 0

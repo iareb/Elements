@@ -60,6 +60,8 @@ describe('the content', () => {
       'i16',
       'i27',
       'i32',
+      'i47',
+      'i48',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -350,7 +352,7 @@ describe('"Consulta" with nothing typed', () => {
     const numbers = titles('proposition').flatMap(
       (t) => t.match(/(?:Proposizione |\()(I+\.\d+)/)?.[1] ?? [],
     )
-    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.10'])
+    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.8'])
     expect(numbers.at(-1)).toBe('III.31')
   })
 
@@ -373,10 +375,15 @@ describe('"Consulta" with nothing typed', () => {
     // Cited by the steps, with no lesson planned of their own
     expect(closed.map((r) => r.title)).toEqual([
       'Proposizione I.3',
+      'Proposizione I.8 · Tre lati',
       'Proposizione I.10',
+      'Proposizione I.11',
       'Proposizione I.13',
+      'Proposizione I.14',
       'Proposizione I.23',
       'Proposizione I.31',
+      'Proposizione I.41',
+      'Proposizione I.46',
     ])
     for (const r of all()) if (r.card) expect(content.catalogue.cards).toHaveProperty(r.card)
   })
@@ -407,8 +414,8 @@ describe('the catalogue', () => {
     expect(messages('items: [space, foundations, hilbert]', 'items: [space, hilbert]')).toEqual([
       'lesson "foundations" is in no theme',
     ])
-    expect(messages('start: [space/try-it]', 'start: [space/try-it-again]')).toEqual([
-      'no lesson or section "space/try-it-again"',
+    expect(messages('start: [foundations/in-the-disk]', 'start: [foundations/in-a-disk]')).toEqual([
+      'no lesson or section "foundations/in-a-disk"',
     ])
     expect(messages('items: [iii31]', 'items: [iii32]')).toEqual([
       '"iii32" is neither a lesson nor a card',
@@ -1037,6 +1044,43 @@ describe('the lesson on measuring', () => {
     expect(after('is: largest', 'is: longest')).toContain(
       'ell is a polygon: "longest" compares segments',
     )
+  })
+})
+
+describe('the lesson on Pythagoras', () => {
+  const lesson = load().lessons.get('i47')!
+  const scene = lesson.def.scenes!.frame!
+  const space = spaceOf('euclidean')
+
+  it('slides the triangles of the frame, without turning or stretching them', () => {
+    const e = evaluate(space, scene, defaultPositions(space, scene))
+    if (!e.ok) throw new Error(e.reason)
+    const corners = (n: string) => {
+      const v = e.figure.get(n)
+      if (v?.kind !== 'polygon') throw new Error(`${n} is no polygon`)
+      return v.vertices as { x: number; y: number }[]
+    }
+    for (const n of ['2', '3', '4']) {
+      const [from, to] = [corners(`t${n}`), corners(`n${n}`)]
+      const steps = from.map((p, i) => [to[i]!.x - p.x, to[i]!.y - p.y])
+      for (const s of steps) {
+        expect(s[0]).toBeCloseTo(steps[0]![0]!, 9)
+        expect(s[1]).toBeCloseTo(steps[0]![1]!, 9)
+      }
+    }
+  })
+
+  it('may name what is only measured, but not what is nowhere', () => {
+    const after = (from: string, to: string) =>
+      problemsAfter((f) => {
+        const l = f.lessons.find((x) => x.yaml.path.includes('i47/'))!
+        l.yaml.text = edit(l.yaml.text, from, to)
+      }).map((p) => p.message)
+    const two = 'small: a², large: b²'
+    expect(after(two, `${two}, border: d²`)).toEqual(['border is not in scene "frame"'])
+    expect(after(two, `${two}, t2: d²`)).toEqual([
+      't2 has a label but is not shown: add it to show',
+    ])
   })
 })
 

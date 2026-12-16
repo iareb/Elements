@@ -134,7 +134,7 @@ export const strings = {
   movablePoint: (name: string) =>
     `Punto ${name}, si può spostare: trascinalo, oppure usa le frecce (con Maiuscole per passi piccoli)`,
   measures: 'Misure della figura',
-  measuresNote: 'Misurate su questa figura: mostrano un caso, non dimostrano.',
+  measuresNote: 'Misurate su questa figura: non sono una prova.',
   /** Which space to draw, in a section that compares several */
   chooseScene: 'Spazio',
   length: (name: string, value: number) => `${name} = ${decimal.format(value)}`,

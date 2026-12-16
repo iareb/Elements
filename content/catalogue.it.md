@@ -52,22 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card i47
-title: Il teorema di Pitagora
-
-In un triangolo rettangolo il quadrato costruito sul lato più lungo è uguale ai quadrati costruiti sugli altri due, presi insieme. È la I.47 di Euclide.
-
-### how
-Quadrati di carta da ritagliare e confrontare, poi la dimostrazione di Euclide, che passa per due coppie di triangoli uguali.
-
-## card i48
-title: L’inverso del teorema di Pitagora
-
-Se il quadrato su un lato è uguale ai quadrati sugli altri due, presi insieme, l’angolo fra quei due è retto. È la I.48 di Euclide.
-
-### how
-Con uno spago diviso in dodici parti uguali si forma un triangolo di lati 3, 4 e 5. Poi la dimostrazione dice perché l’angolo è retto.
-
 ## card iii31
 title: L’angolo nel semicerchio
 

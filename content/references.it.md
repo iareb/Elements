@@ -180,10 +180,20 @@ title: Proposizione I.3
 
 Dati due segmenti disuguali, dal maggiore si può togliere una parte uguale al minore.
 
+## ref prop.I.8
+title: Proposizione I.8 · Tre lati
+
+Se due triangoli hanno i tre lati uguali, ciascuno a ciascuno, hanno uguali anche gli angoli compresi fra i lati uguali.
+
 ## ref prop.I.10
 title: Proposizione I.10
 
 Un segmento dato si può dividere a metà.
+
+## ref prop.I.11
+title: Proposizione I.11
+
+Da un punto dato su una retta si può tracciare una retta ad angolo retto con quella.
 
 ## ref prop.I.13
 title: Proposizione I.13
@@ -241,6 +251,26 @@ Se due rette si tagliano, formano angoli opposti al vertice uguali fra loro.
 title: Proposizione I.16 · L’angolo esterno è maggiore
 
 In ogni triangolo, se si prolunga un lato, l’angolo esterno è maggiore di ciascuno dei due angoli interni e opposti.
+
+## ref prop.I.14
+title: Proposizione I.14
+
+Se due rette partono dallo stesso punto, da parti opposte di una terza, e formano con lei due angoli vicini che insieme valgono due retti, le due rette sono una il prolungamento dell’altra.
+
+## ref prop.I.37
+title: Proposizione I.37
+
+I triangoli con la stessa base, e fra le stesse parallele, hanno la stessa area.
+
+## ref prop.I.41
+title: Proposizione I.41
+
+Se un parallelogramma e un triangolo hanno la stessa base e sono fra le stesse parallele, il parallelogramma è il doppio del triangolo.
+
+## ref prop.I.46
+title: Proposizione I.46
+
+Su un segmento dato si può costruire un quadrato.
 
 ## ref prop.I.47
 title: Proposizione I.47 · Teorema di Pitagora

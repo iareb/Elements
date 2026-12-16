@@ -117,7 +117,8 @@ export function FigureView<P>({
 
   // Texts beside the figure need room at its sides; a letter, or what is inside an angle, does not
   const written = Object.entries(state.labels).some(
-    ([name, text]) => text.length > 2 && figure.get(name)?.kind !== 'angle',
+    ([name, text]) =>
+      text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
   )
   const fitted = useMemo(
     () =>

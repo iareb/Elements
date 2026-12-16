@@ -525,6 +525,25 @@ export function draw<P>(
       .filter((p) => !pieces.some(([b, c]) => crosses(a.vertex, p, b, c)))
     write(`${name}-label`, text, places, a.vertex, ANGLE_LABEL_CLEAR)
   }
+  // Inside a polygon: at the middle of its corners, or near it, towards one of them
+  for (const name of state.visible) {
+    const text = state.labels[name]
+    const v = figure.get(name)
+    if (!text || v?.kind !== 'polygon') continue
+    const corners = v.vertices.map(place)
+    if (!corners.every((c) => c.visible)) continue
+    const middle = {
+      x: corners.reduce((s, c) => s + c.x, 0) / corners.length,
+      y: corners.reduce((s, c) => s + c.y, 0) / corners.length,
+    }
+    const near = [0.25, 0.4].flatMap((t) =>
+      corners.map((c) => ({
+        x: middle.x + t * (c.x - middle.x),
+        y: middle.y + t * (c.y - middle.y),
+      })),
+    )
+    write(`${name}-label`, text, [middle, ...near])
+  }
   // Beside a segment: on the side away from the middle of the figure, at its middle or near it
   for (const name of state.visible) {
     const text = state.labels[name]
