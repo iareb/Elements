@@ -1,0 +1,324 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.4 · Two sides and the angle between them, from a broken tile to the axiom Hilbert makes of it.
+# Structure only: the text is in it.md. The second triangle is built from the two sides and the
+# angle of the first and from nothing else, so what is measured on it is what the lesson claims.
+
+id: i4
+order: 104
+euclid: prop.I.4
+
+entries:
+  - id: side-angle-side
+    kind: proposition
+    target: statement
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 4, pp. 247–248' }, register: F-52 }]
+
+givens: [sides, angle]
+
+assumptions:
+  superposition:
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.4, pp. 249–250' }, register: F-14 }
+
+scenes:
+  # Two rods of fixed length joined at A: C goes round, and only the opening changes
+  hinge:
+    space: euclidean
+    points:
+      A: { at: [-1.5, -1] }
+      B: { at: [1.5, -1] }
+      C: { at: [-0.4, 0.9], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, radius: 2.2 } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # E goes round D as far as B is from A; F is where the angle and the second side send it.
+  # X, Y and Z are the corners of the first triangle once laid on the second.
+  triangles:
+    space: euclidean
+    points:
+      A: { at: [-3.2, 1.4], movable: true }
+      B: { at: [-4.3, -0.9], movable: true }
+      C: { at: [-1.4, -0.9], movable: true }
+      D: { at: [2.2, 1.3], movable: true }
+      E: { at: [0, 0], movable: true, on: c }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      BAC: { angle: [B, A, C] }
+      c: { circle: { center: D, radius: AB } }
+      H: { turn: { point: E, around: D, by: BAC } }
+      F: { along: { from: D, direction: [D, H], length: AC } }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      DF: { segment: [D, F] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      EDF: { angle: [E, D, F] }
+      DEF: { angle: [D, E, F] }
+      DFE: { angle: [D, F, E] }
+      X: { along: { from: D, direction: [D, E], times: 0 } }
+      Y: { along: { from: D, direction: [D, E], length: AB } }
+      Z: { along: { from: D, direction: [D, H], length: AC } }
+      first: { polygon: [A, B, C] }
+      laid: { polygon: [X, Y, Z] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # The angle at B, the side AB and the length of the side in front of B: the compass centred at A
+  # meets the line twice, in C and in D (V-22)
+  not-between:
+    space: euclidean
+    points:
+      A: { at: [-0.6, 1.4] }
+      B: { at: [-2.4, -1] }
+      G: { at: [3, -1] }
+    objects:
+      r: { line: [B, G] }
+      M: { mirror: { point: A, in: [B, G] } }
+      c: { circle: { center: A, radius: 2.65 } }
+      C: { intersection: [c, r], pick: { left-of: [A, M] } }
+      D: { intersection: [c, r], pick: { right-of: [A, M] } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      BD: { segment: [B, D] }
+      AC: { segment: [A, C] }
+      AD: { segment: [A, D] }
+      ABC: { angle: [A, B, C] }
+
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.38, 0.6], movable: true }
+      B: { at: [-0.74, 0.02], movable: true }
+      C: { at: [0.02, 0.12], movable: true }
+      D: { at: [0.5, 0.12], movable: true }
+      E: { at: [0.02, -0.4], movable: true, on: c }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      BAC: { angle: [B, A, C] }
+      c: { circle: { center: D, radius: AB } }
+      H: { turn: { point: E, around: D, by: BAC } }
+      F: { along: { from: D, direction: [D, H], length: AC } }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      DF: { segment: [D, F] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      EDF: { angle: [E, D, F] }
+      DEF: { angle: [D, E, F] }
+      DFE: { angle: [D, F, E] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  sphere:
+    space: sphere
+    points:
+      A: { at: [50, -30], movable: true }
+      B: { at: [5, -55], movable: true }
+      C: { at: [10, -5], movable: true }
+      D: { at: [20, 45], movable: true }
+      E: { at: [-20, 15], movable: true, on: c }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      BAC: { angle: [B, A, C] }
+      c: { circle: { center: D, radius: AB } }
+      H: { turn: { point: E, around: D, by: BAC } }
+      F: { along: { from: D, direction: [D, H], length: AC } }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      DF: { segment: [D, F] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      EDF: { angle: [E, D, F] }
+      DEF: { angle: [D, E, F] }
+      DFE: { angle: [D, F, E] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # Two right angles between sides of taxicab length 2; the third sides measure 4 and 2 (V-04)
+  taxicab:
+    space: euclidean
+    points:
+      A: { at: [-3, -1] }
+      B: { at: [-1, -1] }
+      C: { at: [-3, 1] }
+      D: { at: [1.2, -1] }
+      E: { at: [2.2, 0] }
+      F: { at: [0.2, 0] }
+    objects:
+      H: { corner: [D, E] }
+      K: { corner: [D, F] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      DF: { segment: [D, F] }
+      DH: { segment: [D, H], role: auxiliary }
+      HE: { segment: [H, E], role: auxiliary }
+      DK: { segment: [D, K], role: auxiliary }
+      KF: { segment: [K, F], role: auxiliary }
+      BAC: { angle: [B, A, C], right: true }
+      EDF: { angle: [E, D, F], right: true }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    questions:
+      - { id: same-triangle, choose: [always, lucky, never], answer: always }
+    register: [F-52]
+  - id: opening
+    kind: exploration
+    level: 2
+    scene: hinge
+    show: [AB, AC, BC, BAC]
+    measure:
+      - { values: [AB, AC, BAC, BC] }
+    questions:
+      - { id: wider, choose: [shorter, same, longer], answer: longer }
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 24, p. 296' }, register: F-62 }
+  - id: statement
+    kind: statement
+    level: 2
+    scene: triangles
+    show: [AB, BC, AC, DE, EF, DF]
+    equal: [[AB, DE], [AC, DF], [BAC, EDF]]
+    labels: { BAC: α, EDF: α }
+    measure:
+      - equal: [BC, EF]
+      - equal: [ABC, DEF]
+      - equal: [ACB, DFE]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: triangles
+    register: [F-45, V-20]
+    steps:
+      - id: givens
+        show: [AB, BC, AC, DE, EF, DF]
+        equal: [[AB, DE], [AC, DF], [BAC, EDF]]
+        labels: { BAC: α, EDF: α }
+        refs: [given.sides, given.angle]
+      - id: lay
+        show: [AB, BC, AC, DE, EF, DF, first, laid]
+        quiet: [X, Y, Z]
+        equal: [[AB, DE], [AC, DF], [BAC, EDF]]
+        labels: { BAC: α, EDF: α }
+        arrive: { laid: first }
+        refs: [assume.superposition]
+      - id: first-side
+        show: [AB, BC, AC, DE, EF, DF, laid]
+        quiet: [X, Y, Z]
+        equal: [[AB, DE]]
+        highlight: [E]
+        refs: [given.sides, step.lay]
+        measure:
+          - equal: [AB, DE]
+      - id: second-side
+        show: [AB, BC, AC, DE, EF, DF, laid]
+        quiet: [X, Y, Z]
+        equal: [[AB, DE], [AC, DF], [BAC, EDF]]
+        highlight: [F]
+        labels: { BAC: α, EDF: α }
+        refs: [given.angle, given.sides, step.first-side]
+        measure:
+          - equal: [BAC, EDF]
+          - equal: [AC, DF]
+      - id: third-side
+        show: [AB, BC, AC, DE, EF, DF, laid]
+        quiet: [X, Y, Z]
+        equal: [[AB, DE], [AC, DF], [BC, EF]]
+        refs: [step.first-side, step.second-side, post.1, cn.4]
+        measure:
+          - equal: [BC, EF]
+      - id: all-the-rest
+        show: [AB, BC, AC, DE, EF, DF, laid]
+        quiet: [X, Y, Z]
+        equal: [[AB, DE], [AC, DF], [BC, EF], [BAC, EDF], [ABC, DEF], [ACB, DFE]]
+        labels: { BAC: α, EDF: α, ABC: β, DEF: β, ACB: γ, DFE: γ }
+        refs: [step.third-side, cn.4]
+        measure:
+          - equal: [ABC, DEF]
+          - equal: [ACB, DFE]
+  - id: not-between
+    kind: exploration
+    level: 3
+    scene: not-between
+    show: [AB, BC, AC, AD, ABC]
+    equal: [[AC, AD]]
+    labels: { ABC: β }
+    arrive: { AD: AC }
+    measure:
+      - equal: [AC, AD]
+      - { values: [BC, BD] }
+    questions:
+      - { id: how-many, choose: [one, two, many], answer: two, reveal: figure }
+    register: [V-22]
+  - id: critical-note
+    kind: note
+    level: 3
+    register: [F-01]
+    sources:
+      - {
+          source: heath-1908-1,
+          at: { it: 'commenti alla nozione comune 4 e a I.4, pp. 224–226 e 249–250' },
+          register: F-14,
+        }
+      - { source: heath-1908-1, at: { it: 'commento a I.4, p. 249' }, register: F-63 }
+      - { source: hilbert-1902, at: { it: '§ 6, pp. 10–11' }, register: F-60 }
+      - { source: petrunin-2025, at: { it: 'Assioma IV, p. 19' }, register: F-64 }
+  - id: other-spaces
+    kind: exploration
+    level: 4
+    scenes: [disk, sphere]
+    show: [AB, BC, AC, DE, EF, DF]
+    equal: [[AB, DE], [AC, DF], [BAC, EDF]]
+    measure:
+      - { scene: disk, equal: [BC, EF] }
+      - { scene: sphere, equal: [BC, EF] }
+    questions:
+      - { id: still-true, choose: [both, disk-only, none], answer: both, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Affermazione 12.19, pp. 100–101' }, register: F-64 }
+    register: [V-20, V-23]
+  - id: taxicab
+    kind: exploration
+    level: 4
+    scene: taxicab
+    show: [AB, BC, AC, DE, EF, DF, DH, HE, DK, KF, BAC, EDF]
+    labels: { AB: '2', AC: '2', BC: '4', DE: '2', DF: '2', EF: '2' }
+    measure:
+      - { sum: [DH, HE], equals: AB }
+      - { sum: [DK, KF], equals: AC }
+      - { values: [AB, AC], total: true }
+      - { values: [EF] }
+    questions:
+      - { id: third-side, choose: [equal, different], answer: different, reveal: figure }
+    sources:
+      - { source: hilbert-1902, at: { it: '§ 11, pp. 20–21' }, register: F-60 }
+    register: [V-04]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: on-the-phone, choose: [angles, two-sides, between], answer: between }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Assioma V, p. 19' }, register: F-65 }
+    register: [F-52]

@@ -359,7 +359,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 .join(' ')}
             />
           )}
-          {sectionBlock?.parts.more && !step && (
+          {/* What goes deeper speaks of the figure, and would give the answer away: it waits with it */}
+          {sectionBlock?.parts.more && !step && !waiting && (
             <details className="more">
               <summary>{strings.more}</summary>
               <Markdown text={sectionBlock.parts.more} />

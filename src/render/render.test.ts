@@ -356,6 +356,43 @@ describe('writing inside the angles', () => {
   })
 })
 
+describe('writing in an angle with little room', () => {
+  const [A, B, C] = [point(0, 1), point(-0.8, -0.6), point(0.8, -0.6)]
+  const figure: Figure<typeof A> = new Map<string, Value<typeof A>>([
+    ['A', { kind: 'point', at: A }],
+    ['B', { kind: 'point', at: B }],
+    ['C', { kind: 'point', at: C }],
+    ['AB', { kind: 'segment', from: A, to: B, length: 1.8 }],
+    ['AC', { kind: 'segment', from: A, to: C, length: 1.8 }],
+    ['BC', { kind: 'segment', from: B, to: C, length: 1.6 }],
+    ['BAC', { kind: 'angle', from: B, vertex: A, to: C, degrees: 53 }],
+  ])
+  const state: VisualState = {
+    scene: 's',
+    visible: [...figure.keys()],
+    highlighted: [],
+    classes: [],
+    roles: {},
+    labels: { BAC: 'α' },
+  }
+  const label = (scale: number) => {
+    const view = { center: point(0, 0), scale }
+    const s = draw(figure, state, view, SIZE).find((x) => x.key === 'BAC-label')
+    return s?.type === 'label' && { y: s.y, base: toScreen(view, SIZE, B).y }
+  }
+
+  it('writes the letter inside the triangle, or not at all', () => {
+    const large = label(80)
+    expect(large && large.y < large.base).toBe(true)
+    // So small that the only free places are past the opposite side
+    for (const scale of [10, 15, 20, 25, 30, 40]) {
+      const small = label(scale)
+      if (small) expect(small.y).toBeLessThan(small.base)
+    }
+    expect(label(10)).toBeFalsy()
+  })
+})
+
 describe('drawing a whole line', () => {
   const state = (visible: string[]): VisualState => ({
     scene: 's',

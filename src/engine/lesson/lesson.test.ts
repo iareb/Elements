@@ -39,7 +39,14 @@ const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'
 describe('the content', () => {
   it('loads with no problems, its lessons in the order of the path, not of their folders', () => {
     const content = load()
-    expect([...content.lessons.keys()]).toEqual(['figures', 'space', 'foundations', 'i1', 'i32'])
+    expect([...content.lessons.keys()]).toEqual([
+      'figures',
+      'space',
+      'foundations',
+      'i1',
+      'i4',
+      'i32',
+    ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
       expect(ids).toContain(`post.${n}`)
@@ -272,8 +279,9 @@ describe('"Consulta" with nothing typed', () => {
     expect(definitions).toContain('Triangolo equilatero, isoscele, scaleno (Def. 20)')
     expect(titles('postulate')).toHaveLength(5)
     expect(titles('postulate')[0]).toContain('Postulato 1')
+    // A proposition with a lesson is listed by the lesson's own entry: "Lato, angolo, lato (I.4)"
     const numbers = titles('proposition').flatMap(
-      (t) => t.match(/Proposizione (I+\.\d+)/)?.[1] ?? [],
+      (t) => t.match(/(?:Proposizione |\()(I+\.\d+)/)?.[1] ?? [],
     )
     expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.4', 'I.5', 'I.13', 'I.15'])
     expect(numbers.at(-1)).toBe('III.31')

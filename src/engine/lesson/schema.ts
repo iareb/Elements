@@ -65,7 +65,11 @@ export const objectDef = z.union([
   z.strictObject({
     circle: z.union([
       z.strictObject({ center: objectName, through: objectName }),
-      z.strictObject({ center: objectName, radius: z.number().positive() }),
+      /** A radius in the units of the scene, or as long as a segment above: the compass carries it */
+      z.strictObject({
+        center: objectName,
+        radius: z.union([z.number().positive(), objectName]),
+      }),
     ]),
     role,
   }),
@@ -84,8 +88,8 @@ export const objectDef = z.union([
       .strictObject({
         from: objectName,
         direction: pair,
-        /** How far to go: a length, or so many times the distance between the two points of direction (once, when neither is given) */
-        length: z.number().positive().optional(),
+        /** How far to go: a length, as a number or as a segment above has it, or so many times the distance between the two points of direction (once, when neither is given) */
+        length: z.union([z.number().positive(), objectName]).optional(),
         times: z.number().optional(),
       })
       .refine((a) => a.length === undefined || a.times === undefined, {

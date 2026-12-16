@@ -309,8 +309,16 @@
                               "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                             },
                             "radius": {
-                              "type": "number",
-                              "exclusiveMinimum": 0
+                              "anyOf": [
+                                {
+                                  "type": "number",
+                                  "exclusiveMinimum": 0
+                                },
+                                {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                                }
+                              ]
                             }
                           },
                           "required": [
@@ -454,8 +462,16 @@
                           "maxItems": 2
                         },
                         "length": {
-                          "type": "number",
-                          "exclusiveMinimum": 0
+                          "anyOf": [
+                            {
+                              "type": "number",
+                              "exclusiveMinimum": 0
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                            }
+                          ]
                         },
                         "times": {
                           "type": "number"

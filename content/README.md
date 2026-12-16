@@ -60,6 +60,7 @@ objects:
   H: { corner: [A, B] } # level with A, in line above or below B; in the plane only
   M: { along: { from: A, direction: [A, B], times: 0.5 } } # times: a multiple of AB
   X: { intersection: [r, s] } # two lines meet once: pick is needed with a circle or on the sphere
+  F: { along: { from: D, direction: [D, E], length: AB } } # as long as AB; a circle's radius can be a segment too
   D: { turn: { point: B, around: A, by: 60 } } # to the left, in degrees or by an angle above; clockwise: true for the right
   E: { mirror: { point: C, in: [A, B] } } # the mirror image of C in the line AB
   ABC: { angle: [A, B, C], right: true } # marked with a square, and checked on the random figures
@@ -122,7 +123,7 @@ questions:
   - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
 ```
 
-`reveal: figure` keeps the section's figure hidden until the question is answered. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that.
+`reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that.
 
 In the language file each question has a block: one line per option, the question as its body, the explanation under `### answer`. `{name}` shows a measure of the question.
 

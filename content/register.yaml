@@ -117,10 +117,14 @@ F-13:
 F-14:
   claim: >-
     Euclid proves I.4 by placing one triangle on the other (superposition), a method he used,
-    Heath says, with reluctance.
+    Heath says, with reluctance, avoiding it where he could. Common Notion 4 seems meant to make
+    it legitimate, but is for Heath more likely than not an addition by others.
   status: checked
   sources:
-    - { source: heath-1908-1, at: 'I.4 and its note, pp. 247–249' }
+    - {
+        source: heath-1908-1,
+        at: 'I.4 and its note, pp. 247–249; note on Common Notion 4, pp. 224–226',
+      }
 
 F-15:
   claim: >-
@@ -386,6 +390,49 @@ F-61:
   sources:
     - { source: hilbert-1902, at: 'chapter II, §§ 9–10, pp. 17–20' }
 
+F-62:
+  claim: >-
+    I.24: of two triangles with two sides equal to two sides, the one with the greater angle
+    between them has the greater third side.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.24, p. 296' }
+
+F-63:
+  claim: >-
+    Jacques Peletier (1557) objected that, if superposition were allowed as a method of proof, the
+    whole of geometry would be full of such proofs. In I.4 the words that recall that two straight
+    lines cannot enclose a space are, for Heiberg and Heath, an early addition by others.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'notes on I.4, p. 249' }
+
+F-64:
+  claim: >-
+    Petrunin takes the whole of I.4 as an axiom (IV: two sides equal and the angles between them
+    equal up to sign), and proves that it holds in the hyperbolic plane too.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Axiom IV, p. 19; Claim 12.19, pp. 100–101' }
+
+F-65:
+  claim: >-
+    Multiplying two sides of a triangle by the same number, with the same angle between them,
+    gives a triangle with the same angles: three angles fix the shape, not the size.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Axiom V, p. 19' }
+
+V-04:
+  claim: >-
+    With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
+    (−1, 1) have two sides of length 2 with a right angle between them, and third sides of length
+    4 and 2.
+  status: checked
+  how: >-
+    By calculation, adding the displacements along the two directions: 2 + 0, 0 + 2 and 2 + 2 in
+    the first; 1 + 1, 1 + 1 and 2 + 0 in the second. The angle is the ordinary one, 90° in both.
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -518,6 +565,26 @@ V-21:
   how: >-
     A diagonal cuts it into two triangles with the three sides equal, so with equal angles (I.8);
     the alternate angles at the diagonal are then equal, and opposite sides are parallel (I.27).
+
+V-22:
+  claim: >-
+    Two sides and an angle that is not between them can belong to two different triangles: with
+    an angle of about 53° at B, AB = 3 and 2.65 for the side in front of B, BC can be about 2.9 or
+    0.7. When the side in front of the angle is longer than AB there is only one.
+  status: checked
+  how: >-
+    The circle of centre A and radius 2.65 meets the ray from B twice when the distance of A from
+    it, 2.4, is less than the radius and the radius is less than AB; when the radius is greater
+    than AB, B is inside the circle and the ray leaves it once.
+
+V-23:
+  claim: >-
+    I.4 holds on the sphere too, between points that are not opposite.
+  status: checked
+  how: >-
+    Rotations and reflections of the sphere carry one triangle onto the other (V-20), and two
+    points that are not opposite are joined by one shortest arc only. Checked on 1,000 random
+    triangles by pnpm lessons.
 
 V-18:
   claim: >-

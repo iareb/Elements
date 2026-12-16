@@ -277,6 +277,8 @@ prop.I.32:
 prop.I.4:
   kind: proposition
   label: { it: I.4 }
+  lesson: i4
+  uses: [post.1, cn.4]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 4, pp. 247–248' }, register: F-52 }]
 
 prop.I.5:

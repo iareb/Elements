@@ -72,6 +72,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('circle' in def) {
       need(p, def.circle.center, ['point'], 'the centre')
       if ('through' in def.circle) need(p, def.circle.through, ['point'], 'the point')
+      else if (typeof def.circle.radius === 'string')
+        need(p, def.circle.radius, ['segment'], 'the radius')
     } else if ('intersection' in def) {
       def.intersection.forEach((n) => need(p, n, ['circle', 'segment', 'line'], 'the curve'))
       if (def.intersection[0] === def.intersection[1])
@@ -90,6 +92,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('along' in def) {
       need(p, def.along.from, ['point'], 'the point')
       def.along.direction.forEach((n) => need(p, n, ['point'], 'the point'))
+      if (typeof def.along.length === 'string') need(p, def.along.length, ['segment'], 'the length')
     } else if ('turn' in def) {
       need(p, def.turn.point, ['point'], 'the point')
       need(p, def.turn.around, ['point'], 'the centre')

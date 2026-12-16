@@ -116,6 +116,13 @@ export function evaluate<P>(
   judge()
   if (halted()) return { ok: true, figure, ...verdict }
 
+  /** A length written as a number, or as the name of a segment already there */
+  const lengthOf = (length: number | string): number | undefined => {
+    if (typeof length === 'number') return length
+    const v = figure.get(length)
+    return v?.kind === 'segment' ? v.length : undefined
+  }
+
   /** A circle, a line, or the whole line through a segment */
   const curveOf = (name: string): Curve<P> | undefined => {
     const v = figure.get(name)
@@ -158,12 +165,13 @@ export function evaluate<P>(
     } else if ('circle' in def) {
       const c = pointOf(def.circle.center)
       if (c === undefined) continue
-      let radius: number
+      let radius: number | undefined
       if ('through' in def.circle) {
         const through = pointOf(def.circle.through)
         if (through === undefined) continue
         radius = space.distance(c, through) // Postulate 3: the circle with centre c through a point
-      } else radius = def.circle.radius
+      } else radius = lengthOf(def.circle.radius)
+      if (radius === undefined) continue
       figure.set(name, { kind: 'circle', center: c, radius })
     } else if ('intersection' in def) {
       const [n1, n2] = def.intersection
@@ -210,7 +218,9 @@ export function evaluate<P>(
         }
       // Carry the direction to the starting point, then walk the length wanted along it
       const ahead = space.apply(space.translation(d1, from), d2)
-      const times = def.along.times ?? (def.along.length ?? length) / length
+      const wanted = lengthOf(def.along.length ?? length)
+      if (wanted === undefined) continue
+      const times = def.along.times ?? wanted / length
       const at = space.along(from, ahead, times)
       figure.set(name, { kind: 'point', at })
     } else if ('turn' in def) {

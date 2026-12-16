@@ -388,13 +388,21 @@ export function draw<P>(
   }
   // Labels last, once every line is known: away from the middle of the figure, off the lines,
   // off each other and inside the screen
-  const distance = distanceToLines(lines)
+  const pieces = piecesOf(lines)
+  const distance = distanceToLines(lines, pieces)
   const taken: { at: Point; half: number }[] = []
   /**
    * Writes a text at the first of the places that is clear. When none is, a point keeps its name,
-   * at the clearest; what would be beside a segment is left out, since it would cross a line.
+   * at the clearest; what would be beside a segment, or in an angle, is left out with less room
+   * than it needs, since it would cross a line.
    */
-  const write = (key: string, text: string, places: Point[], own?: Point) => {
+  const write = (
+    key: string,
+    text: string,
+    places: Point[],
+    own?: Point,
+    least = own ? -Infinity : LABEL_CLEAR,
+  ) => {
     const half = spineOf(text)
     const others = visiblePoints.filter((q) => !own || Math.hypot(q.x - own.x, q.y - own.y) > 1)
     const clearance = (c: Point) => {
@@ -410,27 +418,28 @@ export function draw<P>(
       )
       // Along the middle of the text, from its first letter to its last
       const steps = Math.ceil((2 * half) / 6)
-      let least = Infinity
+      let nearest = Infinity
       for (let i = 0; i <= steps; i++) {
         const q = { x: c.x - half + (steps ? (2 * half * i) / steps : 0), y: c.y }
         // A long text keeps clear of its own point too, ring included; a letter is placed off it
         const fromOwn = own && half > 0 ? Math.hypot(own.x - q.x, own.y - q.y) - RING : Infinity
-        least = Math.min(
-          least,
+        nearest = Math.min(
+          nearest,
           distance(q),
           fromOwn,
           ...others.map((o) => Math.hypot(o.x - q.x, o.y - q.y) - SIZES.point),
         )
       }
-      return least - (inside ? 0 : 100) - (overlaps ? 50 : 0)
+      return nearest - (inside ? 0 : 100) - (overlaps ? 50 : 0)
     }
+    if (places.length === 0) return
     let best = { place: places[0]!, clear: -Infinity }
     for (const p of places) {
       const clear = clearance(p)
       if (clear > best.clear + 1e-6) best = { place: p, clear }
       if (clear >= LABEL_CLEAR) break
     }
-    if (!own && best.clear < LABEL_CLEAR) return
+    if (best.clear < least) return
     const { x, y } = best.place
     taken.push({ at: best.place, half })
     labels.push({ type: 'label', key, x: f(x), y: f(y), text, className: 'label' })
@@ -472,8 +481,11 @@ export function draw<P>(
       )
     }
     // Near the arcs first, off the middle if a line runs along it; far only in a narrow angle
-    const places = [row(0, 0, 5), row(0.4, 0, 5), row(-0.4, 0, 5), row(0, 5, 14)].flat()
-    write(`${name}-label`, text, places, a.vertex)
+    // Never past a line of the figure: beyond the opposite side it would name something else
+    const places = [row(0, 0, 5), row(0.4, 0, 5), row(-0.4, 0, 5), row(0, 5, 14)]
+      .flat()
+      .filter((p) => !pieces.some(([b, c]) => crosses(a.vertex, p, b, c)))
+    write(`${name}-label`, text, places, a.vertex, ANGLE_LABEL_CLEAR)
   }
   // Beside a segment: on the side away from the middle of the figure, at its middle or near it
   for (const name of state.visible) {
@@ -503,6 +515,8 @@ export function draw<P>(
 /** Directions tried for a label, and how far its middle must stay from lines and points, in pixels */
 const LABEL_DIRECTIONS = 24
 const LABEL_CLEAR = 9.5
+/** With less than this around it, a letter in an angle would sit on a line: better none */
+const ANGLE_LABEL_CLEAR = 6
 /** From the last arc of an angle to the middle of its label, in pixels */
 const ANGLE_LABEL_GAP = 12
 
@@ -521,9 +535,8 @@ const beside = (at: Point, dx: number, dy: number, half: number, offset: number)
   y: at.y + dy * offset,
 })
 
-/** How far a screen point is from the lines drawn: circles, and paths of straight pieces (not the arcs of the angles). */
-function distanceToLines(lines: Shape[]): (p: Point) => number {
-  const circles = lines.flatMap((s) => (s.type === 'circle' ? [s] : []))
+/** The straight pieces the lines drawn are made of, not the arcs of the angles */
+function piecesOf(lines: Shape[]): [Point, Point][] {
   const pieces: [Point, Point][] = []
   for (const s of lines) {
     if (s.type !== 'path' || s.d.includes('A')) continue
@@ -534,6 +547,24 @@ function distanceToLines(lines: Shape[]): (p: Point) => number {
       last = p
     }
   }
+  return pieces
+}
+
+/** Whether the way from a vertex to a place meets a piece of line, other than the sides that leave the vertex */
+function crosses(vertex: Point, place: Point, b: Point, c: Point): boolean {
+  const d = { x: place.x - vertex.x, y: place.y - vertex.y }
+  const e = { x: c.x - b.x, y: c.y - b.y }
+  const det = d.x * e.y - d.y * e.x
+  if (Math.abs(det) < 1e-9) return false
+  const f = { x: b.x - vertex.x, y: b.y - vertex.y }
+  const t = (f.x * e.y - f.y * e.x) / det
+  const s = (f.x * d.y - f.y * d.x) / det
+  return t > 0.05 && t <= 1 && s >= 0 && s <= 1
+}
+
+/** How far a screen point is from the lines drawn: circles, and paths of straight pieces. */
+function distanceToLines(lines: Shape[], pieces: [Point, Point][]): (p: Point) => number {
+  const circles = lines.flatMap((s) => (s.type === 'circle' ? [s] : []))
   return (p) => {
     let least = Infinity
     for (const c of circles)

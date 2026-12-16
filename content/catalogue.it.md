@@ -68,14 +68,6 @@ Che cosa vuol dire che due lunghezze o due angoli sono uguali, e quando serve un
 ### how
 Prima si confronta senza misurare, con una striscia di carta o una squadra; poi si misura.
 
-## card i4
-title: Lato, angolo, lato
-
-Se due triangoli hanno due lati uguali, e uguale l’angolo compreso fra quei lati, sono uguali in tutto: anche nel terzo lato e negli altri due angoli. È la I.4 di Euclide.
-
-### how
-La dimostrazione mette un triangolo sopra l’altro. Una nota critica spiegherà perché questo metodo fa discutere: secondo Heath, Euclide stesso lo usava controvoglia, e Hilbert ha preferito mettere quasi tutto l’enunciato fra gli assiomi.
-
 ## card i5
 title: Gli angoli alla base
 

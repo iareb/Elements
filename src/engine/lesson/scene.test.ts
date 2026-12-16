@@ -402,6 +402,58 @@ describe('checking a scene', () => {
   })
 })
 
+describe('lengths copied from a segment', () => {
+  const copied = {
+    AB: { segment: ['A', 'B'] },
+    c: { circle: { center: 'D', radius: 'AB' } },
+    F: { along: { from: 'D', direction: ['D', 'E'], length: 'AB' } },
+    DF: { segment: ['D', 'F'] },
+  }
+
+  it.each(['euclidean', 'sphere', 'poincare-disk'] as const)(
+    'carry a length to a circle and along a direction: %s',
+    (name) => {
+      const space = spaceOf(name)
+      const s = scene({
+        space: name,
+        points: {
+          A: { at: [0, 0] },
+          B: { at: [0, 0] },
+          D: { at: [0, 0] },
+          E: { at: [0, 0], on: 'c' },
+        },
+        objects: { ...copied, DE: { segment: ['D', 'E'] } },
+      })
+      expect(checkScene(s)).toEqual([])
+      const next = seededRandom(31)
+      for (let i = 0; i < 300; i++) {
+        const [A, B, D, E] = Array.from({ length: 4 }, () => space.random(next))
+        const e = evaluate(space, s, { A, B, D, E })
+        if (!e.ok) throw new Error(e.reason)
+        const length = (n: string) => {
+          const v = e.figure.get(n)
+          if (v?.kind !== 'segment') throw new Error(n)
+          return v.length
+        }
+        expect(length('DE')).toBeCloseTo(length('AB'), 6)
+        expect(length('DF')).toBeCloseTo(length('AB'), 6)
+      }
+    },
+  )
+
+  it('are refused from what is not a segment above', () => {
+    const points = { A: { at: [0, 0] }, B: { at: [1, 0] }, D: { at: [2, 0] }, E: { at: [3, 0] } }
+    const wrong = (objects: unknown) =>
+      checkScene(scene({ space: 'euclidean', points, objects })).length
+    expect(wrong(copied)).toBe(0)
+    expect(wrong({ ...copied, c: { circle: { center: 'D', radius: 'A' } } })).toBe(1)
+    expect(wrong({ c: copied.c, AB: copied.AB })).toBe(1)
+    expect(
+      wrong({ F: { along: { from: 'D', direction: ['D', 'E'], length: 'AB' } }, AB: copied.AB }),
+    ).toBe(1)
+  })
+})
+
 describe('points turned, mirrored, and bound to a curve', () => {
   const SPACES: [string, SceneDef['space']][] = [
     ['plane', 'euclidean'],

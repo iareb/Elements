@@ -18,7 +18,7 @@ themes:
 cards:
   hilbert:
     levels: [4]
-    start: [foundations/postulate-4, foundations/common-notions, i1/critical-note]
+    start: [foundations/postulate-4, foundations/common-notions, i4/critical-note]
     sources:
       - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
       - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
@@ -32,23 +32,10 @@ cards:
     levels: [1, 2]
     start: [figures/same-figure, space/try-it, i32/to-the-drawing]
 
-  i4:
-    levels: [2, 3]
-    euclid: [prop.I.4]
-    start: [figures/same-figure, foundations/postulate-4, i1/proof]
-    sources:
-      - {
-          source: heath-1908-1,
-          at: { it: 'Libro I, Prop. 4 e commento, pp. 247–249' },
-          register: F-14,
-        }
-      - { source: hilbert-1902, at: { it: 'pp. 10–11 e 20–21' }, register: F-60 }
-    register: [F-52]
-
   i5:
     levels: [3]
     euclid: [prop.I.5]
-    start: [i1/statement]
+    start: [i4/statement, figures/triangles]
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Prop. 5, pp. 251–252' }, register: F-52 }
       - { source: heath-1908-1, at: { it: 'commento a I.5, p. 254' }, register: F-15 }
@@ -63,7 +50,7 @@ cards:
   i16:
     levels: [3, 4]
     euclid: [prop.I.16]
-    start: [i32/statement, foundations/on-the-sphere]
+    start: [i4/statement, i32/statement, foundations/on-the-sphere]
     sources:
       - {
           source: heath-1908-1,
@@ -83,7 +70,7 @@ cards:
   i47:
     levels: [2, 3]
     euclid: [prop.I.47]
-    start: [space/try-it, space/distance]
+    start: [space/try-it, space/distance, i4/statement]
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Prop. 47, pp. 349–350' }, register: F-52 }
 
