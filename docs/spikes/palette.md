@@ -106,6 +106,22 @@ The tests (`src/palette/palette.test.ts`) check the colour science against its s
 3. **Highlighting has no colour:** wider, on a halo.
 4. **Construction lines are dashed** and grey.
 
+## Areas
+
+Added on December 16, 2026, with M3 step 3.8. Polygons with the same area are a third kind of class. Ticks and arcs have no place on an area, so each class fills it with a pattern in its own colour, drawn over a faint tint of the same colour:
+
+| Class | Pattern |
+| --- | --- |
+| 1, vermillion | oblique lines |
+| 2, blue | dots |
+| 3, bluish green | waves |
+
+![The three patterns in both themes and five visions](area-patterns.svg)
+
+- **In grey the patterns tell the classes apart,** where the colours do not.
+- **The tint is 12% of the colour** (`AREA_TINT`), so the pattern keeps 3:1 on it in both themes: 3.1 to 4.3 in the light one, 3.0 to 4.2 in the dark one. A test fails if it drops below.
+- **The patterns are in screen pixels:** they keep their size when the figure is zoomed, and stay still while a piece moves.
+
 ## Limits and what was not tried
 
 - **Simulations are models,** and DaltonLens's comparison between them rests on its author's observations. The real test is a colour-blind reader, which the lessons' trials with learners should include.

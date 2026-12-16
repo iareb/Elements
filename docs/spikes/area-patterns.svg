@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="770" height="860" viewBox="0 0 770 860" font-family="system-ui, sans-serif">
+<rect width="770" height="860" fill="#ffffff"/>
+<defs><pattern id="light-normal-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#d55e00"/></pattern>
+<pattern id="light-normal-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#0072b2"/><circle cx="8.25" cy="8.25" r="1.9" fill="#0072b2"/></pattern>
+<pattern id="light-normal-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#00986f" fill="none"/></pattern>
+<pattern id="light-protanopia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#817100"/></pattern>
+<pattern id="light-protanopia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#5375b5"/><circle cx="8.25" cy="8.25" r="1.9" fill="#5375b5"/></pattern>
+<pattern id="light-protanopia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#948c6d" fill="none"/></pattern>
+<pattern id="light-deuteranopia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#9e8c00"/></pattern>
+<pattern id="light-deuteranopia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#3b67b1"/><circle cx="8.25" cy="8.25" r="1.9" fill="#3b67b1"/></pattern>
+<pattern id="light-deuteranopia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#858172" fill="none"/></pattern>
+<pattern id="light-tritanopia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#d85469"/></pattern>
+<pattern id="light-tritanopia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#007995"/><circle cx="8.25" cy="8.25" r="1.9" fill="#007995"/></pattern>
+<pattern id="light-tritanopia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#388fa8" fill="none"/></pattern>
+<pattern id="light-achromatopsia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#828282"/></pattern>
+<pattern id="light-achromatopsia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#6d6d6d"/><circle cx="8.25" cy="8.25" r="1.9" fill="#6d6d6d"/></pattern>
+<pattern id="light-achromatopsia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#858585" fill="none"/></pattern>
+<pattern id="dark-normal-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#d55e00"/></pattern>
+<pattern id="dark-normal-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#1975b3"/><circle cx="8.25" cy="8.25" r="1.9" fill="#1975b3"/></pattern>
+<pattern id="dark-normal-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#009e73" fill="none"/></pattern>
+<pattern id="dark-protanopia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#817100"/></pattern>
+<pattern id="dark-protanopia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#5777b6"/><circle cx="8.25" cy="8.25" r="1.9" fill="#5777b6"/></pattern>
+<pattern id="dark-protanopia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#9a9271" fill="none"/></pattern>
+<pattern id="dark-deuteranopia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#9e8c00"/></pattern>
+<pattern id="dark-deuteranopia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#426ab2"/><circle cx="8.25" cy="8.25" r="1.9" fill="#426ab2"/></pattern>
+<pattern id="dark-deuteranopia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#8a8676" fill="none"/></pattern>
+<pattern id="dark-tritanopia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#d85469"/></pattern>
+<pattern id="dark-tritanopia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#007c97"/><circle cx="8.25" cy="8.25" r="1.9" fill="#007c97"/></pattern>
+<pattern id="dark-tritanopia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#3b95af" fill="none"/></pattern>
+<pattern id="dark-achromatopsia-1" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M4 0V8" stroke-width="1.75" stroke="#828282"/></pattern>
+<pattern id="dark-achromatopsia-2" width="11" height="11" patternUnits="userSpaceOnUse"><circle cx="2.75" cy="2.75" r="1.9" fill="#707070"/><circle cx="8.25" cy="8.25" r="1.9" fill="#707070"/></pattern>
+<pattern id="dark-achromatopsia-3" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M-3 4.5L0 2L6 7L12 2L15 4.5" stroke-width="1.6" stroke="#8b8b8b" fill="none"/></pattern></defs>
+<rect x="130" y="40" width="300" height="150" fill="#fffdf8"/>
+<g transform="translate(130 40)"><path d="M15 130L15 60L85 60L85 130Z" fill="#d55e00" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#light-normal-1)" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 40)"><path d="M110 130L190 130L150 30Z" fill="#0072b2" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#light-normal-2)" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 40)"><path d="M210 130L290 130L270 40L225 40Z" fill="#00986f" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#light-normal-3)" stroke="#221f1a" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="118" y="115" font-size="13" text-anchor="end">normal</text>
+<rect x="130" y="204" width="300" height="150" fill="#fefdf8"/>
+<g transform="translate(130 204)"><path d="M15 130L15 60L85 60L85 130Z" fill="#817100" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#light-protanopia-1)" stroke="#201f1a" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 204)"><path d="M110 130L190 130L150 30Z" fill="#5375b5" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#light-protanopia-2)" stroke="#201f1a" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 204)"><path d="M210 130L290 130L270 40L225 40Z" fill="#948c6d" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#light-protanopia-3)" stroke="#201f1a" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="118" y="279" font-size="13" text-anchor="end">protanopia</text>
+<rect x="130" y="368" width="300" height="150" fill="#fffdf8"/>
+<g transform="translate(130 368)"><path d="M15 130L15 60L85 60L85 130Z" fill="#9e8c00" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#light-deuteranopia-1)" stroke="#21201a" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 368)"><path d="M110 130L190 130L150 30Z" fill="#3b67b1" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#light-deuteranopia-2)" stroke="#21201a" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 368)"><path d="M210 130L290 130L270 40L225 40Z" fill="#858172" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#light-deuteranopia-3)" stroke="#21201a" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="118" y="443" font-size="13" text-anchor="end">deuteranopia</text>
+<rect x="130" y="532" width="300" height="150" fill="#fffcfd"/>
+<g transform="translate(130 532)"><path d="M15 130L15 60L85 60L85 130Z" fill="#d85469" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#light-tritanopia-1)" stroke="#231e1f" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 532)"><path d="M110 130L190 130L150 30Z" fill="#007995" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#light-tritanopia-2)" stroke="#231e1f" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 532)"><path d="M210 130L290 130L270 40L225 40Z" fill="#388fa8" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#light-tritanopia-3)" stroke="#231e1f" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="118" y="607" font-size="13" text-anchor="end">tritanopia</text>
+<rect x="130" y="696" width="300" height="150" fill="#fdfdfd"/>
+<g transform="translate(130 696)"><path d="M15 130L15 60L85 60L85 130Z" fill="#828282" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#light-achromatopsia-1)" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 696)"><path d="M110 130L190 130L150 30Z" fill="#6d6d6d" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#light-achromatopsia-2)" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(130 696)"><path d="M210 130L290 130L270 40L225 40Z" fill="#858585" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#light-achromatopsia-3)" stroke="#1f1f1f" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="118" y="771" font-size="13" text-anchor="end">achromatopsia</text>
+<text x="280" y="26" font-size="15" font-weight="bold" text-anchor="middle">light theme</text>
+<rect x="450" y="40" width="300" height="150" fill="#1b1e26"/>
+<g transform="translate(450 40)"><path d="M15 130L15 60L85 60L85 130Z" fill="#d55e00" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#dark-normal-1)" stroke="#ece8dd" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 40)"><path d="M110 130L190 130L150 30Z" fill="#1975b3" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#dark-normal-2)" stroke="#ece8dd" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 40)"><path d="M210 130L290 130L270 40L225 40Z" fill="#009e73" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#dark-normal-3)" stroke="#ece8dd" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="450" y="204" width="300" height="150" fill="#1c1f26"/>
+<g transform="translate(450 204)"><path d="M15 130L15 60L85 60L85 130Z" fill="#817100" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#dark-protanopia-1)" stroke="#ebe7dc" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 204)"><path d="M110 130L190 130L150 30Z" fill="#5777b6" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#dark-protanopia-2)" stroke="#ebe7dc" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 204)"><path d="M210 130L290 130L270 40L225 40Z" fill="#9a9271" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#dark-protanopia-3)" stroke="#ebe7dc" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="450" y="368" width="300" height="150" fill="#1b1e26"/>
+<g transform="translate(450 368)"><path d="M15 130L15 60L85 60L85 130Z" fill="#9e8c00" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#dark-deuteranopia-1)" stroke="#ece9dd" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 368)"><path d="M110 130L190 130L150 30Z" fill="#426ab2" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#dark-deuteranopia-2)" stroke="#ece9dd" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 368)"><path d="M210 130L290 130L270 40L225 40Z" fill="#8a8676" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#dark-deuteranopia-3)" stroke="#ece9dd" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="450" y="532" width="300" height="150" fill="#1a1f21"/>
+<g transform="translate(450 532)"><path d="M15 130L15 60L85 60L85 130Z" fill="#d85469" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#dark-tritanopia-1)" stroke="#eee6e7" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 532)"><path d="M110 130L190 130L150 30Z" fill="#007c97" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#dark-tritanopia-2)" stroke="#eee6e7" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 532)"><path d="M210 130L290 130L270 40L225 40Z" fill="#3b95af" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#dark-tritanopia-3)" stroke="#eee6e7" stroke-width="2" stroke-linejoin="round"/></g>
+<rect x="450" y="696" width="300" height="150" fill="#1e1e1e"/>
+<g transform="translate(450 696)"><path d="M15 130L15 60L85 60L85 130Z" fill="#828282" fill-opacity="0.12"/><path d="M15 130L15 60L85 60L85 130Z" fill="url(#dark-achromatopsia-1)" stroke="#e8e8e8" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 696)"><path d="M110 130L190 130L150 30Z" fill="#707070" fill-opacity="0.12"/><path d="M110 130L190 130L150 30Z" fill="url(#dark-achromatopsia-2)" stroke="#e8e8e8" stroke-width="2" stroke-linejoin="round"/></g>
+<g transform="translate(450 696)"><path d="M210 130L290 130L270 40L225 40Z" fill="#8b8b8b" fill-opacity="0.12"/><path d="M210 130L290 130L270 40L225 40Z" fill="url(#dark-achromatopsia-3)" stroke="#e8e8e8" stroke-width="2" stroke-linejoin="round"/></g>
+<text x="600" y="26" font-size="15" font-weight="bold" text-anchor="middle">dark theme</text>
+</svg>

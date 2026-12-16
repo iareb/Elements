@@ -24,7 +24,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M0.5 — Risk check | **Done** (Dec 14, 2026): four spikes, four yes, with conditions in their reports; one check left to the maintainer's own hands, dragging the sphere with a finger | |
 | M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026), CI green, I.1 online; to close: the maintainer's reading of I.1 | |
 | M2 — Sample path | Steps 2.1–2.7 built (Dec 15, 2026); tried on the maintainer's phone (Dec 15, 2026): what was tried works. To close: the reading of the four lessons | **0.1**, first testable version |
-| M3 — Book I and levels 1–2 | Steps 3.1–3.7 done (Dec 16, 2026) | 0.2 |
+| M3 — Book I and levels 1–2 | Steps 3.1–3.8 done (Dec 16, 2026) | 0.2 |
 | M4 — Sphere | | 0.3 |
 | M5 — Hyperbolic geometry | | 0.4 |
 | M6 — Fifth postulate and curvature | | |
@@ -113,7 +113,7 @@ Short citations to add, with no lesson of their own: I.3, I.8, I.10, I.11, I.14,
 | 3.5 I.5 — The angles at the base **(done)** | `i5`: a roof with two equal beams. First the proof Proclus reports from Pappus, with no construction (F-15), which is the fold of 3.4; then Euclid's, in six steps, which also gives the angles under the base. The short one comes first, against the first plan, because it follows from turning the cardboard over. Level 4: it holds in the disk and on the sphere (V-27); with the taxicab distance a triangle has three equal sides and different angles (V-26). Still to come: the maintainer's reading |
 | 3.6 I.15 and I.16 — Angles that cross, angles outside **(done)** | `i15`, scissors, with half a turn to see it and Euclid's proof by sums; it holds in every space (V-28). `i16`, the exterior angle, met walking round a flower bed, with its exception on the sphere (F-10, V-18): the same construction run again there finds the step that breaks, F falling on the line BC (V-29). It holds in the hyperbolic plane (V-30), and the lesson says why the weaker result matters beside I.32. A claim can now say that something is greater. Still to come: the maintainer's reading |
 | 3.7 I.27–I.29 — Parallels **(done)** | `i27`: rails and a sleeper. The names of the angles, then the three proofs. One figure, two lines that meet in G, serves I.27 and I.29: read from the meeting to the angles, and from the angles to the meeting, where Postulate 5 comes in for the first time. Level 4: in the hyperbolic plane the first statement holds and its converse does not (V-31). I.32 and the foundations open this lesson from their citations. Still to come: the maintainer's reading |
-| 3.8 Areas, and measuring (levels 1–2) | The engine measures areas and marks equal ones: a class of areas has a colour and a pattern, since colour is never alone. `measuring`: comparing without numbers, then with them, then covering with squares |
+| 3.8 Areas, and measuring (levels 1–2) **(done)** | The engine measures the area of a polygon in the three spaces and marks equal ones: a class of areas has a colour and a pattern, oblique lines, dots or waves, which stay apart in grey ([palette spike](spikes/palette.md#areas)). A scene can ask for unit squares behind it, or for none. `measuring`: a strip of paper, then units, then squares; a fence of one length around different fields; then, at level 2, a parallelogram cut into a rectangle, the triangle as its half, and the triangle whose tip slides along a parallel, which I.47 will need. Still to come: the maintainer's reading |
 | 3.9 I.47 and I.48 — Pythagoras and back | `i47`: paper squares to cut (level 2), then Euclid's proof, where two triangles carry each small square into its part of the large one. `i48`: the cord with twelve knots, then the proof from I.47. History only where a modern source is found beside Heath |
 | 3.10 III.31 — The angle in a semicircle | `iii31`: a set square that finds the diameter of a plate. A point that runs along the circle; the attribution to Thales, more than doubtful for Heath (F-17) |
 | 3.11 What comes before, what comes after | Every lesson says what it rests on and where it is used, computed from the citations of its steps, never written by hand. On the home page a drawn map of Book I and a way in for who starts from zero |
@@ -123,7 +123,7 @@ Short citations to add, with no lesson of their own: I.3, I.8, I.10, I.11, I.14,
 
 **Not in M3:** the lesson on Hilbert's axioms, which goes with the fifth postulate in M6; questions such as "order the steps" or "find the mistake", to assess after the first lessons; Trial 0, still postponed (maintainer, December 15, 2026).
 
-**To check before writing:** the facts on symmetry (Petrunin, chapter 5, p. 39, has the reflection across a line); modern sources for the history of Pythagoras' theorem; what the patterns of areas look like to colour-blind eyes and in grey, as the palette spike did for lines.
+**To check before writing:** the facts on symmetry (Petrunin, chapter 5, p. 39, has the reflection across a line); modern sources for the history of Pythagoras' theorem; what the patterns of areas look like to colour-blind eyes and in grey, as the palette spike did for lines (done in 3.8).
 
 ## M4 — Sphere (0.3)
 
