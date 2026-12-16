@@ -449,14 +449,6 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               </a>
             )}
           </nav>
-          {nextSection && !(steps && step) && (
-            <p className="next-section">
-              <a href={hrefOf({ page: 'lesson', address: at(nextSection), highlight: false })}>
-                {strings.nextSection(block(`section ${nextSection.id}`)?.fields.title ?? '')}
-              </a>
-            </p>
-          )}
-
           {!next && nextLesson && (
             <p className="next-section">
               <a href={hrefOf({ page: 'lesson', address: nextLesson.def.id, highlight: false })}>

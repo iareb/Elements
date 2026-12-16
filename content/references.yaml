@@ -257,6 +257,11 @@ prop.I.1:
   lesson: i1
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 1, pp. 241–242' }, register: F-04 }]
 
+prop.I.3:
+  kind: proposition
+  label: { it: I.3 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 3, p. 246' }, register: F-67 }]
+
 prop.I.13:
   kind: proposition
   label: { it: I.13 }
@@ -307,6 +312,8 @@ prop.I.4:
 prop.I.5:
   kind: proposition
   label: { it: I.5 }
+  lesson: i5
+  uses: [prop.I.4]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 5, pp. 251–252' }, register: F-52 }]
 
 prop.I.15:

@@ -31,3 +31,10 @@ petrunin-2025:
   title: 'Euclidean plane and its relatives: a minimalist introduction'
   year: 2025
   url: https://arxiv.org/abs/1302.1630v25
+
+# An edition on the web with notes of its own; all rights reserved. Cited for a fact, nothing is copied.
+joyce-1998:
+  author: D. E. Joyce
+  title: "Euclid's Elements (Clark University)"
+  year: 1998
+  url: https://mathcs.clarku.edu/~djoyce/elements/bookI/propI5.html

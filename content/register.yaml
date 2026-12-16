@@ -433,6 +433,42 @@ F-66:
   sources:
     - { source: petrunin-2025, at: 'pp. 22–23; pp. 39–40; Lemma 7.18, p. 54' }
 
+F-25:
+  claim: >-
+    I.5 is known as pons asinorum, the bridge of asses. Where the name comes from is not
+    established: the figure, which looks like a bridge, or the difficulty for beginners.
+  status: checked
+  sources:
+    - { source: joyce-1998, at: 'Book I, Proposition 5, guide' }
+
+F-67:
+  claim: >-
+    Statements of I.3 (from the greater of two unequal segments a part equal to the less can be
+    cut off) and I.6 (if two angles of a triangle are equal, so are the sides opposite them).
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.3, p. 246; I.6, pp. 255–256' }
+
+F-68:
+  claim: >-
+    On I.5: Proclus says that Thales discovered it, calling the angles similar and not equal;
+    Aristotle recalls an earlier proof that uses angles between a line and a circle, from which
+    Heath infers that the proof in the Elements is Euclid's own. The second part, on the angles
+    under the base, is needed for nothing in the original text; for Proclus, and Heath agrees, it
+    answers beforehand an objection to I.7. For a beginner Heath suggests to see Pappus' two
+    triangles as the one seen from the front and from behind.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'notes on I.5, pp. 252–255' }
+
+F-69:
+  claim: >-
+    Petrunin proves I.5 as Pappus does, from side-angle-side, and leaves as an exercise that an
+    equilateral triangle has three equal angles.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Theorem 4.2 and Exercise 4.3, p. 32' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -616,6 +652,22 @@ V-25:
   status: checked
   how: >-
     Each fold in half doubles the layers, and a hole away from the folds goes through each once.
+
+V-26:
+  claim: >-
+    With the taxicab distance the triangle (−2, −1), (2, −1), (0, 1) has three sides of length 4
+    and angles of 45°, 45° and 90°.
+  status: checked
+  how: >-
+    By calculation: 4 + 0, 2 + 2 and 2 + 2. The angles are the ordinary ones.
+
+V-27:
+  claim: >-
+    I.5 holds in the hyperbolic plane and on the sphere.
+  status: checked
+  how: >-
+    Pappus' proof uses I.4 only, which holds in both (F-64, V-23). Checked on 1,000 random
+    triangles in each by pnpm lessons.
 
 V-18:
   claim: >-

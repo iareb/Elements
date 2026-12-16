@@ -1,0 +1,277 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# I.5 · The angles at the base of an isosceles triangle, proved twice: as Pappus does, the triangle
+# taken as two, and as Euclid does, with the equal sides produced. Structure only: the text is in
+# it.md. C stays on the circle about A through B, so the two sides are equal and nothing else is.
+
+id: i5
+order: 105
+euclid: prop.I.5
+
+entries:
+  - id: base-angles
+    kind: proposition
+    target: statement
+    sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 5, pp. 251–252' }, register: F-52 }]
+
+givens: [equal-sides]
+
+scenes:
+  # F and G as far from A along the two sides, beyond B and C
+  produced:
+    space: euclidean
+    points:
+      A: { at: [0, 1.9], movable: true }
+      B: { at: [-1.6, 0.35], movable: true }
+      C: { at: [1.6, 0.35], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, through: B } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      F: { along: { from: A, direction: [A, B], times: 1.9 } }
+      G: { along: { from: A, direction: [A, C], times: 1.9 } }
+      AF: { segment: [A, F] }
+      AG: { segment: [A, G] }
+      BF: { segment: [B, F] }
+      CG: { segment: [C, G] }
+      FC: { segment: [F, C] }
+      GB: { segment: [G, B] }
+      AFC: { angle: [A, F, C] }
+      AGB: { angle: [A, G, B] }
+      ACF: { angle: [A, C, F] }
+      ABG: { angle: [A, B, G] }
+      FBC: { angle: [F, B, C] }
+      GCB: { angle: [G, C, B] }
+      BCF: { angle: [B, C, F] }
+      CBG: { angle: [C, B, G] }
+      wide: { polygon: [A, F, C] }
+      mirrored: { polygon: [A, G, B] }
+      low: { polygon: [B, F, C] }
+      turned: { polygon: [C, G, B] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # The one triangle, and the same seen from behind
+  triangle:
+    space: euclidean
+    points:
+      A: { at: [0, 1.6], movable: true }
+      B: { at: [-1.3, -1.1], movable: true }
+      C: { at: [1.3, -1.1], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, through: B } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      front: { polygon: [A, B, C] }
+      behind: { polygon: [A, C, B] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.35, 0.45], movable: true }
+      B: { at: [-0.6, -0.45], movable: true }
+      C: { at: [0.5, 0.05], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, through: B } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  sphere:
+    space: sphere
+    points:
+      A: { at: [60, 0], movable: true }
+      B: { at: [-10, -40], movable: true }
+      C: { at: [-10, 40], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, through: B } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # Three sides of taxicab length 4, and angles of 45°, 45° and 90° (V-26)
+  taxicab:
+    space: euclidean
+    points:
+      A: { at: [-2, -1] }
+      B: { at: [2, -1] }
+      C: { at: [0, 1] }
+    objects:
+      H: { corner: [A, C] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      AH: { segment: [A, H] }
+      HB: { segment: [H, B] }
+      HC: { segment: [H, C], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B], right: true }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 2
+    questions:
+      - { id: turned-over, choose: [always, equilateral-only, never], answer: always }
+    register: [F-52]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: produced
+    show: [AB, AC, BC, BF, CG]
+    quiet: [F, G]
+    equal: [[AB, AC], [ABC, ACB], [FBC, GCB]]
+    labels: { ABC: β, ACB: β, FBC: δ, GCB: δ }
+    measure:
+      - equal: [ABC, ACB]
+      - equal: [FBC, GCB]
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 6, pp. 255–256' }, register: F-67 }
+  - id: pappus
+    kind: proof
+    level: 3
+    scene: triangle
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.5, p. 254' }, register: F-15 }
+    steps:
+      - id: twice
+        show: [AB, AC, BC, front, behind]
+        equal: [[AB, AC]]
+        arrive: { behind: front }
+        refs: [given.equal-sides]
+        measure:
+          - equal: [AB, AC]
+      - id: same-parts
+        show: [AB, AC, BC, BAC]
+        equal: [[AB, AC]]
+        highlight: [BAC]
+        labels: { BAC: α }
+        refs: [given.equal-sides, step.twice]
+      - id: base-angles
+        show: [AB, AC, BC]
+        equal: [[AB, AC], [ABC, ACB]]
+        labels: { ABC: β, ACB: β }
+        arrive: { ACB: ABC }
+        refs: [prop.I.4, step.same-parts]
+        measure:
+          - equal: [ABC, ACB]
+  - id: euclid
+    kind: proof
+    level: 3
+    scene: produced
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.5, p. 255' }, register: F-68 }
+    steps:
+      - id: produce
+        show: [AB, AC, BC, BF, CG]
+        equal: [[AB, AC]]
+        highlight: [BF, CG]
+        refs: [given.equal-sides, post.2, prop.I.3]
+        measure:
+          - equal: [AF, AG]
+      - id: cross
+        show: [AB, AC, BC, BF, CG, FC, GB]
+        equal: [[AB, AC]]
+        highlight: [FC, GB]
+        refs: [post.1]
+      - id: wide-pair
+        show: [AB, AC, BC, BF, CG, wide, mirrored]
+        equal: [[AB, AC], [FC, GB], [AFC, AGB], [ACF, ABG]]
+        arrive: { mirrored: wide }
+        refs: [prop.I.4, step.produce, given.equal-sides]
+        measure:
+          - equal: [FC, GB]
+          - equal: [AFC, AGB]
+          - equal: [ACF, ABG]
+      - id: what-is-left
+        show: [AB, AC, BC, FC, GB]
+        equal: [[AB, AC], [FC, GB], [BF, CG]]
+        refs: [step.produce, given.equal-sides, cn.3]
+        measure:
+          - equal: [BF, CG]
+      - id: narrow-pair
+        show: [AB, AC, low, turned]
+        equal: [[AB, AC], [FC, GB], [BF, CG], [AFC, AGB], [BCF, CBG], [FBC, GCB]]
+        arrive: { turned: low }
+        refs: [prop.I.4, step.wide-pair, step.what-is-left]
+        measure:
+          - equal: [BCF, CBG]
+          - equal: [FBC, GCB]
+      - id: subtract
+        show: [AB, AC, BC, BF, CG, FC, GB]
+        equal: [[ABC, ACB], [BCF, CBG]]
+        labels: { ABC: β, ACB: β }
+        refs: [step.wide-pair, step.narrow-pair, cn.3]
+        measure:
+          - { sum: [ABC, CBG], equals: ABG }
+          - { sum: [ACB, BCF], equals: ACF }
+          - equal: [ABC, ACB]
+  - id: who-proved-it
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.5, pp. 252–255' }, register: F-68 }
+      - { source: heath-1908-1, at: { it: 'commento a I.5, p. 254' }, register: F-15 }
+      - { source: joyce-1998, at: { it: 'Libro I, Prop. 5, guida' }, register: F-25 }
+  - id: other-spaces
+    kind: exploration
+    level: 4
+    scenes: [disk, sphere]
+    show: [AB, AC, BC]
+    equal: [[AB, AC], [ABC, ACB]]
+    measure:
+      - { scene: disk, equal: [ABC, ACB] }
+      - { scene: sphere, equal: [ABC, ACB] }
+    questions:
+      - {
+          id: where-it-holds,
+          choose: [everywhere, plane-only, not-sphere],
+          answer: everywhere,
+          reveal: figure,
+        }
+    register: [F-64, V-23, V-27]
+  - id: taxicab
+    kind: exploration
+    level: 4
+    scene: taxicab
+    show: [AB, AC, BC, HC, BAC, ABC, ACB]
+    labels: { AB: '4', AC: '4', BC: '4' }
+    measure:
+      - { sum: [AH, HC], equals: AB }
+      - { sum: [HC, HB], equals: AB }
+      - { values: [BAC, ABC, ACB] }
+    questions:
+      - { id: three-equal-sides, choose: [equal, different], answer: different, reveal: figure }
+    register: [V-26]
+  - id: again
+    kind: return
+    level: 2
+    questions:
+      - { id: equilateral, choose: [all-equal, two-equal, unknown], answer: all-equal }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 4.2 ed Esercizio 4.3, p. 32' }, register: F-69 }

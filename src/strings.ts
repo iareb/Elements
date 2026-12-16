@@ -102,7 +102,6 @@ export const strings = {
   step: (n: number, total: number) => `Passo ${n} di ${total}`,
   previous: 'Indietro',
   next: 'Avanti',
-  nextSection: (title: string) => `Prosegui: ${title}`,
   nextLesson: (title: string) => `Prossima lezione: ${title}`,
   addBookmark: 'Aggiungi ai segnalibri',
   removeBookmark: 'Togli dai segnalibri',

@@ -60,14 +60,6 @@ Che cosa vuol dire che due lunghezze o due angoli sono uguali, e quando serve un
 ### how
 Prima si confronta senza misurare, con una striscia di carta o una squadra; poi si misura.
 
-## card i5
-title: Gli angoli alla base
-
-In un triangolo isoscele i due angoli alla base sono uguali. È la I.5 di Euclide.
-
-### how
-Due dimostrazioni a confronto: quella di Euclide, che prolunga i lati uguali, e quella che Proclo attribuisce a Pappo, che non costruisce niente e guarda lo stesso triangolo due volte.
-
 ## card i15
 title: Angoli opposti al vertice
 

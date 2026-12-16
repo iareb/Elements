@@ -175,6 +175,11 @@ title: Proposizione I.1
 
 Su un segmento dato si può costruire un triangolo equilatero.
 
+## ref prop.I.3
+title: Proposizione I.3
+
+Dati due segmenti disuguali, dal maggiore si può togliere una parte uguale al minore.
+
 ## ref prop.I.13
 title: Proposizione I.13
 

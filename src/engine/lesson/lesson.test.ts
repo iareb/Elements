@@ -54,6 +54,7 @@ describe('the content', () => {
       'foundations',
       'i1',
       'i4',
+      'i5',
       'i32',
     ])
     const ids = Object.keys(content.references)
@@ -345,7 +346,7 @@ describe('"Consulta" with nothing typed', () => {
     const numbers = titles('proposition').flatMap(
       (t) => t.match(/(?:Proposizione |\()(I+\.\d+)/)?.[1] ?? [],
     )
-    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.4', 'I.5', 'I.13', 'I.15'])
+    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.13'])
     expect(numbers.at(-1)).toBe('III.31')
   })
 
@@ -367,6 +368,7 @@ describe('"Consulta" with nothing typed', () => {
     const closed = all().filter((r) => !r.address && !r.card && r.group !== 'definition')
     // Cited by the steps, with no lesson planned of their own
     expect(closed.map((r) => r.title)).toEqual([
+      'Proposizione I.3',
       'Proposizione I.13',
       'Proposizione I.23',
       'Proposizione I.31',
