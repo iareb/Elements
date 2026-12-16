@@ -5,7 +5,14 @@ import { hyperbolic, sphere } from '../space/curved.ts'
 import { euclidean as E } from '../space/euclidean.ts'
 import type { Space } from '../space/space.ts'
 import { checkScene } from './check.ts'
-import { defaultPositions, evaluate, spaceOf, type Figure, type Value } from './scene.ts'
+import {
+  defaultPositions,
+  evaluate,
+  polygonArea,
+  spaceOf,
+  type Figure,
+  type Value,
+} from './scene.ts'
 import { sceneDef, type SceneDef } from './schema.ts'
 
 // Scenes are written here as a lesson would write them, and read through the schema.
@@ -559,5 +566,45 @@ describe('points turned, mirrored, and bound to a curve', () => {
     expect(place(0, 3)).toMatchObject({ ok: true })
     expect(place(0, 3)).not.toHaveProperty('degenerate')
     expect(place(5, 0)).toMatchObject({ ok: true, degenerate: 'keep-last-valid' })
+  })
+})
+
+describe('the area of a polygon', () => {
+  it('counts its unit squares, hollow or not, from any corner and either way round', () => {
+    const ell = [at(0, 0), at(5, 0), at(5, 1), at(3, 1), at(3, 3), at(0, 3)]
+    for (let i = 0; i < ell.length; i++) {
+      const turned = [...ell.slice(i), ...ell.slice(0, i)]
+      expect(polygonArea(E, turned)).toBeCloseTo(11, 12)
+      expect(polygonArea(E, [...turned].reverse())).toBeCloseTo(11, 12)
+    }
+  })
+
+  it('is the sum of its parts in the disk and on the sphere too', () => {
+    const cases: [Space<unknown>, [number, number][]][] = [
+      [
+        hyperbolic as Space<unknown>,
+        [
+          [-0.5, -0.3],
+          [0.4, -0.4],
+          [0.1, 0],
+          [0.5, 0.5],
+        ],
+      ],
+      [
+        sphere as Space<unknown>,
+        [
+          [0, 0],
+          [0, 60],
+          [15, 25],
+          [50, 10],
+        ],
+      ],
+    ]
+    for (const [space, corners] of cases) {
+      const [a, b, c, d] = corners.map((x) => space.fromScene(x))
+      // c is a hollow corner, so the line from b to d leaves the figure and the one from a to c does not
+      const parts = space.area(a, b, c) + space.area(a, c, d)
+      expect(polygonArea(space, [b, c, d, a])).toBeCloseTo(parts, 9)
+    }
   })
 })

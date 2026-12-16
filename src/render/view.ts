@@ -176,9 +176,19 @@ export function gridStep(scale: number, minPixels = 28): number {
   return 10 * power
 }
 
-/** Screen positions of the vertical (xs) and horizontal (ys) grid lines covering the whole screen. */
-export function gridLines(view: View, size: Size): { xs: number[]; ys: number[]; step: number } {
-  const step = gridStep(view.scale)
+/** Closer than this, in pixels, the lines of a fixed grid would fill the screen */
+const CLOSEST_GRID = 8
+
+/**
+ * Screen positions of the vertical (xs) and horizontal (ys) grid lines covering the whole screen.
+ * The step follows the zoom unless one is given, kept while its lines are far enough apart.
+ */
+export function gridLines(
+  view: View,
+  size: Size,
+  fixed?: number,
+): { xs: number[]; ys: number[]; step: number } {
+  const step = fixed && fixed * view.scale >= CLOSEST_GRID ? fixed : gridStep(view.scale)
   const topLeft = toScene(view, size, { x: 0, y: 0 })
   const bottomRight = toScene(view, size, { x: size.width, y: size.height })
   const xs: number[] = []

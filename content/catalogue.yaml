@@ -24,10 +24,6 @@ cards:
       - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
     register: [F-58]
 
-  measuring:
-    levels: [1, 2]
-    start: [figures/same-figure, space/try-it, i32/to-the-drawing]
-
   i47:
     levels: [2, 3]
     euclid: [prop.I.47]

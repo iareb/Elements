@@ -8,8 +8,9 @@ import {
   simulate,
   toHex,
   VISIONS,
+  type Rgb,
 } from './colour.ts'
-import { cssVariables, PALETTE, type Theme } from './palette.ts'
+import { AREA_TINT, cssVariables, PALETTE, type Theme } from './palette.ts'
 
 const THEMES: Theme[] = ['light', 'dark']
 const WHITE = fromHex('#ffffff')
@@ -65,6 +66,14 @@ describe.each(THEMES)('the %s palette', (theme) => {
     for (const hex of figure)
       for (const ground of grounds)
         expect(contrast(fromHex(hex), fromHex(ground))).toBeGreaterThanOrEqual(3)
+  })
+
+  it('draws the pattern of an area at 3:1 or more on its own tint', () => {
+    for (const hex of p.classes) {
+      const [c, ground] = [fromHex(hex), fromHex(p.raised)]
+      const tinted = ground.map((g, i) => g + AREA_TINT * (c[i]! - g)) as unknown as Rgb
+      expect(contrast(c, tinted)).toBeGreaterThanOrEqual(3)
+    }
   })
 
   it('writes text at 4.5:1 or more on every ground (WCAG 1.4.3)', () => {

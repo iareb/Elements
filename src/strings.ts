@@ -139,6 +139,7 @@ export const strings = {
   chooseScene: 'Spazio',
   length: (name: string, value: number) => `${name} = ${decimal.format(value)}`,
   degrees: (name: string, value: number) => `${name} = ${decimal.format(value)}°`,
+  area: (name: string) => `area ${name}`,
   degenerateKept:
     'Così i punti coincidono e la costruzione non si può fare: resta la figura di prima. Sposta il punto altrove.',
   measuresSuspended:
@@ -164,7 +165,7 @@ export const strings = {
     'Con il triangolo degenere gli angoli non si possono misurare: sposta un punto per riavere la domanda.',
   questionNoFigure: 'Questa domanda si fa sulla figura, che ora non c’è.',
   /** A measure or a number in a question: up to `digits` decimals, with ° for an angle */
-  questionMeasure: (kind: 'angle' | 'segment' | undefined, value: number, digits = 0) =>
+  questionMeasure: (kind: 'angle' | 'segment' | 'polygon' | undefined, value: number, digits = 0) =>
     `${new Intl.NumberFormat('it-IT', { maximumFractionDigits: digits }).format(value)}${kind === 'angle' ? '°' : ''}`,
 
   // Sources and checks

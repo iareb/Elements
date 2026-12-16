@@ -4,7 +4,7 @@
 import { seededRandom } from '../random.ts'
 import type { Lesson } from './load.ts'
 import { rightTouch } from './question.ts'
-import { defaultPositions, evaluate, spaceOf, type Figure } from './scene.ts'
+import { defaultPositions, evaluate, kindsOf, spaceOf, type Figure } from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
 
 export interface MeasureReport {
@@ -79,17 +79,18 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
 
 type Claim = Exclude<MeasureDef, { values: string[] }> | { right: string }
 
-function describe(m: Claim): string {
+/** `unit` follows a number the claim compares with: ° for angles */
+function describe(m: Claim, unit: string): string {
   if ('right' in m) return `${m.right} = 90°`
   if ('equal' in m) return m.equal.join(' = ')
   if ('greater' in m) return `${m.greater[0]} > ${m.greater.slice(1).join(', ')}`
   const sum = m.sum.join(' + ')
   if (Array.isArray(m.equals)) return `${sum} = ${m.equals.join(' + ')}`
   if (m.equals !== undefined)
-    return `${sum} = ${m.equals}${typeof m.equals === 'number' ? '°' : ''}`
+    return `${sum} = ${m.equals}${typeof m.equals === 'number' ? unit : ''}`
   if (m['at-least'] !== undefined) return `${sum} ≥ ${m['at-least']}`
-  if (m['less-than'] !== undefined) return `${sum} < ${m['less-than']}°`
-  return `${sum} > ${m['greater-than']}°`
+  if (m['less-than'] !== undefined) return `${sum} < ${m['less-than']}${unit}`
+  return `${sum} > ${m['greater-than']}${unit}`
 }
 
 function checkOne(
@@ -100,10 +101,12 @@ function checkOne(
   runs: number,
   seed: number,
 ): MeasureReport {
+  const kinds = kindsOf(scene)
+  const angles = 'sum' in m && m.sum.some((n) => kinds.get(n) === 'angle')
   const report: MeasureReport = {
     where,
     scene: sceneName,
-    claim: describe(m),
+    claim: describe(m, angles ? '°' : ''),
     status: 'passed',
     figures: 0,
     skipped: 0,
@@ -152,10 +155,11 @@ function valueOf(figure: Figure<unknown>, name: string): number | undefined {
   const v = figure.get(name)
   if (v?.kind === 'segment') return v.length
   if (v?.kind === 'angle') return v.degrees
+  if (v?.kind === 'polygon') return v.area
   return undefined
 }
 
-/** Every segment and angle a measure reads, once each, in the order it is written. */
+/** Every segment, angle and polygon a measure reads, once each, in the order it is written. */
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
   if ('equal' in m) return m.equal

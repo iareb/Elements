@@ -1154,6 +1154,33 @@ select {
   fill-opacity: 0.06;
 }
 
+/* Equal areas: a faint colour, and over it the pattern of the class (Patterns in FigureView.tsx) */
+.area {
+  fill-opacity: var(--area-tint);
+  stroke: none;
+}
+
+.area.equal-1 {
+  fill: var(--equal-1);
+}
+
+.area.equal-2,
+.dot.equal-2 {
+  fill: var(--equal-2);
+}
+
+.area.equal-3 {
+  fill: var(--equal-3);
+}
+
+.dot {
+  stroke: none;
+}
+
+.pattern {
+  stroke: none;
+}
+
 /* A figure whose sides are not drawn one by one */
 .fill.outlined {
   stroke: var(--ink);

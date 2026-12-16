@@ -52,14 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card measuring
-title: Misurare e confrontare
-
-Che cosa vuol dire che due lunghezze o due angoli sono uguali, e quando serve un numero.
-
-### how
-Prima si confronta senza misurare, con una striscia di carta o una squadra; poi si misura.
-
 ## card i47
 title: Il teorema di Pitagora
 

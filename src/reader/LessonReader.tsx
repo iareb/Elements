@@ -19,7 +19,7 @@ import type {
   StepDef,
 } from '../engine/lesson/schema.ts'
 import { answerFor, rightTouch } from '../engine/lesson/question.ts'
-import { addressOf, sectionSources, visualState } from '../engine/lesson/state.ts'
+import { addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
 import { Level } from '../Level.tsx'
@@ -200,7 +200,15 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     localStorage.setItem(LAYOUT_KEY, l)
   }
 
-  const measures = (step ?? section).measure?.filter((m) => !m.scene || m.scene === sceneName)
+  // A measure to work out is not written under the figure meanwhile
+  const workingOut =
+    !step &&
+    section.questions?.some(
+      (q) => 'number' in q && typeof q.number.answer === 'string' && !answerTo(q),
+    )
+  const measures = workingOut
+    ? undefined
+    : (step ?? section).measure?.filter((m) => !m.scene || m.scene === sceneName)
   // "Predict, then look": the figure waits for the answer
   const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answerTo(q))
   const hasFigure = Boolean(figure && state && !waiting)
@@ -292,6 +300,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               <Measures
                 measures={measures}
                 figure={figure}
+                scene={scene!}
                 labels={state!.labels}
                 suspended={Boolean(suspended)}
               />
@@ -498,11 +507,13 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
 function Measures({
   measures,
   figure,
+  scene,
   labels,
   suspended,
 }: {
   measures: MeasureDef[]
   figure: Figure<unknown>
+  scene: SceneDef
   /** An angle with a letter in the figure is called by it */
   labels: Record<string, string>
   suspended: boolean
@@ -511,7 +522,10 @@ function Measures({
   // Two equal angles share their letter in the figure: here each needs its own name
   const letters = [...new Set(shown.flat())].map((n) => labels[n])
   const callOf = (n: string) => {
-    const letter = figure.get(n)?.kind === 'angle' ? labels[n] : undefined
+    const kind = figure.get(n)?.kind
+    // An area is called by the corners of its figure, as in the drawing
+    if (kind === 'polygon') return strings.area(pointsOf(scene, n).join(''))
+    const letter = kind === 'angle' ? labels[n] : undefined
     return letter && letters.filter((l) => l === letter).length === 1 ? letter : n
   }
   const values = shown.flatMap((names) => {
@@ -520,6 +534,7 @@ function Measures({
     for (const n of names) {
       const v = figure.get(n)
       if (v?.kind === 'segment') total += v.length
+      else if (v?.kind === 'polygon' && !suspended) total += v.area
       else if (v?.kind === 'angle' && !suspended) {
         total += v.degrees
         angles = true

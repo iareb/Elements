@@ -183,6 +183,13 @@
               "sphere"
             ]
           },
+          "grid": {
+            "type": "string",
+            "enum": [
+              "unit",
+              "none"
+            ]
+          },
           "points": {
             "type": "object",
             "propertyNames": {
@@ -1277,7 +1284,9 @@
                         "shortest",
                         "widest",
                         "narrowest",
-                        "right"
+                        "right",
+                        "largest",
+                        "smallest"
                       ]
                     },
                     "reveal": {}

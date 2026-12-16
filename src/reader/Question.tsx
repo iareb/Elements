@@ -19,7 +19,7 @@ interface Props {
   text: TextBlock
   /** The section's figure as it is now: a number question reads its measures there */
   figure?: Figure<unknown>
-  /** Angles are not to be read off a flat triangle */
+  /** Angles and areas are not to be read off a flat triangle */
   suspended: boolean
   answer?: Answer
   onAnswer: (answer: Answer | undefined) => void
@@ -74,7 +74,7 @@ export function Question({ question, text, figure, suspended, answer, onAnswer, 
       ? 'choose' in question && answer.option === question.answer
       : answer?.correct
   // Measures can be read only off a figure that exists and is not flat
-  const unreadable = 'number' in question && !answer && (!live || (suspended && hasAngle(live)))
+  const unreadable = 'number' in question && !answer && (!live || (suspended && !onlyLengths(live)))
 
   return (
     <section className="question" aria-labelledby={`${id}-q`} ref={box}>
@@ -163,11 +163,11 @@ export function Question({ question, text, figure, suspended, answer, onAnswer, 
   )
 }
 
-/** An answer measured on the figure is in degrees or in lengths; a plain number has no unit */
+/** An answer measured on the figure is in degrees, or a length or an area; a plain number has no unit */
 function unit(question: QuestionDef, measures: Record<string, Measured>) {
   const a = 'number' in question ? question.number.answer : undefined
   return typeof a === 'string' ? measures[a]?.kind : undefined
 }
 
-const hasAngle = (measures: Record<string, Measured>) =>
-  Object.values(measures).some((m) => m.kind === 'angle')
+const onlyLengths = (measures: Record<string, Measured>) =>
+  Object.values(measures).every((m) => m.kind === 'segment')

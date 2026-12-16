@@ -16,7 +16,8 @@ import type {
 } from './schema.ts'
 
 export interface Mark {
-  kind: 'tick' | 'arc'
+  /** Ticks on segments, arcs in angles, a pattern over the areas of polygons */
+  kind: 'tick' | 'arc' | 'pattern'
   count: 1 | 2 | 3
 }
 
@@ -48,6 +49,8 @@ export function namesShown(
   return wanted
 }
 
+const MARK_OF: Record<string, Mark['kind']> = { angle: 'arc', polygon: 'pattern' }
+
 /** The full state of a section (or of one of its steps) on one of its scenes. Nothing is inherited from earlier steps. */
 export function visualState(
   lesson: Lesson,
@@ -64,9 +67,9 @@ export function visualState(
   const order = [...Object.keys(scene.points), ...Object.keys(scene.objects)]
 
   const kinds = kindsOf(scene)
-  const perKind = { tick: 0, arc: 0 }
+  const perKind = { tick: 0, arc: 0, pattern: 0 }
   const classes = (source.equal ?? []).map((members) => {
-    const kind: Mark['kind'] = kinds.get(members[0]!) === 'angle' ? 'arc' : 'tick'
+    const kind = MARK_OF[kinds.get(members[0]!) ?? ''] ?? 'tick'
     perKind[kind] += 1
     return { members, mark: { kind, count: perKind[kind] as 1 | 2 | 3 } }
   })

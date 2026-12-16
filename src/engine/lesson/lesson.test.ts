@@ -8,7 +8,7 @@ import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
-import { defaultPositions, evaluate, spaceOf } from './scene.ts'
+import { defaultPositions, evaluate, spaceOf, type Figure } from './scene.ts'
 import { lookupTopic, lessonDef } from './schema.ts'
 import {
   addressOfReference,
@@ -50,6 +50,7 @@ describe('the content', () => {
     expect([...content.lessons.keys()]).toEqual([
       'figures',
       'symmetries',
+      'measuring',
       'space',
       'foundations',
       'i1',
@@ -694,7 +695,7 @@ describe('readable problems in questions', () => {
     ])
   })
 
-  it('measures only angles and segments of the scene, and asks a question once', () => {
+  it('measures only angles, segments and areas of the scene, and asks a question once', () => {
     const problems = yamlAndText([
       [
         '    show: [AB, cA, cB, C]\n',
@@ -702,7 +703,7 @@ describe('readable problems in questions', () => {
       ],
     ])
     expect(problems).toContain(
-      'cA is a circle: only segments and angles can be measured or marked equal',
+      'cA is a circle: only segments, angles and polygons can be measured or marked equal',
     )
     expect(problems).toContain('AX is not in scene "construction"')
     expect(problems).toContain('two questions are called "where"')
@@ -971,6 +972,74 @@ describe('the lesson on symmetries', () => {
   })
 })
 
+describe('the lesson on measuring', () => {
+  const { scenes, sections } = load().lessons.get('measuring')!.def
+  const figureOf = (name: string, moved = {}) => {
+    const space = spaceOf('euclidean')
+    const at = { ...defaultPositions(space, scenes![name]!), ...moved }
+    const e = evaluate(space, scenes![name]!, at)
+    if (!e.ok) throw new Error(e.reason)
+    return e.figure
+  }
+  const area = (figure: Figure<unknown>, name: string) => {
+    const v = figure.get(name)
+    return v?.kind === 'polygon' ? v.area : undefined
+  }
+  const outline = (figure: Figure<unknown>, name: string) => {
+    const v = figure.get(name)
+    if (v?.kind !== 'polygon') return undefined
+    const next = (i: number) => v.vertices[(i + 1) % v.vertices.length]!
+    return v.vertices.reduce(
+      (sum: number, p, i) => sum + spaceOf('euclidean').distance(p, next(i)),
+      0,
+    )
+  }
+
+  it('has two equal segments that look otherwise, and the rugs it counts', () => {
+    const tee = figureOf('tee')
+    const length = (n: string) => {
+      const v = tee.get(n)
+      return v?.kind === 'segment' ? v.length : undefined
+    }
+    expect(length('AB')).toBeCloseTo(length('CD')!, 12)
+    const rugs = figureOf('rugs')
+    expect([area(rugs, 'rectangle'), outline(rugs, 'rectangle')]).toEqual([12, 14])
+    expect([area(rugs, 'ell'), outline(rugs, 'ell')]).toEqual([11, 16])
+  })
+
+  it('encloses most grass with a square', () => {
+    const field = (x: number) => area(figureOf('fence', { B: { x, y: 0 } }), 'field')!
+    expect(field(1)).toBeCloseTo(5, 12)
+    expect(field(3)).toBeCloseTo(9, 12)
+    for (const x of [0.5, 2, 2.9, 3.1, 4, 5.5]) expect(field(x)).toBeLessThan(9)
+  })
+
+  it('marks equal areas with the first pattern', () => {
+    const lesson = load().lessons.get('measuring')!
+    const cut = sections.find((s) => s.id === 'cut')!
+    expect(visualState(lesson, cut)!.classes).toEqual([
+      { members: ['piece', 'moved'], mark: { kind: 'pattern', count: 1 } },
+    ])
+  })
+
+  it('refuses an area compared with a length, and "longest" among areas', () => {
+    const after = (from: string, to: string) =>
+      problemsAfter((f) => {
+        const l = f.lessons.find((x) => x.yaml.path.includes('measuring/'))!
+        l.yaml.text = edit(l.yaml.text, from, to)
+      }).map((p) => p.message)
+    expect(after('equal: [whole, rectangle]', 'equal: [whole, AB]')).toContain(
+      'a measure compares polygons with segments',
+    )
+    expect(after('equal: [[piece, moved]]', 'equal: [[piece, AB]]')).toContain(
+      'a class of equal objects mixes polygons and segments',
+    )
+    expect(after('is: largest', 'is: longest')).toContain(
+      'ell is a polygon: "longest" compares segments',
+    )
+  })
+})
+
 describe('a question to touch', () => {
   const q = {
     id: 'q',
@@ -993,5 +1062,16 @@ describe('a question to touch', () => {
     // A tie goes to the one written
     expect(rightTouch(q, sides(2, 2, 2))).toBe('a')
     expect(rightTouch({ ...q, is: undefined }, sides(1, 2, 3))).toBe('a')
+  })
+
+  it('compares areas too', () => {
+    const areas = new Map(
+      Object.entries({ a: 2, b: 3, c: 1 }).map(([n, area]) => [
+        n,
+        { kind: 'polygon' as const, vertices: [], area },
+      ]),
+    )
+    expect(rightTouch({ ...q, is: 'largest' }, areas)).toBe('b')
+    expect(rightTouch({ ...q, is: 'smallest' }, areas)).toBe('c')
   })
 })

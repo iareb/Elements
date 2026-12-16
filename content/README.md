@@ -88,6 +88,19 @@ labels: { A: '(x₁, y₁)', AH: '|x₂ − x₁|' }
 
 `quiet` leaves points out of the drawing, names included: those that only hold up a figure.
 
+A polygon has an area, so it can be measured and marked equal like a segment or an angle: a class of `equal` polygons shares a colour and a pattern, oblique lines, dots or waves in the order of the classes. Under the figure it is called by its corners, "area ABCD", whatever its name in the scene.
+
+```yaml
+objects:
+  piece: { polygon: [A, H, D] }
+  moved: { polygon: [B, K, C] }
+equal: [[piece, moved]]
+measure:
+  - { sum: [piece, moved], equals: whole } # areas with areas, as lengths with lengths
+```
+
+The squares behind a figure of the plane follow the zoom. A scene can fix them, next to its `space`: `grid: unit` draws squares of side 1, where areas are read in them, and `grid: none` draws none, where counting them would spoil a comparison.
+
 `arrive` makes something come into place by moving, from where another object of its kind is. A figure that keeps its shape moves as a sheet of paper would: it slides and turns, or is folded over. The state is complete without it, a button plays it again, and who prefers less motion sees the figure in place at once.
 
 ```yaml
@@ -118,12 +131,12 @@ questions:
   # A number to work out on the figure in front of the reader: the given angles are shown
   # rounded to whole degrees (digits: 0), the answer is the third angle measured on the figure
   - { id: missing-angle, number: { given: [aA, aB], answer: aC }, reveal: figure }
-  # Touch it in the figure. `is` (longest, shortest, widest, narrowest, right) makes the answer
+  # Touch it in the figure. `is` (longest, shortest; widest, narrowest, right; largest, smallest) makes the answer
   # checkable, and judged on the figure as the reader moved it
   - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
 ```
 
-`reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that.
+`reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that. Until it is answered, the measures under the figure are not shown.
 
 In the language file each question has a block: one line per option, the question as its body, the explanation under `### answer`. `{name}` shows a measure of the question.
 

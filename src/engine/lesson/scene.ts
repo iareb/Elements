@@ -16,7 +16,7 @@ export type Value<P> =
   | { kind: 'circle'; center: P; radius: number }
   /** The angle from-vertex-to, in degrees, in [0, 180] */
   | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true }
-  | { kind: 'polygon'; vertices: P[] }
+  | { kind: 'polygon'; vertices: P[]; area: number }
 
 /** The figure for one position of the free points. An absent optional object, and whatever depends on it, is missing. */
 export type Figure<P> = Map<string, Value<P>>
@@ -254,11 +254,27 @@ export function evaluate<P>(
     } else {
       const vertices = def.polygon.map(pointOf)
       if (vertices.some((p) => p === undefined)) continue
-      figure.set(name, { kind: 'polygon', vertices: vertices as P[] })
+      const ps = vertices as P[]
+      figure.set(name, { kind: 'polygon', vertices: ps, area: polygonArea(space, ps) })
     }
   }
   if (done !== undefined) settle(done)
   return { ok: true, figure, ...verdict }
+}
+
+/**
+ * The area of a polygon whose sides do not cross, hollow or not: the triangles from its first
+ * vertex, added when they turn one way and taken away when they turn the other. On the sphere
+ * the polygon is a small one, with every such triangle inside a hemisphere.
+ */
+export function polygonArea<P>(space: Space<P>, vertices: readonly P[]): number {
+  const first = vertices[0]!
+  let total = 0
+  for (let i = 1; i + 1 < vertices.length; i++) {
+    const [a, b] = [vertices[i]!, vertices[i + 1]!]
+    total += Math.sign(space.side(first, a, b)) * space.area(first, a, b)
+  }
+  return Math.abs(total)
 }
 
 /** The point of a segment, a line or a circle nearest to a given one */
@@ -319,7 +335,8 @@ export function withMoved<P>(
     if (v.kind === 'segment')
       out.set(name, { ...v, from: a!, to: b!, length: space.distance(a!, b!) })
     else if (v.kind === 'angle') out.set(name, { ...v, from: a!, vertex: b!, to: c! })
-    else if (v.kind === 'polygon') out.set(name, { ...v, vertices: p as P[] })
+    else if (v.kind === 'polygon')
+      out.set(name, { ...v, vertices: p as P[], area: polygonArea(space, p as P[]) })
   }
   return out
 }

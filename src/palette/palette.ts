@@ -58,12 +58,13 @@ export const PALETTE: Record<Theme, Palette> = {
 /**
  * Colour never carries a meaning alone (WCAG 2.2, 1.4.1): a class is also told by the
  * number of its marks, ticks on segments and arcs on angles, 1 to 3 in the order of the
- * classes. Highlighting uses no colour of its own: the line is drawn wider, on a halo of
+ * classes, and on areas by a pattern: oblique lines, dots, waves. Highlighting uses no colour of its own: the line is drawn wider, on a halo of
  * the background colour, so it works the same with any class.
  */
 export const MARKS = {
   segment: 'tick',
   angle: 'arc',
+  area: 'pattern',
   /** Stroke width of a highlighted element, as a multiple of the normal width */
   highlightWidth: 2,
   /** Width of the halo around a highlighted element, as a multiple of the normal width */
@@ -84,6 +85,9 @@ const names = (p: Palette) => ({
   'equal-3': p.classes[2],
 })
 
+/** How much colour lies under the pattern of an area: little, so the pattern stays at 3:1 on it */
+export const AREA_TINT = 0.12
+
 /**
  * The CSS custom properties of both themes. They follow the system's light or dark setting,
  * unless the reader picked one: then <html> has data-theme (src/theme.ts).
@@ -98,7 +102,7 @@ export function cssVariables(): string {
     .map((line) => '  ' + line)
     .join('\n')
   return [
-    `:root {\n${block(PALETTE.light)}\n}`,
+    `:root {\n  --area-tint: ${AREA_TINT};\n${block(PALETTE.light)}\n}`,
     `@media (prefers-color-scheme: dark) {\n  :root:not([data-theme='light']) {\n${indented}\n  }\n}`,
     `:root[data-theme='dark'] {\n${block(PALETTE.dark)}\n}\n`,
   ].join('\n')

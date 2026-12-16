@@ -1,0 +1,396 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# First steps · Measuring and comparing. First without numbers, then counting units, then covering
+# with squares; it ends with the triangle that slides between two parallels, which Pythagoras'
+# theorem (I.47) will rest on. Levels 1 and 2. Text in it.md.
+
+id: measuring
+order: 3
+
+entries:
+  - id: area
+    kind: definition
+    topic: figures
+    target: cover
+    sources:
+      - { source: petrunin-2025, at: { it: 'La definizione di area, pp. 167–168' }, register: F-76 }
+  - id: perimeter
+    kind: definition
+    topic: figures
+    target: fence
+    sources:
+      - {
+          source: heath-1908-1,
+          at: { it: 'commento a I.37, Libro I, pp. 332–333' },
+          register: F-74,
+        }
+  - id: equivalent
+    kind: definition
+    topic: figures
+    target: cut
+    sources:
+      - {
+          source: heath-1908-1,
+          at: { it: 'commento a I.35, Libro I, pp. 327–328' },
+          register: F-75,
+        }
+
+scenes:
+  # Two segments of the same length, one lying and one standing on its middle
+  tee:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [-1.6, -1.6] }
+      B: { at: [1.6, -1.6] }
+      C: { at: [0, -1.6] }
+      D: { at: [0, 1.6] }
+    objects:
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+
+  # CD carried onto AB from A, as a strip of paper does: FE is the strip
+  carry:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [-2, -1], movable: true }
+      B: { at: [2, -0.4], movable: true }
+      C: { at: [-1.4, 0.7], movable: true }
+      D: { at: [0.6, 1.9], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      F: { along: { from: A, direction: [A, B], times: 0 } }
+      E: { along: { from: A, direction: [A, B], length: CD } }
+      FE: { segment: [F, E] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [C, D] }, response: keep-last-valid }
+
+  # A line marked in units from A; B runs along it
+  ruler:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0] }
+      R: { at: [8, 0] }
+      B: { at: [6, 0], movable: true, on: ruler }
+      U: { at: [0, 1.2] }
+      V: { at: [1, 1.2] }
+      T1: { at: [1, 0.16] }
+      L1: { at: [1, -0.16] }
+      T2: { at: [2, 0.16] }
+      L2: { at: [2, -0.16] }
+      T3: { at: [3, 0.16] }
+      L3: { at: [3, -0.16] }
+      T4: { at: [4, 0.16] }
+      L4: { at: [4, -0.16] }
+      T5: { at: [5, 0.16] }
+      L5: { at: [5, -0.16] }
+      T6: { at: [6, 0.16] }
+      L6: { at: [6, -0.16] }
+      T7: { at: [7, 0.16] }
+      L7: { at: [7, -0.16] }
+      T8: { at: [8, 0.16] }
+      L8: { at: [8, -0.16] }
+    objects:
+      ruler: { segment: [A, R] }
+      m1: { segment: [T1, L1] }
+      m2: { segment: [T2, L2] }
+      m3: { segment: [T3, L3] }
+      m4: { segment: [T4, L4] }
+      m5: { segment: [T5, L5] }
+      m6: { segment: [T6, L6] }
+      m7: { segment: [T7, L7] }
+      m8: { segment: [T8, L8] }
+      UV: { segment: [U, V] }
+      AB: { segment: [A, B] }
+      BR: { segment: [B, R], role: auxiliary }
+
+  # Two rugs in unit squares: 12 in the rectangle, 11 in the one shaped like an L (V-32)
+  rugs:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [-5, 0] }
+      B: { at: [-1, 0] }
+      C: { at: [-1, 3] }
+      D: { at: [-5, 3] }
+      A1: { at: [-4, 0] }
+      A2: { at: [-3, 0] }
+      A3: { at: [-2, 0] }
+      D1: { at: [-4, 3] }
+      D2: { at: [-3, 3] }
+      D3: { at: [-2, 3] }
+      E1: { at: [-5, 1] }
+      E2: { at: [-5, 2] }
+      F1: { at: [-1, 1] }
+      F2: { at: [-1, 2] }
+      G: { at: [0, 0] }
+      H: { at: [5, 0] }
+      I: { at: [5, 1] }
+      J: { at: [3, 1] }
+      K: { at: [3, 3] }
+      L: { at: [0, 3] }
+      G1: { at: [1, 0] }
+      G2: { at: [2, 0] }
+      G3: { at: [3, 0] }
+      G4: { at: [4, 0] }
+      L1: { at: [1, 3] }
+      L2: { at: [2, 3] }
+      I1: { at: [4, 1] }
+      M1: { at: [0, 1] }
+      M2: { at: [0, 2] }
+      N2: { at: [3, 2] }
+    objects:
+      a1: { segment: [A1, D1], role: auxiliary }
+      a2: { segment: [A2, D2], role: auxiliary }
+      a3: { segment: [A3, D3], role: auxiliary }
+      e1: { segment: [E1, F1], role: auxiliary }
+      e2: { segment: [E2, F2], role: auxiliary }
+      g1: { segment: [G1, L1], role: auxiliary }
+      g2: { segment: [G2, L2], role: auxiliary }
+      g3: { segment: [G3, J], role: auxiliary }
+      g4: { segment: [G4, I1], role: auxiliary }
+      n1: { segment: [M1, J], role: auxiliary }
+      n2: { segment: [M2, N2], role: auxiliary }
+      rectangle: { polygon: [A, B, C, D] }
+      ell: { polygon: [G, H, I, J, K, L] }
+
+  # A rectangle with a fence 12 long: B takes from one pair of sides what it gives to the other
+  fence:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [0, 0] }
+      O: { at: [0, 1] }
+      K: { at: [6, 0] }
+      P: { at: [0.5, 0] }
+      Q: { at: [5.5, 0] }
+      B: { at: [5, 0], movable: true, on: track }
+    objects:
+      track: { segment: [P, Q] }
+      BK: { segment: [B, K] }
+      D: { along: { from: A, direction: [A, O], length: BK } }
+      C: { corner: [D, B] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DA: { segment: [D, A] }
+      field: { polygon: [A, B, C, D] }
+
+  # The triangle cut from the left of a parallelogram, and the same one put back on the right
+  cut:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [0, 0] }
+      O: { at: [2.8, 0] }
+      N: { at: [4.6, 0] }
+      S: { at: [0.3, 2] }
+      T: { at: [2.5, 2] }
+      B: { at: [3, 0], movable: true, on: base }
+      D: { at: [1, 2], movable: true, on: top }
+    objects:
+      base: { segment: [O, N] }
+      top: { segment: [S, T] }
+      C: { along: { from: D, direction: [A, B] } }
+      H: { corner: [A, D] }
+      K: { corner: [A, C] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DA: { segment: [D, A] }
+      DH: { segment: [D, H], role: auxiliary }
+      BK: { segment: [B, K], role: auxiliary }
+      KC: { segment: [K, C], role: auxiliary }
+      DHB: { angle: [D, H, B], right: true }
+      whole: { polygon: [A, B, C, D] }
+      rectangle: { polygon: [H, K, C, D] }
+      piece: { polygon: [A, H, D] }
+      # The piece that moves has corners of its own
+      X: { along: { from: B, direction: [A, B], times: 0 } }
+      Y: { along: { from: K, direction: [A, B], times: 0 } }
+      Z: { along: { from: C, direction: [A, B], times: 0 } }
+      moved: { polygon: [X, Y, Z] }
+
+  # A triangle and the same one after half a turn about the middle of BC
+  half:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [-2, -1], movable: true }
+      B: { at: [1, -1], movable: true }
+      C: { at: [-1, 1], movable: true }
+    objects:
+      M: { along: { from: B, direction: [B, C], times: 0.5 } }
+      D: { turn: { point: A, around: M, by: 180 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BD: { segment: [B, D], role: auxiliary }
+      DC: { segment: [D, C], role: auxiliary }
+      ABC: { polygon: [A, B, C] }
+      DCB: { polygon: [D, C, B] }
+      ABDC: { polygon: [A, B, D, C] }
+      X: { turn: { point: A, around: M, by: 180 } }
+      Y: { turn: { point: B, around: M, by: 180 } }
+      Z: { turn: { point: C, around: M, by: 180 } }
+      turned: { polygon: [X, Y, Z] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # P runs along the parallel to AB through C
+  sliding:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [-2, -1] }
+      B: { at: [1, -1] }
+      C: { at: [-1, 1] }
+      V: { at: [0, 1] }
+      P: { at: [2, 1], movable: true, on: r }
+    objects:
+      r: { line: [C, V], role: auxiliary }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C], role: auxiliary }
+      BC: { segment: [B, C], role: auxiliary }
+      AP: { segment: [A, P] }
+      BP: { segment: [B, P] }
+      ABC: { polygon: [A, B, C] }
+      ABP: { polygon: [A, B, P] }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: tee
+    show: [AB, CD]
+    questions:
+      - { id: which-longer, choose: [lying, standing, the-same], answer: the-same }
+    register: [V-32]
+  - id: carry
+    kind: exploration
+    level: 1
+    scene: carry
+    show: [AB, CD, FE, E]
+    quiet: [F]
+    equal: [[CD, FE]]
+    arrive: { FE: CD }
+    questions:
+      - { id: before-b, choose: [ab, cd], answer: ab }
+  - id: units
+    kind: exploration
+    level: 1
+    scene: ruler
+    show: [BR, m1, m2, m3, m4, m5, m6, m7, m8, UV, AB]
+    quiet: [R, T1, L1, T2, L2, T3, L3, T4, L4, T5, L5, T6, L6, T7, L7, T8, L8]
+    measure:
+      - { values: [UV, AB] }
+    questions:
+      - { id: half-unit, number: { answer: 12 } }
+  - id: cover
+    kind: exploration
+    level: 1
+    scene: rugs
+    show: [rectangle, ell, a1, a2, a3, e1, e2, g1, g2, g3, g4, n1, n2]
+    quiet:
+      [
+        A,
+        B,
+        C,
+        D,
+        A1,
+        A2,
+        A3,
+        D1,
+        D2,
+        D3,
+        E1,
+        E2,
+        F1,
+        F2,
+        G,
+        H,
+        I,
+        J,
+        K,
+        L,
+        G1,
+        G2,
+        G3,
+        G4,
+        L1,
+        L2,
+        I1,
+        M1,
+        M2,
+        N2,
+      ]
+    questions:
+      - { id: larger-rug, touch: [rectangle, ell], answer: rectangle, is: largest }
+    register: [F-76, V-32]
+  - id: fence
+    kind: exploration
+    level: 1
+    scene: fence
+    show: [AB, BC, CD, DA, field]
+    measure:
+      # Half the fence: the sides opposite are as long
+      - { sum: [AB, BC], equals: 6 }
+      - { values: [field] }
+    questions:
+      - { id: most-grass, choose: [long, square, any], answer: square }
+    register: [F-74, V-33]
+  - id: cut
+    kind: exploration
+    level: 2
+    scene: cut
+    show: [AB, BC, CD, DA, DH, BK, KC, DHB, piece, moved]
+    quiet: [X, Y, Z]
+    equal: [[piece, moved]]
+    arrive: { moved: piece }
+    measure:
+      - equal: [whole, rectangle]
+    questions:
+      - { id: after-cutting, choose: [more, the-same, less], answer: the-same, reveal: figure }
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'Teorema 20.11 e figure equiscomponibili, pp. 169–171' },
+          register: F-77,
+        }
+    register: [F-75, F-76]
+  - id: half
+    kind: exploration
+    level: 2
+    scene: half
+    show: [AB, BC, CA, BD, DC, ABC, turned]
+    quiet: [M, X, Y, Z]
+    equal: [[ABC, turned]]
+    arrive: { turned: ABC }
+    measure:
+      - equal: [ABC, DCB]
+      - { sum: [ABC, DCB], equals: ABDC }
+    questions:
+      - { id: one-half, number: { given: [ABDC], answer: ABC, digits: 1 } }
+    register: [V-34]
+  - id: sliding
+    kind: exploration
+    level: 2
+    scene: sliding
+    show: [r, AB, AC, BC, AP, BP, ABP, C]
+    quiet: [V]
+    equal: [[ABP]]
+    measure:
+      - equal: [ABC, ABP]
+    questions:
+      - { id: far-away, choose: [grows, the-same, shrinks], answer: the-same }
+    register: [F-74, F-75]
+  - id: return
+    kind: return
+    level: 2
+    questions:
+      - { id: double-side, number: { answer: 100 } }
+    register: [V-32]

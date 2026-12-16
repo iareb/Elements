@@ -7,7 +7,7 @@ import type { QuestionDef } from './schema.ts'
 
 type NumberQuestion = Extract<QuestionDef, { number: unknown }>
 
-/** The angles and segments a number question measures: the given values, then the answer. */
+/** What a number question measures: the given values, then the answer. */
 export function measuredNames(q: QuestionDef): string[] {
   if (!('number' in q)) return []
   const { given = [], answer } = q.number
@@ -15,8 +15,8 @@ export function measuredNames(q: QuestionDef): string[] {
 }
 
 export interface Measured {
-  kind: 'angle' | 'segment'
-  /** Degrees for an angle, units of the scene's space for a segment */
+  kind: 'angle' | 'segment' | 'polygon'
+  /** Degrees for an angle, units of the scene's space for a segment, their squares for an area */
   value: number
 }
 
@@ -53,6 +53,7 @@ export function measure(
     const v = figure?.get(name)
     if (v?.kind === 'angle') out[name] = { kind: 'angle', value: v.degrees }
     else if (v?.kind === 'segment') out[name] = { kind: 'segment', value: v.length }
+    else if (v?.kind === 'polygon') out[name] = { kind: 'polygon', value: v.area }
     else return undefined
   }
   return out
@@ -103,9 +104,16 @@ export function rightTouch(q: TouchQuestion, figure: Figure<unknown> | undefined
   if (!q.is || !figure) return q.answer
   const size = (name: string) => {
     const v = figure.get(name)
-    const n = v?.kind === 'segment' ? v.length : v?.kind === 'angle' ? v.degrees : Number.NaN
+    const n =
+      v?.kind === 'segment'
+        ? v.length
+        : v?.kind === 'angle'
+          ? v.degrees
+          : v?.kind === 'polygon'
+            ? v.area
+            : Number.NaN
     if (q.is === 'right') return -Math.abs(n - 90)
-    return q.is === 'shortest' || q.is === 'narrowest' ? -n : n
+    return q.is === 'shortest' || q.is === 'narrowest' || q.is === 'smallest' ? -n : n
   }
   // The one written wins a tie, so an answer is never wrong by a rounding
   return q.touch.reduce((best, n) => (size(n) > size(best) + 1e-9 ? n : best), q.answer)

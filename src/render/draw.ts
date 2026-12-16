@@ -33,7 +33,15 @@ export const SIZES = {
 } as const
 
 export type Shape =
-  | { type: 'path'; key: string; d: string; width: number; className: string }
+  | {
+      type: 'path'
+      key: string
+      d: string
+      width: number
+      className: string
+      /** Filled with the pattern of a class of equal areas */
+      pattern?: 1 | 2 | 3
+    }
   | {
       type: 'circle'
       key: string
@@ -365,6 +373,7 @@ export function draw<P>(
               .map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`)
               .join('') + 'Z'
         }
+        const cls = classOf.get(name)
         // With no side drawn as a segment of its own, the figure has its outline
         const sided = state.visible.some((n) => {
           const side = figure.get(n)
@@ -378,10 +387,24 @@ export function draw<P>(
           key: name,
           d,
           width: sided ? 0 : s.width,
-          className: ['fill', highlighted.has(name) ? 'highlight' : '', sided ? '' : 'outlined']
+          className: [
+            cls === undefined ? 'fill' : `fill area ${colourOf(cls)}`,
+            highlighted.has(name) ? 'highlight' : '',
+            sided ? '' : 'outlined',
+          ]
             .filter(Boolean)
             .join(' '),
         })
+        // Equal areas share a colour and a pattern, which tells them apart without the colour
+        if (cls !== undefined)
+          fills.push({
+            type: 'path',
+            key: `${name}-pattern`,
+            d,
+            width: 0,
+            className: 'pattern',
+            pattern: state.classes[cls]!.mark.count,
+          })
         break
       }
     }

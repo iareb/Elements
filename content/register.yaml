@@ -501,6 +501,46 @@ F-73:
   sources:
     - { source: heath-1908-1, at: 'note on I.27, pp. 308–309' }
 
+F-74:
+  claim: >-
+    The perimeter of a figure says nothing of its area by itself: the sides of a parallelogram or
+    of a triangle between the same parallels can grow to any length while the area stays the same.
+    Proclus tells of people who, dividing land with their fellows, gave them fields of greater
+    perimeter but less area than they took, and passed for honest.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.37, pp. 332–333' }
+
+F-75:
+  claim: >-
+    From I.35 on Euclid calls equal also figures with the same area and not the same form, with no
+    word on the change; he defines equality nowhere. Legendre called such figures equivalent. By
+    I.37 triangles on the same base and in the same parallels are equal in this sense.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.35, pp. 327–328; I.37, p. 332' }
+
+F-76:
+  claim: >-
+    Area is a number given to each figure made of triangles: 1 to the square of side 1, the same to
+    congruent figures, and to a figure cut into parts the sum of theirs. The area of a rectangle is
+    the product of two adjacent sides.
+  status: checked
+  sources:
+    - {
+        source: petrunin-2025,
+        at: 'section 20C, pp. 167–168; Proposition 20.10 and Theorem 20.11, pp. 169–171',
+      }
+
+F-77:
+  claim: >-
+    Two polygons that can be cut into the same parts have the same area. The converse holds too:
+    two polygons with the same area can be cut into the same parts (W. Wallace, F. Bolyai,
+    P. Gerwien). In space the converse is false (M. Dehn).
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'remark after Proposition 20.10, p. 170' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -738,6 +778,31 @@ V-31:
   how: >-
     Computed by the engine on the figure written, where the two lines have no point in common;
     a test repeats it. I.27 rests on I.16, which holds (V-30).
+
+V-32:
+  claim: >-
+    In the lesson on measuring: the two segments of the T are equal; the rectangular rug has 12
+    squares and a perimeter of 14, the one shaped like an L has 11 and a perimeter of 16; a square
+    floor with its side doubled takes four times the tiles.
+  status: checked
+  how: >-
+    By calculation on the coordinates written; lengths and areas are repeated by a test.
+
+V-33:
+  claim: >-
+    Of the rectangles with a perimeter of 12 the square has the largest area, 9.
+  status: checked
+  how: >-
+    With one side x the other is 6 − x, and x(6 − x) = 9 − (x − 3)², which is largest for x = 3.
+
+V-34:
+  claim: >-
+    A triangle and its image after half a turn about the middle of a side make a parallelogram, of
+    which each is half.
+  status: checked
+  how: >-
+    Half a turn carries each of the other two sides to one parallel to it and as long. The areas
+    are checked on 1,000 random triangles by pnpm lessons.
 
 V-18:
   claim: >-

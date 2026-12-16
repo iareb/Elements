@@ -623,17 +623,17 @@ function checkSection(
     state.equal?.forEach((cls, ci) => {
       const kinds = new Set<string>()
       cls.forEach((n, i) => {
-        const kind = checkName([...statePath, 'equal', ci, i], n, scenes, report, [
-          'segment',
-          'angle',
-        ])
+        const kind = checkName([...statePath, 'equal', ci, i], n, scenes, report, [...MEASURED])
         if (kind) kinds.add(kind)
         if (seen.has(n))
           report([...statePath, 'equal', ci, i], `${n} is in two classes of equal objects`)
         seen.add(n)
       })
       if (kinds.size > 1)
-        report([...statePath, 'equal', ci], 'a class of equal objects mixes segments and angles')
+        report(
+          [...statePath, 'equal', ci],
+          `a class of equal objects mixes ${[...kinds].map(plural).join(' and ')}`,
+        )
       const kind = [...kinds][0]
       if (kind) {
         const count = (perKind.get(kind) ?? 0) + 1
@@ -641,7 +641,7 @@ function checkSection(
         if (count > 3)
           report(
             [...statePath, 'equal', ci],
-            `at most three classes of equal ${kind}s per step: marks go from one to three ${kind === 'segment' ? 'ticks' : 'arcs'}`,
+            `at most three classes of equal ${plural(kind)} per step: ${MARKS[kind as keyof typeof MARKS]}`,
           )
       }
     })
@@ -659,12 +659,11 @@ function checkSection(
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
       const field = (['values', 'equal', 'greater'] as const).find((f) => f in m) ?? 'sum'
       const kinds = new Set(
-        namesIn(m).map((n, j) =>
-          checkName([...p, field, j], n, target, report, ['segment', 'angle']),
-        ),
+        namesIn(m).map((n, j) => checkName([...p, field, j], n, target, report, [...MEASURED])),
       )
       // Values are only shown, so lengths and angles can stand side by side
-      if (kinds.size > 1 && !('values' in m)) report(p, 'a measure compares segments with angles')
+      if (kinds.size > 1 && !('values' in m))
+        report(p, `a measure compares ${[...kinds].map((k) => plural(k ?? '')).join(' with ')}`)
     })
 
   checkState(path, section)
@@ -683,7 +682,13 @@ function checkSection(
         if (!kind) return
         if (kind === 'line') report(p, `${n} is a line: it has no place to touch`)
         else if (!shown.has(n)) report(p, `${n} is not shown: add it to show`)
-        const measured = { longest: 'segment', shortest: 'segment' }[q.is as string] ?? 'angle'
+        const measured =
+          {
+            longest: 'segment',
+            shortest: 'segment',
+            largest: 'polygon',
+            smallest: 'polygon',
+          }[q.is as string] ?? 'angle'
         if (q.is && kind !== measured)
           report(p, `${n} is a ${kind}: "${q.is}" compares ${measured}s`)
       })
@@ -701,12 +706,13 @@ function checkSection(
       )
     const kinds = new Set<string>()
     const check = (p: Path, n: string) => {
-      const kind = checkName(p, n, scenes, report, ['segment', 'angle'])
+      const kind = checkName(p, n, scenes, report, [...MEASURED])
       if (kind) kinds.add(kind)
     }
     if (typeof q.number.answer === 'string') check([...qp, 'number', 'answer'], q.number.answer)
     q.number.given?.forEach((n, j) => check([...qp, 'number', 'given', j], n))
-    if (kinds.size > 1) report([...qp, 'number'], 'a question mixes segments with angles')
+    if (kinds.size > 1)
+      report([...qp, 'number'], `a question mixes ${[...kinds].map(plural).join(' with ')}`)
   })
 
   const stepIds: string[] = []
@@ -723,6 +729,15 @@ function checkSection(
     stepIds.push(step.id)
   })
 }
+
+/** What has a measure: a length, an opening, an area */
+const MEASURED = ['segment', 'angle', 'polygon'] as const
+const MARKS = {
+  segment: 'marks go from one to three ticks',
+  angle: 'marks go from one to three arcs',
+  polygon: 'there are three patterns for areas',
+}
+const plural = (kind: string) => `${kind}s`
 
 function checkName(
   path: Path,
@@ -741,7 +756,10 @@ function checkName(
     if (allowed && !allowed.includes(k)) {
       report(
         path,
-        `${name} is a ${k}: only ${allowed.map((a) => `${a}s`).join(' and ')} can be measured or marked equal`,
+        `${name} is a ${k}: only ${allowed
+          .map(plural)
+          .join(', ')
+          .replace(/, ([^,]*)$/, ' and $1')} can be measured or marked equal`,
       )
       return undefined
     }

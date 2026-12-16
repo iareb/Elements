@@ -137,6 +137,11 @@ const named = <T extends z.ZodType>(value: T) =>
 
 export const sceneDef = z.strictObject({
   space: spaceName,
+  /**
+   * The squares behind a figure of the plane, which otherwise follow the zoom: of side 1, when
+   * areas are read in them, or none, when counting them would spoil a comparison
+   */
+  grid: z.enum(['unit', 'none']).optional(),
   points: named(pointDef),
   objects: named(objectDef),
   degenerate: z
@@ -160,6 +165,7 @@ const comparison = {
 }
 const COMPARISONS = ['equals', 'less-than', 'greater-than', 'at-least'] as const
 
+/** Segments are measured by their length, angles in degrees, polygons by their area */
 export const measureDef = z.union([
   z.strictObject({ scene: id.optional(), equal: z.array(objectName).min(2) }),
   /** The first is greater than each of the others */
@@ -182,6 +188,7 @@ export const measureDef = z.union([
 const visualState = {
   show: z.array(objectName).min(1),
   highlight: z.array(objectName).optional(),
+  /** Classes of equal things, each of one kind; polygons are equal when their areas are */
   equal: z.array(z.array(objectName).min(1)).optional(),
   /**
    * What to write beside a segment, inside an angle or after the name of a point: |x₂ − x₁|, α, (x₁, y₁).
@@ -237,7 +244,10 @@ export const questionDef = z.union([
       id,
       touch: z.array(objectName).min(2),
       answer: objectName,
-      is: z.enum(['longest', 'shortest', 'widest', 'narrowest', 'right']).optional(),
+      /** Lengths, openings of angles, areas */
+      is: z
+        .enum(['longest', 'shortest', 'widest', 'narrowest', 'right', 'largest', 'smallest'])
+        .optional(),
       reveal: z.undefined().optional(),
     })
     .refine((q) => q.touch.includes(q.answer), {
@@ -245,8 +255,8 @@ export const questionDef = z.union([
       message: 'the answer must be one of the objects to touch',
     }),
   /**
-   * A number to work out. The answer is a number, or an angle or segment of the section's
-   * scene measured on the figure the reader has in front of them, as are the given values
+   * A number to work out. The answer is a number, or an angle, a segment or the area of a
+   * polygon of the section's scene, measured on the figure the reader has in front of them, as are the given values
    * the text shows ({name} in the text).
    */
   z.strictObject({

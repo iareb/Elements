@@ -1,4 +1,5 @@
 import {
+  useId,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -96,6 +97,8 @@ export function FigureView<P>({
   const { chart } = geometry
   const model = chart.kind !== 'plane'
   const box = useRef<HTMLDivElement>(null)
+  /** The patterns are named in the whole page: each figure has its own */
+  const patterns = `pattern-${useId().replace(/\W/g, '')}`
   const [size, setSize] = useState<Size>({ width: 0, height: 0 })
   /** Fitting is on until the reader zooms or pans; "fit" turns it on again */
   const [fitting, setFitting] = useState(true)
@@ -144,8 +147,11 @@ export function FigureView<P>({
   const behind = useMemo(() => backdrop(chart.kind, view, size), [chart.kind, view, size])
   // The grid of the plane only: in a model it would suggest Euclidean measures
   const grid = useMemo(
-    () => (model ? { xs: [], ys: [] } : gridLines(view, size)),
-    [model, view, size],
+    () =>
+      model || scene.grid === 'none'
+        ? { xs: [], ys: [] }
+        : gridLines(view, size, scene.grid === 'unit' ? 1 : undefined),
+    [model, scene.grid, view, size],
   )
   const movableSet = useMemo(() => new Set(movable), [movable])
 
@@ -228,6 +234,7 @@ export function FigureView<P>({
           >
             <title id="figure-title">{title}</title>
             <desc id="figure-desc">{description}</desc>
+            <Patterns id={patterns} />
             <g className="grid" aria-hidden="true">
               {grid.xs.map((x) => (
                 <line key={`x${x}`} x1={x} y1={0} x2={x} y2={size.height} />
@@ -241,7 +248,13 @@ export function FigureView<P>({
                 switch (s.type) {
                   case 'path':
                     return (
-                      <path key={s.key} d={s.d} strokeWidth={s.width} className={s.className} />
+                      <path
+                        key={s.key}
+                        d={s.d}
+                        strokeWidth={s.width}
+                        className={s.className}
+                        fill={s.pattern && `url(#${patterns}-${s.pattern})`}
+                      />
                     )
                   case 'circle':
                     return (
@@ -325,6 +338,30 @@ export function FigureView<P>({
         </button>
       </div>
     </div>
+  )
+}
+
+/** The patterns of the three classes of equal areas, in screen pixels: oblique lines, dots, waves */
+function Patterns({ id }: { id: string }) {
+  return (
+    <defs>
+      <pattern
+        id={`${id}-1`}
+        width={8}
+        height={8}
+        patternUnits="userSpaceOnUse"
+        patternTransform="rotate(45)"
+      >
+        <path d="M4 0V8" strokeWidth={1.75} className="stroke equal-1" />
+      </pattern>
+      <pattern id={`${id}-2`} width={11} height={11} patternUnits="userSpaceOnUse">
+        <circle cx={2.75} cy={2.75} r={1.9} className="dot equal-2" />
+        <circle cx={8.25} cy={8.25} r={1.9} className="dot equal-2" />
+      </pattern>
+      <pattern id={`${id}-3`} width={12} height={9} patternUnits="userSpaceOnUse">
+        <path d="M-3 4.5L0 2L6 7L12 2L15 4.5" strokeWidth={1.6} className="stroke equal-3" />
+      </pattern>
+    </defs>
   )
 }
 

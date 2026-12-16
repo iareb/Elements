@@ -113,6 +113,12 @@ describe('the view', () => {
     expect(Math.min(...ys)).toBeLessThan(step * 100)
     expect(SIZE.height - Math.max(...ys)).toBeLessThan(step * 100)
   })
+
+  it('keeps unit squares when asked, unless they would be too small to see', () => {
+    const at = (scale: number) => gridLines({ center: point(0, 0), scale }, SIZE, 1).step
+    expect([300, 100, 10].map(at)).toEqual([1, 1, 1])
+    expect(at(2)).toBeGreaterThan(1)
+  })
 })
 
 describe('drawing a step', () => {
@@ -261,7 +267,7 @@ describe('marks that say what a thing is', () => {
   const [O, A, B] = [point(0, 0), point(2, 0), point(0, 2)]
   const figure: Figure<typeof O> = new Map<string, Value<typeof O>>([
     ['AOB', { kind: 'angle', vertex: O, from: A, to: B, degrees: 90, right: true }],
-    ['OAB', { kind: 'polygon', vertices: [O, A, B] }],
+    ['OAB', { kind: 'polygon', vertices: [O, A, B], area: 0.5 }],
     ['OA', { kind: 'segment', from: O, to: A, length: 2 }],
   ])
   const draws = (visible: string[]) =>
@@ -285,6 +291,29 @@ describe('marks that say what a thing is', () => {
     }
     expect(fill(['OAB'])).toContain('outlined')
     expect(fill(['OAB', 'OA'])).not.toContain('outlined')
+  })
+
+  it('tells each class of equal areas by a colour and a pattern', () => {
+    const count = 2
+    const shapes = draw(
+      figure,
+      {
+        scene: 's',
+        visible: ['OAB'],
+        highlighted: [],
+        classes: [{ members: ['OAB'], mark: { kind: 'pattern', count } }],
+        roles: {},
+        labels: {},
+      },
+      { center: point(1, 1), scale: 100 },
+      SIZE,
+    )
+    const [tint, pattern] = shapes
+    expect(tint).toMatchObject({ key: 'OAB', className: 'fill area equal-2 outlined' })
+    expect(pattern).toMatchObject({ key: 'OAB-pattern', pattern: 2 })
+    expect(tint?.type === 'path' && pattern?.type === 'path' && tint.d === pattern.d).toBe(true)
+    // With no class, neither
+    expect(draws(['OAB']).map((s) => s.key)).toEqual(['OAB'])
   })
 })
 
