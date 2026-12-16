@@ -13,7 +13,7 @@ const REPO = 'https://github.com/iareb/Elements'
 const LEVELS = [1, 2, 3, 4] as const
 const open = (address: string) => hrefOf({ page: 'lesson', address, highlight: false })
 
-/** Where to begin or resume, the sample lesson by level, then the whole map, written or to come. */
+/** Where to begin or resume, one way into each level of the sample lesson, then the whole map, written or to come. */
 export function Home({ tools }: { tools?: ReactNode }) {
   const progress = useProgress()
   const sample = content.lessons.get(content.catalogue.sample)!
@@ -66,39 +66,25 @@ export function Home({ tools }: { tools?: ReactNode }) {
         <h2 id="home-levels">{strings.levelsHeading}</h2>
         <p>{strings.levelsIntro(sampleTitle)}</p>
         <ol className="levels">
-          {LEVELS.map((level) => (
-            <li key={level}>
-              <p className="numeral" aria-hidden="true">
-                {level}
-              </p>
-              <h3>
-                <span className="visually-hidden">{strings.level(level)}: </span>
-                {strings.levels[level].name}
-              </h3>
-              <p>{strings.levels[level].what}</p>
-              <ul className="plain">
-                {sectionsAt(sample, level).map((s) => {
-                  const address = `${sample.def.id}/${s.id}`
-                  return (
-                    <li key={s.id}>
-                      <a href={open(address)}>
-                        {sample.texts[LANG].blocks.get(`section ${s.id}`)?.fields.title}
-                      </a>
-                      {progress.visited.includes(address) && (
-                        <>
-                          <span className="seen" aria-hidden="true">
-                            ✓
-                          </span>
-                          <span className="visually-hidden">, {strings.seen}</span>
-                        </>
-                      )}
-                    </li>
-                  )
-                })}
-              </ul>
-              <Also level={level} except={sample} />
-            </li>
-          ))}
+          {LEVELS.map((level) => {
+            const first = sample.def.sections.find((s) => s.level === level)!
+            const title = sample.texts[LANG].blocks.get(`section ${first.id}`)?.fields.title ?? ''
+            return (
+              <li key={level}>
+                <p className="numeral" aria-hidden="true">
+                  {level}
+                </p>
+                <h3>
+                  <span className="visually-hidden">{strings.level(level)}: </span>
+                  {strings.levels[level].name}
+                </h3>
+                <p>{strings.levels[level].what}</p>
+                <p className="enter">
+                  <a href={open(`${sample.def.id}/${first.id}`)}>{strings.enterLevel(title)}</a>
+                </p>
+              </li>
+            )
+          })}
         </ol>
       </section>
 
@@ -124,6 +110,7 @@ export function Home({ tools }: { tools?: ReactNode }) {
                               ? lesson.texts[LANG].title
                               : content.catalogueTexts[LANG].get(`card ${id}`)?.fields.title}
                           </span>
+                          <span className="tile-state">{strings.levelRange(levelsOf(id))}</span>
                           {lesson ? (
                             <Seen lesson={lesson} visited={progress.visited} />
                           ) : (
@@ -156,28 +143,13 @@ export function Home({ tools }: { tools?: ReactNode }) {
   )
 }
 
-const sectionsAt = (lesson: Lesson, level: number) =>
-  lesson.def.sections.filter((s) => s.level === level)
-
-/** The other lessons that have something at a level, each opened at its first section there */
-function Also({ level, except }: { level: number; except: Lesson }) {
-  const others = [...content.lessons.values()].flatMap((lesson) => {
-    const first = lesson === except ? undefined : sectionsAt(lesson, level)[0]
-    return first ? [{ lesson, address: `${lesson.def.id}/${first.id}` }] : []
-  })
-  if (others.length === 0) return null
-  return (
-    <div className="also">
-      <p className="note">{strings.alsoAtLevel}</p>
-      <ul className="plain">
-        {others.map(({ lesson, address }) => (
-          <li key={address}>
-            <a href={open(address)}>{lesson.texts[LANG].title}</a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
+/** The levels a lesson touches, in order: its sections' own, or those its card promises */
+const levelsOf = (id: string) => {
+  const lesson = content.lessons.get(id)
+  const levels = lesson
+    ? lesson.def.sections.map((s) => s.level)
+    : (content.catalogue.cards[id]?.levels ?? [])
+  return LEVELS.filter((l) => levels.includes(l))
 }
 
 /** How much of a lesson was opened, in words and as a bar */

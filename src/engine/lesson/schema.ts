@@ -320,9 +320,23 @@ export const sectionDef = z
 /** The groups "Consulta" lists what can be looked up in */
 export const lookupKind = z.enum(['definition', 'postulate', 'common-notion', 'proposition'])
 
+/** What a definition is about: the headings "Consulta" lists definitions under, in this order */
+export const lookupTopic = z.enum([
+  'lines',
+  'angles',
+  'triangles',
+  'figures',
+  'circle',
+  'symmetry',
+  'spaces',
+])
+
 export const entryDef = z.strictObject({
   id,
   kind: lookupKind,
+  /** For a definition: Euclid's own, with its topic and its place, or a topic when he has none */
+  euclid: refId.optional(),
+  topic: lookupTopic.optional(),
   target: id,
   sources: z.array(citation).min(1, 'a definition or statement to look up cites its source'),
 })
@@ -342,6 +356,8 @@ export const lessonDef = z.strictObject({
 
 export const referenceDef = z.strictObject({
   kind: lookupKind,
+  /** For a definition: what it is about */
+  topic: lookupTopic.optional(),
   /** How a step names it, short: "Post. 3", "I.31" */
   label: localized,
   /** The lesson it opens, at a section: "statement" unless another is given */
@@ -422,6 +438,7 @@ export type LessonDef = z.infer<typeof lessonDef>
 export type ReferenceDef = z.infer<typeof referenceDef>
 export type ReferencesDef = z.infer<typeof referencesDef>
 export type LookupKind = z.infer<typeof lookupKind>
+export type LookupTopic = z.infer<typeof lookupTopic>
 export type CardDef = z.infer<typeof cardDef>
 export type CatalogueDef = z.infer<typeof catalogueDef>
 export type SourcesDef = z.infer<typeof sourcesDef>

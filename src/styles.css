@@ -304,6 +304,9 @@ select {
 }
 
 .levels > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
   padding: 1rem 1.15rem 1.15rem;
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -324,11 +327,22 @@ select {
   line-height: 0.95;
 }
 
-.also {
-  margin-top: 0.85rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--line);
-  font-size: 0.9rem;
+.levels > li:hover {
+  border-color: var(--auxiliary);
+  box-shadow: var(--shadow-up);
+}
+
+.levels .enter {
+  margin: auto 0 0;
+  padding-top: 0.6rem;
+}
+
+/* One way in for each level: the whole card opens it */
+.levels .enter a::after {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  content: '';
 }
 
 /* The map: a tile for each lesson, with its drawing; those to come lie flat on the page */
@@ -523,6 +537,19 @@ select {
   font-size: 1.9rem;
 }
 
+.sort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin: 0 0 0.5rem;
+}
+
+.topic {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1.45rem;
+}
+
 .consulta input {
   box-sizing: border-box;
   width: 100%;
@@ -554,7 +581,8 @@ select {
   margin: 0.35rem 0;
 }
 
-.results h3 {
+.results h3,
+.results h4 {
   margin: 0;
   font-size: 1.3rem;
 }
@@ -578,13 +606,23 @@ select {
 
 .brand {
   display: inline-flex;
-  gap: 0.45rem;
+  flex: none;
+  gap: 0.5rem;
   align-items: center;
+  /* As tall as a finger needs: it is the way back home */
+  min-height: 2.75rem;
   color: inherit;
   font-family: var(--book);
-  font-size: 1.35rem;
+  font-size: 1.85rem;
   font-weight: 600;
+  line-height: 1;
   text-decoration: none;
+}
+
+.brand:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
 }
 
 .brand svg {
@@ -628,6 +666,7 @@ select {
 
   .layout-choice select {
     max-width: 100%;
+    padding-inline: 0.6rem 0.1rem;
   }
 }
 

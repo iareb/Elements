@@ -9,8 +9,16 @@ import { loadContent, type Content, type ContentFiles, type Lesson } from './loa
 import { checkMeasures, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
 import { evaluate } from './scene.ts'
-import { lessonDef } from './schema.ts'
-import { addressOfReference, lookup, resolveAddress, sectionSources, visualState } from './state.ts'
+import { lookupTopic, lessonDef } from './schema.ts'
+import {
+  addressOfReference,
+  lookup,
+  resolveAddress,
+  sectionSources,
+  visualState,
+  LOOKUP_TOPICS,
+  type LookupOrder,
+} from './state.ts'
 import { readTextFile } from './textfile.ts'
 
 const ROOT = join(import.meta.dirname, '../../../content')
@@ -41,6 +49,7 @@ describe('the content', () => {
     const content = load()
     expect([...content.lessons.keys()]).toEqual([
       'figures',
+      'symmetries',
       'space',
       'foundations',
       'i1',
@@ -269,9 +278,62 @@ describe('"Consulta" with nothing typed', () => {
       .filter((r) => r.group === group)
       .map((r) => r.title)
 
-  it('lists everything, the definitions by name and the rest by number', () => {
+  it('sorts the definitions by topic, by name or as Euclid does, and loses none', () => {
+    const sorted = (order?: LookupOrder) =>
+      lookup(load(), '', 'it', order).filter((r) => r.group === 'definition')
+    const topics = sorted().map((r) => r.topic!)
+    expect(LOOKUP_TOPICS).toEqual(lookupTopic.options)
+    expect(sorted()).toEqual(sorted('topic'))
+    expect([...new Set(topics)]).toEqual(LOOKUP_TOPICS.filter((t) => topics.includes(t)))
+    expect(topics.filter((t, i) => t !== topics[i - 1])).toEqual([...new Set(topics)])
+    // Within a topic, as Euclid goes on
+    expect(
+      sorted()
+        .filter((r) => r.topic === 'angles')
+        .map((r) => r.title),
+    ).toEqual([
+      'Angolo piano (Def. 8)',
+      'Angolo rettilineo (Def. 9)',
+      'Angolo retto e perpendicolare',
+      'Angolo ottuso (Def. 11)',
+      'Angolo acuto (Def. 12)',
+    ])
+
+    const names = sorted('name').map((r) => r.title)
+    expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'it')))
+    const euclid = sorted('euclid').map((r) => r.title)
+    expect(euclid.slice(0, 3)).toEqual([
+      'Punto',
+      'Linea e linea retta',
+      'Estremi di una linea (Def. 3)',
+    ])
+    expect(euclid.indexOf('Rette parallele')).toBeLessThan(euclid.indexOf('Spazio metrico'))
+    for (const list of [names, euclid])
+      expect([...list].sort()).toEqual(
+        sorted()
+          .map((r) => r.title)
+          .sort(),
+      )
+  })
+
+  it('refuses a definition that does not say what it is about', () => {
+    const after = (from: string, to: string) =>
+      problemsAfter((f) => {
+        f.references.text = edit(f.references.text, from, to)
+      }).map((p) => p.message)
+    expect(
+      after(
+        'kind: definition\n  topic: lines\n  label: { it: Def. 3 }',
+        'kind: definition\n  label: { it: Def. 3 }',
+      ),
+    ).toEqual(['def.3 is a definition: say what it is about (topic)'])
+    expect(
+      after('post.1:\n  kind: postulate', 'post.1:\n  kind: postulate\n  topic: lines'),
+    ).toEqual(['post.1 has a topic, but only definitions have one'])
+  })
+
+  it('lists everything, the rest by number', () => {
     const definitions = titles('definition')
-    expect(definitions).toEqual([...definitions].sort((a, b) => a.localeCompare(b, 'it')))
     expect(definitions).toContain('Punto')
     expect(definitions).toContain('Spazio metrico')
     expect(definitions).toContain('Diametro (Def. 17)')
@@ -338,8 +400,8 @@ describe('the catalogue', () => {
     expect(messages('items: [space, foundations, hilbert]', 'items: [space, hilbert]')).toEqual([
       'lesson "foundations" is in no theme',
     ])
-    expect(messages('start: [i1/again]', 'start: [i1/again-and-again]')).toEqual([
-      'no lesson or section "i1/again-and-again"',
+    expect(messages('start: [space/try-it]', 'start: [space/try-it-again]')).toEqual([
+      'no lesson or section "space/try-it-again"',
     ])
     expect(messages('items: [iii31]', 'items: [iii32]')).toEqual([
       '"iii32" is neither a lesson nor a card',
@@ -799,6 +861,43 @@ describe('what the reader sees of the measures', () => {
   it('adds the sum of values that claim nothing only when asked', () => {
     expect(readings([{ values: ['a', 'b'] }])).toEqual([['a'], ['b']])
     expect(readings([{ values: ['a', 'b'], total: true }])).toEqual([['a'], ['b'], ['a', 'b']])
+  })
+})
+
+describe('the lesson on symmetries', () => {
+  const scenes = load().lessons.get('symmetries')!.def.scenes!
+  /** The lines that carry a figure onto itself: through its middle, and halfway between two of its corners */
+  const axes = (scene: string, corners: string[]) => {
+    const at = corners.map((n) => scenes[scene]!.points[n]!.at)
+    const middle = [0, 1].map((i) => at.reduce((s, p) => s + p[i]!, 0) / at.length)
+    const angles = at.map((p) => Math.atan2(p[1] - middle[1]!, p[0] - middle[0]!))
+    const keeps = (axis: number) =>
+      at.every((p) => {
+        const [x, y] = [p[0] - middle[0]!, p[1] - middle[1]!]
+        const [cos, sin] = [Math.cos(2 * axis), Math.sin(2 * axis)]
+        const image = [middle[0]! + x * cos + y * sin, middle[1]! + x * sin - y * cos]
+        return at.some((q) => Math.hypot(q[0] - image[0]!, q[1] - image[1]!) < 1e-9)
+      })
+    const found = angles.flatMap((a) => angles.map((b) => (a + b) / 2)).filter(keeps)
+    // The same line at half a turn
+    const lines = found.map((a) =>
+      [Math.cos(2 * a).toFixed(6), Math.sin(2 * a).toFixed(6)].map(Number),
+    )
+    return new Set(lines.map(([c, s]) => `${c! + 0} ${s! + 0}`)).size
+  }
+  const corners = (scene: string, polygon: string) => {
+    const def = scenes[scene]!.objects[polygon]!
+    return 'polygon' in def ? def.polygon : []
+  }
+
+  it('counts the axes of the figures it draws as they are', () => {
+    expect(axes('square', ['A', 'B', 'C', 'D'])).toBe(4)
+    expect(axes('diagonal', corners('diagonal', 'rectangle'))).toBe(2)
+    expect(
+      ['triangle', 'rectangle', 'rhomboid', 'rhombus'].map((n) =>
+        axes('shapes', corners('shapes', n)),
+      ),
+    ).toEqual([1, 2, 0, 2])
   })
 })
 

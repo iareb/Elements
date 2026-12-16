@@ -52,14 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card symmetries
-title: Simmetrie
-
-Quali figure si sovrappongono a se stesse, quando le pieghi o le giri.
-
-### how
-Si piega un foglio, si prevede che cosa succede e si controlla sulla figura.
-
 ## card measuring
 title: Misurare e confrontare
 

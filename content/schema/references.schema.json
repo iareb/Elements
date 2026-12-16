@@ -17,6 +17,18 @@
           "proposition"
         ]
       },
+      "topic": {
+        "type": "string",
+        "enum": [
+          "lines",
+          "angles",
+          "triangles",
+          "figures",
+          "circle",
+          "symmetry",
+          "spaces"
+        ]
+      },
       "label": {
         "type": "object",
         "propertyNames": {

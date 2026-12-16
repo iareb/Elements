@@ -61,6 +61,24 @@ describe.each(SPACES)('a movement in the %s', (_, space) => {
     }
   })
 
+  it('makes half a turn about a point that stays, and is a quarter round at the half', () => {
+    const next = seededRandom(14)
+    for (let i = 0; i < 100; i++) {
+      const [centre, ...figure] = near(space, next, 4)
+      const turn = space.rotation(centre, Math.PI)
+      const from = [...figure, centre]
+      const at = movement(
+        space,
+        from,
+        from.map((p) => space.apply(turn, p)),
+      )(0.5)
+      figure.forEach((p, j) => {
+        expect(space.distance(centre, at[j])).toBeCloseTo(space.distance(centre, p), 6)
+        expect(space.angle(centre, p, at[j])).toBeCloseTo(Math.PI / 2, 5)
+      })
+    }
+  })
+
   it('folds a figure turned over: at the half it lies on the fold', () => {
     const next = seededRandom(13)
     for (let i = 0; i < 100; i++) {

@@ -230,7 +230,10 @@ function makeCurved(k: K): Space<Vec3> {
 
   /** Slides the space along the geodesic from one point to another, so that from goes to to. */
   function translation(from: Vec3, to: Vec3): Mat3 {
-    if (distance(from, to) === 0) return IDENTITY
+    // Also when they differ by rounding only, too near for a direction. Antipodes have none either,
+    // but no single way leads from one to the other
+    const d = distance(from, to)
+    if (d === 0 || (d < 1 && !tangent(from, to))) return IDENTITY
     // Sphere: two half-turns, about from and about the midpoint
     if (sphere) return multiply(halfTurn(along(from, to, 0.5)), halfTurn(from))
     // Hyperbolic: move from to the centre, slide the centre to where to went, move back

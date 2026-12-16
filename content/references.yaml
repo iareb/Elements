@@ -6,6 +6,7 @@
 
 def.1:
   kind: definition
+  topic: lines
   label: { it: Def. 1 }
   lesson: foundations
   section: definitions
@@ -13,6 +14,7 @@ def.1:
 
 def.2:
   kind: definition
+  topic: lines
   label: { it: Def. 2 }
   lesson: foundations
   section: definitions
@@ -20,11 +22,13 @@ def.2:
 
 def.3:
   kind: definition
+  topic: lines
   label: { it: Def. 3 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 3, p. 153' }, register: F-02 }]
 
 def.4:
   kind: definition
+  topic: lines
   label: { it: Def. 4 }
   lesson: foundations
   section: definitions
@@ -32,21 +36,25 @@ def.4:
 
 def.5:
   kind: definition
+  topic: lines
   label: { it: Def. 5 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 5, p. 153' }, register: F-02 }]
 
 def.6:
   kind: definition
+  topic: lines
   label: { it: Def. 6 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 6, p. 153' }, register: F-02 }]
 
 def.7:
   kind: definition
+  topic: lines
   label: { it: Def. 7 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 7, p. 153' }, register: F-02 }]
 
 def.8:
   kind: definition
+  topic: angles
   label: { it: Def. 8 }
   lesson: figures
   section: angles
@@ -54,6 +62,7 @@ def.8:
 
 def.9:
   kind: definition
+  topic: angles
   label: { it: Def. 9 }
   lesson: figures
   section: angles
@@ -61,6 +70,7 @@ def.9:
 
 def.10:
   kind: definition
+  topic: angles
   label: { it: Def. 10 }
   lesson: foundations
   section: right-angle
@@ -68,6 +78,7 @@ def.10:
 
 def.11:
   kind: definition
+  topic: angles
   label: { it: Def. 11 }
   lesson: figures
   section: angles
@@ -75,6 +86,7 @@ def.11:
 
 def.12:
   kind: definition
+  topic: angles
   label: { it: Def. 12 }
   lesson: figures
   section: angles
@@ -82,11 +94,13 @@ def.12:
 
 def.13:
   kind: definition
+  topic: figures
   label: { it: Def. 13 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 13, p. 153' }, register: F-02 }]
 
 def.14:
   kind: definition
+  topic: figures
   label: { it: Def. 14 }
   lesson: figures
   section: parts
@@ -94,6 +108,7 @@ def.14:
 
 def.15:
   kind: definition
+  topic: circle
   label: { it: Def. 15 }
   lesson: foundations
   section: postulate-3
@@ -101,6 +116,7 @@ def.15:
 
 def.16:
   kind: definition
+  topic: circle
   label: { it: Def. 16 }
   lesson: foundations
   section: postulate-3
@@ -108,6 +124,7 @@ def.16:
 
 def.17:
   kind: definition
+  topic: circle
   label: { it: Def. 17 }
   lesson: figures
   section: circle
@@ -115,11 +132,13 @@ def.17:
 
 def.18:
   kind: definition
+  topic: circle
   label: { it: Def. 18 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Def. 18, p. 154' }, register: F-02 }]
 
 def.19:
   kind: definition
+  topic: figures
   label: { it: Def. 19 }
   lesson: figures
   section: parts
@@ -127,6 +146,7 @@ def.19:
 
 def.20:
   kind: definition
+  topic: triangles
   label: { it: Def. 20 }
   lesson: figures
   section: triangles
@@ -134,6 +154,7 @@ def.20:
 
 def.21:
   kind: definition
+  topic: triangles
   label: { it: Def. 21 }
   lesson: figures
   section: triangles
@@ -141,6 +162,7 @@ def.21:
 
 def.22:
   kind: definition
+  topic: figures
   label: { it: Def. 22 }
   lesson: figures
   section: quadrilaterals
@@ -148,6 +170,7 @@ def.22:
 
 def.23:
   kind: definition
+  topic: lines
   label: { it: Def. 23 }
   lesson: foundations
   section: parallels

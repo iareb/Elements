@@ -423,6 +423,16 @@ F-65:
   sources:
     - { source: petrunin-2025, at: 'Axiom V, p. 19' }
 
+F-66:
+  claim: >-
+    The reflection of a point across a line lies on the perpendicular to it, at the same distance
+    on the other side; a reflection keeps distances. Across a point O, it lies beyond O at the
+    same distance: half a turn. Every parallelogram is centrally symmetric about the midpoint of
+    a diagonal.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'pp. 22–23; pp. 39–40; Lemma 7.18, p. 54' }
+
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -585,6 +595,27 @@ V-23:
     Rotations and reflections of the sphere carry one triangle onto the other (V-20), and two
     points that are not opposite are joined by one shortest arc only. Checked on 1,000 random
     triangles by pnpm lessons.
+
+V-24:
+  claim: >-
+    Axes of symmetry: 1 for a triangle with exactly two equal sides, 3 for an equilateral one, 2
+    for a rectangle and for a rhombus that are not squares (the rectangle's diagonal is not one),
+    4 for a square, none for any other parallelogram, every line through the centre for a circle.
+    A parallelogram falls on itself after half a turn, an equilateral triangle after a third, a
+    square after a quarter.
+  status: checked
+  how: >-
+    A symmetry permutes the vertices and keeps the centroid, so the candidates are finite: all of
+    them were tried by calculation. A reflection in a line through the centre of a circle keeps
+    distances from the centre.
+
+V-25:
+  claim: >-
+    A sheet folded once is two layers, folded twice in half four: one hole away from the folds
+    becomes two holes, or four.
+  status: checked
+  how: >-
+    Each fold in half doubles the layers, and a hole away from the folds goes through each once.
 
 V-18:
   claim: >-

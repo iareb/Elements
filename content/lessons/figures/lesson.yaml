@@ -8,6 +8,7 @@ order: 1
 entries:
   - id: polygon
     kind: definition
+    topic: figures
     target: parts
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 14 e 19, pp. 153–154' }, register: F-02 }

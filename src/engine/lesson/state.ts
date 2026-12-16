@@ -8,6 +8,7 @@ import type {
   CardDef,
   Citation,
   LookupKind,
+  LookupTopic,
   ReferenceDef,
   SceneDef,
   SectionDef,
@@ -145,6 +146,8 @@ export interface LookupResult {
   kind: 'entry' | 'reference'
   /** Under which heading "Consulta" lists it */
   group: LookupKind
+  /** For a definition, what it is about */
+  topic?: LookupTopic
   /** The card of the lesson to come that will treat it */
   card?: string
 }
@@ -156,6 +159,20 @@ export const LOOKUP_GROUPS: readonly LookupKind[] = [
   'common-notion',
   'proposition',
 ]
+
+/** The topics of the definitions, in the order of schema.ts. Written again: importing a value from there would bring zod to the reader */
+export const LOOKUP_TOPICS: readonly LookupTopic[] = [
+  'lines',
+  'angles',
+  'triangles',
+  'figures',
+  'circle',
+  'symmetry',
+  'spaces',
+]
+
+/** How the definitions are sorted: by topic, by name, or in Euclid's order with the others after */
+export type LookupOrder = 'topic' | 'name' | 'euclid'
 
 /** Where a reference with a lesson opens: its own section, or the lesson's statement. */
 export function addressOfReference(ref: ReferenceDef): string | undefined {
@@ -173,13 +190,15 @@ function rankOf(terms: string[], q: string): number | undefined {
 interface Item {
   result: LookupResult
   terms: string[]
-  /** Its place in its group: the number of a postulate or a proposition */
+  /** Its place in its group: the number of a postulate, a proposition or a definition of Euclid; what he does not define comes after */
   place: number
   /** For a definition among the references, what it defines */
   name?: string
 }
 
 const ROMAN: Record<string, number> = { I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6 }
+
+const AFTER_EUCLID = 1000
 
 /** post.3 → 3; prop.III.31 → 331, after every proposition of Book I */
 function placeOf(ref: string): number {
@@ -197,13 +216,19 @@ function lookupItems(content: Content, lang: Language): { entries: Item[]; refer
       const title = block.fields.title ?? ''
       entries.push({
         terms: [title, ...(block.fields.search ?? '').split(';')].map(normalize),
-        place: entry.kind === 'proposition' ? lesson.def.order : i,
+        place:
+          entry.kind === 'proposition'
+            ? lesson.def.order
+            : entry.euclid
+              ? placeOf(entry.euclid)
+              : AFTER_EUCLID + lesson.def.order * 100 + i,
         result: {
           title,
           text: block.body,
           address: addressOf({ lesson: lesson.def.id, section: entry.target }),
           kind: 'entry',
           group: entry.kind,
+          topic: entry.topic ?? content.references[entry.euclid ?? '']?.topic,
         },
       })
     })
@@ -226,6 +251,7 @@ function lookupItems(content: Content, lang: Language): { entries: Item[]; refer
         address: addressOfReference(ref) ?? '',
         kind: 'reference',
         group: ref.kind,
+        topic: ref.topic,
         card: ref.lesson ? undefined : cards.find(([, c]) => c.euclid?.includes(id))?.[0],
       },
     })
@@ -236,9 +262,14 @@ function lookupItems(content: Content, lang: Language): { entries: Item[]; refer
 /**
  * What "Consulta" lists: everything when the query is empty, otherwise what has it in its name,
  * a synonym or a proposition number. When no name has it, what has it in its text. In the order
- * of the groups; in each, the closest names first, then definitions by name and the rest by number.
+ * of the groups; in each, the closest names first, then the rest by number and the definitions as asked.
  */
-export function lookup(content: Content, query: string, lang: Language): LookupResult[] {
+export function lookup(
+  content: Content,
+  query: string,
+  lang: Language,
+  order: LookupOrder = 'topic',
+): LookupResult[] {
   const q = normalize(query)
   const { entries, references } = lookupItems(content, lang)
   const collect = (rank: (item: Item) => number | undefined) => {
@@ -262,13 +293,20 @@ export function lookup(content: Content, query: string, lang: Language): LookupR
   if (found.length === 0)
     found = collect((item) => (normalize(item.result.text).includes(q) ? 0 : undefined))
   const group = (item: Item) => LOOKUP_GROUPS.indexOf(item.result.group)
+  const byName = (a: Item, b: Item) => a.result.title.localeCompare(b.result.title, lang)
+  const topic = ({ result }: Item) => (result.topic ? LOOKUP_TOPICS.indexOf(result.topic) : 0)
+  // While filtering, the definitions go by name within the same closeness
+  const definitions = (a: Item, b: Item) =>
+    q !== '' || order === 'name'
+      ? byName(a, b)
+      : (order === 'topic' ? topic(a) - topic(b) : 0) || a.place - b.place || byName(a, b)
   return found
     .sort(
       (a, b) =>
         group(a.item) - group(b.item) ||
         a.rank - b.rank ||
         (a.item.result.group === 'definition'
-          ? a.item.result.title.localeCompare(b.item.result.title, lang)
+          ? definitions(a.item, b.item)
           : a.item.place - b.item.place),
     )
     .map((f) => f.item.result)

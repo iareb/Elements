@@ -48,7 +48,7 @@ Every lesson has its place in one theme of `catalogue.yaml`, also before it is w
 
 A card has the id, and so the address, that its lesson will have. When the lesson is written the card is removed, as `pnpm lessons` asks, and every link to it opens the lesson.
 
-Every entry says its `kind` (definition, postulate, common notion, proposition): the heading "Consulta" lists it under.
+Every entry says its `kind` (definition, postulate, common notion, proposition): the heading "Consulta" lists it under. A definition also says what it is about, with a `topic` (lines, angles, triangles, figures, circle, symmetry, spaces) or with the definition of Euclid it is (`euclid: def.10`), which gives it its topic and its place in his order.
 
 ## Figures
 

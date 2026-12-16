@@ -8,17 +8,20 @@ order: 51
 entries:
   - id: metric-space
     kind: definition
+    topic: spaces
     target: statement
     sources:
       - { source: petrunin-2025, at: { it: 'Definizione 1.1, p. 10' }, register: F-35 }
       - { source: petrunin-2025, at: { it: 'esempi, p. 11' }, register: F-35 }
   - id: euclidean-plane
     kind: definition
+    topic: spaces
     target: plane
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 1, pp. 10–11' }, register: F-36 }
   - id: taxicab
     kind: definition
+    topic: spaces
     target: taxicab
     sources:
       - { source: petrunin-2025, at: { it: 'metriche sul piano, p. 11' }, register: F-36 }

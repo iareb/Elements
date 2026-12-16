@@ -269,6 +269,15 @@ function checkReferences(
   problems: Problem[],
 ) {
   for (const [id, ref] of Object.entries(references)) {
+    if ((ref.kind === 'definition') !== (ref.topic !== undefined))
+      problems.push({
+        file: file.path,
+        line: file.lineOf([id]),
+        message:
+          ref.kind === 'definition'
+            ? `${id} is a definition: say what it is about (topic)`
+            : `${id} has a topic, but only definitions have one`,
+      })
     const kindPrefix = {
       definition: 'def.',
       postulate: 'post.',
@@ -455,6 +464,16 @@ function checkLesson(
     if (!sectionIds.has(e.target))
       report(['entries', i, 'target'], `no section "${e.target}" in this lesson`)
     checkCitations(e.sources, ctx, file, ['entries', i, 'sources'], problems)
+    const own = e.euclid === undefined ? undefined : ctx.references[e.euclid]
+    if (e.euclid !== undefined && own?.kind !== 'definition')
+      report(['entries', i, 'euclid'], `${e.euclid} is not a definition in references.yaml`)
+    if (e.kind === 'definition' && !e.topic && !e.euclid)
+      report(
+        ['entries', i],
+        'a definition says what it is about: its topic, or the definition of Euclid it is (euclid)',
+      )
+    if (e.kind !== 'definition' && (e.topic || e.euclid))
+      report(['entries', i], 'only a definition has a topic or a definition of Euclid')
   })
   for (const [name, a] of Object.entries(def.assumptions ?? {}))
     checkCitations(a.sources, ctx, file, ['assumptions', name, 'sources'], problems)

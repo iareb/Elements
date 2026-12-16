@@ -1,20 +1,37 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
-import { lookup, LOOKUP_GROUPS } from '../engine/lesson/state.ts'
+import {
+  lookup,
+  LOOKUP_GROUPS,
+  LOOKUP_TOPICS,
+  type LookupOrder,
+  type LookupResult,
+} from '../engine/lesson/state.ts'
 import { go } from '../navigation.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { Markdown } from './Markdown.tsx'
 
+const ORDERS = Object.keys(strings.sorts) as LookupOrder[]
+const ORDER_KEY = 'elements.definitions'
+
+function savedOrder(): LookupOrder {
+  const saved = localStorage.getItem(ORDER_KEY)
+  return ORDERS.find((o) => o === saved) ?? 'topic'
+}
+
 /**
  * Quick lookup: every definition, postulate, common notion and proposition, with its text at
- * once. What is typed filters the list, by term, synonym or proposition number.
+ * once. What is typed filters the list, by term, synonym or proposition number. The definitions
+ * are under their topics, unless the reader sorts them otherwise.
  */
 export function Consulta({ query, tools }: { query: string; tools?: ReactNode }) {
   const input = useRef<HTMLInputElement>(null)
   const id = useId()
-  const results = lookup(content, query, LANG)
+  const [order, setOrder] = useState(savedOrder)
+  const filtering = query.trim() !== ''
+  const results = lookup(content, query, LANG, order)
   const groups = LOOKUP_GROUPS.map((group) => ({
     group,
     items: results.filter((r) => r.group === group),
@@ -59,28 +76,70 @@ export function Consulta({ query, tools }: { query: string; tools?: ReactNode })
             <h2 className="group" id={`${id}-${group}`}>
               {strings.lookupGroups[group]}
             </h2>
-            <ul className="results">
-              {items.map((r) => (
-                <li key={`${r.title} ${r.address}`}>
-                  <h3>{r.title}</h3>
-                  <Markdown text={r.text} />
-                  {r.address ? (
-                    <a href={hrefOf({ page: 'lesson', address: r.address, highlight: true })}>
-                      {strings.openSection}
-                    </a>
-                  ) : (
-                    r.card && (
-                      <a href={hrefOf({ page: 'lesson', address: r.card, highlight: false })}>
-                        {strings.openCard}
-                      </a>
-                    )
-                  )}
-                </li>
-              ))}
-            </ul>
+            {group === 'definition' && !filtering && (
+              <div className="sort" role="group" aria-label={strings.sortBy}>
+                {ORDERS.map((o) => (
+                  <button
+                    key={o}
+                    type="button"
+                    className={o === order ? 'option chosen' : 'option'}
+                    aria-pressed={o === order}
+                    onClick={() => {
+                      setOrder(o)
+                      localStorage.setItem(ORDER_KEY, o)
+                    }}
+                  >
+                    {strings.sorts[o]}
+                  </button>
+                ))}
+              </div>
+            )}
+            {group === 'definition' && !filtering && order === 'topic' ? (
+              LOOKUP_TOPICS.map((topic) => {
+                const own = items.filter((r) => r.topic === topic)
+                return (
+                  own.length > 0 && (
+                    <section key={topic} aria-labelledby={`${id}-${topic}`}>
+                      <h3 className="topic" id={`${id}-${topic}`}>
+                        {strings.topics[topic]}
+                      </h3>
+                      <Results items={own} under="topic" />
+                    </section>
+                  )
+                )
+              })
+            ) : (
+              <Results items={items} />
+            )}
           </section>
         ))}
       </main>
     </div>
+  )
+}
+
+/** Entries with their text at once; under a topic their names are one heading lower */
+function Results({ items, under }: { items: LookupResult[]; under?: 'topic' }) {
+  const Name = under ? 'h4' : 'h3'
+  return (
+    <ul className="results">
+      {items.map((r) => (
+        <li key={`${r.title} ${r.address}`}>
+          <Name>{r.title}</Name>
+          <Markdown text={r.text} />
+          {r.address ? (
+            <a href={hrefOf({ page: 'lesson', address: r.address, highlight: true })}>
+              {strings.openSection}
+            </a>
+          ) : (
+            r.card && (
+              <a href={hrefOf({ page: 'lesson', address: r.card, highlight: false })}>
+                {strings.openCard}
+              </a>
+            )
+          )}
+        </li>
+      ))}
+    </ul>
   )
 }

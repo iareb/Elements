@@ -27,7 +27,8 @@ export const strings = {
   bookmarks: 'Segnalibri',
   levelsHeading: 'Un argomento, quattro livelli',
   levelsIntro: (title: string) =>
-    `«${title}» attraversa tutti i livelli. Parti da quello che fa per te: ogni sezione si apre da sola, in qualunque ordine.`,
+    `Le lezioni vanno dal concreto all’astratto, su quattro livelli. «${title}» li ha tutti: scegli da quale entrare.`,
+  enterLevel: (title: string) => `Apri «${title}»`,
   levels: {
     1: {
       name: 'Guardare e riconoscere',
@@ -40,7 +41,14 @@ export const strings = {
       what: 'Chiedi quando un risultato vale, e che cosa cambia in altri spazi.',
     },
   },
-  alsoAtLevel: 'A questo livello anche:',
+  /** On a lesson's tile: 1 · 1–4 · 2 e 4 */
+  levelRange: (levels: readonly number[]) => {
+    const [first, last] = [levels[0], levels.at(-1)]
+    if (first === undefined || last === undefined) return ''
+    if (first === last) return `Livello ${first}`
+    const whole = levels.length > 2 && last - first === levels.length - 1
+    return whole ? `Livelli ${first}–${last}` : `Livelli ${levels.join(' e ')}`
+  },
   mapHeading: 'Tutte le lezioni',
   mapIntro:
     'Anche quelle in arrivo: ognuna ha una scheda che dice di che cosa parlerà e da dove puoi cominciare intanto.',
@@ -184,6 +192,18 @@ export const strings = {
     postulate: 'Postulati',
     'common-notion': 'Nozioni comuni',
     proposition: 'Proposizioni e teoremi',
+  },
+  /** How the definitions are sorted, and the headings of the first way */
+  sortBy: 'Ordina le definizioni',
+  sorts: { topic: 'Per argomento', name: 'Dalla A alla Z', euclid: 'Come in Euclide' },
+  topics: {
+    lines: 'Punti, linee e superfici',
+    angles: 'Angoli',
+    triangles: 'Triangoli',
+    figures: 'Altre figure',
+    circle: 'Cerchio',
+    symmetry: 'Simmetrie',
+    spaces: 'Spazi e distanze',
   },
   lookupCount: (n: number) => (n === 1 ? '1 voce' : `${n} voci`),
   noResults: 'Nessuna voce corrisponde. Prova con un’altra parola.',
