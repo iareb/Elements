@@ -44,6 +44,10 @@ A proposition can name what it `uses`: the results worth showing under its text,
 
 From the citations of the steps the app works out which lessons each one rests on, where it is used, and the map on the home page (`src/engine/lesson/graph.ts`). A result with no `lesson` of its own leads on to what it `uses`: I.47 cites I.41, which uses I.37, so it rests on the lesson on measuring. Nothing is written by hand, so `uses` must be right. `pnpm lessons` refuses lessons that rest on one another in a ring.
 
+## Links
+
+A text can lead to another place of the app: `[Triangoli sulla sfera](#/spherical-triangles/statement)`. The address is a lesson, a section or a step, or a card; `pnpm lessons` refuses one that leads nowhere.
+
 ## The catalogue
 
 Every lesson has its place in one theme of `catalogue.yaml`, also before it is written: then it has a card, which says what it will be about and, under `### how`, how it will be made, with its levels, the propositions it will treat (`euclid`) and where to `start` meanwhile. Its facts go through the register like a lesson's.
@@ -131,6 +135,8 @@ objects:
 ```
 
 Such a segment cannot stand for its line where two curves meet, nor hold a point. A section or a step can turn the globe to show something in front, with `face: P`; "Adatta" brings it back there.
+
+A slice of the sphere is a polygon: `sA: { lune: [B, A, C] }` lies between the half great circles from A through B and through C, as far as the point opposite to A, and its area is twice its angle. On the sphere an area is shown as a share of the whole sphere, on the Earth in km².
 
 The coastlines are made by `node scripts/make-coast.ts <land-110m.json>` from Natural Earth, land at 1:110,000,000, version 4.1.0, in the TopoJSON of the npm package world-atlas 2.0.2. The file downloaded stays out of the repository; the coastlines are downloaded by the reader only with a figure of the Earth.
 

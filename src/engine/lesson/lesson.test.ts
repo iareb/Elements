@@ -64,6 +64,8 @@ describe('the content', () => {
       'i48',
       'iii31',
       'great-circles',
+      'spherical-triangles',
+      'euclid-on-the-sphere',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -558,8 +560,12 @@ describe('readable problems in broken content', () => {
     const problems = problemsAfter((f) => {
       f.register.text = edit(f.register.text, 'F-05:', 'F-95:')
     })
-    // Cited by the assumption of I.1, by its prediction question and by its critical note
+    // Cited by Euclid on the sphere, and by the assumption of I.1, its prediction question and its critical note
     expect(problems.map((p) => [p.where, p.message])).toEqual([
+      [
+        'section equilateral › sources #1 › register',
+        'no entry F-05 in register.yaml: check the fact and add it',
+      ],
       ['section try-it › register #2', 'no entry F-05 in register.yaml: check the fact and add it'],
       [
         'section critical-note › register #1',
@@ -570,7 +576,8 @@ describe('readable problems in broken content', () => {
         'no entry F-05 in register.yaml: check the fact and add it',
       ],
     ])
-    expect(problems[0]?.file).toBe('content/lessons/i1/lesson.yaml')
+    expect(problems[0]?.file).toBe('content/lessons/euclid-on-the-sphere/lesson.yaml')
+    expect(problems[1]?.file).toBe('content/lessons/i1/lesson.yaml')
   })
 
   it('refuses a register entry that says neither where nor how it was checked', () => {
@@ -594,13 +601,23 @@ describe('readable problems in broken content', () => {
     expect(problems.map((p) => p.message)).toEqual(['no earlier step "conclusion" in this proof'])
   })
 
+  it('refuses a link in a text that leads nowhere', () => {
+    const problems = problemsAfter((f) => {
+      const l = i1(f)
+      l.texts.it.text += '\n\nVedi [la sfera](#/i1/no-such-section).\n'
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      'the link to "#/i1/no-such-section" leads nowhere: no lesson, section, step or card has that address',
+    ])
+  })
+
   it('names the kinds of object when one is misspelled', () => {
     const problems = problemsAfter((f) => {
       const l = i1(f)
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon, antipode; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon, antipode, lune; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

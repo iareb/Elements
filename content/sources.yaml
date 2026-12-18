@@ -80,3 +80,29 @@ natural-earth:
   title: 'Made with Natural Earth: land at 1:110,000,000, version 4.1.0'
   year: 2019
   url: https://www.naturalearthdata.com/
+
+# The history of the sphere. All rights reserved: facts are cited, nothing is copied. The
+# Dictionary of Scientific Biography is read on Encyclopedia.com, which gives no year of its own.
+mactutor-menelaus:
+  author: J. J. O’Connor, E. F. Robertson
+  title: 'Menelaus of Alexandria, in MacTutor (University of St Andrews, updated April 1999)'
+  year: 1999
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Menelaus/
+
+dsb-menelaus:
+  author: I. Bulmer-Thomas
+  title: 'Menelaus of Alexandria, in Complete Dictionary of Scientific Biography (Encyclopedia.com)'
+  year: 2008
+  url: https://www.encyclopedia.com/people/science-and-technology/mathematics-biographies/menelaus-alexandria
+
+mactutor-girard:
+  author: J. J. O’Connor, E. F. Robertson
+  title: 'Albert Girard, in MacTutor (University of St Andrews, updated May 2010)'
+  year: 2010
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Girard_Albert/
+
+dsb-girard:
+  author: J. Itard
+  title: 'Girard, Albert, in Complete Dictionary of Scientific Biography (Encyclopedia.com)'
+  year: 2008
+  url: https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/girard-albert

@@ -242,7 +242,9 @@ Qui tre percorsi vanno dal polo N al polo S: ognuno è mezzo cerchio massimo, e 
 ### more
 Se segui un cerchio massimo non trovi mai una fine, ma dopo un giro torni al punto di partenza: la linea non ha estremi, eppure la sua lunghezza è finita.
 
-E le parallele non ci sono: due cerchi massimi diversi si incontrano sempre, in due punti opposti. Le lunghezze nelle misure sono prese su una sfera di raggio 1.
+E le parallele non ci sono: due cerchi massimi diversi si incontrano sempre, in due punti opposti. Le lunghezze nelle misure sono in gradi: l'angolo che i due estremi formano al centro della sfera.
+
+Sui cerchi massimi c'è una lezione intera: [La strada più breve sulla sfera](#/great-circles/statement).
 
 ## section in-the-disk
 title: Nel piano iperbolico

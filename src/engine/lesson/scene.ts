@@ -112,6 +112,7 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     )
       kinds.set(name, 'point')
     else if ('angle' in def) kinds.set(name, 'angle')
+    else if ('lune' in def) kinds.set(name, 'polygon')
     else kinds.set(name, 'polygon')
   }
   return kinds
@@ -285,6 +286,10 @@ export function evaluate<P>(
       if (space.distance(a, b) < DEGENERATE_EPSILON)
         return { ok: false, reason: `${name}: ${def.mirror.in.join(' and ')} coincide, so no line` }
       figure.set(name, { kind: 'point', at: space.apply(space.reflection(a, b), p) })
+    } else if ('lune' in def) {
+      const [a, n, b] = def.lune.map(pointOf)
+      if (a === undefined || n === undefined || b === undefined) continue
+      figure.set(name, lune(space, a, n, b))
     } else if ('antipode' in def) {
       // Only on the sphere (check.ts), where a point is a unit vector of ℝ³
       const p = pointOf(def.antipode) as Vec3 | undefined
@@ -326,6 +331,29 @@ export function polygonArea<P>(space: Space<P>, vertices: readonly P[]): number 
     total += Math.sign(space.side(first, a, b)) * space.area(first, a, b)
   }
   return Math.abs(total)
+}
+
+/** Points along each half great circle of a slice of the sphere */
+const LUNE_PIECES = 24
+
+/**
+ * The slice of the sphere between the half great circles from n through a and through b, as a
+ * polygon: its edge point by point, from n to the point opposite and back. Its area is twice its
+ * angle at n, on the sphere of radius 1 (a whole hemisphere, at 180°, is 2π).
+ */
+export function lune<P>(space: Space<P>, a: P, n: P, b: P): Extract<Value<P>, { kind: 'polygon' }> {
+  const half = (p: P) => {
+    const k = Math.PI / space.distance(n, p)
+    return Array.from({ length: LUNE_PIECES - 1 }, (_, i) =>
+      space.along(n, p, (k * (i + 1)) / LUNE_PIECES),
+    )
+  }
+  const opposite = space.along(n, a, Math.PI / space.distance(n, a))
+  return {
+    kind: 'polygon',
+    vertices: [n, ...half(a), opposite, ...half(b).reverse()],
+    area: 2 * space.angle(n, a, b),
+  }
 }
 
 /** The point of a segment, a line or a circle nearest to a given one */
@@ -377,7 +405,9 @@ export function withMoved<P>(
           ? def.polygon
           : 'angle' in def
             ? def.angle
-            : undefined
+            : 'lune' in def
+              ? def.lune
+              : undefined
     if (!names || moved.has(name) || !names.some((n) => moved.has(n))) continue
     const v = figure.get(name)
     const p = names.map(at)
@@ -388,7 +418,12 @@ export function withMoved<P>(
       out.set(name, { ...s, length: segmentLength(space, s) })
     } else if (v.kind === 'angle') out.set(name, { ...v, from: a!, vertex: b!, to: c! })
     else if (v.kind === 'polygon')
-      out.set(name, { ...v, vertices: p as P[], area: polygonArea(space, p as P[]) })
+      out.set(
+        name,
+        'lune' in def
+          ? lune(space, a!, b!, c!)
+          : { ...v, vertices: p as P[], area: polygonArea(space, p as P[]) },
+      )
   }
   return out
 }

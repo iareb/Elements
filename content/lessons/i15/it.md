@@ -111,6 +111,8 @@ La dimostrazione usa solo angoli intorno a un punto. Non parla di parallele, né
 ### more
 Anche il mezzo giro funziona in tutti e due gli spazi: intorno a un punto qualsiasi, ogni «retta» che passa di lì torna su se stessa.
 
+Sulla sfera questa proposizione serve a misurare l'area dei triangoli: [Triangoli sulla sfera](#/spherical-triangles/proof).
+
 ## scene disk
 title: Disco
 

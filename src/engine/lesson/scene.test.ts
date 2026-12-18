@@ -669,3 +669,41 @@ describe('routes on the sphere', () => {
     ])
   })
 })
+
+describe('slices of the sphere', () => {
+  const slices = scene({
+    space: 'sphere',
+    points: {
+      N: { at: [90, 0] },
+      A: { at: [0, 0], movable: true },
+      B: { at: [0, 90], movable: true },
+      C: { at: [0, 180] },
+    },
+    objects: { quarter: { lune: ['A', 'N', 'B'] }, half: { lune: ['A', 'N', 'C'] } },
+  })
+  const area = (f: Figure<unknown>, n: string) => {
+    const v = f.get(n)
+    if (v?.kind !== 'polygon') throw new Error(`${n} is not a polygon`)
+    return v.area
+  }
+
+  it('have twice their angle as area: a quarter of the sphere at 90°, a half at 180°', () => {
+    const e = evaluate(sphere, slices, defaultPositions(sphere, slices))
+    if (!e.ok) throw new Error(e.reason)
+    expect(area(e.figure, 'quarter')).toBeCloseTo(Math.PI, 12)
+    expect(area(e.figure, 'half')).toBeCloseTo(2 * Math.PI, 9)
+    // The edge runs from the pole to the opposite one
+    const q = e.figure.get('quarter')
+    if (q?.kind !== 'polygon') throw new Error('no slice')
+    expect(q.vertices.some((p) => sphere.toScene(p)[0] < -89.999)).toBe(true)
+    // And matches the area of its edge measured as a polygon, away from the poles
+    expect(polygonArea(sphere, q.vertices.slice(1, 24))).toBeLessThan(area(e.figure, 'quarter'))
+  })
+
+  it('are only on the sphere', () => {
+    const plane = { space: 'euclidean' as const, points: slices.points, objects: slices.objects }
+    expect(checkScene(scene(plane)).map((p) => p.message)).toContain(
+      'quarter: only the sphere has slices between half great circles',
+    )
+  })
+})

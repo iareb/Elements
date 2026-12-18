@@ -2,6 +2,7 @@
 // never written by hand, and the map drawn from it. A step that cites a result with no lesson of
 // its own (I.41) rests on the lessons that result rests on (I.37, so the one on measuring).
 
+import { seededRandom } from '../random.ts'
 import type { Content } from './load.ts'
 
 /** The results cited that lead from a lesson to another one, by the other lesson's id */
@@ -167,22 +168,44 @@ export function mapOf(parents: ReadonlyMap<string, readonly string[]>): LessonMa
     })
     return total
   }
-  // Swap two places of a row while it helps
-  let best = cost()
-  for (let better = true; better;) {
-    better = false
-    for (const line of rows)
-      for (let i = 0; i < line.length; i++)
-        for (let j = i + 1; j < line.length; j++) {
-          const swap = () => ([line[i], line[j]] = [line[j]!, line[i]!])
-          swap()
-          const now = cost()
-          if (now < best - 1e-9) {
-            best = now
-            better = true
-          } else swap()
-        }
+  /** Move a place of a row to another place of it, or swap two, while it helps */
+  const improve = () => {
+    let now = cost()
+    for (let better = true; better;) {
+      better = false
+      for (const line of rows)
+        for (let i = 0; i < line.length; i++)
+          for (let j = 0; j < line.length; j++) {
+            if (i === j) continue
+            const before = [...line]
+            if (j > i) [line[i], line[j]] = [line[j]!, line[i]!]
+            else line.splice(j, 0, line.splice(i, 1)[0]!)
+            const c = cost()
+            if (c < now - 1e-9) {
+              now = c
+              better = true
+            } else line.splice(0, line.length, ...before)
+          }
+    }
+    return now
   }
+  // From the order found, then from shuffled ones, always the same: the best order is kept
+  let best = improve()
+  let order = rows.map((r) => [...r])
+  const random = seededRandom(1)
+  for (let attempt = 0; attempt < 12 && best >= 100; attempt++) {
+    for (const line of rows)
+      for (let i = line.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1))
+        ;[line[i], line[j]] = [line[j]!, line[i]!]
+      }
+    const c = improve()
+    if (c < best - 1e-9) {
+      best = c
+      order = rows.map((r) => [...r])
+    }
+  }
+  order.forEach((r, i) => rows[i]!.splice(0, rows[i]!.length, ...r))
 
   return {
     rows: rows.length,

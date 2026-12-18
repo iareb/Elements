@@ -52,22 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card spherical-triangles
-title: Triangoli sulla sfera
-
-La somma degli angoli supera sempre 180°, e quanto li supera dice quanto è grande il triangolo.
-
-### how
-Si contano gli spicchi del globo che coprono un triangolo, e se ne ricava la formula dell’area.
-
-## card euclid-on-the-sphere
-title: Euclide sulla sfera
-
-Quali proposizioni di Euclide restano vere sulla sfera, quali cadono e perché. Le parallele non esistono, e anche la I.16 può fallire.
-
-### how
-Le costruzioni già viste, ripetute sul globo, per trovare il passo che non funziona più.
-
 ## card hyperbolic-plane
 title: Il piano iperbolico
 

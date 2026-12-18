@@ -171,6 +171,8 @@ La dimostrazione non usa mai il quinto postulato. Usa due cose: che una figura s
 
 Sulla sfera c’è un’eccezione da conoscere: fra due punti opposti, come i due poli, i percorsi più brevi sono infiniti. Nei triangoli di questa figura non capita, perché due vertici non sono mai opposti.
 
+Che cosa resta vero sulla sfera, e che cosa no: [Euclide sulla sfera](#/euclid-on-the-sphere/what-stays).
+
 ## scene disk
 title: Disco
 

@@ -776,6 +776,44 @@
                     "antipode"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "lune": {
+                      "type": "array",
+                      "prefixItems": [
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        },
+                        {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        }
+                      ],
+                      "items": false,
+                      "minItems": 3,
+                      "maxItems": 3
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "lune"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             }

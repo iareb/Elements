@@ -1,0 +1,179 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Euclid on the sphere: the postulates read again, and the propositions of the path run again on
+# the globe, to see which stay and at which step the others break. Structure only: the text is in
+# it.md. N and S are the poles; M and Q lie on the equator.
+
+id: euclid-on-the-sphere
+order: 703
+
+entries:
+  - id: spherical-geometry
+    kind: definition
+    topic: spaces
+    target: postulates
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
+
+scenes:
+  # Two meridians and the equator: alternate angles equal, and the lines meet at both poles
+  meridians:
+    space: sphere
+    facing: [20, 10]
+    points:
+      N: { at: [90, 0] }
+      S: { at: [-90, 0] }
+      E1: { at: [0, -90] }
+      E2: { at: [0, 0] }
+      M: { at: [0, -25], movable: true, on: eq }
+      Q: { at: [0, 40], movable: true, on: eq }
+      # Halfway up, where the globe turns to show the pole and the equator together
+      V: { at: [50, 10] }
+    objects:
+      eq: { line: [E1, E2] }
+      m: { line: [N, M] }
+      q: { line: [N, Q] }
+      NMQ: { angle: [N, M, Q], right: true }
+      MQS: { angle: [M, Q, S], right: true }
+    degenerate:
+      - { when: { coincident: [M, Q] }, response: keep-last-valid }
+  # A circle of the sphere, about A through P
+  circles:
+    space: sphere
+    facing: [30, 20]
+    points:
+      A: { at: [45, 10], movable: true }
+      P: { at: [10, 40], movable: true }
+    objects:
+      c: { circle: { center: A, through: P } }
+      AP: { segment: [A, P] }
+    degenerate:
+      - { when: { coincident: [A, P] }, response: keep-last-valid }
+  # I.1 on the sphere: the equilateral triangle on AB, while the circles meet
+  equilateral:
+    space: sphere
+    facing: [20, 0]
+    points:
+      A: { at: [10, -35], movable: true }
+      B: { at: [10, 35], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      cA: { circle: { center: A, through: B }, role: auxiliary }
+      cB: { circle: { center: B, through: A }, role: auxiliary }
+      C: { intersection: [cA, cB], pick: { left-of: [A, B] }, optional: true }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # I.5 on the sphere: AB and AC equal by construction, C is B turned about A
+  isosceles:
+    space: sphere
+    facing: [30, 0]
+    points:
+      A: { at: [55, 0], movable: true }
+      B: { at: [10, -25], movable: true }
+    objects:
+      C: { turn: { point: B, around: A, by: 60, clockwise: true } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # Two ships leave the equator, both due north
+  ships:
+    space: sphere
+    earth: true
+    facing: [40, -10]
+    points:
+      N: { at: [90, 0] }
+      E1: { at: [0, -90] }
+      E2: { at: [0, 0] }
+      Q: { at: [0, -30] }
+      R: { at: [0, 10] }
+    objects:
+      eq: { line: [E1, E2], role: auxiliary }
+      QN: { segment: [Q, N] }
+      RN: { segment: [R, N] }
+      QR: { segment: [Q, R] }
+      NQR: { angle: [N, Q, R], right: true }
+      NRQ: { angle: [N, R, Q], right: true }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: meridians
+    show: [eq, m, q, NMQ, MQS, N, S, M, Q]
+    quiet: [E1, E2]
+    questions:
+      - { id: do-they-meet, choose: [never, once, twice], answer: twice, reveal: figure }
+    register: [V-48, V-08]
+  - id: postulates
+    kind: exploration
+    level: 2
+    scene: circles
+    show: [c, AP, A, P]
+    measure:
+      - { values: [AP] }
+    register: [V-05, V-49, V-20, V-08, F-37]
+  - id: equilateral
+    kind: exploration
+    level: 3
+    scene: equilateral
+    show: [AB, cA, cB, AC, BC, A, B, C]
+    measure:
+      - { values: [AB] }
+    questions:
+      - {
+          id: always-built,
+          choose: [always, not-too-far, never],
+          answer: not-too-far,
+          reveal: figure,
+        }
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.1, pp. 242–243' }, register: F-05 }
+    register: [V-47]
+  - id: what-stays
+    kind: exploration
+    level: 3
+    scene: isosceles
+    show: [AB, AC, BC, ABC, ACB]
+    equal: [[AB, AC], [ABC, ACB]]
+    measure:
+      - { equal: [ABC, ACB] }
+    register: [V-23, V-27, V-28, V-20]
+  - id: what-falls
+    kind: exploration
+    level: 3
+    scene: meridians
+    show: [eq, m, q, NMQ, MQS, N, S, M, Q]
+    quiet: [E1, E2, V]
+    face: V
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.16, p. 280' }, register: F-10 }
+    register: [V-48, V-18, V-29]
+  - id: changed
+    kind: note
+    level: 3
+    register: [F-41, V-36, F-81, V-39]
+  - id: history
+    kind: note
+    level: 2
+    sources:
+      - {
+          source: dsb-menelaus,
+          at: { it: 'Menelao di Alessandria, Sphaerica, libro I' },
+          register: F-92,
+        }
+      - { source: mactutor-menelaus, at: { it: 'Menelao di Alessandria' }, register: F-92 }
+  - id: ships
+    kind: return
+    level: 2
+    scene: ships
+    show: [eq, QN, RN, QR, NQR, NRQ, Q, R]
+    quiet: [E1, E2]
+    questions:
+      - { id: where-meet, choose: [never, pole, depends], answer: pole, reveal: figure }
+    register: [V-48]

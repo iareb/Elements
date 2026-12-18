@@ -583,28 +583,30 @@ function Measures({
   const sphere = scene.space === 'sphere'
   const lengthOf = (radians: number) =>
     !sphere ? radians : scene.earth ? radians * EARTH_RADIUS : (radians * 180) / Math.PI
+  // An area on the sphere is a share of the whole sphere; on the Earth, square kilometres
+  const areaOf = (area: number) =>
+    !sphere ? area : scene.earth ? area * EARTH_RADIUS ** 2 : (100 * area) / (4 * Math.PI)
   const values = shown.flatMap((names) => {
     let total = 0
-    let angles = false
+    let unit: 'degrees' | 'length' | 'area' = 'length'
     for (const n of names) {
       const v = figure.get(n)
       if (v?.kind === 'segment') {
         total += lengthOf(v.length)
-        if (sphere && !scene.earth) angles = true
-      } else if (v?.kind === 'polygon' && !suspended) total += v.area
-      else if (v?.kind === 'angle' && !suspended) {
+        if (sphere && !scene.earth) unit = 'degrees'
+      } else if (v?.kind === 'polygon' && !suspended) {
+        total += areaOf(v.area)
+        unit = 'area'
+      } else if (v?.kind === 'angle' && !suspended) {
         total += v.degrees
-        angles = true
+        unit = 'degrees'
       } else return []
     }
-    const called = names.map(callOf)
-    const write =
-      sphere && scene.earth && !angles
-        ? strings.kilometres
-        : angles
-          ? strings.degrees
-          : strings.length
-    return [write(called.join(' + '), total)]
+    const called = names.map(callOf).join(' + ')
+    if (unit === 'area' && sphere)
+      return [(scene.earth ? strings.squareKilometres : strings.shareOfSphere)(called, total)]
+    if (unit === 'degrees') return [strings.degrees(called, total)]
+    return [(sphere && scene.earth ? strings.kilometres : strings.length)(called, total)]
   })
   if (values.length === 0) return null
   return (

@@ -147,6 +147,8 @@ I primi tre passi della dimostrazione valgono anche su una sfera e nel piano ipe
 ### more
 Il quarto passo usa la I.32, sull’angolo esterno, e quella vale solo nel piano. La somma dei tre angoli è due volte l’angolo in A. Sulla sfera supera 180°, quindi l’angolo in A supera 90°. Nel piano iperbolico non ci arriva.
 
+Perché sulla sfera la somma supera 180°: [Triangoli sulla sfera](#/spherical-triangles/statement).
+
 ## question on-a-ball
 acute: Minore di 90°
 still-right: Sempre di 90°

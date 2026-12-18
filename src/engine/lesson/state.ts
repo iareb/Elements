@@ -116,6 +116,7 @@ export function pointsOf(scene: SceneDef, name: string): string[] {
   if ('line' in def) return def.line
   if ('angle' in def) return def.angle
   if ('polygon' in def) return def.polygon
+  if ('lune' in def) return def.lune
   return []
 }
 

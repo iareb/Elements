@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Triangles on the sphere: from the slices of an orange to Girard's formula, and why a small
+# triangle hides it. Structure only: the text is in it.md. Areas are shown as a share of the
+# sphere, on the Earth in km²; lA, lB and lC, written sA, sB and sC, are the slices of the triangle
+# at its vertices, M half the sphere.
+
+id: spherical-triangles
+order: 702
+
+entries:
+  - id: girard
+    kind: proposition
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Lemma 16.1, pp. 132–133' }, register: F-41 }
+  - id: slice
+    kind: definition
+    topic: figures
+    target: slices
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'dimostrazione del Lemma 16.1, pp. 132–133' },
+          register: F-94,
+        }
+
+givens: [triangle]
+
+assumptions:
+  slices:
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'dimostrazione del Lemma 16.1, pp. 132–133' },
+          register: F-94,
+        }
+
+scenes:
+  # Slices from the North Pole: one, an equal one beside it, and the two together
+  orange:
+    space: sphere
+    facing: [25, 20]
+    points:
+      N: { at: [90, 0] }
+      A: { at: [0, -20] }
+      B: { at: [0, 25] }
+    objects:
+      ANB: { angle: [A, N, B] }
+      D: { turn: { point: B, around: N, by: ANB } }
+      one: { lune: [A, N, B] }
+      two: { lune: [B, N, D] }
+      both: { lune: [A, N, D] }
+  # One slice that opens as B runs along the equator
+  opening:
+    space: sphere
+    facing: [25, 30]
+    points:
+      N: { at: [90, 0] }
+      E: { at: [0, 90] }
+      A: { at: [0, 0] }
+      B: { at: [0, 60], movable: true, on: equator }
+    objects:
+      equator: { line: [A, E], role: auxiliary }
+      ANB: { angle: [A, N, B] }
+      s: { lune: [A, N, B] }
+  # A triangle, its three slices, and half the sphere for the proof
+  triangle:
+    space: sphere
+    facing: [30, 10]
+    points:
+      A: { at: [55, 0], movable: true }
+      B: { at: [5, -30], movable: true }
+      C: { at: [10, 45], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      T: { polygon: [A, B, C] }
+      lA: { lune: [B, A, C] }
+      lB: { lune: [C, B, A] }
+      lC: { lune: [A, C, B] }
+      K: { along: { from: B, direction: [C, B], times: 1 } }
+      half: { lune: [C, B, K] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # Two triangles with the same angles: the second is the first turned about the centre
+  twins:
+    space: sphere
+    facing: [20, 40]
+    points:
+      A: { at: [45, 0], movable: true }
+      B: { at: [0, -20], movable: true }
+      C: { at: [5, 30], movable: true }
+      O: { at: [10, 60] }
+    objects:
+      P: { turn: { point: A, around: O, by: 80 } }
+      Q: { turn: { point: B, around: O, by: 80 } }
+      R: { turn: { point: C, around: O, by: 80 } }
+      T: { polygon: [A, B, C] }
+      U: { polygon: [P, Q, R] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      PQ: { segment: [P, Q] }
+      QR: { segment: [Q, R] }
+      RP: { segment: [R, P] }
+      BAC: { angle: [B, A, C] }
+      QPR: { angle: [Q, P, R] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # A small triangle on the Earth, about 1,000 km a side, over Italy
+  small:
+    space: sphere
+    earth: true
+    facing: [43, 12]
+    points:
+      A: { at: [46.5, 7], movable: true }
+      B: { at: [38, 3], movable: true }
+      C: { at: [39.5, 16], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      T: { polygon: [A, B, C] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # The North Pole, Greenwich on the equator, and 90° east (V-45)
+  octant:
+    space: sphere
+    earth: true
+    facing: [35, 45]
+    points:
+      N: { at: [90, 0] }
+      G: { at: [0, 0] }
+      I: { at: [0, 90] }
+    objects:
+      NG: { segment: [N, G] }
+      GI: { segment: [G, I] }
+      IN: { segment: [I, N] }
+      GNI: { angle: [G, N, I] }
+      NGI: { angle: [N, G, I] }
+      GIN: { angle: [G, I, N] }
+      T: { polygon: [N, G, I] }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: orange
+    show: [one, two, both, N]
+    quiet: [A, B, D]
+    labels: { one: s₁, two: s₂, both: S }
+    equal: [[one, two]]
+    measure:
+      - { sum: [one, two], equals: both }
+    questions:
+      - { id: twice-as-wide, choose: [same, twice, four-times], answer: twice, reveal: figure }
+    register: [F-94]
+  - id: slices
+    kind: exploration
+    level: 2
+    scene: opening
+    show: [s, ANB, equator, B]
+    quiet: [A, E]
+    labels: { ANB: α, s: s }
+    measure:
+      - { values: [ANB, s] }
+    register: [V-46]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: triangle
+    show: [AB, BC, CA, BAC, ABC, ACB, T]
+    labels: { BAC: α, ABC: β, ACB: γ, T: T }
+    measure:
+      - { values: [BAC, ABC, ACB], total: true }
+      - { values: [T] }
+    questions:
+      - { id: three-right, number: { answer: 12.5, digits: 1, tolerance: 0.1 } }
+    register: [V-46, V-10]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: triangle
+    steps:
+      - id: slice
+        show: [AB, BC, CA, BAC, lA]
+        highlight: [lA]
+        labels: { BAC: α, lA: sA }
+        refs: [given.triangle, assume.slices]
+        measure:
+          - { values: [BAC, lA] }
+      - id: three
+        show: [AB, BC, CA, BAC, ABC, ACB, lA, lB, lC]
+        labels: { BAC: α, ABC: β, ACB: γ, lA: sA, lB: sB, lC: sC }
+        refs: [step.slice]
+        measure:
+          - { values: [lA, lB, lC], total: true }
+      - id: cover
+        show: [AB, BC, CA, T, lA, lB, lC]
+        highlight: [T]
+        labels: { T: T, lA: sA, lB: sB, lC: sC, half: M }
+        refs: [step.three, prop.I.15, assume.slices]
+        measure:
+          - { sum: [lA, lB, lC], equals: [half, T, T] }
+      - id: girard
+        show: [AB, BC, CA, BAC, ABC, ACB, T]
+        labels: { BAC: α, ABC: β, ACB: γ, T: T }
+        refs: [step.cover, step.three]
+        measure:
+          - { values: [BAC, ABC, ACB], total: true }
+          - { values: [T] }
+  - id: small
+    kind: exploration
+    level: 2
+    scene: small
+    show: [AB, BC, CA, BAC, ABC, ACB]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - { values: [BAC, ABC, ACB], total: true }
+      - { values: [AB, BC, CA] }
+    questions:
+      - { id: one-km, choose: [much, one-degree, tiny], answer: tiny }
+    sources:
+      - { source: nasa-earth, at: { it: 'raggio medio' }, register: F-88 }
+    register: [V-43]
+  - id: no-models
+    kind: exploration
+    level: 3
+    scene: twins
+    show: [AB, BC, CA, PQ, QR, RP, T, U, BAC, QPR]
+    equal: [[T, U], [BAC, QPR]]
+    labels: { T: T, U: U }
+    measure:
+      - { equal: [T, U] }
+    questions:
+      - {
+          id: double-copy,
+          choose: [same-angles, larger-angles, smaller-angles],
+          answer: larger-angles,
+        }
+    register: [V-44]
+  - id: history
+    kind: note
+    level: 2
+    sources:
+      - { source: dsb-menelaus, at: { it: 'Menelao di Alessandria' }, register: F-92 }
+      - { source: dsb-girard, at: { it: 'Girard, Albert' }, register: F-93 }
+      - { source: mactutor-girard, at: { it: 'Albert Girard' }, register: F-93 }
+  - id: octant
+    kind: return
+    level: 2
+    scene: octant
+    show: [NG, GI, IN, GNI, NGI, GIN, T]
+    labels: { T: T }
+    measure:
+      - { values: [GNI, NGI, GIN], total: true }
+      - { values: [T] }
+    questions:
+      - { id: how-many, number: { answer: 8 }, reveal: figure }
+    sources:
+      - { source: nasa-earth, at: { it: 'raggio medio' }, register: F-88 }
+    register: [V-45]

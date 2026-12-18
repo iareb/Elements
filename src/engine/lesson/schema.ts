@@ -129,6 +129,11 @@ export const objectDef = z.union([
   z.strictObject({ polygon: z.array(objectName).min(3), role }),
   /** On the sphere: the point opposite to another, at the other end of a diameter */
   z.strictObject({ antipode: objectName, role }),
+  /**
+   * On the sphere: the slice between the half great circles from the middle point through the
+   * other two, as far as the point opposite to it; a polygon, whose area is twice its angle
+   */
+  z.strictObject({ lune: z.tuple([objectName, objectName, objectName]), role }),
 ])
 
 export const spaceName = z.enum(['euclidean', 'poincare-disk', 'sphere'])

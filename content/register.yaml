@@ -676,6 +676,49 @@ F-91:
   status: checked
   sources:
     - { source: petrunin-2025, at: 'chapter 16, section C, pp. 133–134' }
+
+F-92:
+  claim: >-
+    Menelaus of Alexandria worked about AD 100; Ptolemy records his observations at Rome in 98.
+    His Sphaerica is the earliest known text with a definition of the spherical triangle. Its first
+    book proves for spherical triangles propositions like those of Book I of the Elements, and its
+    Proposition 11 that the three angles of a spherical triangle exceed two right angles. The Greek
+    text is lost: it survives through Arabic translations, and from Arabic in Latin and Hebrew.
+  status: checked
+  sources:
+    - { source: dsb-menelaus, at: 'Menelaus of Alexandria: life, Sphaerica, Book I' }
+    - { source: mactutor-menelaus, at: 'Menelaus of Alexandria' }
+  note: >-
+    MacTutor agrees on the definition, on Book I as the base for spherical triangles treated as
+    Euclid treated plane ones, and on the observations of 98, but names no proposition for the
+    angle sum and does not say how the text came down.
+
+F-93:
+  claim: >-
+    Albert Girard (1595–1632) was the first to state publicly, in Invention nouvelle en l’algèbre
+    (Amsterdam, 1629), that the area of a spherical triangle is proportional to its excess, the
+    amount by which its angles exceed two right angles. His proof did not satisfy him; Cavalieri
+    gave a better one in 1632. Thomas Harriot knew the theorem before him and did not publish it.
+  status: checked
+  sources:
+    - { source: dsb-girard, at: 'Girard, Albert' }
+    - { source: mactutor-girard, at: 'Albert Girard: Invention nouvelle en l’algèbre, 1629' }
+  note: >-
+    MacTutor places formulas for the area of spherical triangles in the same book of 1629, without
+    the excess. Only the Dictionary of Scientific Biography mentions Harriot, and Regiomontanus as
+    one who probably knew it: the lesson names Harriot only.
+
+F-94:
+  claim: >-
+    On the sphere of radius 1 the whole surface has area 4π, and the slice between two half great
+    circles from a point to the opposite one has area proportional to their angle: 2α. Extending
+    the sides of a triangle gives six slices, two for each angle, which cover the sphere once except
+    the triangle and its opposite copy, covered three times.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Lemma 16.1 and its proof, pp. 132–133' }
+  note: >-
+    Petrunin takes the area of the sphere, 4π, as known, and calls the proof informal.
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -1028,3 +1071,76 @@ V-42:
   status: checked
   how: >-
     2π × 6,371 ≈ 40,030; divided by 360, ≈ 111.19.
+
+V-43:
+  claim: >-
+    On a sphere of radius 6,371 km an equilateral triangle with sides of 1 km has angles that
+    exceed 180° by about 0.0022″ (seconds of arc); with sides of 100 km by about 22″, with sides of
+    1,000 km by about 0.61°.
+  status: checked
+  how: >-
+    The triangle built with the engine of the sphere, its angles measured and added: the excess is
+    its area divided by the square of the radius (F-41), about √3/4 km² for a side of 1 km.
+
+V-44:
+  claim: >-
+    On the sphere two triangles with the same angles have the same area. So a triangle has no
+    enlargements: a copy with every length doubled would have a larger area, and so larger angles.
+  status: checked
+  how: >-
+    The area is the sum of the angles less 180°, in radians (F-41): the same angles give the same
+    area. The comparison is made on 1,000 random triangles by pnpm lessons.
+
+V-45:
+  claim: >-
+    The triangle from the North Pole down the meridian of Greenwich to the equator, along the
+    equator to 90° east and back up to the pole, has three right angles and covers one eighth of
+    the Earth: about 63.8 million km² on a sphere of radius 6,371 km, whose whole surface is about
+    510 million km².
+  status: checked
+  how: >-
+    Three right angles (V-10); its excess is 90°, and 90/720 = 1/8 (V-46). 4π × 6,371² ≈ 510.06
+    million km²; one eighth ≈ 63.76 million.
+
+V-46:
+  claim: >-
+    In degrees, a triangle of the sphere covers (α + β + γ − 180°)/720° of the whole sphere, and a
+    slice of angle α covers α/360°. The three slices of a triangle that contain it add up to half
+    the sphere and twice the triangle.
+  status: checked
+  how: >-
+    From F-41 and F-94: an area A is A/4π of the sphere, and an excess of E degrees is Eπ/180 in
+    radians, so (Eπ/180)/4π = E/720; a slice: 2α/4π = α/360° with α in degrees. Six slices make
+    4π + 4·area, three of them half. The sum is checked on 1,000 random triangles by pnpm lessons.
+
+V-47:
+  claim: >-
+    On the sphere the construction of I.1 works only while AB is at most 120°: beyond, the two
+    circles of radius AB about A and about B do not meet, though no postulate is broken.
+  status: checked
+  how: >-
+    A point as far from A as from B lies on the great circle of the points equidistant from them;
+    along it the distance from A goes from AB/2 to 180° − AB/2. It equals AB somewhere only if
+    AB ≤ 180° − AB/2, that is AB ≤ 120°. Computed at 119.999° and 120.001° in the space-contract
+    spike, and shown on the figure as the reader moves A and B.
+
+V-48:
+  claim: >-
+    On the sphere two meridians cut by the equator make equal alternate angles, both right, and
+    still meet, at both poles: I.27 does not hold there.
+  status: checked
+  how: >-
+    A meridian is a great circle through the poles, and the plane of the equator is perpendicular
+    to every such plane, so the four angles at each crossing are right. Every meridian passes
+    through both poles. The right angles are checked on 1,000 figures by pnpm lessons.
+
+V-49:
+  claim: >-
+    On the sphere a great circle closes after 360°: a line can be continued without end and has a
+    finite length. A circle can have any radius up to 180°; the one of radius 90° is a great circle,
+    and beyond 90° circles shrink again round the opposite point.
+  status: checked
+  how: >-
+    The distance on the sphere is the angle at the centre (F-37), never more than 180°. The points
+    at 90° from A lie in the plane through the centre perpendicular to OA: a great circle. A circle
+    of radius r about A is the circle of radius 180° − r about the point opposite to A.

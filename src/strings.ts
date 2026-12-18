@@ -155,6 +155,9 @@ export const strings = {
   length: (name: string, value: number) => `${name} = ${decimal.format(value)}`,
   degrees: (name: string, value: number) => `${name} = ${decimal.format(value)}°`,
   kilometres: (name: string, value: number) => `${name} = ${kilometres.format(value)} km`,
+  squareKilometres: (name: string, value: number) => `${name} = ${kilometres.format(value)} km²`,
+  /** An area on the sphere, as a share of the whole sphere */
+  shareOfSphere: (name: string, value: number) => `${name} = ${decimal.format(value)}% della sfera`,
   area: (name: string) => `area ${name}`,
   degenerateKept:
     'Così i punti coincidono e la costruzione non si può fare: resta la figura di prima. Sposta il punto altrove.',

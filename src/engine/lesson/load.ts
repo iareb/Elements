@@ -117,6 +117,7 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
 
   const lessons = new Map<string, Lesson>()
   const lessonFiles = new Map<string, YamlFile>()
+  const textPaths = new Map<string, Record<Language, string>>()
   // Ids of every lesson, valid or not, so one broken lesson does not cause problems elsewhere
   const lessonIds = new Set<string>()
   for (const lf of files.lessons) {
@@ -149,6 +150,10 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
     }
     lessons.set(def.id, { def, texts })
     lessonFiles.set(def.id, yaml)
+    textPaths.set(
+      def.id,
+      Object.fromEntries(LANGUAGES.map((l) => [l, lf.texts[l].path])) as Record<Language, string>,
+    )
   }
 
   if (!sources || !references || !register || !sourcesFile || !referencesFile || !registerFile)
@@ -187,7 +192,10 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
     catalogueTexts,
   }
   // Only with every lesson loaded: a broken one would look missing here too
-  if (lessons.size === files.lessons.length) checkCatalogue(content, catalogueFile, files, problems)
+  if (lessons.size === files.lessons.length) {
+    checkCatalogue(content, catalogueFile, files, problems)
+    checkLinks(content, textPaths, problems)
+  }
   // The lessons cite one another: in a ring, none could come first
   const ring = problems.length === 0 && ringOf(parentsOf(content))
   if (ring)
@@ -759,6 +767,43 @@ const MARKS = {
   polygon: 'there are three patterns for areas',
 }
 const plural = (kind: string) => `${kind}s`
+
+/** A link in a text: [words](#/lesson/section/step) */
+export const LINK = /\[([^\]]+)\]\(#\/([^)\s]*)\)/g
+
+/** Every link in the texts of the lessons leads to a lesson, a section, a step or a card that exists */
+function checkLinks(
+  content: Content,
+  textPaths: Map<string, Record<Language, string>>,
+  problems: Problem[],
+) {
+  const exists = (address: string) => {
+    const [lessonId, sectionId, stepId, ...extra] = address.split('/')
+    if (extra.length > 0 || !lessonId) return false
+    if (!sectionId) return content.lessons.has(lessonId) || lessonId in content.catalogue.cards
+    const section = content.lessons.get(lessonId)?.def.sections.find((s) => s.id === sectionId)
+    if (!section) return false
+    return !stepId || Boolean(section.steps?.some((s) => s.id === stepId))
+  }
+  for (const [id, lesson] of content.lessons)
+    for (const lang of LANGUAGES) {
+      const path = textPaths.get(id)?.[lang] ?? ''
+      for (const block of lesson.texts[lang].blocks.values())
+        for (const text of [
+          block.body,
+          ...Object.values(block.parts),
+          ...Object.values(block.fields),
+        ])
+          for (const m of text.matchAll(LINK))
+            if (!exists(m[2]!))
+              problems.push({
+                file: path,
+                line: block.line,
+                where: `${block.kind} ${block.id}`,
+                message: `the link to "#/${m[2]}" leads nowhere: no lesson, section, step or card has that address`,
+              })
+    }
+}
 
 function checkName(
   path: Path,

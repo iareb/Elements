@@ -284,18 +284,8 @@ export function FigureView<P>({
         model ? FIT_MARGIN : FIT_TOP,
         written ? FIT_SIDE_LABELS : FIT_MARGIN,
       ),
-    // A central map is fitted again only when the globe turns to a new step, not at every turn
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [
-      model,
-      chart.kind,
-      chart.kind === 'central' ? stateKey : '',
-      figure,
-      fitNames,
-      roaming,
-      size,
-      written,
-    ],
+    // A central map turns only toward what a step shows, and is fitted again on its way
+    [model, chart, figure, fitNames, roaming, size, written],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
   const play = useArrival(state.arrival && stateKey)

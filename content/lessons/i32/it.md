@@ -154,6 +154,8 @@ La dimostrazione usa una parallela e il quinto postulato. Dove il quinto postula
 
 **E la dimostrazione?** Sulla sfera si ferma subito: due cerchi massimi si incontrano sempre, quindi la parallela per C non esiste. Nel piano iperbolico le parallele ci sono, ma la I.29 non vale.
 
+**Di quanto supera 180°?** Sulla sfera lo dice la formula di Girard: [Triangoli sulla sfera](#/spherical-triangles/statement).
+
 ## scene plane
 title: Piano
 

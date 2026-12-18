@@ -81,6 +81,9 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
           p,
           `${name}: only on the sphere does a segment go the long way, or straight on a map`,
         )
+    } else if ('lune' in def) {
+      def.lune.forEach((n) => need(p, n, ['point'], 'the point'))
+      if (!sphere) report(p, `${name}: only the sphere has slices between half great circles`)
     } else if ('antipode' in def) {
       need(p, def.antipode, ['point'], 'the point')
       if (!sphere) report(p, `${name}: only the sphere has opposite points`)
