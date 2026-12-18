@@ -20,6 +20,7 @@ import type {
   StepDef,
 } from '../engine/lesson/schema.ts'
 import { answerFor, rightTouch } from '../engine/lesson/question.ts'
+import { namesOf } from '../engine/lesson/textfile.ts'
 import { addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
@@ -149,6 +150,15 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   }
 
   const sectionBlock = block(`section ${section.id}`)
+  // Names above the figures; those a question asks about wait for its answer
+  const captions = useMemo(() => {
+    const all = namesOf(sectionBlock)
+    const asked = new Set(
+      (section.questions ?? []).flatMap((q) => ('touch' in q && !answerTo(q) ? q.touch : [])),
+    )
+    return Object.fromEntries(Object.entries(all).filter(([n]) => !asked.has(n)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sectionBlock, section, progress.answers])
   const stepBlock = step && block(`step ${step.id}`)
   const title = stepBlock?.fields.title ?? sectionBlock?.fields.title ?? ''
 
@@ -296,6 +306,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               onMove={onMove}
               title={title}
               description={stepBlock?.body ?? sectionBlock?.body ?? ''}
+              captions={step ? undefined : captions}
             />
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}

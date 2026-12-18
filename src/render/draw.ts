@@ -30,6 +30,8 @@ export const SIZES = {
   labelOffset: 17,
   /** Farther for a text longer than a letter, clear of the ring of a movable point */
   textOffset: 20,
+  /** How far above the top of a figure its name stands */
+  caption: 16,
   /** Average width of a character of a label, for the room it takes */
   labelCharacter: 8,
 } as const
@@ -161,6 +163,8 @@ export function draw<P>(
   view: View,
   size: Size,
   geometry: Geometry<P> = PLANE as unknown as Geometry<P>,
+  /** Words above whole figures: "acuto", "rombo" */
+  captions: Readonly<Record<string, string>> = {},
 ): Shape[] {
   const { space, chart } = geometry
   const flat = chart.kind === 'plane'
@@ -642,6 +646,32 @@ export function draw<P>(
       spots.map((m) => beside(m, nx * side, ny * side, half, SIZES.labelOffset)),
     )
     write(`${name}-label`, text, candidates)
+  }
+  // A name goes above its figure, in the middle of it, clear of its highest point
+  for (const [name, text] of Object.entries(captions)) {
+    const v = figure.get(name)
+    if (!v) continue
+    const at: P[] =
+      v.kind === 'polygon'
+        ? v.vertices
+        : v.kind === 'angle'
+          ? [v.vertex, v.from, v.to]
+          : v.kind === 'segment'
+            ? [v.from, v.to]
+            : v.kind === 'point'
+              ? [v.at]
+              : []
+    const seen = at.map(place).filter((p) => p.visible)
+    if (seen.length === 0) continue
+    const xs = seen.map((p) => p.x)
+    labels.push({
+      type: 'label',
+      key: `${name}-caption`,
+      x: (Math.min(...xs) + Math.max(...xs)) / 2,
+      y: Math.min(...seen.map((p) => p.y)) - SIZES.caption,
+      text,
+      className: 'caption',
+    })
   }
   return [...behind, ...fills, ...halos, ...lines, ...marks, ...points, ...labels]
 }

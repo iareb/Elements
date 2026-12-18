@@ -28,7 +28,7 @@ import {
   type SectionDef,
   type SourcesDef,
 } from './schema.ts'
-import { readTextFile, type TextBlock, type TextFile } from './textfile.ts'
+import { namesOf, readTextFile, type TextBlock, type TextFile } from './textfile.ts'
 
 export { LANGUAGES, type Language }
 
@@ -75,7 +75,7 @@ const TEXT_FIELDS: Record<
   { required: string[]; optional: string[]; parts: string[]; anyField?: boolean }
 > = {
   entry: { required: ['title'], optional: ['search'], parts: [] },
-  section: { required: ['title'], optional: [], parts: ['more'] },
+  section: { required: ['title'], optional: [], parts: ['more', 'names'] },
   step: { required: ['title'], optional: [], parts: ['more'] },
   given: { required: ['title'], optional: [], parts: [] },
   assumption: { required: ['title'], optional: [], parts: [] },
@@ -549,6 +549,27 @@ function checkLesson(
         const block = blocks.get(`question ${q.id}`)
         if (block) checkQuestionText(q, block, textPath, problems)
       }
+    // A name goes above an object the section shows
+    for (const s of def.sections) {
+      const block = blocks.get(`section ${s.id}`)
+      const names = Object.keys(namesOf(block))
+      if (block?.parts.names !== undefined && names.length === 0)
+        problems.push({
+          file: textPath,
+          line: block.line,
+          message: `"### names" has no "object: name" line`,
+        })
+      const scenes = (s.scenes ?? (s.scene ? [s.scene] : [])).flatMap((n) =>
+        def.scenes?.[n] ? [def.scenes[n]] : [],
+      )
+      for (const n of names)
+        if (!s.show || scenes.length === 0 || scenes.some((sc) => !namesShown(sc, s).has(n)))
+          problems.push({
+            file: textPath,
+            line: block!.line,
+            message: `"### names" names ${n}, which section ${s.id} does not show`,
+          })
+    }
   }
 }
 

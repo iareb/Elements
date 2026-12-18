@@ -96,6 +96,14 @@ labels: { A: '(x₁, y₁)', AH: '|x₂ − x₁|' }
 
 `quiet` leaves points out of the drawing, names included: those that only hold up a figure.
 
+A section can write a name above each of its figures, in the language file, under `### names`: one line each, the object and its name. Unlike labels these are words, so they belong to the language. The names of the objects a "touch it" question asks about appear only once it is answered, and become its correction.
+
+```markdown
+### names
+AOB: acuto
+CPD: retto
+```
+
 A polygon has an area, so it can be measured and marked equal like a segment or an angle: a class of `equal` polygons shares a colour and a pattern, oblique lines, dots or waves in the order of the classes. Under the figure it is called by its corners, "area ABCD", whatever its name in the scene.
 
 ```yaml

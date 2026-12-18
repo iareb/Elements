@@ -117,3 +117,16 @@ export function readTextFile(path: string, text: string, problems: Problem[]): T
   flush()
   return file
 }
+
+/**
+ * The names a section writes above its figures, under "### names": one line each, the object
+ * of the scene and its name, "AOB: acuto". Words of the language, unlike labels.
+ */
+export function namesOf(block: TextBlock | undefined): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const line of (block?.parts.names ?? '').split('\n')) {
+    const m = line.match(/^\s*([A-Za-z][A-Za-z0-9]*)\s*:\s*(.+?)\s*$/)
+    if (m) out[m[1]!] = m[2]!
+  }
+  return out
+}

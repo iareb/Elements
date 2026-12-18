@@ -562,7 +562,7 @@ describe('readable problems in broken content', () => {
 
   it('refuses a citation of a register entry that does not exist', () => {
     const problems = problemsAfter((f) => {
-      f.register.text = edit(f.register.text, 'F-05:', 'F-95:')
+      f.register.text = edit(f.register.text, 'F-05:', 'F-99:')
     })
     // Cited by Euclid on the sphere, and by the assumption of I.1, its prediction question and its critical note
     expect(problems.map((p) => [p.where, p.message])).toEqual([
@@ -603,6 +603,16 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'refs: [post.1]', 'refs: [step.conclusion]')
     })
     expect(problems.map((p) => p.message)).toEqual(['no earlier step "conclusion" in this proof'])
+  })
+
+  it('refuses a name above an object the section does not show', () => {
+    const problems = problemsAfter((f) => {
+      const l = f.lessons.find((x) => x.yaml.path.includes('/figures/'))!
+      l.texts.it.text = l.texts.it.text.replace('AOB: acuto', 'AOB: acuto\nXYZ: niente')
+    })
+    expect(problems.map((p) => p.message)).toEqual([
+      '"### names" names XYZ, which section angles does not show',
+    ])
   })
 
   it('refuses a link in a text that leads nowhere', () => {

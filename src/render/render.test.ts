@@ -687,3 +687,31 @@ describe('drawing in the disk and on the sphere', () => {
     expect(runs[1]![0]!.x).toBeCloseTo(0.75, 9)
   })
 })
+
+describe('names above figures', () => {
+  const figure: Figure<ReturnType<typeof point>> = new Map([
+    ['P', { kind: 'point', at: point(0, 0) }],
+    ['T', { kind: 'polygon', vertices: [point(-1, 0), point(1, 0), point(0, 2)], area: 2 }],
+  ])
+  const state: VisualState = {
+    scene: 's',
+    visible: ['T'],
+    highlighted: [],
+    classes: [],
+    roles: {},
+    labels: {},
+  }
+  const view = { center: point(0, 1), scale: 100 }
+
+  it('write a name in the middle above its figure, clear of its highest point', () => {
+    const shapes = draw(figure, state, view, SIZE, undefined, { T: 'isoscele' })
+    const caption = shapes.find((s) => s.key === 'T-caption')
+    const top = toScreen(view, SIZE, point(0, 2))
+    expect(caption).toMatchObject({ type: 'label', text: 'isoscele', className: 'caption', x: 400 })
+    expect((caption as { y: number }).y).toBe(top.y - SIZES.caption)
+  })
+
+  it('write nothing when there is no name', () => {
+    expect(draw(figure, state, view, SIZE).some((s) => s.key.endsWith('-caption'))).toBe(false)
+  })
+})

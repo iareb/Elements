@@ -52,6 +52,22 @@ scenes:
       CPD: { angle: [C, P, D], right: true }
       EQF: { angle: [E, Q, F] }
 
+  # A half line that turns about O, its tip on a circle: the angle in degrees, up to half a turn
+  turning:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      A: { at: [3, 0] }
+      P: { at: [2.2981, 1.9284], movable: true, on: c }
+    objects:
+      c: { circle: { center: O, radius: 3 }, role: auxiliary }
+      OA: { segment: [O, A] }
+      OP: { segment: [O, P] }
+      AOP: { angle: [A, O, P] }
+    degenerate:
+      - { when: { coincident: [A, P] }, response: keep-last-valid }
+
   # Equilateral, isosceles, scalene. The apex of the second is on the perpendicular at the middle
   triangles:
     space: euclidean
@@ -171,6 +187,20 @@ sections:
       - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 8–12, p. 153' }, register: F-02 }
+  - id: degrees
+    kind: exploration
+    level: 1
+    scene: turning
+    show: [c, OA, OP, AOP, O, P]
+    quiet: [A]
+    measure:
+      - { values: [AOP] }
+    questions:
+      - { id: two-o-clock, number: { answer: 60 } }
+    sources:
+      - { source: nist-sp811, at: { it: 'capitolo 5, tabella 6' }, register: F-95 }
+      - { source: mactutor-hipparchus, at: { it: 'Ipparco' }, register: F-96 }
+    register: [V-50]
   - id: triangles
     kind: exploration
     level: 1

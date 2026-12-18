@@ -719,6 +719,26 @@ F-94:
     - { source: petrunin-2025, at: 'Lemma 16.1 and its proof, pp. 132–133' }
   note: >-
     Petrunin takes the area of the sphere, 4π, as known, and calls the proof informal.
+
+F-95:
+  claim: >-
+    The degree of plane angle, symbol °, is defined as π/180 radians, with the minute of arc a
+    sixtieth of it and the second a sixtieth of the minute; it is accepted for use with the SI.
+  status: checked
+  sources:
+    - { source: nist-sp811, at: 'chapter 5, section 5.1.1 and Table 6' }
+
+F-96:
+  claim: >-
+    Hipparchus (about 190–120 BC) introduced into Greece the division of the circle into 360
+    degrees, and based his table of chords on a circle of 360 degrees, each divided into 60 minutes.
+  status: checked
+  sources:
+    - { source: mactutor-hipparchus, at: 'Hipparchus of Rhodes' }
+  note: >-
+    MacTutor credits Hypsicles with the first division of the zodiac into 360 degrees, and names no
+    source before the Greeks. The usual story of a Babylonian origin is in none of the pages read
+    (MacTutor, Babylonian numerals; Hipparchus; Hypsicles, December 18, 2026): the lesson leaves it out.
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -1144,3 +1164,14 @@ V-49:
     The distance on the sphere is the angle at the centre (F-37), never more than 180°. The points
     at 90° from A lie in the plane through the centre perpendicular to OA: a great circle. A circle
     of radius r about A is the circle of radius 180° − r about the point opposite to A.
+
+V-50:
+  claim: >-
+    A whole turn measures 360°, half a turn 180° (a straight angle), a quarter of a turn 90° (a
+    right angle). On a clock the hours share the turn, 30° each, so at two o'clock the hands are 60°
+    apart.
+  status: checked
+  how: >-
+    A whole turn is 2π radians, so 2π × 180/π = 360° (F-95). Two right angles make a straight line
+    (Euclid, Def. 10 and I.13), so half a turn is 180° and a right angle 90°. 360/12 = 30; at two
+    o'clock the minute hand is on the 12 and the hour hand on the 2.

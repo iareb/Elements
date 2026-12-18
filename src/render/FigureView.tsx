@@ -71,10 +71,14 @@ export interface FigureViewProps<P> {
   onMove: (name: string, to: P) => void
   title: string
   description: string
+  /** Names above whole figures, from the language file */
+  captions?: Readonly<Record<string, string>>
 }
 
 /** A disk or a globe is fitted whole, edge included: its drawing is the unit disk */
 const MODEL_BOUNDS = { minX: -1, minY: -1, maxX: 1, maxY: 1 }
+/** Room above a figure for the names over its parts, in pixels */
+const FIT_CAPTION = 22
 /** A flat map of the whole sphere: longitude and latitude in radians */
 const MAP_BOUNDS = { minX: -Math.PI, minY: -Math.PI / 2, maxX: Math.PI, maxY: Math.PI / 2 }
 
@@ -204,6 +208,7 @@ export function FigureView<P>({
   onMove,
   title,
   description,
+  captions,
 }: FigureViewProps<P>) {
   // On the sphere the globe turns: with the finger, the arrows, and to what each step shows
   const [turn, setTurn] = useState<Mat3>(
@@ -280,12 +285,14 @@ export function FigureView<P>({
               ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
               : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
         size,
-        // A disk or a globe is round: it leaves the corner with the buttons free by itself
-        model ? FIT_MARGIN : FIT_TOP,
+        // A disk or a globe is round: it leaves the corner with the buttons free by itself;
+        // names above the figures need a line more
+        (model ? FIT_MARGIN : FIT_TOP) +
+          (captions && Object.keys(captions).length ? FIT_CAPTION : 0),
         written ? FIT_SIDE_LABELS : FIT_MARGIN,
       ),
     // A central map turns only toward what a step shows, and is fitted again on its way
-    [model, chart, figure, fitNames, roaming, size, written],
+    [model, chart, figure, fitNames, roaming, size, written, captions],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
   const play = useArrival(state.arrival && stateKey)
@@ -295,8 +302,8 @@ export function FigureView<P>({
   )
   const drawn = play.t < 1 && onTheWay ? onTheWay(play.t) : figure
   const shapes = useMemo(
-    () => draw(drawn, state, view, size, geometry),
-    [drawn, state, view, size, geometry],
+    () => draw(drawn, state, view, size, geometry, captions),
+    [drawn, state, view, size, geometry, captions],
   )
   const press = useRef<{ name: string; x: number; y: number } | undefined>(undefined)
   const behind = useMemo(() => backdrop(chart, view, size, coast), [chart, view, size, coast])

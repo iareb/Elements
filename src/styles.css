@@ -1456,6 +1456,21 @@ select {
   user-select: none;
 }
 
+/* The name of a whole figure, above it: a word, not notation */
+.caption {
+  fill: var(--muted);
+  font-family: var(--book);
+  font-size: 17px;
+  text-anchor: middle;
+  dominant-baseline: auto;
+  paint-order: stroke;
+  stroke: var(--raised);
+  stroke-width: 4px;
+  pointer-events: none;
+  user-select: none;
+  animation: appear 0.3s ease-out;
+}
+
 /* A point that moves: a ring around it, and a wider ring when it has the focus */
 .movable {
   cursor: move;

@@ -59,12 +59,36 @@ In mezzo c’è l’**angolo retto**: è quello dell’angolo di un foglio, e si
 ### more
 Per controllare un angolo retto basta l’angolo di un foglio: appoggialo e guarda se combacia.
 
+### names
+AOB: acuto
+CPD: retto
+EQF: ottuso
+
 ## question obtuse-one
 
 Uno di questi tre angoli è ottuso. Qual è?
 
 ### answer
 Quello a destra: è più aperto dell’angolo retto. Quello a sinistra è acuto.
+
+## section degrees
+title: Quanto misura un angolo
+
+Gli angoli si misurano in **gradi**. Dividi un giro intero in 360 parti uguali: ognuna è un grado, e si scrive 1°.
+
+Un quarto di giro misura 90°: è l'angolo retto. Mezzo giro misura 180°: le due linee ne formano una sola, dritta, ed è l'angolo **piatto**. Trascina P e guarda la misura sotto la figura.
+
+### more
+Un angolo acuto misura meno di 90°, un angolo ottuso più di 90° ma meno di 180°. Il giro intero, 360°, si chiama angolo **giro**.
+
+*Storia documentata.* Il cerchio diviso in 360 gradi, e ogni grado in 60 minuti, c'era già nelle tavole dell'astronomo greco Ipparco, nel II secolo a.C. Euclide invece non usava i gradi: misurava gli angoli con l'angolo retto.
+
+## question two-o-clock
+
+Sono le due in punto. Quanti gradi ci sono fra le due lancette dell'orologio?
+
+### answer
+60°. Le 12 ore si dividono il giro intero: da un'ora all'altra ci sono 360 : 12 = 30 gradi. Dalle 12 alle 2 le ore sono due, quindi 2 × 30 = 60 gradi.
 
 ## section triangles
 title: Tre tipi di triangolo
@@ -75,6 +99,11 @@ Un triangolo è **equilatero** se ha tre lati uguali, **isoscele** se ne ha due,
 
 ### more
 Si può guardare anche agli angoli. Un triangolo è **rettangolo** se ha un angolo retto, **ottusangolo** se ne ha uno ottuso, **acutangolo** se sono tutti e tre acuti.
+
+### names
+ABC: equilatero
+DEF: isoscele
+GHK: scaleno
 
 ## question isosceles-one
 
@@ -92,6 +121,13 @@ In tutte queste figure tranne una i lati di fronte sono uguali a due a due: si c
 
 ### more
 Un quadrato ha gli angoli retti, quindi è anche un rettangolo. Ha i lati uguali, quindi è anche un rombo. Per Euclide invece no: chiama rettangolo solo quello che non ha tutti i lati uguali, e rombo solo quello che non ha gli angoli retti.
+
+### names
+square: quadrato
+rectangle: rettangolo
+rhombus: rombo
+rhomboid: parallelogramma
+other: quadrilatero
 
 ## question rhombus-one
 
