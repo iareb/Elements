@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** version 0.2, in Italian: https://iareb.github.io/Elements/. Fifteen lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Many go on to the sphere and the hyperbolic plane, to see what stays true there. The other 13 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
+> **Status:** version 0.3, in Italian: https://iareb.github.io/Elements/. Eighteen lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. The other 10 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -24,13 +24,14 @@ For learners of every age: the path is organised by level of competence (looking
 - Figures that move as paper does: a triangle turns, folds or slides into its place, and keeps its shape on the way
 - Equal areas marked by a colour and a pattern, as equal sides are by ticks and equal angles by arcs
 - The same triangle in the plane, in the Poincaré disk and on the sphere
+- A globe to turn with a finger, with the coastlines of the Earth, and two maps: a flat one and one where every shortest way is a straight line
 - "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
 - A map of what comes before what, drawn from the citations of the proofs; every lesson says what it rests on and where it is used
 - The whole path, with the lessons to come
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section
 
-Still to come: more lessons, a globe to turn, English, offline use once installed.
+Still to come: more lessons, the hyperbolic plane in full, English, offline use once installed.
 
 Built with [React](https://react.dev), TypeScript, [Vite](https://vite.dev) and SVG. See the [design document](docs/design.md) for the full plan and the [principles](docs/principles.md) every lesson follows.
 
@@ -42,4 +43,4 @@ Found a mistake in a lesson? Open an issue with the "Content error" form.
 
 ## License
 
-Code: [MIT](LICENSE). Lessons (text and figures, in [content/](content/)): [CC BY 4.0](content/LICENSE). The typeface is EB Garamond, under the [SIL Open Font License](public/EB-Garamond-OFL.txt).
+Code: [MIT](LICENSE). Lessons (text and figures, in [content/](content/)): [CC BY 4.0](content/LICENSE). The typeface is EB Garamond, under the [SIL Open Font License](public/EB-Garamond-OFL.txt). The coastlines are made with [Natural Earth](https://www.naturalearthdata.com), public domain.

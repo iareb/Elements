@@ -4,7 +4,7 @@ December 16, 2026. Tried while planning M4, in a throwaway copy outside the repo
 
 **Question.** Can the SVG renderer, which draws the sphere as a fixed hemisphere since M2, draw a globe that turns under the finger, or does M4 need three.js as the [sphere-r3f spike](sphere-r3f.md) had settled?
 
-**Answer: yes, SVG is enough, on the computer. The phone is still to be measured: it is the first thing M4 does.**
+**Answer: yes, SVG is enough, on the computer. The phone is still to be measured: it is the first thing M4 does.** Measured on December 18, 2026, in step 4.1: yes on the phone too, at 90 frames a second ([below](#on-the-phone)).
 
 The [design](../design.md#cost-of-rendering-assessment-of-december-13-2026) had chosen three.js because hiding what goes behind the sphere would cost as much in SVG as learning it. That work was then done anyway, in step 2.2: the renderer follows geodesics and circles point by point, hides what is behind and cuts it at the outline.
 
@@ -37,3 +37,16 @@ Arcs, ticks and letters placed clear of the lines; the patterns of equal areas; 
 - **The phone.** The time to paint was not measured either, only the computation. If turning is not smooth there, in order: fewer points for the coastlines while the globe turns, then the globe painted on a canvas under the figure, then three.js.
 - **Turning with the keyboard,** and the orientation a step asks for.
 - **A shade that makes the globe look round.** The dashed lines behind already help.
+
+## On the phone
+
+December 18, 2026, M4 step 4.1, on the maintainer's phone (Motorola edge 60, Chrome, 433 × 814 CSS pixels). The method is the sphere-r3f spike's: the site, built, served by the computer through `adb reverse`; for each figure six straight swipes of 1.2 s on the globe, away from its points, then two of 2.5 s, injected with `adb shell input swipe`; the page records the interval between its frames. A script on the computer drives it, checks before every swipe that Chrome is in front, and leaves the phone on its home screen. It stays outside the repository, since it drives one particular phone. The points of the figure had moved after the swipes: the globe did turn.
+
+| Figure | Frames | Median | 95th percentile | Longest | Slow frames |
+| --- | --- | --- | --- | --- | --- |
+| The Earth with its coastlines (`great-circles/statement`), measured twice | 1,294 and 1,298 | 11.1 ms | 11.2 ms | 24.5 and 25 ms | 8 and 6 |
+| A globe without coastlines (`foundations/on-the-sphere`) | 1,294 | 11.1 ms | 11.2 ms | 24.6 ms | 6 |
+
+At rest the display runs at 60 Hz, during a gesture at 90 Hz, as in the sphere-r3f spike. All the slow frames but one came in the first swipe of each figure, while the display was changing its rate. The other one took 22 ms, in the last swipe of the first measure of the Earth; in every other later swipe the longest frame took at most 11.4 ms. A frame counts as slow when it takes more than half again the median.
+
+**Still not tried:** a real finger, which only the maintainer can try; an older or cheaper phone; a screen reader on the globe.
