@@ -25,7 +25,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026), CI green, I.1 online; to close: the maintainer's reading of I.1 | |
 | M2 — Sample path | Steps 2.1–2.7 built (Dec 15, 2026); tried on the maintainer's phone (Dec 15, 2026): what was tried works. To close: the reading of the four lessons | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | Steps 3.1–3.12 built (Dec 16, 2026): fifteen lessons online, tagged `v0.2.0`. To close: the maintainer's trial on the phone and the reading of the lessons | **0.2** |
-| M4 — Sphere | Planned in six steps (Dec 16, 2026): a globe that turns, in SVG, and three lessons | 0.3 |
+| M4 — Sphere | Planned in six steps (Dec 16, 2026): a globe that turns, in SVG, and three lessons. Steps 4.1–4.3 built (Dec 18, 2026): the globe, two maps, the coastlines, the lesson on great circles | 0.3 |
 | M5 — Hyperbolic geometry | | 0.4 |
 | M6 — Fifth postulate and curvature | | |
 | M7 — English, PWA, polish | | **1.0** |
@@ -135,9 +135,9 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 | Step | Content |
 | --- | --- |
-| 4.1 The globe that turns | A drag on the globe turns it, with the place under the finger following; a drag on a point moves the point. Arrow keys turn it too, and "Adatta" brings it back. What is behind shows through, dashed and fainter; a polygon is cut at the outline. A scene says from where it is seen, and a step can turn the globe to what it talks about. Everything drawn on the sphere until now takes it: foundations, I.4, I.5, I.15, I.16, I.32, I.47, III.31. Measured on the maintainer's phone with coastlines as heavy as the real ones |
-| 4.2 Routes and coastlines | What the first lesson needs: the opposite point, the rest of a great circle, parallels as circles that are not lines, lengths in degrees and, on the Earth, in kilometres. Coastlines from Natural Earth (public domain), reduced and downloaded only by the figures that ask for them. A flat map beside the globe, to compare the same route on both |
-| 4.3 Lesson: the shortest way on a sphere | `great-circles`: a string pulled tight between two cities, then the same route on a flat map, where it looks bent. Why a great circle (the plane through the centre), the angle at the centre as distance, opposite points with no single shortest way, parallels that are not lines. Predict before looking: which way does the plane go? |
+| 4.1 The globe that turns **(done)** | A drag on the globe turns it, with the place under the finger following; a drag on a point moves the point. Arrow keys turn it once it has the focus, and "Adatta" brings it back. What is behind shows through, faint and dotted, so it never looks like a dashed auxiliary line; a polygon partly behind is filled up to the outline. A scene says what it faces at the start (`facing`), and a section or a step can turn the globe to an object (`face`), by the shortest way, at once for who prefers less motion. Everything drawn on the sphere until now takes it: foundations, I.4, I.5, I.15, I.16, I.32, I.47, III.31, four of them with a better point of view. On the computer, in the built site, a movement of the finger costs about 6 ms with the real coastlines and 5 without, the page's layout included; drawing the globe's lines alone takes 1.4 ms. **Not measured yet: the maintainer's phone**, which was not connected |
+| 4.2 Routes and coastlines **(done)** | The opposite point (`antipode`), a segment the long way round or straight on a flat map (`way`), lengths in degrees on the sphere and in kilometres on the Earth. Coastlines from Natural Earth (public domain), 5,120 points, made by `scripts/make-coast.ts` and downloaded in a file of their own (about 19 kB compressed) only by figures of the Earth (`earth: true`). Two maps for a scene of the sphere: flat, with meridians and parallels evenly spaced, and central, where every great circle is a straight line (`projection`). Parallels need nothing new: a circle round the pole ([content/README.md](../content/README.md#the-sphere)) |
+| 4.3 Lesson: the shortest way on a sphere **(done)** | `great-circles`, ten sections: a string pulled tight from Rome to Tokyo goes up to 61° north; on the flat map the straight way is the longer one, 11,040 km against 9,850 (V-40, V-41). The great circle as the plane through the centre, told with its sources and not proved, since no source at hand proves it (F-90). Two points on one parallel, degrees as distance (111 km each), opposite points with endless shortest ways, great circles that always meet, an Earth a little flattened (NASA, F-88). It ends on the central map, where the shortest way is drawn with a ruler (Petrunin, F-91). Still to come: the maintainer's reading |
 | 4.4 Lesson: triangles on the sphere | `spherical-triangles`: the slices of an orange, whose area goes with their angle; three pairs of them cover the sphere and give Girard's formula, in degrees first and then in radians. So the sum is always over 180°, and a small triangle hides it. Two triangles with the same angles have the same size: there are no scale models. The engine learns the slice between two meridians and its area |
 | 4.5 Lesson: Euclid on the sphere | `euclid-on-the-sphere`: the postulates read again, then the propositions of the path, each run again on the globe: which stay, which fall and at which step. Already checked: I.4, I.5 and I.15 stay; I.16 fails (F-10, V-18, V-29), there are no parallels (V-08), I.32 and I.47 change. To check: I.1 beyond 120°, I.27 and what becomes of I.26. History: Menelaus did for the sphere what Euclid had done for the plane |
 | 4.6 Version 0.3 | The lessons already written open the new ones where they speak of the sphere, and the home map takes them in. The whole path opened in the three layouts at 1366 × 768 and 375 × 812; the checklists; README and version 0.3.0. Then the maintainer's trial on the phone, the reading and the tag `v0.3.0` |
@@ -148,12 +148,12 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 **To check before writing**
 
-- *The shortest way:* a proof to cite beside Petrunin, who takes the arc as the distance (chapter 16, pp. 131–132): Todhunter, *Spherical Trigonometry*, if a copy can be had.
-- *Flat maps and flights:* straight lines on Mercator's map, and how far real flights follow the great circle. No source read yet: without one, the lesson does not say it.
-- *The Earth is not quite a sphere:* its two radii, from NASA's Earth fact sheet (found).
+- *The shortest way:* a proof to cite beside Petrunin, who takes the arc as the distance (chapter 16, pp. 131–132): Todhunter, *Spherical Trigonometry*, if a copy can be had. Until then 4.3 states it with its sources and proves nothing (F-90).
+- *Flat maps and flights:* straight lines on Mercator's map, and how far real flights follow the great circle. No source read: 4.3 says neither, and uses a flat map whose properties are a calculation (V-41).
+- *The Earth is not quite a sphere:* its two radii, from NASA's Earth fact sheet (found, F-88).
 - *History:* Menelaus, in MacTutor and in the Dictionary of Scientific Biography (found: the first known definition of the spherical triangle, the analogues of Book I, the sum over two right angles); Girard, in the same two, which do not agree on the book (1626 or 1629), with Harriot who knew the formula before and did not publish it.
 - *Triangles with the same angles are equal:* a source for the proof, beside the engine's check.
-- *The coordinates of the cities* on the routes.
+- *The coordinates of the cities* on the routes (found in GeoNames, F-89).
 
 ## M5 — Hyperbolic geometry (0.4)
 
