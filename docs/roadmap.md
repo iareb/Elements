@@ -25,8 +25,8 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M1 — First reader | Steps 1.1–1.8 done (Dec 14, 2026), CI green, I.1 online; to close: the maintainer's reading of I.1 | |
 | M2 — Sample path | Steps 2.1–2.7 built (Dec 15, 2026); tried on the maintainer's phone (Dec 15, 2026): what was tried works. To close: the reading of the four lessons | **0.1**, first testable version |
 | M3 — Book I and levels 1–2 | Steps 3.1–3.12 built (Dec 16, 2026): fifteen lessons online, tagged `v0.2.0`. To close: the maintainer's trial on the phone and the reading of the lessons | **0.2** |
-| M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere. To close: the maintainer's trial with a finger, the reading of the lessons, the tag | **0.3** |
-| M5 — Hyperbolic geometry | | 0.4 |
+| M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
+| M5 — Hyperbolic geometry | Planned in seven steps (Dec 18, 2026): four models, the hyperboloid in SVG, four lessons | 0.4 |
 | M6 — Fifth postulate and curvature | | |
 | M7 — English, PWA, polish | | **1.0** |
 
@@ -157,7 +157,36 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 ## M5 — Hyperbolic geometry (0.4)
 
-Gauss, Bolyai, Lobachevsky; the Klein, Poincaré disk, half-plane and hyperboloid models; triangles with angle sum below 180°, area as defect, asymptotic and ultraparallel lines, congruence by three angles.
+Four lessons, and four maps of one plane. Planned in detail on December 18, 2026.
+
+**Four models** (decided by the maintainer on December 18, 2026): the Poincaré disk, already drawn since M2, the Klein disk, the half-plane and the hyperboloid. The source for the last two, and for the maps between the models, is J. W. Cannon, W. J. Floyd, R. Kenyon and W. R. Parry, *Hyperbolic Geometry* (Flavors of Geometry, MSRI Publications 31, 1997), read on December 18, 2026; the Klein model is also in Petrunin, chapter 17.
+
+**The hyperboloid in SVG** (decided by the maintainer on December 18, 2026), a bowl to turn as the globe turns, with no download of its own. Whether it reads well is the first thing to try: unlike the sphere, it has no clean outline.
+
+**A fourth lesson** (decided by the maintainer on December 18, 2026): Euclid in the hyperbolic plane, as M4 did for the sphere. Every proposition of Book I up to I.28 holds there, since none uses the fifth postulate (F-09), and I.29, I.32, I.47 and III.31 change.
+
+| Step | Content |
+| --- | --- |
+| 5.1 Four maps of one plane | A scene of the hyperbolic plane can be drawn in the Klein disk, where lines are straight and angles are not the true ones; in the half-plane, where lines are half circles and vertical half lines; on the hyperboloid, a bowl that turns with the finger and the arrows, cut at a height, with what is behind faint. Dragging, marks and letters work in all four, as they do in the disk. The same figure shown in the four, one at a time, with a button for each. The bowl measured on the maintainer's phone |
+| 5.2 Points at infinity | What the next lessons need: a line through a point that meets another only at the edge (asymptotic), the angle of parallelism, horocycles and the curves at a given distance from a line (equidistants), areas read as the defect. A line that turns about a point and stops meeting another |
+| 5.3 Lesson: the hyperbolic plane | `hyperbolic-plane`: two thousand years of attempts at the fifth postulate, then Lobachevsky (1829) and Bolyai (1832 or 1833), with Gauss who kept it to his letters; Beltrami's models (1868), Klein, Poincaré. The axiom of two parallels, then one figure on the four maps, "as if turning it in one's hands". Why "hyperbolic": the hyperboloid of space and time in relativity |
+| 5.4 Lesson: hyperbolic triangles | `hyperbolic-triangles`: the angle sum is under 180°, and what is missing is the area (F-40); a triangle cannot be larger than π, and three angles fix it, so there are no scale models. A circle whose area lies almost all near its edge, and whose length grows exponentially with its radius |
+| 5.5 Lesson: two kinds of parallels | `hyperbolic-parallels`: a line that turns about P and stops meeting the other at two positions, the asymptotic parallels (F-53); between them, ultraparallels, endless. The angle of parallelism, which depends on the distance. The points at a fixed distance from a line do not lie on a line: Proclus' attempt at the fifth postulate fails here |
+| 5.6 Lesson: Euclid in the hyperbolic plane | `euclid-in-the-hyperbolic-plane`: the postulates, four of which hold (V-15); the propositions up to I.28 hold, since none uses the fifth postulate; I.29, I.32, I.47 and III.31 change. Wallis' attempt with similar triangles. Its card joins the catalogue |
+| 5.7 Version 0.4 | The earlier lessons open the new ones where they speak of the hyperbolic plane; the home map takes in those that cite propositions. The whole path opened in the three layouts at 1366 × 768 and 375 × 812; the checklists; README and version 0.4.0. Then the maintainer's trial on the phone, the reading and the tag `v0.4.0` |
+
+**For every lesson** the same rule as in M3 and M4: facts in the register before the text, numerical claims on 1,000 random figures, the card removed from the catalogue, the checklist, the maintainer's reading.
+
+**Not in M5:** the hemisphere model, the fifth of Cannon's; tilings, after 1.0 (F-57 is already in the register); hyperbolic space in three dimensions; curvature and the consistency of the models, which are M6.
+
+**To check before writing**
+
+- *The history:* Cannon and others, section 2, beside Petrunin (F-56) and Heath (F-13): the dates of Lobachevsky and Bolyai, Gauss's letters, Beltrami in 1868, Poincaré's account of his discovery. Dossena's slides for the Italian names.
+- *The models:* Cannon, section 7, and Petrunin, chapters 12 and 17: what each keeps (angles in the Poincaré disk and the half-plane, lines in the Klein disk), and how one passes to another.
+- *Triangles and circles:* Cannon, section 13, facts 3 and 5; Petrunin, chapter 13.
+- *The angle of parallelism and horocycles:* Petrunin, sections 13A and 13C.
+- *Relativity:* Cannon, section 3, for the hyperboloid of space and time; nothing more than what it says.
+- *Everyday examples* in the design (lettuce, coral): no source read; without one, no lesson says them.
 
 ## M6 — Fifth postulate and curvature
 

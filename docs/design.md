@@ -338,7 +338,7 @@ Level 4 explores non-Euclidean geometries in depth. The sample path offers a fir
 | Euclidean plane | SVG | low | none |
 | Poincaré disk (then Klein and half-plane) | SVG; "lines" are circular arcs perpendicular to the boundary; angles are true (conformal model) | medium-low | numerical precision near the boundary; heavy tilings (canvas or shader) |
 | Sphere | SVG, turned by a rotation (decided December 16, 2026; three.js until then) | medium-low | smoothness on the phone, to be measured in step 4.1 |
-| Hyperboloid and projections to the models | three.js with React Three Fiber (R3F), to be settled in M5 | medium | there is no complete hyperbolic plane in R³ (Hilbert's theorem): that is why models are needed |
+| Hyperboloid and projections to the models | SVG, a bowl turned as the globe is (decided December 18, 2026) | medium | there is no complete hyperbolic plane in R³ (Hilbert's theorem): that is why models are needed |
 | Parallel transport, Gaussian curvature | R3F + computation, to be settled in M6 | medium-high | the most abstract part |
 | The `Space` abstraction | plain TypeScript | medium | the main risk |
 
@@ -373,7 +373,7 @@ Decided on December 13, 2026, after weighing alternatives.
 | Language and build | **TypeScript + Vite** | types, tests and instant feedback; an unmatched web ecosystem for text with formulas, accessibility, SVG and 3D |
 | Interface | **React** | the maintainer wants to learn it; its "interface = function of state" model matches steps as complete states |
 | 2D | **SVG**, a thin layer of our own | sharp at every zoom, styled with CSS, accessible; steps + colour are the heart of the product and a library would fight them |
-| 3D | **three.js** with React Three Fiber | hyperboloid, curvature; loaded only where needed, not used yet |
+| 3D | **three.js** with React Three Fiber | curvature; loaded only where needed, not used yet |
 | Formulas | **KaTeX** | |
 | Tests | **Vitest** | numerical checks of the claims |
 | Content | **YAML/JSON + Markdown**, validated by a schema | replaceable engine, contributions without code |
@@ -398,7 +398,7 @@ Four layers, with sharp borders:
 
 1. **Content:** YAML/JSON and Markdown files per language. No logic.
 2. **Engine:** the `Space`s, the construction evaluator, the state of each step, the checking of claims. Plain TypeScript, **without React**: it is tested from the command line.
-3. **Renderers:** SVG for the plane, the sphere, the disk, Klein and the half-plane; R3F for the hyperboloid and curved surfaces, if M5 and M6 need it; shaders later. All read the state of a step and the palette.
+3. **Renderers:** SVG for the plane, the sphere, the disk, Klein, the half-plane and the hyperboloid; R3F for curved surfaces, if M6 needs it; shaders later. All read the state of a step and the palette.
 4. **Interface (React):** lesson, map and paths, citations, i18n, progress.
 
 The borders make every choice reversible: the engine can be rewritten without touching the content, a renderer changed without touching the engine.
@@ -422,7 +422,7 @@ The code is written by Claude Code; the maintainer does not know the stack and v
 1. **Statements and proofs:** Heath's text (1908), paraphrased in our own words.
 2. **History and commentary:** Heath **and** a modern source: Heath wrote in 1908 and some of his statements are outdated (for example on what the Egyptians and Babylonians knew). Where the two differ, it is said.
 3. **Primary sources** when they exist in a reliable translation (for example Herodotus on Perseus).
-4. **Modern geometry** (chosen December 15, 2026): **A. Petrunin, *Euclidean plane and its relatives*** ([arXiv:1302.1630](https://arxiv.org/abs/1302.1630), version 25, July 7, 2025), a university textbook that builds the Euclidean plane on metric spaces, then the plane without the fifth postulate, the hyperbolic plane and the sphere. It is the source for what Euclid does not have: the metric space (Def. 1.1, p. 10), the taxicab distance (p. 11), the defect, the disk model, the area of a spherical triangle. It is under CC BY-SA 4.0 and the lessons under CC BY 4.0: facts are cited and written in our own words, and no passage or figure is adapted. Two Italian texts support it: R. Dossena, *Le geometrie non euclidee* (slides, 2017), for the history, the statements equivalent to the fifth postulate and the Italian terms; C. Sopio and C. Villani, *Elementi di Topologia* (2017/2018), as a second check on metric spaces only, since they are students' notes that warn of possible mistakes. Neither states a licence, so nothing is copied from them.
+4. **Modern geometry** (chosen December 15, 2026): **A. Petrunin, *Euclidean plane and its relatives*** ([arXiv:1302.1630](https://arxiv.org/abs/1302.1630), version 25, July 7, 2025), a university textbook that builds the Euclidean plane on metric spaces, then the plane without the fifth postulate, the hyperbolic plane and the sphere. It is the source for what Euclid does not have: the metric space (Def. 1.1, p. 10), the taxicab distance (p. 11), the defect, the disk model, the area of a spherical triangle. It is under CC BY-SA 4.0 and the lessons under CC BY 4.0: facts are cited and written in our own words, and no passage or figure is adapted. Two Italian texts support it: R. Dossena, *Le geometrie non euclidee* (slides, 2017), for the history, the statements equivalent to the fifth postulate and the Italian terms; C. Sopio and C. Villani, *Elementi di Topologia* (2017/2018), as a second check on metric spaces only, since they are students' notes that warn of possible mistakes. Neither states a licence, so nothing is copied from them. For hyperbolic geometry (chosen December 18, 2026): J. W. Cannon, W. J. Floyd, R. Kenyon and W. R. Parry, *Hyperbolic Geometry*, in *Flavors of Geometry* (MSRI Publications 31, Cambridge University Press, 1997), free to read from the publisher's library: the five models and the maps between them, the history, the name. All rights reserved: facts are cited, nothing is copied.
    **Axiomatics:** **D. Hilbert, *The Foundations of Geometry*** (translated by E. J. Townsend, 1902; read on December 15, 2026), a primary source: the five groups of axioms, the proof that right angles are all equal (Theorem 15), I.4 taken almost whole as an axiom, the independence of the axiom of parallels. Facts are cited, nothing is copied.
 5. **Wikipedia and the like** help to orient oneself and to cross-check, **never as the only source** of a fact that ends up in the app (marked ⚠️ in the register).
 6. **Mathematical facts:** checked by a computation or an argument, and recorded.
