@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The shortest way on a sphere: from a string pulled tight between Rome and Tokyo to great circles,
+# on the globe and on two maps. Structure only: the text is in it.md. s is the arc of great circle,
+# d the way that is straight on a flat map; on the free globe A and B share a parallel.
+
+id: great-circles
+order: 701
+
+entries:
+  - id: great-circle
+    kind: definition
+    topic: lines
+    target: statement
+    sources:
+      - { source: mathworld-great-circle, at: { it: 'voce «Great Circle»' }, register: F-90 }
+      - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
+
+scenes:
+  # Rome and Tokyo, where GeoNames puts them (F-89), on the Earth
+  earth:
+    space: sphere
+    earth: true
+    facing: [50, 75]
+    points:
+      Roma: { at: [41.8919, 12.5113] }
+      Tokyo: { at: [35.6895, 139.6917] }
+      E1: { at: [0, 0] }
+      E2: { at: [0, 90] }
+    objects:
+      s: { segment: [Roma, Tokyo] }
+      d: { segment: [Roma, Tokyo], way: flat }
+      whole: { line: [Roma, Tokyo] }
+      equator: { line: [E1, E2], role: auxiliary }
+  # The same, on a flat map: meridians and parallels evenly spaced straight lines
+  map:
+    space: sphere
+    earth: true
+    projection: flat
+    facing: [40, 75]
+    points:
+      Roma: { at: [41.8919, 12.5113] }
+      Tokyo: { at: [35.6895, 139.6917] }
+      E1: { at: [0, 0] }
+      E2: { at: [0, 90] }
+    objects:
+      s: { segment: [Roma, Tokyo] }
+      d: { segment: [Roma, Tokyo], way: flat }
+      whole: { line: [Roma, Tokyo] }
+      equator: { line: [E1, E2], role: auxiliary }
+  # Seen from the centre of the Earth, on a plane that touches it where the route goes farthest north (V-40)
+  central:
+    space: sphere
+    earth: true
+    projection: central
+    facing: [61, 73]
+    points:
+      Roma: { at: [41.8919, 12.5113] }
+      Tokyo: { at: [35.6895, 139.6917] }
+      E1: { at: [0, 0] }
+      E2: { at: [0, 90] }
+    objects:
+      s: { segment: [Roma, Tokyo] }
+      d: { segment: [Roma, Tokyo], way: flat }
+      whole: { line: [Roma, Tokyo] }
+      equator: { line: [E1, E2], role: auxiliary }
+  # Two points on one parallel: N holds up the parallel, a circle round the pole
+  parallel:
+    space: sphere
+    facing: [40, 45]
+    points:
+      N: { at: [90, 0] }
+      A: { at: [55, 0], movable: true }
+      B: { at: [55, 100], movable: true, on: par }
+    objects:
+      par: { circle: { center: N, through: A }, role: auxiliary }
+      s: { segment: [A, B] }
+      p: { segment: [A, B], way: flat }
+      whole: { line: [A, B], role: auxiliary }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # A point and the one opposite to it, with two great circles through both
+  opposite:
+    space: sphere
+    facing: [25, 40]
+    points:
+      A: { at: [40, 10], movable: true }
+      B: { at: [10, 70], movable: true }
+      C: { at: [-20, 20], movable: true }
+    objects:
+      P: { antipode: A }
+      l: { line: [A, B] }
+      m: { line: [A, C] }
+      AB: { segment: [A, B] }
+      BP: { segment: [B, P] }
+      AC: { segment: [A, C] }
+      CP: { segment: [C, P] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: earth
+    show: [s, Roma, Tokyo]
+    labels: { s: s }
+    measure:
+      - { values: [s] }
+    questions:
+      - { id: where-string, choose: [east, north, south], answer: north, reveal: figure }
+    sources:
+      - { source: geonames, at: { it: 'Roma (3169070) e Tokyo (1850147)' }, register: F-89 }
+      - { source: natural-earth, at: { it: 'coste, scala 1:110.000.000, versione 4.1.0' } }
+    register: [V-40]
+  - id: two-maps
+    kind: exploration
+    level: 1
+    scenes: [map, earth]
+    show: [s, d, Roma, Tokyo]
+    labels: { s: s, d: d }
+    measure:
+      - { scene: map, greater: [d, s] }
+      - { scene: earth, greater: [d, s] }
+    questions:
+      - { id: shorter-on-map, choose: [straight, curved, same], answer: curved, reveal: figure }
+    register: [V-40, V-41]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: earth
+    show: [whole, s, equator, Roma, Tokyo]
+    quiet: [E1, E2]
+    labels: { s: s }
+    sources:
+      - { source: mathworld-great-circle, at: { it: 'voce «Great Circle»' }, register: F-90 }
+      - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
+  - id: parallels
+    kind: exploration
+    level: 2
+    scene: parallel
+    show: [par, s, p, A, B]
+    quiet: [N]
+    labels: { s: s, p: p }
+    measure:
+      - { greater: [p, s] }
+    questions:
+      - { id: follow-parallel, choose: [always, never, equator], answer: equator, reveal: figure }
+    register: [V-41]
+  - id: degrees
+    kind: exploration
+    level: 3
+    scene: earth
+    show: [s, Roma, Tokyo]
+    labels: { s: s }
+    measure:
+      - { values: [s] }
+    questions:
+      - { id: how-far, number: { answer: 9850, tolerance: 60 }, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 16, p. 132' }, register: F-37 }
+      - { source: nasa-earth, at: { it: 'raggio medio' }, register: F-88 }
+    register: [V-42, V-40]
+  - id: opposite
+    kind: exploration
+    level: 3
+    scene: opposite
+    show: [l, m, AB, BP, AC, CP, A, P, B, C]
+    measure:
+      - { sum: [AB, BP], equals: [AC, CP] }
+    questions:
+      - { id: how-many-ways, choose: [one, two, endless], answer: endless, reveal: figure }
+    register: [V-05]
+  - id: lines
+    kind: exploration
+    level: 4
+    scene: opposite
+    show: [l, m, A, P, B, C]
+    face: P
+    register: [F-37, V-08]
+  - id: not-a-ball
+    kind: note
+    level: 4
+    sources:
+      - {
+          source: nasa-earth,
+          at: { it: 'raggi equatoriale e polare, schiacciamento' },
+          register: F-88,
+        }
+  - id: navigation
+    kind: return
+    level: 2
+    scenes: [central, map]
+    show: [whole, s, Roma, Tokyo]
+    labels: { s: s }
+    questions:
+      - { id: on-central, choose: [straight, curved], answer: straight, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 16, sezione C, pp. 133–134' }, register: F-91 }

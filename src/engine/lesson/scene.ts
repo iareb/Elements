@@ -6,17 +6,61 @@
 import { hyperbolic, sphere } from '../space/curved.ts'
 import { euclidean } from '../space/euclidean.ts'
 import { line, type Curve, type Space } from '../space/space.ts'
+import type { Vec3 } from '../space/vec3.ts'
 import type { SceneDef, SpaceName } from './schema.ts'
 
 export type Value<P> =
   | { kind: 'point'; at: P }
-  | { kind: 'segment'; from: P; to: P; length: number }
+  | { kind: 'segment'; from: P; to: P; length: number; way?: Way }
   /** The whole line through two points */
   | { kind: 'line'; a: P; b: P }
   | { kind: 'circle'; center: P; radius: number }
   /** The angle from-vertex-to, in degrees, in [0, 180] */
   | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true }
   | { kind: 'polygon'; vertices: P[]; area: number }
+
+/** How a segment of the sphere goes: the long way round, or straight on a flat map */
+export type Way = 'long' | 'flat'
+
+/** Pieces a segment straight on a flat map is measured by */
+const FLAT_PIECES = 512
+
+/**
+ * The point a fraction t of the way along a segment, from its first end: along the shorter arc,
+ * the longer one, or straight on a flat map, latitude and longitude changing evenly.
+ */
+export function segmentAt<P>(space: Space<P>, s: { from: P; to: P; way?: Way }): (t: number) => P {
+  const { from, to, way } = s
+  if (way === 'flat') {
+    const [la, lo] = space.toScene(from)
+    const [lb, lob] = space.toScene(to)
+    // The shorter way in longitude, east or west
+    const d = lob - lo - 360 * Math.round((lob - lo) / 360)
+    return (t) => space.fromScene([la + t * (lb - la), lo + t * d])
+  }
+  if (way === 'long') {
+    const d = space.distance(from, to)
+    // Backwards from the first end, the rest of the great circle
+    const k = (2 * Math.PI - d) / d
+    return (t) => space.along(from, to, -t * k)
+  }
+  return (t) => space.along(from, to, t)
+}
+
+export function segmentLength<P>(space: Space<P>, s: { from: P; to: P; way?: Way }): number {
+  const d = space.distance(s.from, s.to)
+  if (s.way === 'long') return 2 * Math.PI - d
+  if (s.way !== 'flat') return d
+  const at = segmentAt(space, s)
+  let total = 0
+  let previous = at(0)
+  for (let i = 1; i <= FLAT_PIECES; i++) {
+    const next = at(i / FLAT_PIECES)
+    total += space.distance(previous, next)
+    previous = next
+  }
+  return total
+}
 
 /** The figure for one position of the free points. An absent optional object, and whatever depends on it, is missing. */
 export type Figure<P> = Map<string, Value<P>>
@@ -63,7 +107,8 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
       'along' in def ||
       'corner' in def ||
       'turn' in def ||
-      'mirror' in def
+      'mirror' in def ||
+      'antipode' in def
     )
       kinds.set(name, 'point')
     else if ('angle' in def) kinds.set(name, 'angle')
@@ -150,7 +195,8 @@ export function evaluate<P>(
     if ('segment' in def) {
       const [a, b] = def.segment.map(pointOf)
       if (a === undefined || b === undefined) continue
-      figure.set(name, { kind: 'segment', from: a, to: b, length: space.distance(a, b) })
+      const s = { from: a, to: b, ...(def.way && { way: def.way }) }
+      figure.set(name, { kind: 'segment', ...s, length: segmentLength(space, s) })
     } else if ('line' in def) {
       const [a, b] = def.line.map(pointOf)
       if (a === undefined || b === undefined) continue
@@ -239,6 +285,11 @@ export function evaluate<P>(
       if (space.distance(a, b) < DEGENERATE_EPSILON)
         return { ok: false, reason: `${name}: ${def.mirror.in.join(' and ')} coincide, so no line` }
       figure.set(name, { kind: 'point', at: space.apply(space.reflection(a, b), p) })
+    } else if ('antipode' in def) {
+      // Only on the sphere (check.ts), where a point is a unit vector of ℝ³
+      const p = pointOf(def.antipode) as Vec3 | undefined
+      if (p === undefined) continue
+      figure.set(name, { kind: 'point', at: [-p[0], -p[1], -p[2]] as unknown as P })
     } else if ('angle' in def) {
       const [a, v, b] = def.angle.map(pointOf)
       if (a === undefined || v === undefined || b === undefined) continue
@@ -332,9 +383,10 @@ export function withMoved<P>(
     const p = names.map(at)
     if (!v || p.some((x) => x === undefined)) continue
     const [a, b, c] = p as P[]
-    if (v.kind === 'segment')
-      out.set(name, { ...v, from: a!, to: b!, length: space.distance(a!, b!) })
-    else if (v.kind === 'angle') out.set(name, { ...v, from: a!, vertex: b!, to: c! })
+    if (v.kind === 'segment') {
+      const s = { ...v, from: a!, to: b! }
+      out.set(name, { ...s, length: segmentLength(space, s) })
+    } else if (v.kind === 'angle') out.set(name, { ...v, from: a!, vertex: b!, to: c! })
     else if (v.kind === 'polygon')
       out.set(name, { ...v, vertices: p as P[], area: polygonArea(space, p as P[]) })
   }

@@ -21,6 +21,18 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
   const defined = new Set<string>()
   const kinds = kindsOf(scene)
 
+  const sphere = scene.space === 'sphere'
+  /** A segment that is not the shorter arc, which a line or a bound point cannot follow */
+  const winding = (n: string) => {
+    const d = scene.objects[n]
+    return d !== undefined && 'segment' in d && d.way !== undefined
+  }
+  for (const field of ['facing', 'projection', 'earth'] as const)
+    if (scene[field] !== undefined && !sphere)
+      report([field], `${field} is for a scene on the sphere`)
+  if (scene.facing && (Math.abs(scene.facing[0]) > 90 || Math.abs(scene.facing[1]) > 180))
+    report(['facing'], 'facing is [latitude, longitude] in degrees, as a point of the sphere')
+
   for (const [name, p] of Object.entries(scene.points)) {
     defined.add(name)
     const [x, y] = p.at
@@ -49,6 +61,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     defined.delete(name)
     const kind = kinds.get(p.on)
     if (!(p.on in scene.objects)) report(['points', name, 'on'], `${p.on} is not in this scene`)
+    else if (winding(p.on))
+      report(['points', name, 'on'], `${name} cannot stay on ${p.on}, which is not the shorter arc`)
     else if (kind !== 'segment' && kind !== 'line' && kind !== 'circle')
       report(
         ['points', name, 'on'],
@@ -60,8 +74,17 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
   for (const [name, def] of Object.entries(scene.objects)) {
     const p = ['objects', name]
     if (defined.has(name)) report(p, `the name ${name} is used twice in this scene`)
-    if ('segment' in def) def.segment.forEach((n) => need(p, n, ['point'], 'the endpoint'))
-    else if ('line' in def) def.line.forEach((n) => need(p, n, ['point'], 'the point'))
+    if ('segment' in def) {
+      def.segment.forEach((n) => need(p, n, ['point'], 'the endpoint'))
+      if (def.way && !sphere)
+        report(
+          p,
+          `${name}: only on the sphere does a segment go the long way, or straight on a map`,
+        )
+    } else if ('antipode' in def) {
+      need(p, def.antipode, ['point'], 'the point')
+      if (!sphere) report(p, `${name}: only the sphere has opposite points`)
+    } else if ('line' in def) def.line.forEach((n) => need(p, n, ['point'], 'the point'))
     else if ('corner' in def) {
       def.corner.forEach((n) => need(p, n, ['point'], 'the point'))
       if (scene.space !== 'euclidean')
@@ -76,6 +99,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
         need(p, def.circle.radius, ['segment'], 'the radius')
     } else if ('intersection' in def) {
       def.intersection.forEach((n) => need(p, n, ['circle', 'segment', 'line'], 'the curve'))
+      for (const n of def.intersection.filter(winding))
+        report(p, `${name}: ${n} is not the shorter arc, so it does not stand for its line`)
       if (def.intersection[0] === def.intersection[1])
         report(p, `${name} is where ${def.intersection[0]} meets itself: name two different curves`)
       if (def.pick) {

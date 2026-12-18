@@ -59,7 +59,16 @@ export const pointDef = z.strictObject({
 })
 
 export const objectDef = z.union([
-  z.strictObject({ segment: pair, role }),
+  z.strictObject({
+    segment: pair,
+    /**
+     * On the sphere: the long way round its great circle, or straight on a flat map, where
+     * meridians and parallels are evenly spaced straight lines (along a parallel, when the two
+     * ends are at one latitude)
+     */
+    way: z.enum(['long', 'flat']).optional(),
+    role,
+  }),
   /** The whole line through two points, drawn from one edge of the view to the other */
   z.strictObject({ line: pair, role }),
   z.strictObject({
@@ -118,6 +127,8 @@ export const objectDef = z.union([
     role,
   }),
   z.strictObject({ polygon: z.array(objectName).min(3), role }),
+  /** On the sphere: the point opposite to another, at the other end of a diameter */
+  z.strictObject({ antipode: objectName, role }),
 ])
 
 export const spaceName = z.enum(['euclidean', 'poincare-disk', 'sphere'])
@@ -142,6 +153,16 @@ export const sceneDef = z.strictObject({
    * areas are read in them, or none, when counting them would spoil a comparison
    */
   grid: z.enum(['unit', 'none']).optional(),
+  /** On the sphere: the place in front at the start, [latitude, longitude] in degrees, north up */
+  facing: z.tuple([z.number(), z.number()]).optional(),
+  /**
+   * On the sphere, a map instead of the globe: flat, with meridians and parallels as evenly
+   * spaced straight lines; central, seen from the centre on a plane touching the place faced,
+   * where every great circle is a straight line
+   */
+  projection: z.enum(['flat', 'central']).optional(),
+  /** On the sphere: the Earth, with its coastlines, and lengths in kilometres */
+  earth: z.literal(true).optional(),
   points: named(pointDef),
   objects: named(objectDef),
   degenerate: z
@@ -203,6 +224,8 @@ const visualState = {
    * The state is complete without it: the movement only shows where the thing comes from.
    */
   arrive: z.record(objectName, objectName).optional(),
+  /** On the sphere: the globe turns to bring this point, segment, angle or polygon in front, north up */
+  face: objectName.optional(),
 }
 
 export const stepDef = z.strictObject({
@@ -297,6 +320,7 @@ export const sectionDef = z
     labels: visualState.labels,
     quiet: visualState.quiet,
     arrive: visualState.arrive,
+    face: visualState.face,
     measure: z.array(measureDef).optional(),
     steps: z.array(stepDef).min(1).optional(),
     questions: z.array(questionDef).min(1).optional(),

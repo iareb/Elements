@@ -30,7 +30,7 @@ post.3:
 
 ## Order and places
 
-`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n. Two lessons cannot share a place.
+`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the sphere from 701. Two lessons cannot share a place.
 
 A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
 
@@ -111,6 +111,28 @@ arrive: { DEF: ABC } # a polygon brings its corners, in the order written
 ```
 
 Only the points marked `movable` change in the random figures; the others stay where they are written, as they do for the reader.
+
+## The sphere
+
+A scene on the sphere is a globe that the reader turns with a finger or the arrows; what is behind shows through, dotted. Points are `[latitude, longitude]` in degrees. Next to its `space` the scene can say:
+
+```yaml
+facing: [50, 75] # what is in front at the start, north up
+earth: true # the coastlines of the Earth, and lengths in kilometres instead of degrees
+projection: flat # a map instead of the globe: flat, or central (every great circle a straight line)
+```
+
+On the sphere a length is the angle at the centre, in degrees; on the Earth, in kilometres, on a sphere of 6,371 km. A segment can go the long way round its great circle, or straight on a flat map, which between two points of one latitude is the parallel:
+
+```yaml
+objects:
+  P: { antipode: A } # the point opposite to A
+  d: { segment: [Roma, Tokyo], way: flat } # or way: long
+```
+
+Such a segment cannot stand for its line where two curves meet, nor hold a point. A section or a step can turn the globe to show something in front, with `face: P`; "Adatta" brings it back there.
+
+The coastlines are made by `node scripts/make-coast.ts <land-110m.json>` from Natural Earth, land at 1:110,000,000, version 4.1.0, in the TopoJSON of the npm package world-atlas 2.0.2. The file downloaded stays out of the repository; the coastlines are downloaded by the reader only with a figure of the Earth.
 
 ## Several spaces in one section
 

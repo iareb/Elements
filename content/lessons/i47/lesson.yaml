@@ -178,6 +178,7 @@ scenes:
   # A triangle with three right angles, and so three equal sides (V-36)
   sphere:
     space: sphere
+    facing: [30, 0]
     points:
       A: { at: [90, 0] }
       B: { at: [0, -45] }

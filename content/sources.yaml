@@ -52,3 +52,31 @@ joyce-1998:
   title: "Euclid's Elements (Clark University)"
   year: 1998
   url: https://mathcs.clarku.edu/~djoyce/elements/bookI/propI5.html
+
+# Facts and data for the sphere (M4). Public pages: facts are cited, nothing is copied.
+nasa-earth:
+  author: D. R. Williams
+  title: 'Earth Fact Sheet (NASA Goddard Space Flight Center, updated November 15, 2024)'
+  year: 2024
+  url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+
+# CC BY 4.0: coordinates are cited, with the place's number in GeoNames.
+geonames:
+  author: GeoNames
+  title: 'GeoNames geographical database'
+  year: 2025
+  url: https://www.geonames.org/
+
+mathworld-great-circle:
+  author: E. W. Weisstein
+  title: 'Great Circle, in MathWorld (Wolfram Research)'
+  year: 2026
+  url: https://mathworld.wolfram.com/GreatCircle.html
+
+# Public domain: the coastlines of the globe are made from it (scripts/make-coast.ts), through
+# the TopoJSON of the npm package world-atlas 2.0.2 (ISC), published on September 5, 2019.
+natural-earth:
+  author: Natural Earth, through world-atlas by M. Bostock
+  title: 'Made with Natural Earth: land at 1:110,000,000, version 4.1.0'
+  year: 2019
+  url: https://www.naturalearthdata.com/

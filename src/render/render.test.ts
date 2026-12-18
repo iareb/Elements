@@ -5,7 +5,7 @@ import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { evaluate, defaultPositions } from '../engine/lesson/scene.ts'
 import { sceneDef } from '../engine/lesson/schema.ts'
-import { diskChart, EDGE, geometryOf, hemisphereChart } from './chart.ts'
+import { diskChart, EDGE, geometryOf, hemisphereChart, planeChart } from './chart.ts'
 import { backdrop, draw, SIZES, trace } from './draw.ts'
 import {
   boundsOf,
@@ -648,8 +648,12 @@ describe('drawing in the disk and on the sphere', () => {
     // BC runs from B to the edge: its last point is on the outline
     const bc = points(pathOf(shapes, 'BC'))
     expect(Math.hypot(bc.at(-1)!.x, bc.at(-1)!.y)).toBeCloseTo(1, 3)
-    // A triangle partly out of sight is not filled
-    expect(shapes.some((s) => s.key === 'ABC')).toBe(false)
+    // A triangle partly out of sight is filled up to the outline, and no farther
+    const filled = points(pathOf(shapes, 'ABC'))
+    expect(Math.max(...filled.map((p) => Math.hypot(p.x, p.y)))).toBeLessThan(1 + 1e-4)
+    // What goes behind is drawn faint: the rest of BC, and C itself
+    expect(shapes.some((s) => s.key === 'BC-behind')).toBe(true)
+    expect(shapes.some((s) => s.key === 'C-behind')).toBe(true)
     // Ticks only where the middle of a side is in sight: not BC's, at longitude 100°, nor CA's,
     // at −110° (from 170° to −30° the short way goes behind)
     expect(shapes.some((s) => s.key.startsWith('BC-tick'))).toBe(false)
@@ -663,10 +667,12 @@ describe('drawing in the disk and on the sphere', () => {
   })
 
   it('puts the edge behind the disk, and meridians and parallels behind the sphere', () => {
-    expect(backdrop('plane', UNIT, SIZE)).toEqual([])
-    expect(backdrop('disk', UNIT, SIZE).map((s) => s.className)).toEqual(['model-edge'])
-    const sphereBack = backdrop('hemisphere', UNIT, SIZE)
-    expect(sphereBack.filter((s) => s.className === 'graticule')).toHaveLength(10)
+    expect(backdrop(planeChart, UNIT, SIZE)).toEqual([])
+    expect(backdrop(diskChart, UNIT, SIZE).map((s) => s.className)).toEqual(['model-edge'])
+    const sphereBack = backdrop(hemisphereChart, UNIT, SIZE)
+    // Five parallels and the seven meridians in front, from 90° west to 90° east
+    expect(sphereBack.filter((s) => s.className === 'graticule')).toHaveLength(12)
+    expect(sphereBack.filter((s) => s.className === 'graticule behind').length).toBeGreaterThan(5)
     expect(sphereBack.at(-1)).toMatchObject({
       type: 'circle',
       r: Math.round(UNIT.scale * 100) / 100,

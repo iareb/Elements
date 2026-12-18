@@ -6,6 +6,11 @@ import type { Language } from './engine/lesson/schema.ts'
 /** The language the app is shown in: interface, lessons, citations and sources alike */
 export const LANG: Language = 'it'
 
+/** Kilometres on the Earth: whole, with a point between thousands */
+const kilometres = new Intl.NumberFormat('it-IT', {
+  maximumFractionDigits: 0,
+  useGrouping: 'always',
+})
 const decimal = new Intl.NumberFormat('it-IT', {
   maximumFractionDigits: 2,
   minimumFractionDigits: 2,
@@ -130,6 +135,7 @@ export const strings = {
   zoomIn: 'Ingrandisci',
   zoomOut: 'Rimpicciolisci',
   fit: 'Adatta',
+  globe: 'globo: si gira trascinandolo o con le frecce',
   replay: 'Rivedi',
   /** Something to touch, for who hears the page: shapes by their place in the list, not to give the answer away */
   target: (kind: string, name: string, n: number) =>
@@ -148,6 +154,7 @@ export const strings = {
   chooseScene: 'Spazio',
   length: (name: string, value: number) => `${name} = ${decimal.format(value)}`,
   degrees: (name: string, value: number) => `${name} = ${decimal.format(value)}°`,
+  kilometres: (name: string, value: number) => `${name} = ${kilometres.format(value)} km`,
   area: (name: string) => `area ${name}`,
   degenerateKept:
     'Così i punti coincidono e la costruzione non si può fare: resta la figura di prima. Sposta il punto altrove.',

@@ -124,6 +124,7 @@ scenes:
 
   sphere:
     space: sphere
+    facing: [20, 0]
     points:
       B: { at: [5, -50], movable: true }
       C: { at: [5, 50], movable: true }

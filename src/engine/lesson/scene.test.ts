@@ -608,3 +608,64 @@ describe('the area of a polygon', () => {
     }
   })
 })
+
+describe('routes on the sphere', () => {
+  const routes = scene({
+    space: 'sphere',
+    points: { A: { at: [60, 10], movable: true }, B: { at: [60, 100], movable: true } },
+    objects: {
+      AB: { segment: ['A', 'B'] },
+      around: { segment: ['A', 'B'], way: 'long' },
+      parallel: { segment: ['A', 'B'], way: 'flat' },
+      Ap: { antipode: 'A' },
+    },
+  })
+  const figure = () => {
+    const e = evaluate(sphere, routes, defaultPositions(sphere, routes))
+    if (!e.ok) throw new Error(e.reason)
+    return e.figure
+  }
+  const length = (f: Figure<unknown>, n: string) => {
+    const v = f.get(n)
+    if (v?.kind !== 'segment') throw new Error(`${n} is not a segment`)
+    return v.length
+  }
+
+  it('go the short way, the long way, or along a parallel', () => {
+    const f = figure()
+    expect(length(f, 'AB') + length(f, 'around')).toBeCloseTo(2 * Math.PI, 12)
+    // Along the parallel at 60°: a quarter of a circle of radius cos 60°
+    expect(length(f, 'parallel')).toBeCloseTo((Math.PI / 2) * Math.cos(Math.PI / 3), 5)
+    expect(length(f, 'parallel')).toBeGreaterThan(length(f, 'AB'))
+  })
+
+  it('have opposite points, half a turn apart', () => {
+    const f = figure()
+    const a = f.get('A')
+    const ap = f.get('Ap')
+    if (a?.kind !== 'point' || ap?.kind !== 'point') throw new Error('no points')
+    expect(sphere.distance(a.at, ap.at)).toBeCloseTo(Math.PI, 12)
+    expect(sphere.toScene(ap.at)[0]).toBeCloseTo(-60, 9)
+  })
+
+  it('are refused off the sphere, and cannot stand for a line', () => {
+    const plane = { ...routes, space: 'euclidean' as const, points: routes.points }
+    expect(checkScene(scene({ ...plane, facing: [0, 0] })).map((p) => p.message)).toEqual([
+      'facing is for a scene on the sphere',
+      'around: only on the sphere does a segment go the long way, or straight on a map',
+      'parallel: only on the sphere does a segment go the long way, or straight on a map',
+      'Ap: only the sphere has opposite points',
+    ])
+    const crossing = scene({
+      ...routes,
+      objects: {
+        ...routes.objects,
+        eq: { line: ['A', 'Ap'] },
+        X: { intersection: ['parallel', 'AB'], pick: { 'left-of': ['A', 'B'] } },
+      },
+    })
+    expect(checkScene(crossing).map((p) => p.message)).toEqual([
+      'X: parallel is not the shorter arc, so it does not stand for its line',
+    ])
+  })
+})

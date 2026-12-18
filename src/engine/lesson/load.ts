@@ -590,9 +590,19 @@ function checkSection(
       labels?: Record<string, string>
       quiet?: string[]
       arrive?: Record<string, string>
+      face?: string
       measure?: MeasureDef[]
     },
   ) => {
+    if (state.face) {
+      checkName([...statePath, 'face'], state.face, scenes, report)
+      for (const [sceneName, scene] of scenes)
+        if (scene.space !== 'sphere')
+          report(
+            [...statePath, 'face'],
+            `face turns a globe, and scene "${sceneName}" is not on the sphere`,
+          )
+    }
     state.quiet?.forEach((n, i) => {
       const kind = checkName([...statePath, 'quiet', i], n, scenes, report)
       if (kind && kind !== 'point')

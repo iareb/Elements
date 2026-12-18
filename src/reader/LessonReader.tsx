@@ -550,6 +550,9 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
   )
 }
 
+/** The mean radius of the Earth, in kilometres (NASA, Earth fact sheet: F-90) */
+const EARTH_RADIUS = 6371
+
 function Measures({
   measures,
   figure,
@@ -576,20 +579,32 @@ function Measures({
     // An area with nothing written in it is called by the corners of its figure
     return kind === 'polygon' ? strings.area(pointsOf(scene, n).join('')) : n
   }
+  // On the sphere a length is the angle at the centre, in degrees; on the Earth, in kilometres
+  const sphere = scene.space === 'sphere'
+  const lengthOf = (radians: number) =>
+    !sphere ? radians : scene.earth ? radians * EARTH_RADIUS : (radians * 180) / Math.PI
   const values = shown.flatMap((names) => {
     let total = 0
     let angles = false
     for (const n of names) {
       const v = figure.get(n)
-      if (v?.kind === 'segment') total += v.length
-      else if (v?.kind === 'polygon' && !suspended) total += v.area
+      if (v?.kind === 'segment') {
+        total += lengthOf(v.length)
+        if (sphere && !scene.earth) angles = true
+      } else if (v?.kind === 'polygon' && !suspended) total += v.area
       else if (v?.kind === 'angle' && !suspended) {
         total += v.degrees
         angles = true
       } else return []
     }
     const called = names.map(callOf)
-    return [(angles ? strings.degrees : strings.length)(called.join(' + '), total)]
+    const write =
+      sphere && scene.earth && !angles
+        ? strings.kilometres
+        : angles
+          ? strings.degrees
+          : strings.length
+    return [write(called.join(' + '), total)]
   })
   if (values.length === 0) return null
   return (

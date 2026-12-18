@@ -174,9 +174,9 @@ F-36:
 
 F-37:
   claim: >-
-    On the sphere great circles serve as the analogue of lines. With the angle at the centre as
-    distance (the length of the shorter arc of great circle, when the radius is 1) the sphere is
-    a metric space.
+    On the sphere great circles serve as the analogue of lines, and through two distinct points
+    that are not opposite passes exactly one. With the angle at the centre as distance (the length
+    of the shorter arc of great circle, when the radius is 1) the sphere is a metric space.
   status: checked
   sources:
     - { source: petrunin-2025, at: 'chapter 16, pp. 131–132' }
@@ -638,6 +638,44 @@ F-87:
   sources:
     - { source: petrunin-2025, at: 'Corollary 9.8, p. 67' }
 
+F-88:
+  claim: >-
+    The Earth's mean radius is 6,371 km; its equatorial radius is 6,378.137 km and its polar radius
+    6,356.752 km, a flattening of 0.003353, about one part in three hundred.
+  status: checked
+  sources:
+    - {
+        source: nasa-earth,
+        at: 'Bulk parameters: volumetric mean, equatorial and polar radius, ellipticity',
+      }
+
+F-89:
+  claim: >-
+    Rome is at 41.89193° N, 12.51133° E; Tokyo at 35.68950° N, 139.69171° E.
+  status: checked
+  sources:
+    - { source: geonames, at: 'places 3169070 (Rome) and 1850147 (Tokyo)' }
+
+F-90:
+  claim: >-
+    A great circle is the section of a sphere by a plane through its centre. The shortest path
+    between two points of a sphere is an arc of great circle.
+  status: checked
+  sources:
+    - { source: mathworld-great-circle, at: 'Great Circle' }
+    - { source: petrunin-2025, at: 'chapter 16, pp. 131–132' }
+  note: >-
+    MathWorld states the shortest path; Petrunin defines the great circle and takes the angle at
+    the centre as the distance. Neither proves the shortest path here, and the lesson gives no proof.
+
+F-91:
+  claim: >-
+    The central projection, from the centre of the sphere to a plane that touches it, takes every
+    great circle to a straight line. So it is convenient in navigation: the shortest path on the
+    map is the shortest on the sphere, while shapes are distorted.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 16, section C, pp. 133–134' }
 V-04:
   claim: >-
     With the taxicab distance I.4 fails: the triangles (0, 0), (2, 0), (0, 2) and (0, 0), (1, 1),
@@ -955,3 +993,38 @@ V-18:
   status: checked
   how: >-
     Producing a side, the exterior angle is 180° − 90° = 90°, the same as each interior angle.
+
+V-40:
+  claim: >-
+    Between Rome and Tokyo (F-89) the arc of great circle is 88.6° long, about 9,850 km on a sphere
+    of 6,371 km, and goes as far north as 61.2° N, at about 73° E. The way straight on a flat map,
+    where latitude and longitude change evenly, is about 11,040 km long.
+  status: checked
+  how: >-
+    Computed with the engine of the sphere: the distance is the angle at the centre (F-37) times
+    the mean radius (F-88); the way on the flat map is measured in 512 pieces; the highest latitude
+    is found along the arc in 1,000 steps. Claimed in the lesson as one figure each by pnpm lessons.
+
+V-41:
+  claim: >-
+    On a flat map where meridians and parallels are evenly spaced straight lines, a great circle
+    that is neither a meridian nor the equator is drawn as a curve, and the straight line between
+    two points is longer on the sphere than the arc of great circle. Between two points on one
+    parallel that straight line is the parallel itself, longer than the arc of great circle unless
+    the parallel is the equator.
+  status: checked
+  how: >-
+    The map keeps latitude and longitude as they are, so a parallel is straight on it. A great
+    circle that is not a meridian lies in a plane z = k (x sin λ₀ − y cos λ₀) through the centre,
+    so on the map it is the curve tan φ = k sin(λ − λ₀), which is straight only for k = 0, the
+    equator. On the map the east–west distances at latitude φ are stretched by
+    1/cos φ, which makes the northern way look longer than it is. The great arc is the shortest
+    (F-90); the comparisons are checked on 1,000 figures by pnpm lessons.
+
+V-42:
+  claim: >-
+    On a sphere of radius 6,371 km one degree of great circle is about 111.2 km, and the whole
+    circle about 40,030 km.
+  status: checked
+  how: >-
+    2π × 6,371 ≈ 40,030; divided by 360, ≈ 111.19.

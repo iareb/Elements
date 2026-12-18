@@ -120,6 +120,7 @@ scenes:
   # From the pole down to the equator, a quarter of it, and back: three right angles (V-10)
   sphere:
     space: sphere
+    facing: [30, 0]
     points:
       A: { at: [90, 0], movable: true }
       B: { at: [0, -45], movable: true }

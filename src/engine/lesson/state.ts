@@ -32,6 +32,8 @@ export interface VisualState {
   labels: Record<string, string>
   /** What moves into place when the state opens */
   arrival?: Arrival
+  /** On the sphere: what the globe turns to show in front */
+  face?: string
 }
 
 /** Every object a section or a step draws: what it shows, what its marks and highlights need, and their points. */
@@ -87,6 +89,7 @@ export function visualState(
     roles,
     labels: source.labels ?? {},
     ...(source.arrive && { arrival: arrivalOf(scene, source.arrive) }),
+    ...(source.face && { face: source.face }),
   }
 }
 

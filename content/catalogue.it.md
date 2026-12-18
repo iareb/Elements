@@ -52,14 +52,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card great-circles
-title: La strada più breve sulla sfera
-
-Fra due punti della sfera la strada più breve segue un cerchio massimo. Fra due punti opposti ce ne sono infinite, tutte lunghe uguali.
-
-### how
-Un globo da girare con le dita, su cui tracciare percorsi fra due città.
-
 ## card spherical-triangles
 title: Triangoli sulla sfera
 

@@ -190,6 +190,31 @@
               "none"
             ]
           },
+          "facing": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "central"
+            ]
+          },
+          "earth": {
+            "type": "boolean",
+            "const": true
+          },
           "points": {
             "type": "object",
             "propertyNames": {
@@ -251,6 +276,13 @@
                       "items": false,
                       "minItems": 2,
                       "maxItems": 2
+                    },
+                    "way": {
+                      "type": "string",
+                      "enum": [
+                        "long",
+                        "flat"
+                      ]
                     },
                     "role": {
                       "type": "string",
@@ -722,6 +754,28 @@
                     "polygon"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "antipode": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "antipode"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             }
@@ -889,6 +943,10 @@
               "type": "string",
               "pattern": "^[A-Za-z][A-Za-z0-9]*$"
             }
+          },
+          "face": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
           },
           "measure": {
             "type": "array",
@@ -1080,6 +1138,10 @@
                     "type": "string",
                     "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                   }
+                },
+                "face": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                 },
                 "refs": {
                   "minItems": 1,

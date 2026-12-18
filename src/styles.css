@@ -1451,6 +1451,33 @@ select {
   stroke-opacity: 0.3;
 }
 
+/* The coastlines of the Earth, under the figure */
+.coast {
+  fill: none;
+  stroke: var(--auxiliary);
+  stroke-opacity: 0.55;
+  stroke-linejoin: round;
+}
+
+/* On the globe, what is behind shows through: faint and dotted, never marked. Dots, not the
+   dashes of auxiliary lines, so the two never look alike */
+.behind {
+  fill: none;
+  stroke-dasharray: 0.5 4;
+  stroke-linecap: round;
+  stroke-opacity: 0.45;
+}
+
+.graticule.behind {
+  stroke-opacity: 0.15;
+}
+
+.point.behind {
+  fill: none;
+  stroke: var(--ink);
+  stroke-dasharray: none;
+}
+
 /* Questions: predict, then look; work out a number */
 .question {
   margin: 1rem 0;
@@ -1525,4 +1552,9 @@ button.link {
   background: none;
   color: var(--link);
   text-decoration: underline;
+}
+
+/* Inside the figure: the ring of the focus stays within its box */
+.figure-canvas svg:focus-visible {
+  outline-offset: -3px;
 }

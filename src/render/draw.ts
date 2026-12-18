@@ -2,12 +2,14 @@
 // marks, points and labels, in screen pixels. Pure, so the tests can count ticks and arcs.
 // In the plane lines are straight and circles are circles; in the disk and on the sphere
 // every curve is followed along the space's own geodesics and circles, point by point,
-// until the drawing is within a quarter of a pixel of it.
+// until the drawing is within a quarter of a pixel of it. On the globe what is behind is
+// drawn too, faint and dashed, and a polygon partly behind is filled up to the outline.
 // Colours are not written here: every shape carries class names that styles.css maps to
 // the palette's custom properties (src/palette/palette.ts).
 
 import type { Point } from '../engine/plane.ts'
-import type { Figure } from '../engine/lesson/scene.ts'
+import { segmentAt, type Figure } from '../engine/lesson/scene.ts'
+import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { MARKS } from '../palette/palette.ts'
 import { PLANE, type Chart, type Charted, type Geometry } from './chart.ts'
@@ -93,6 +95,17 @@ export function trace<P>(
   t1: number,
   place: (p: P) => Charted,
 ): Point[][] {
+  return traceAll(at, t0, t1, place).seen
+}
+
+/** The runs of a curve that can be seen, and with `behind` those hidden behind the globe as well */
+export function traceAll<P>(
+  at: (t: number) => P,
+  t0: number,
+  t1: number,
+  place: (p: P) => Charted,
+  behind = false,
+): { seen: Point[][]; hidden: Point[][] } {
   const samples: Charted[] = []
   const refine = (ta: number, a: Charted, tb: number, b: Charted, depth: number) => {
     const tm = (ta + tb) / 2
@@ -100,7 +113,7 @@ export function trace<P>(
     const split =
       a.visible !== b.visible
         ? depth < HORIZON_DEPTH
-        : a.visible &&
+        : (a.visible || behind) &&
           depth < MAX_DEPTH &&
           Math.hypot(m.x - (a.x + b.x) / 2, m.y - (a.y + b.y) / 2) > TOLERANCE
     if (split) {
@@ -118,17 +131,25 @@ export function trace<P>(
     ta = tb
     a = b
   }
-  const runs: Point[][] = []
-  let run: Point[] = []
-  for (const s of samples) {
-    if (s.visible) run.push({ x: s.x, y: s.y })
-    else {
-      if (run.length > 1) runs.push(run)
-      run = []
-    }
+  const runsOf = (seen: boolean) => {
+    const runs: Point[][] = []
+    let run: Point[] = []
+    samples.forEach((s, i) => {
+      if (s.visible === seen) {
+        // A hidden run starts and ends on the outline, where the seen one stops
+        if (!seen && run.length === 0 && i > 0)
+          run.push({ x: samples[i - 1]!.x, y: samples[i - 1]!.y })
+        run.push({ x: s.x, y: s.y })
+      } else {
+        if (!seen && run.length > 0) run.push({ x: s.x, y: s.y })
+        if (run.length > 1) runs.push(run)
+        run = []
+      }
+    })
+    if (run.length > 1) runs.push(run)
+    return runs
   }
-  if (run.length > 1) runs.push(run)
-  return runs
+  return { seen: runsOf(true), hidden: behind ? runsOf(false) : [] }
 }
 
 const pathOf = (runs: Point[][]) =>
@@ -143,6 +164,8 @@ export function draw<P>(
 ): Shape[] {
   const { space, chart } = geometry
   const flat = chart.kind === 'plane'
+  /** On the globe what goes behind is drawn too, faint */
+  const globe = chart.kind === 'hemisphere'
   const place = placer(chart, view, size)
   /** A point a tiny step from p along the geodesic toward q: on screen, the direction of that geodesic at p */
   const toward = (p: P, q: P) => {
@@ -173,6 +196,7 @@ export function draw<P>(
   const highlighted = new Set(state.highlighted)
 
   const fills: Shape[] = []
+  const behind: Shape[] = []
   const halos: Shape[] = []
   const lines: Shape[] = []
   const marks: Shape[] = []
@@ -240,11 +264,38 @@ export function draw<P>(
         halos.push({ type: 'path', key: `${key}-halo`, d, width: s.halo, className: 'halo' })
       lines.push({ type: 'path', key, d, width: s.width, className: s.className })
     }
+    /** A curve of the sphere or the disk: what can be seen, and on the globe what is behind */
+    const curve = (at: (t: number) => P, t0: number, t1: number) => {
+      const runs = traceAll(at, t0, t1, place, globe)
+      const d = pathOf(runs.seen)
+      if (d) stroke(d)
+      const h = pathOf(runs.hidden)
+      if (h)
+        behind.push({
+          type: 'path',
+          key: `${name}-behind`,
+          d: h,
+          width: SIZES.auxiliary,
+          className: `${s.className.replace(' highlight', '')} behind`,
+        })
+    }
 
     switch (v.kind) {
       case 'point': {
         const p = place(v.at)
-        if (!p.visible) break
+        if (!p.visible) {
+          if (globe)
+            behind.push({
+              type: 'circle',
+              key: `${name}-behind`,
+              cx: p.x,
+              cy: p.y,
+              r: SIZES.point * 0.7,
+              width: 1,
+              className: 'point behind',
+            })
+          break
+        }
         const r = highlighted.has(name) ? SIZES.point * 1.5 : SIZES.point
         if (highlighted.has(name))
           halos.push({
@@ -262,20 +313,18 @@ export function draw<P>(
       case 'segment': {
         const a = place(v.from)
         const b = place(v.to)
+        const path = segmentAt(space, v)
         if (flat) stroke(`M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`)
-        else {
-          const d = pathOf(trace((t) => space.along(v.from, v.to, t), 0, 1, place))
-          if (d) stroke(d)
-        }
+        else curve(path, 0, 1)
         const cls = classOf.get(name)
         if (cls === undefined) break
         // The marks go across the middle of the segment, along its direction there
-        const middle = flat ? undefined : space.along(v.from, v.to, 0.5)
+        const middle = flat ? undefined : path(0.5)
         const m =
           middle === undefined
             ? { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, visible: true }
             : place(middle)
-        const ahead = middle === undefined ? b : toward(middle, v.to)
+        const ahead = middle === undefined ? b : place(path(0.5 + 1e-4))
         if (m.visible && Math.hypot(b.x - a.x, b.y - a.y) >= 1)
           marks.push(...ticks(name, m, ahead, state.classes[cls]!.mark.count))
         break
@@ -299,16 +348,13 @@ export function draw<P>(
         const d = space.distance(v.a, v.b)
         const [t0, t1] =
           space.curvature === 1 ? [0, (2 * Math.PI) / d] : [-DISK_REACH / d, DISK_REACH / d]
-        const path = pathOf(trace((t) => space.along(v.a, v.b, t), t0, t1, place))
-        if (path) stroke(path)
+        curve((t) => space.along(v.a, v.b, t), t0, t1)
         break
       }
       case 'circle': {
         if (!flat) {
           if (!(v.radius > 0)) break
-          const at = circleAt(v.center, v.radius)
-          const d = pathOf(trace(at, 0, 2 * Math.PI, place))
-          if (d) stroke(d)
+          curve(circleAt(v.center, v.radius), 0, 2 * Math.PI)
           break
         }
         const c = place(v.center)
@@ -355,13 +401,26 @@ export function draw<P>(
       }
       case 'polygon': {
         let d: string
+        /** On the globe a polygon partly behind is cut along the outline, which is not one of its sides */
+        let cut = false
         if (flat)
           d =
             v.vertices
               .map(place)
               .map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`)
               .join('') + 'Z'
-        else {
+        else if (globe) {
+          const clip = clipped(
+            v.vertices as unknown as Vec3[],
+            (a, b, t) => space.along(a as P, b as P, t) as unknown as Vec3,
+            chart.turn ?? IDENTITY,
+            view,
+            size,
+          )
+          if (!clip) break
+          d = clip.d
+          cut = clip.cut
+        } else {
           // The sides one after the other; a polygon partly out of sight is not filled
           const sides = v.vertices.map((p, i) =>
             trace((t) => space.along(p, v.vertices[(i + 1) % v.vertices.length]!, t), 0, 1, place),
@@ -382,11 +441,31 @@ export function draw<P>(
             [side.from, side.to].every((e) => v.vertices.some((p) => space.distance(p, e) < 1e-9))
           )
         })
+        if (cut && !sided) {
+          // The outline follows the sides only, not the edge of the globe
+          const outline = v.vertices
+            .map((p, i) =>
+              trace(
+                (t) => space.along(p, v.vertices[(i + 1) % v.vertices.length]!, t),
+                0,
+                1,
+                place,
+              ),
+            )
+            .flat()
+          lines.push({
+            type: 'path',
+            key: `${name}-outline`,
+            d: pathOf(outline),
+            width: s.width,
+            className: s.className,
+          })
+        }
         fills.push({
           type: 'path',
           key: name,
           d,
-          width: sided ? 0 : s.width,
+          width: sided || cut ? 0 : s.width,
           className: [
             cls === undefined ? 'fill' : `fill area ${colourOf(cls)}`,
             highlighted.has(name) ? 'highlight' : '',
@@ -556,9 +635,7 @@ export function draw<P>(
     const [nx, ny] = [-(b.y - a.y) / len, (b.x - a.x) / len]
     const half = spineOf(text)
     const spots = [0.5, 0.4, 0.6, 0.3, 0.7].map((t) =>
-      flat
-        ? { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }
-        : place(space.along(v.from, v.to, t)),
+      flat ? { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) } : place(segmentAt(space, v)(t)),
     )
     const out = (spots[0]!.x - centroid.x) * nx + (spots[0]!.y - centroid.y) * ny < 0 ? -1 : 1
     const candidates = [out, -out].flatMap((side) =>
@@ -566,7 +643,7 @@ export function draw<P>(
     )
     write(`${name}-label`, text, candidates)
   }
-  return [...fills, ...halos, ...lines, ...marks, ...points, ...labels]
+  return [...behind, ...fills, ...halos, ...lines, ...marks, ...points, ...labels]
 }
 
 /** Directions tried for a label, and how far its middle must stay from lines and points, in pixels */
@@ -701,52 +778,169 @@ function unit(from: Point, to: Point): Point {
 }
 
 /**
- * What is drawn behind a figure in a model: the edge of the disk, or the outline of the
- * sphere with its meridians and parallels every 30°, faint, so the hemisphere reads as round.
+ * A polygon of the globe as a closed path on screen: its sides where they can be seen, and the
+ * outline of the globe where it goes behind. `cut` when it does; undefined when nothing of it is
+ * in front. Sides are sampled in ℝ³, turned as the globe is, and cut where they cross the plane
+ * of the outline: the polygon is a small one, inside a hemisphere.
  */
-export function backdrop(kind: Chart<unknown>['kind'], view: View, size: Size): Shape[] {
+export function clipped(
+  vertices: readonly Vec3[],
+  along: (a: Vec3, b: Vec3, t: number) => Vec3,
+  turn: Mat3,
+  view: View,
+  size: Size,
+): { d: string; cut: boolean } | undefined {
+  const PER_SIDE = 48
+  const pts: Vec3[] = []
+  vertices.forEach((a, i) => {
+    const b = vertices[(i + 1) % vertices.length]!
+    for (let k = 0; k < PER_SIDE; k++) pts.push(apply(turn, along(a, b, k / PER_SIDE)))
+  })
+  const start = pts.findIndex((p) => p[0] >= 0)
+  if (start < 0) return undefined
+  const out: Point[] = []
+  let cut = false
+  let exit: Vec3 | undefined
+  /** Along the outline, the short way, from where the polygon went behind to where it comes back */
+  const rim = (a: Vec3, b: Vec3) => {
+    const t0 = Math.atan2(a[2], a[1])
+    let dt = Math.atan2(b[2], b[1]) - t0
+    dt -= 2 * Math.PI * Math.round(dt / (2 * Math.PI))
+    const n = Math.max(2, Math.ceil(Math.abs(dt) * 24))
+    for (let k = 0; k <= n; k++)
+      out.push({ x: Math.cos(t0 + (dt * k) / n), y: Math.sin(t0 + (dt * k) / n) })
+  }
+  for (let i = 0; i < pts.length; i++) {
+    const a = pts[(start + i) % pts.length]!
+    const b = pts[(start + i + 1) % pts.length]!
+    if (a[0] >= 0) out.push({ x: a[1], y: a[2] })
+    if (a[0] >= 0 !== b[0] >= 0) {
+      cut = true
+      const s = a[0] / (a[0] - b[0])
+      const x: Vec3 = [0, a[1] + s * (b[1] - a[1]), a[2] + s * (b[2] - a[2])]
+      if (a[0] >= 0) exit = x
+      else if (exit) rim(exit, x)
+    }
+  }
+  const d =
+    out
+      .map((c, i) => {
+        const p = toScreen(view, size, c)
+        return `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`
+      })
+      .join('') + 'Z'
+  return { d, cut }
+}
+
+/** Every 30°: parallels from −60° to 60°, and the meridians */
+const PARALLELS = [-60, -30, 0, 30, 60]
+const MERIDIANS = [-150, -120, -90, -60, -30, 0, 30, 60, 90, 120, 150, 180]
+const RADIANS = Math.PI / 180
+
+/**
+ * What is drawn behind a figure in a model: the edge of the disk; on the sphere its meridians and
+ * parallels every 30°, faint, so the globe reads as round, with those behind dashed; the
+ * coastlines of the Earth when the scene asks for them; the frame of a flat map.
+ */
+export function backdrop(
+  chart: Chart<any>, // eslint-disable-line @typescript-eslint/no-explicit-any
+  view: View,
+  size: Size,
+  coast?: readonly (readonly Vec3[])[],
+): Shape[] {
+  const kind = chart.kind
   if (kind === 'plane') return []
   const o = toScreen(view, size, { x: 0, y: 0 })
   const r = view.scale
   const out: Shape[] = []
-  if (kind === 'hemisphere') {
-    const at = (x: number, y: number) => toScreen(view, size, { x, y })
-    for (const degrees of [-60, -30, 0, 30, 60]) {
-      const phi = (degrees * Math.PI) / 180
-      // A parallel, seen from the equator, is a straight line
-      const a = at(-Math.cos(phi), Math.sin(phi))
-      const b = at(Math.cos(phi), Math.sin(phi))
-      out.push({
-        type: 'path',
-        key: `parallel${degrees}`,
-        d: `M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`,
-        width: 1,
-        className: 'graticule',
-      })
-      // A meridian is half an ellipse from pole to pole, its width the sine of its longitude
-      const rx = Math.abs(Math.sin(phi)) * r
-      const north = at(0, 1)
-      const south = at(0, -1)
-      out.push({
-        type: 'path',
-        key: `meridian${degrees}`,
-        d:
-          rx < 0.01
-            ? `M${f(north.x)} ${f(north.y)}L${f(south.x)} ${f(south.y)}`
-            : `M${f(north.x)} ${f(north.y)}A${f(rx)} ${f(r)} 0 0 ${degrees > 0 ? 1 : 0} ${f(south.x)} ${f(south.y)}`,
-        width: 1,
-        className: 'graticule',
+  if (kind !== 'disk') {
+    const place = placer(chart as Chart<Vec3>, view, size)
+    const globe = kind === 'hemisphere'
+    const add = (key: string, at: (t: number) => Vec3) => {
+      const runs = traceAll(at, 0, 2 * Math.PI, place, globe)
+      const seen = pathOf(runs.seen)
+      if (seen) out.push({ type: 'path', key, d: seen, width: 1, className: 'graticule' })
+      const hidden = pathOf(runs.hidden)
+      if (hidden)
+        out.push({
+          type: 'path',
+          key: `${key}-behind`,
+          d: hidden,
+          width: 1,
+          className: 'graticule behind',
+        })
+    }
+    for (const l of PARALLELS) {
+      const [c, s] = [Math.cos(l * RADIANS), Math.sin(l * RADIANS)]
+      add(`parallel${l}`, (t) => [c * Math.cos(t), c * Math.sin(t), s])
+    }
+    for (const m of MERIDIANS) {
+      const [c, s] = [Math.cos(m * RADIANS), Math.sin(m * RADIANS)]
+      // Half a great circle, from pole to pole: the whole circle would draw each meridian twice
+      add(`meridian${m}`, (t) => {
+        const u = t / 2 - Math.PI / 2
+        return [Math.cos(u) * c, Math.cos(u) * s, Math.sin(u)]
       })
     }
+    if (coast) out.push(...coastlines(chart as Chart<Vec3>, view, size, coast))
   }
-  out.push({
-    type: 'circle',
-    key: 'edge',
-    cx: f(o.x),
-    cy: f(o.y),
-    r: f(r),
-    width: 1.5,
-    className: 'model-edge',
-  })
+  if (kind === 'flat') {
+    const [a, b] = [
+      toScreen(view, size, { x: -Math.PI, y: Math.PI / 2 }),
+      toScreen(view, size, { x: Math.PI, y: -Math.PI / 2 }),
+    ]
+    out.push({
+      type: 'path',
+      key: 'edge',
+      d: `M${f(a.x)} ${f(a.y)}H${f(b.x)}V${f(b.y)}H${f(a.x)}Z`,
+      width: 1.5,
+      className: 'model-edge',
+    })
+  } else if (kind !== 'central')
+    out.push({
+      type: 'circle',
+      key: 'edge',
+      cx: f(o.x),
+      cy: f(o.y),
+      r: f(r),
+      width: 1.5,
+      className: 'model-edge',
+    })
   return out
+}
+
+/** The coastlines, point by point: on the globe the hemisphere in front, on a map what it shows, never across its edge */
+function coastlines(
+  chart: Chart<Vec3>,
+  view: View,
+  size: Size,
+  coast: readonly (readonly Vec3[])[],
+): Shape[] {
+  const turn = chart.kind === 'hemisphere' ? (chart.turn ?? IDENTITY) : undefined
+  const o = toScreen(view, size, { x: 0, y: 0 })
+  const k = view.scale
+  const jump = Math.PI * k
+  let d = ''
+  for (const line of coast) {
+    let last: Point | undefined
+    for (const p of line) {
+      let at: Point | undefined
+      if (turn) {
+        // The globe: the same arithmetic as its chart, written out, since it runs for every point
+        const x = turn[0] * p[0] + turn[1] * p[1] + turn[2] * p[2]
+        if (x >= 0)
+          at = {
+            x: o.x + (turn[3] * p[0] + turn[4] * p[1] + turn[5] * p[2]) * k,
+            y: o.y - (turn[6] * p[0] + turn[7] * p[1] + turn[8] * p[2]) * k,
+          }
+      } else {
+        const c = chart.toChart(p)
+        if (c.visible) at = toScreen(view, size, c)
+      }
+      if (at && last && Math.abs(at.x - last.x) < jump) d += `L${f(at.x)} ${f(at.y)}`
+      else if (at) d += `M${f(at.x)} ${f(at.y)}`
+      last = at
+    }
+  }
+  return d ? [{ type: 'path', key: 'coast', d, width: 1, className: 'coast' }] : []
 }

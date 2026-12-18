@@ -63,6 +63,7 @@ describe('the content', () => {
       'i47',
       'i48',
       'iii31',
+      'great-circles',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -271,6 +272,7 @@ describe('lookup ("Consulta")', () => {
     // The thing itself comes before what only mentions it
     expect(lookup(content, 'cerchio', 'it').map((r) => r.title)).toEqual([
       'Cerchio',
+      'Cerchio massimo',
       'Centro del cerchio (Def. 16)',
       'Semicerchio (Def. 18)',
       'Postulato 3 · Il cerchio',
@@ -598,7 +600,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon, antipode; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

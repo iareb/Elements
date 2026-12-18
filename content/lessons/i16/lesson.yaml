@@ -84,6 +84,7 @@ scenes:
   # so it falls on the line BC, and the exterior angle is only equal to the one at A (V-18, V-29)
   sphere:
     space: sphere
+    facing: [30, -35]
     points:
       A: { at: [90, 0], movable: true }
       B: { at: [0, -80], movable: true }
