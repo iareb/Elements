@@ -14,15 +14,20 @@ title: Primi passi
 
 Figure da guardare, piegare e misurare, prima di ogni dimostrazione.
 
-## theme book-1
-title: Dal Libro I di Euclide
+## theme triangles
+title: Triangoli uguali
 
-Costruzioni e teoremi su triangoli e parallele, con le dimostrazioni a passi.
+Costruire un triangolo, riconoscere quando due sono uguali, e i primi teoremi sugli angoli.
 
-## theme circle
-title: Il cerchio
+## theme parallels
+title: Parallele
 
-Angoli e triangoli dentro una circonferenza.
+Quando due rette non si incontrano, e perché gli angoli di un triangolo fanno 180°.
+
+## theme pythagoras
+title: Pitagora e il cerchio
+
+Il teorema di Pitagora, il suo inverso, e l'angolo nel semicerchio.
 
 ## theme sphere
 title: Sulla sfera

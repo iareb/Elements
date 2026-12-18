@@ -203,6 +203,18 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
       file: files.references.path,
       message: `the proofs of these lessons rest on one another in a ring: ${[...ring, ring[0]].join(' → ')}`,
     })
+  // The path is read in the order of the catalogue: nothing may come before what it rests on
+  else if (problems.length === 0) {
+    const place = new Map(catalogue.themes.flatMap((t) => t.items).map((id, i) => [id, i]))
+    for (const [id, ps] of parentsOf(content))
+      for (const p of ps)
+        if (place.get(p)! > place.get(id)!)
+          problems.push({
+            file: catalogueFile.path,
+            line: catalogueFile.lineOf(['themes']),
+            message: `lesson "${id}" comes before "${p}" in the path, but its proofs rest on it: move it after`,
+          })
+  }
   return problems.length === 0 ? { content, problems } : { problems }
 }
 

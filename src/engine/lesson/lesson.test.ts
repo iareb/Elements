@@ -422,9 +422,13 @@ describe('the catalogue', () => {
     expect(messages('start: [foundations/in-the-disk]', 'start: [foundations/in-a-disk]')).toEqual([
       'no lesson or section "foundations/in-a-disk"',
     ])
-    expect(messages('items: [iii31]', 'items: [iii32]')).toEqual([
+    expect(messages('items: [i47, i48, iii31]', 'items: [i47, i48, iii32]')).toEqual([
       '"iii32" is neither a lesson nor a card',
       'lesson "iii31" is in no theme',
+    ])
+    // The path is read in order: I.5 rests on I.4
+    expect(messages('items: [i1, i4, i5, i15, i16]', 'items: [i1, i5, i4, i15, i16]')).toEqual([
+      'lesson "i5" comes before "i4" in the path, but its proofs rest on it: move it after',
     ])
   })
 

@@ -426,7 +426,79 @@ select {
   }
 }
 
-/* The map: a tile for each lesson, with its drawing; those to come lie flat on the page */
+/* The path: one numbered way, stage by stage, a line through the numbers */
+.route {
+  position: relative;
+  margin: 0.75rem 0 2rem;
+  padding: 0 0 0 3.25rem;
+  list-style: none;
+}
+
+.route::before {
+  position: absolute;
+  top: 1.2rem;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  border-left: 2px solid var(--line);
+  content: '';
+}
+
+.route li {
+  position: relative;
+  margin: 0 0 0.7rem;
+}
+
+.route-number {
+  position: absolute;
+  top: 50%;
+  left: -3.25rem;
+  display: grid;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border: 2px solid var(--line);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--book);
+  font-size: 1.15rem;
+  font-variant-numeric: lining-nums;
+  transform: translateY(-50%);
+}
+
+.route-number.done {
+  border-color: var(--link);
+  background: var(--link);
+  color: var(--raised);
+}
+
+.route li.next .route-number {
+  border-color: var(--link);
+  border-width: 3px;
+}
+
+.route li.next .tile {
+  border-color: var(--link);
+}
+
+.route-next {
+  display: block;
+  color: var(--link);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.path-details {
+  margin: 0.5rem 0 2rem;
+}
+
+.path-details summary {
+  cursor: pointer;
+  color: var(--link);
+}
+
+/* A tile for each lesson, with its drawing; those to come lie flat on the page */
 .map {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(18.5rem, 100%), 1fr));

@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=schema/catalogue.schema.json
-# The whole path as the home page shows it: the lessons written and those to come, by theme. A
+# The whole path as the home page shows it, in this order: the lessons written and those to come,
+# in stages (themes). No lesson may come before those its proofs rest on. A
 # lesson to come has a card here, with the id, and so the address, its lesson will have: when the
 # lesson is written its card is removed, and the links to it keep working. Texts: catalogue.it.md.
 
@@ -8,8 +9,9 @@ sample: i32
 themes:
   - { id: first-steps, items: [figures, symmetries, measuring] }
   - { id: foundations, items: [space, foundations, hilbert] }
-  - { id: book-1, items: [i1, i4, i5, i15, i16, i27, i32, i47, i48] }
-  - { id: circle, items: [iii31] }
+  - { id: triangles, items: [i1, i4, i5, i15, i16] }
+  - { id: parallels, items: [i27, i32] }
+  - { id: pythagoras, items: [i47, i48, iii31] }
   - { id: sphere, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
   - { id: hyperbolic, items: [hyperbolic-plane, hyperbolic-triangles, hyperbolic-parallels] }
   - { id: curvature-theme, items: [fifth-postulate, consistency, curvature] }

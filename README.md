@@ -26,7 +26,7 @@ For learners of every age: the path is organised by level of competence (looking
 - The same triangle in the plane, in the Poincaré disk and on the sphere
 - A globe to turn with a finger, with the coastlines of the Earth, and two maps: a flat one and one where every shortest way is a straight line
 - "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
-- A map of what comes before what, drawn from the citations of the proofs; every lesson says what it rests on and where it is used
+- The whole path as one numbered way in stages, each lesson saying which ones come before it, read off the citations of the proofs; every lesson says what it rests on and where it is used, and a map shows it all
 - The whole path, with the lessons to come
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section

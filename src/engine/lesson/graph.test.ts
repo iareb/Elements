@@ -1,7 +1,7 @@
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readContentFiles } from '../../../scripts/content-files.ts'
-import { ancestors, mapOf, parentsOf, restsOn, ringOf, usedBy } from './graph.ts'
+import { ancestors, mapOf, nearest, parentsOf, pathOf, restsOn, ringOf, usedBy } from './graph.ts'
 import { loadContent } from './load.ts'
 
 const ROOT = join(import.meta.dirname, '../../../content')
@@ -80,5 +80,26 @@ describe('the map of the lessons', () => {
       ...map.edges.flatMap((e) => e.way.slice(1, -1).map((w) => `${w.row} ${w.x}`)),
     ]
     expect(new Set(places).size).toBe(places.length)
+  })
+})
+
+describe('the path', () => {
+  const stages = pathOf(content)
+  const items = stages.flatMap((s) => s.items)
+
+  it('numbers every lesson and card from 1, in the order of the catalogue', () => {
+    expect(items.map((i) => i.number)).toEqual(items.map((_, i) => i + 1))
+    expect(items[0]).toMatchObject({ id: 'figures', number: 1, written: true, after: [] })
+    expect(items.filter((i) => !i.written).map((i) => i.id)).toContain('hilbert')
+  })
+
+  it('names only the nearest lessons a lesson comes after, all of them earlier', () => {
+    const at = new Map(items.map((i) => [i.id, i.number]))
+    const i47 = items.find((i) => i.id === 'i47')!
+    expect(i47.after).toEqual([at.get('measuring'), at.get('i27')].sort((a, b) => a! - b!))
+    for (const i of items) for (const n of i.after) expect(n).toBeLessThan(i.number)
+    // What is named leads to all the rest
+    const near = nearest(parents)
+    for (const id of near.keys()) expect(ancestors(near, id)).toEqual(ancestors(parents, id))
   })
 })

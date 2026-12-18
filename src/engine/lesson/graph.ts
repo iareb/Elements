@@ -66,6 +66,44 @@ export function ringOf(parents: ReadonlyMap<string, readonly string[]>): string[
   return undefined
 }
 
+/** Of the lessons each one rests on, those no other of them already leads to: the ones to name */
+export function nearest(parents: ReadonlyMap<string, readonly string[]>): Map<string, string[]> {
+  return new Map(
+    [...parents].map(([id, ps]) => [
+      id,
+      ps.filter((p) => !ps.some((q) => q !== p && ancestors(parents, q).has(p))),
+    ]),
+  )
+}
+
+export interface PathItem {
+  id: string
+  /** Its place on the whole path, from 1, lessons to come included */
+  number: number
+  written: boolean
+  /** The numbers of the lessons it comes after: those its proofs rest on, the nearest only */
+  after: number[]
+}
+
+/** The whole path in the order of the catalogue, stage by stage (its themes), every item numbered */
+export function pathOf(
+  content: Pick<Content, 'lessons' | 'references' | 'catalogue'>,
+): { theme: string; items: PathItem[] }[] {
+  const numbers = new Map(
+    content.catalogue.themes.flatMap((t) => t.items).map((id, i) => [id, i + 1] as const),
+  )
+  const before = nearest(parentsOf(content as Content))
+  return content.catalogue.themes.map((theme) => ({
+    theme: theme.id,
+    items: theme.items.map((id) => ({
+      id,
+      number: numbers.get(id)!,
+      written: content.lessons.has(id),
+      after: (before.get(id) ?? []).map((p) => numbers.get(p)!).sort((a, b) => a - b),
+    })),
+  }))
+}
+
 /** For every lesson, those its steps rest on */
 export function parentsOf(content: Pick<Content, 'lessons' | 'references'>): Map<string, string[]> {
   return new Map([...content.lessons.keys()].map((id) => [id, [...restsOn(content, id).keys()]]))

@@ -56,16 +56,20 @@ export const strings = {
     const whole = levels.length > 2 && last - first === levels.length - 1
     return whole ? `Livelli ${first}–${last}` : `Livelli ${levels.join(' e ')}`
   },
-  pathHeading: 'Che cosa viene prima',
+  pathHeading: 'Il percorso',
   pathIntro:
-    'Nelle dimostrazioni ogni lezione usa risultati di altre lezioni. Qui ciascuna sta sotto quelle che le servono: segui le linee verso l’alto per vedere da dove viene.',
+    'Tutte le lezioni in ordine, a tappe: puoi seguirle una dopo l’altra. Accanto a una lezione, «dopo» dice quali numeri vengono prima: le sue dimostrazioni usano quelle. Le lezioni in arrivo hanno una scheda che dice di che cosa parleranno.',
+  stage: (n: number, title: string) => `Tappa ${n} · ${title}`,
+  after: (numbers: number[]) =>
+    `dopo ${numbers.length === 1 ? 'la' : 'le'} ${numbers.join(numbers.length === 2 ? ' e ' : ', ').replace(/, (\d+)$/, ' e $1')}`,
+  nextOnPath: 'Prossima',
+  mapOpen: 'La mappa: che cosa viene prima di che cosa',
+  mapExplain:
+    'Ogni lezione sta sotto quelle che le servono: segui le linee verso l’alto per vedere da dove viene. Mancano le lezioni che non citano altre lezioni.',
   lessonSeen: 'vista tutta',
   /** What a lesson rests on and where it is used, read off the citations of the proofs */
   restsOnLessons: 'Si appoggia su',
   usedByLessons: 'Serve per',
-  mapHeading: 'Tutte le lezioni',
-  mapIntro:
-    'Anche quelle in arrivo: ognuna ha una scheda che dice di che cosa parlerà e da dove puoi cominciare intanto.',
   comingSoon: 'In arrivo',
   sectionsSeen: (seen: number, total: number) =>
     seen === 0

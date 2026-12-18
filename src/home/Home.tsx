@@ -2,6 +2,7 @@ import { useEffect, type ReactNode } from 'react'
 import { Emblem } from '../art/Emblem.tsx'
 import { Glyph } from '../art/Glyph.tsx'
 import { content } from '../content.ts'
+import { pathOf } from '../engine/lesson/graph.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
@@ -11,10 +12,11 @@ import { PathMap } from './PathMap.tsx'
 import { ProgressPanel } from './ProgressPanel.tsx'
 
 const REPO = 'https://github.com/iareb/Elements'
+const stages = pathOf(content)
 const LEVELS = [1, 2, 3, 4] as const
 const open = (address: string) => hrefOf({ page: 'lesson', address, highlight: false })
 
-/** Where to begin or resume, one way into each level of the sample lesson, the map of what rests on what, then every lesson, written or to come. */
+/** Where to begin or resume, one way into each level of the sample lesson, then the whole path in stages, written or to come, with the map of what rests on what folded under it. */
 export function Home({ tools }: { tools?: ReactNode }) {
   const progress = useProgress()
   const sample = content.lessons.get(content.catalogue.sample)!
@@ -22,6 +24,12 @@ export function Home({ tools }: { tools?: ReactNode }) {
   const first = [...content.lessons.keys()][0]!
   const last = progress.last && titleOf(progress.last) ? progress.last : undefined
   const bookmarks = progress.bookmarks.filter((b) => titleOf(b)).reverse()
+  const done = (lesson: Lesson) =>
+    lesson.def.sections.every((s) => progress.visited.includes(`${lesson.def.id}/${s.id}`))
+  /** The first lesson on the path not seen whole: where to go on */
+  const next = stages
+    .flatMap((s) => s.items)
+    .find((i) => i.written && !done(content.lessons.get(i.id)!))?.id
 
   useEffect(() => {
     document.title = strings.appName
@@ -95,32 +103,42 @@ export function Home({ tools }: { tools?: ReactNode }) {
       <section aria-labelledby="home-path">
         <h2 id="home-path">{strings.pathHeading}</h2>
         <p>{strings.pathIntro}</p>
-        <PathMap />
-      </section>
-
-      <section aria-labelledby="home-map">
-        <h2 id="home-map">{strings.mapHeading}</h2>
-        <p>{strings.mapIntro}</p>
-        {content.catalogue.themes.map((theme) => {
-          const text = content.catalogueTexts[LANG].get(`theme ${theme.id}`)
+        {stages.map((stage, s) => {
+          const text = content.catalogueTexts[LANG].get(`theme ${stage.theme}`)
           return (
-            <section key={theme.id} aria-labelledby={`theme-${theme.id}`}>
-              <h3 id={`theme-${theme.id}`}>{text?.fields.title}</h3>
+            <section key={stage.theme} aria-labelledby={`theme-${stage.theme}`}>
+              <h3 id={`theme-${stage.theme}`}>{strings.stage(s + 1, text?.fields.title ?? '')}</h3>
               <p className="note">{text?.body}</p>
-              <ul className="map">
-                {theme.items.map((id) => {
-                  const lesson = content.lessons.get(id)
+              <ol className="route" start={stage.items[0]?.number}>
+                {stage.items.map((item) => {
+                  const lesson = content.lessons.get(item.id)
+                  const isNext = item.id === next
                   return (
-                    <li key={id}>
-                      <a className={lesson ? 'tile' : 'tile to-come'} href={open(id)}>
-                        <Glyph id={id} />
+                    <li key={item.id} className={isNext ? 'next' : undefined}>
+                      <span
+                        className={lesson && done(lesson) ? 'route-number done' : 'route-number'}
+                        aria-hidden="true"
+                      >
+                        {item.number}
+                      </span>
+                      <a className={lesson ? 'tile' : 'tile to-come'} href={open(item.id)}>
+                        <Glyph id={item.id} />
                         <span className="tile-text">
+                          {isNext && <span className="route-next">{strings.nextOnPath}</span>}
                           <span className="tile-title">
                             {lesson
                               ? lesson.texts[LANG].title
-                              : content.catalogueTexts[LANG].get(`card ${id}`)?.fields.title}
+                              : content.catalogueTexts[LANG].get(`card ${item.id}`)?.fields.title}
                           </span>
-                          <span className="tile-state">{strings.levelRange(levelsOf(id))}</span>
+                          <span className="tile-state">
+                            {[
+                              euclidOf(item.id),
+                              strings.levelRange(levelsOf(item.id)),
+                              item.after.length > 0 ? strings.after(item.after) : '',
+                            ]
+                              .filter(Boolean)
+                              .join(' · ')}
+                          </span>
                           {lesson ? (
                             <Seen lesson={lesson} visited={progress.visited} />
                           ) : (
@@ -131,10 +149,15 @@ export function Home({ tools }: { tools?: ReactNode }) {
                     </li>
                   )
                 })}
-              </ul>
+              </ol>
             </section>
           )
         })}
+        <details className="path-details">
+          <summary>{strings.mapOpen}</summary>
+          <p>{strings.mapExplain}</p>
+          <PathMap />
+        </details>
       </section>
 
       <ProgressPanel />
@@ -151,6 +174,12 @@ export function Home({ tools }: { tools?: ReactNode }) {
       </footer>
     </main>
   )
+}
+
+/** The proposition a lesson treats, as a step names it: I.47 */
+const euclidOf = (id: string) => {
+  const ref = content.lessons.get(id)?.def.euclid
+  return ref ? (content.references[ref]?.label[LANG] ?? '') : ''
 }
 
 /** The levels a lesson touches, in order: its sections' own, or those its card promises */
