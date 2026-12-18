@@ -293,6 +293,8 @@ sections:
 
 **What comes before, what comes after (M3, step 3.11).** The first section of a lesson lists the lessons its proofs rest on, with the results cited; the last one lists where it is used. The home page draws the same ties as a map: each lesson stands under those it needs, and a line that other lines already imply is left out. Pointing at a lesson lights up all that comes before it. Everything is computed from the citations of the steps, so it cannot drift from the proofs. A lesson that no proof cites, like the one on symmetries, is not on the map.
 
+**One path, in stages (December 18, 2026).** The home page shows the lessons once, as one numbered way in short stages, the themes of the catalogue: first steps, foundations, three stages of Book I, the sphere, and those to come. Each lesson says after which numbers it comes, the nearest lessons its proofs rest on, and the next one not seen whole is marked. The map of what rests on what stays, folded under the path: shown first, it confused who opened the app for the first time (the maintainer, December 18, 2026). The catalogue must put every lesson after those it rests on, or `pnpm lessons` refuses it.
+
 **Starting from zero (M3, step 3.11).** The first button of the home page opens the first lesson of the path. Who knows the basics enters the sample lesson at the level of their choice, just below.
 
 **One way on (M3, step 3.5).** A section ends with "Indietro" and "Avanti" only: the link that repeated the title of the next section said the same thing twice (the maintainer, December 16, 2026). The last section names the next lesson.
