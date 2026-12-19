@@ -10,6 +10,11 @@
 //   with the reader's finger (M4). A scene of the sphere can ask for a map instead: flat, with
 //   meridians and parallels as evenly spaced straight lines, or central, seen from the centre
 //   of the sphere on a plane that touches it, where great circles are straight lines.
+// - A scene of the hyperbolic plane can ask for another map than the Poincaré disk (M5): the
+//   Klein disk, where lines are chords and angles are not the true ones; the half-plane, where
+//   lines are half circles and vertical half lines and angles are true; the hyperboloid, the
+//   surface the engine keeps the points on, a bowl seen from a side the reader chooses. The
+//   ways from one to another are in Cannon, Floyd, Kenyon and Parry, Hyperbolic Geometry, § 7.
 
 import { spaceOf } from '../engine/lesson/scene.ts'
 import type { SceneDef, SpaceName } from '../engine/lesson/schema.ts'
@@ -18,24 +23,32 @@ import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import { euclidean } from '../engine/space/euclidean.ts'
 import type { Space } from '../engine/space/space.ts'
 import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
-import { transpose } from './turn.ts'
+import { facingTurn, transpose } from './turn.ts'
+
+export { facingTurn }
 
 export interface Charted {
   x: number
   y: number
-  /** False behind the globe, across the edge of a flat map, too far from the centre of a central one */
+  /** False behind the globe or the bowl, across the edge of a flat map, too far from the centre of a central one */
   visible: boolean
+  /** Past the rim of the bowl: not behind it, but not on it either */
+  gone?: boolean
 }
 
 export interface Chart<P> {
   /**
    * plane: the scene's own coordinates; disk and hemisphere (the globe): the unit disk, drawn
    * with its edge; flat: longitude and latitude in radians; central: the plane touching the
-   * sphere in front, at distance 1 from its centre
+   * sphere in front, at distance 1 from its centre; klein: the unit disk; half-plane: the points
+   * above y = 0; bowl: the hyperboloid seen from far away, in its own units, its middle at 0
    */
-  readonly kind: 'plane' | 'disk' | 'hemisphere' | 'flat' | 'central'
-  /** On the sphere: the rotation that brings what is in front to latitude 0, longitude 0 */
+  readonly kind:
+    'plane' | 'disk' | 'hemisphere' | 'flat' | 'central' | 'klein' | 'half-plane' | 'bowl'
+  /** On the sphere: the rotation that brings what is in front to latitude 0, longitude 0; the bowl's own */
   readonly turn?: Mat3
+  /** How far from its lowest point the bowl is cut */
+  readonly reach?: number
   toChart(p: P): Charted
   /** The point drawn at c; past the edge of a model, the nearest point a reader may reach */
   fromChart(c: Point): P
@@ -73,17 +86,6 @@ export const diskChart: Chart<Vec3> = {
 }
 
 const RADIANS = Math.PI / 180
-
-/**
- * The rotation that brings latitude and longitude (degrees) in front, with north up: first
- * round the axis of the poles, then tilting toward the viewer.
- */
-export function facingTurn(latitude: number, longitude: number): Mat3 {
-  const [cl, sl] = [Math.cos(latitude * RADIANS), Math.sin(latitude * RADIANS)]
-  const [co, so] = [Math.cos(longitude * RADIANS), Math.sin(longitude * RADIANS)]
-  // Round the poles by −longitude, then about the axis pointing east by the latitude
-  return [cl * co, cl * so, sl, -so, co, 0, -sl * co, -sl * so, cl]
-}
 
 /**
  * The globe turned by a rotation. Drawing x points east of what is in front, y north of it;
@@ -160,6 +162,164 @@ export function centralChart(turn: Mat3 = IDENTITY): Chart<Vec3> {
   }
 }
 
+/** The Klein disk reaches as far as the Poincaré one: the same points, nearer the edge */
+const KLEIN_EDGE = (2 * EDGE) / (1 + EDGE * EDGE)
+
+/** (x, y) / t: the hyperboloid seen from the origin on the plane t = 1. Lines are chords. */
+export const kleinChart: Chart<Vec3> = {
+  kind: 'klein',
+  toChart: (p) => ({ x: p[0] / p[2], y: p[1] / p[2], visible: true }),
+  fromChart: (c) => {
+    const r = Math.hypot(c.x, c.y)
+    const k = r > KLEIN_EDGE ? KLEIN_EDGE / r : 1
+    const [x, y] = [c.x * k, c.y * k]
+    const t = 1 / Math.sqrt(1 - x * x - y * y)
+    return [x * t, y * t, t]
+  },
+}
+
+/**
+ * The half-plane above y = 0, with the centre of the disk at (0, 1), the top of its edge gone to
+ * infinity and left and right kept.
+ */
+export const halfPlaneChart: Chart<Vec3> = {
+  kind: 'half-plane',
+  toChart: (p) => {
+    const k = 1 / (p[2] - p[1])
+    return { x: p[0] * k, y: k, visible: true }
+  },
+  fromChart: (c) => {
+    const y = Math.max(c.y, 1e-4)
+    const r2 = c.x * c.x + y * y
+    const p: Vec3 = [c.x / y, (r2 - 1) / (2 * y), (r2 + 1) / (2 * y)]
+    // No farther from the centre than in the disk
+    const [u, v] = [p[0] / (1 + p[2]), p[1] / (1 + p[2])]
+    const d = towardEdge({ x: u, y: v })
+    return hyperbolic.fromScene([d.x, d.y])
+  },
+}
+
+/** The bowl is cut at one of these hyperbolic distances from its lowest point, as the figure asks */
+export const BOWL_REACHES = [1, 1.25, 1.5, 1.75, 2, 2.5, 3, 3.5] as const
+/** Half its height: the middle of the bowl is drawn at 0 */
+const middleOf = (reach: number) => (1 + Math.cosh(reach)) / 2
+/** A point is moved as near as this to the rim */
+const BOWL_MARGIN = 0.1
+
+/**
+ * The box of its drawing from the height it is seen from: the rim, and below it the front of the
+ * rim, or the belly of the bowl when it is seen from a side and hangs lower.
+ */
+export function bowlBounds(turn: Mat3, reach: number) {
+  const [up, sideways] = [turn[2], turn[8]] // the sine and the cosine of the height
+  const r = Math.sinh(reach)
+  const top = Math.cosh(reach) - middleOf(reach)
+  // Where the surface turns under: r/t = tan of the height
+  const belly = up < sideways && up / sideways < Math.tanh(reach)
+  return {
+    minX: -r,
+    maxX: r,
+    minY: belly
+      ? Math.sqrt(sideways * sideways - up * up) - middleOf(reach) * sideways
+      : top * sideways - r * up,
+    maxY: top * sideways + r * up,
+  }
+}
+
+/** The shortest bowl that holds some points, with a little room above them */
+export function bowlReach(points: readonly Vec3[]): number {
+  const far = Math.max(0, ...points.map((p) => Math.acosh(Math.max(1, p[2]))))
+  return BOWL_REACHES.find((r) => far <= r - 1.2 * BOWL_MARGIN) ?? BOWL_REACHES.at(-1)!
+}
+/** From how high, and from which side, the bowl is seen at first: x to the right, as on the disk */
+const BOWL_FACING: readonly [number, number] = [48, -90]
+
+const lorentz = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] - a[2] * b[2]
+
+/**
+ * The hyperboloid x² + y² − t² = −1, t > 0, with t upward, seen from far away as `turn` says. A
+ * point is hidden when the bowl comes between it and the reader: going toward the reader from p
+ * along d the surface is met again at s = −2⟨p, d⟩/⟨d, d⟩. From higher than 45° nothing is hidden.
+ */
+export function bowlChart(turn: Mat3, reach = 2): Chart<Vec3> {
+  const back = transpose(turn)
+  const rim = Math.cosh(reach)
+  const middle = middleOf(reach)
+  const edge = reach - BOWL_MARGIN
+  /** Toward the reader */
+  const d: Vec3 = [turn[0], turn[1], turn[2]]
+  const dd = lorentz(d, d)
+  const toChart = (p: Vec3): Charted => {
+    const q = apply(turn, [p[0], p[1], p[2] - middle])
+    const s = Math.abs(dd) < 1e-9 ? 0 : (-2 * lorentz(p, d)) / dd
+    const t = p[2] + s * d[2]
+    const gone = p[2] > rim * (1 + 1e-9)
+    return { x: q[1], y: q[2], visible: !gone && !(s > 1e-9 && t > 0 && t <= rim), gone }
+  }
+  return {
+    kind: 'bowl',
+    turn,
+    reach,
+    toChart,
+    fromChart: (c) => {
+      const o = apply(back, [0, c.x, c.y])
+      const p: Vec3 = [o[0], o[1], o[2] + middle]
+      const b = lorentz(p, d)
+      const e = lorentz(p, p) + 1
+      const found: number[] = []
+      if (Math.abs(dd) < 1e-9) found.push(-e / (2 * b))
+      else if (b * b >= dd * e) {
+        const r = Math.sqrt(b * b - dd * e)
+        found.push((-b + r) / dd, (-b - r) / dd)
+      }
+      // The nearest to the reader of the points drawn there
+      const best = found
+        .filter((s) => p[2] + s * d[2] >= 1 && p[2] + s * d[2] <= Math.cosh(edge))
+        .sort((s, u) => u - s)[0]
+      if (best !== undefined) return onSheet([p[0] + best * d[0], p[1] + best * d[1], 0])
+      // Off the bowl: the nearest place a point may reach, as it is drawn
+      let near: Vec3 | undefined
+      let least = Infinity
+      for (let i = 0; i < 360; i++) {
+        const q = fromCentre(edge, i * RADIANS)
+        const at = toChart(q)
+        const far = Math.hypot(at.x - c.x, at.y - c.y)
+        if (far < least) [near, least] = [q, far]
+      }
+      return near!
+    },
+  }
+}
+
+const onSheet = (p: Vec3): Vec3 => [p[0], p[1], Math.sqrt(1 + p[0] * p[0] + p[1] * p[1])]
+
+/** The point at a distance from the centre of the hyperbolic plane, in a direction */
+export const fromCentre = (distance: number, angle: number): Vec3 => [
+  Math.sinh(distance) * Math.cos(angle),
+  Math.sinh(distance) * Math.sin(angle),
+  Math.cosh(distance),
+]
+
+/**
+ * The outline of the bowl where it curves away from the reader, as a curve to follow from its
+ * lowest point both ways: the points with ⟨p, d⟩ = 0, a line of the hyperbolic plane. From higher
+ * than 45° the inside is seen whole, and there is none.
+ */
+export function bowlOutline(turn: Mat3): ((s: number) => Vec3) | undefined {
+  const d: Vec3 = [turn[0], turn[1], turn[2]]
+  const dd = lorentz(d, d)
+  if (dd < 1e-6) return undefined
+  const k = d[2] / dd
+  const m: Vec3 = [k * d[0], k * d[1], 1 + k * d[2]]
+  const n = Math.sqrt(-lorentz(m, m))
+  const h = Math.hypot(d[0], d[1])
+  const u: Vec3 = [-d[1] / h, d[0] / h, 0]
+  return (s) => {
+    const [c, e] = [Math.cosh(s) / n, Math.sinh(s)]
+    return onSheet([c * m[0] + e * u[0], c * m[1] + e * u[1], 0])
+  }
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CHARTS: Record<SpaceName, Chart<any>> = {
   euclidean: planeChart,
@@ -188,15 +348,18 @@ export function geometryOf(name: SpaceName): Geometry<any> {
   return GEOMETRIES[name]
 }
 
-/** Where a scene starts facing: on the sphere, the place it names, or latitude 0, longitude 0 */
+/** Where a scene starts facing: on the sphere, the place it names, or latitude 0, longitude 0; the bowl, from above */
 export function startTurn(scene: SceneDef): Mat3 {
-  const [lat, lon] = scene.facing ?? [0, 0]
+  const [lat, lon] = scene.facing ?? (scene.projection === 'hyperboloid' ? BOWL_FACING : [0, 0])
   return facingTurn(lat, lon)
 }
 
-/** The chart a scene is drawn in, with the globe turned as the reader left it */
+/** The chart a scene is drawn in, with the globe turned as the reader left it, and the bowl as high as its figure asks */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function chartOf(scene: SceneDef, turn: Mat3): Chart<any> {
+export function chartOf(scene: SceneDef, turn: Mat3, reach?: number): Chart<any> {
+  if (scene.projection === 'klein') return kleinChart
+  if (scene.projection === 'half-plane') return halfPlaneChart
+  if (scene.projection === 'hyperboloid') return bowlChart(turn, reach)
   if (scene.space !== 'sphere') return CHARTS[scene.space]
   if (scene.projection === 'flat') return flatChart(scene.facing?.[1] ?? 0)
   if (scene.projection === 'central') return centralChart(turn)

@@ -140,6 +140,7 @@ export const strings = {
   zoomOut: 'Rimpicciolisci',
   fit: 'Adatta',
   globe: 'globo: si gira trascinandolo o con le frecce',
+  bowl: 'superficie a ciotola: si gira trascinandola o con le frecce',
   replay: 'Rivedi',
   /** Something to touch, for who hears the page: shapes by their place in the list, not to give the answer away */
   target: (kind: string, name: string, n: number) =>

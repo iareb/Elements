@@ -116,25 +116,31 @@ export function boundsOf(
   return b
 }
 
-/** The view that shows the whole box, as large as the screen allows, centred between the margins. */
+/**
+ * The view that shows the whole box, as large as the screen allows, centred between the margins.
+ * With something down the right side, `right` wide, the figure moves left only as much as it must.
+ */
 export function fit(
   bounds: Bounds | undefined,
   size: Size,
   top = FIT_MARGIN,
   side = FIT_MARGIN,
+  bottom = FIT_MARGIN,
+  right = side,
 ): View {
   if (!bounds) return { center: { x: 0, y: 0 }, scale: 100 }
   const w = Math.max(bounds.maxX - bounds.minX, 1e-9)
   const h = Math.max(bounds.maxY - bounds.minY, 1e-9)
   const room = (n: number, margins: number) => Math.max(n - margins, 1)
   const scale = clampScale(
-    Math.min(room(size.width, 2 * side) / w, room(size.height, top + FIT_MARGIN) / h),
+    Math.min(room(size.width, side + right) / w, room(size.height, top + bottom) / h),
   )
   // With more room left at the top, the figure's middle goes that much lower than the screen's
-  const lower = (top - FIT_MARGIN) / 2
+  const lower = (top - bottom) / 2
+  const aside = Math.max(0, right - (size.width - w * scale) / 2)
   return {
     center: {
-      x: (bounds.minX + bounds.maxX) / 2,
+      x: (bounds.minX + bounds.maxX) / 2 + aside / scale,
       y: (bounds.minY + bounds.maxY) / 2 + lower / scale,
     },
     scale,

@@ -150,6 +150,36 @@ A slice of the sphere is a polygon: `sA: { lune: [B, A, C] }` lies between the h
 
 The coastlines are made by `node scripts/make-coast.ts <land-110m.json>` from Natural Earth, land at 1:110,000,000, version 4.1.0, in the TopoJSON of the npm package world-atlas 2.0.2. The file downloaded stays out of the repository; the coastlines are downloaded by the reader only with a figure of the Earth.
 
+## Maps of the hyperbolic plane
+
+A scene in `poincare-disk` is drawn on the Poincaré disk, and its points are written as places of that disk. `projection` draws it on another map:
+
+```yaml
+space: poincare-disk
+projection: klein # lines are chords, angles are not the true ones
+projection: half-plane # lines are half circles and vertical half lines, angles are true
+projection: hyperboloid # a bowl the reader turns; facing: [48, -90] says from how high and from which side
+grid: unit # circles about the centre at distances 1, 2 and 3, with lines through it, on any of them
+```
+
+The bowl is cut as far up as the figure needs. From higher than 45° all of it is seen; from lower, the near side hides something, which shows through dotted.
+
+## One scene on several maps
+
+A view is a scene again, on another map. The points are the same, and stay where the reader left them when the map changes. A section names it as it names a scene.
+
+```yaml
+scenes:
+  disk: { space: poincare-disk, points: …, objects: … }
+views:
+  klein: { of: disk, projection: klein }
+  map: { of: earth, projection: flat, facing: [40, 75] } # on the sphere too
+sections:
+  - scenes: [disk, klein]
+```
+
+In a section that shows only a scene and its views, a measure or a question need not say which: there is one figure.
+
 ## Several spaces in one section
 
 A section can compare scenes with the same names in different spaces: `scenes` in place of `scene`. The reader shows one at a time, with a button for each, named in the language file by a `## scene <name>` block, whose text says what to look at. Each measure says which scene it is about.

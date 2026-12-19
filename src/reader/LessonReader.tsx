@@ -128,20 +128,22 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     [lesson, section, steps, sceneName],
   )
   const roaming = useMemo(() => meetingsOfLines(scene), [scene])
-  const scenePositions = sceneName ? positions[sceneName] : undefined
+  /** Where the points are kept: the views of a scene share them */
+  const kept = sceneName && (def.views?.[sceneName]?.of ?? sceneName)
+  const scenePositions = kept ? positions[kept] : undefined
   const evaluation =
     scene && space && scenePositions ? evaluate(space, scene, scenePositions) : undefined
   const figure = evaluation?.ok ? evaluation.figure : undefined
   const suspended = evaluation?.ok && evaluation.degenerate === 'suspend-measures'
 
   const onMove = (name: string, to: unknown) => {
-    if (!scene || !space || !sceneName || !scenePositions) return
+    if (!scene || !space || !sceneName || !kept || !scenePositions) return
     const moved = { ...scenePositions, [name]: to }
     const result = evaluate(space, scene, moved)
     if (!result.ok) return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     if (result.degenerate === 'keep-last-valid')
       return setMessage({ scene: sceneName, text: strings.degenerateKept })
-    setPositions((p) => ({ ...p, [sceneName]: moved }))
+    setPositions((p) => ({ ...p, [kept]: moved }))
     setMessage(
       result.degenerate === 'suspend-measures'
         ? { scene: sceneName, text: strings.measuresSuspended }
@@ -222,7 +224,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     )
   const measures = workingOut
     ? undefined
-    : (step ?? section).measure?.filter((m) => !m.scene || m.scene === sceneName)
+    : (step ?? section).measure?.filter(
+        (m) => !m.scene || m.scene === sceneName || m.scene === kept,
+      )
   // "Predict, then look": the figure waits for the answer
   const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answerTo(q))
   const hasFigure = Boolean(figure && state && !waiting)

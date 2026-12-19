@@ -12,7 +12,7 @@ import { segmentAt, type Figure } from '../engine/lesson/scene.ts'
 import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { MARKS } from '../palette/palette.ts'
-import { PLANE, type Chart, type Charted, type Geometry } from './chart.ts'
+import { bowlOutline, fromCentre, PLANE, type Chart, type Charted, type Geometry } from './chart.ts'
 import { toScreen, type Size, type View } from './view.ts'
 
 /** Line widths and mark sizes, in screen pixels */
@@ -81,11 +81,26 @@ const HORIZON_DEPTH = 40
 /** Where a point of the space is on screen, and whether it can be seen */
 const placer =
   <P>(chart: Chart<P>, view: View, size: Size) =>
-  (p: P): Charted => {
+  (p: P): Placed => {
     const c = chart.toChart(p)
-    if (!Number.isFinite(c.x) || !Number.isFinite(c.y)) return { x: 0, y: 0, visible: false }
-    return { ...toScreen(view, size, c), visible: c.visible }
+    if (!Number.isFinite(c.x) || !Number.isFinite(c.y))
+      return { x: 0, y: 0, visible: false, gone: true, off: 0 }
+    const { x, y } = toScreen(view, size, c)
+    const off =
+      (x < -OFF ? 1 : 0) |
+      (x > size.width + OFF ? 2 : 0) |
+      (y < -OFF ? 4 : 0) |
+      (y > size.height + OFF ? 8 : 0)
+    return { x, y, visible: c.visible, gone: c.gone, off }
   }
+
+/** A point on screen; `off` says past which sides of it, one bit each */
+interface Placed extends Charted {
+  off?: number
+}
+
+/** Past the sides of the screen by this much, in pixels, a curve is not followed closely */
+const OFF = 200
 
 /**
  * A curve t ↦ at(t), t from t0 to t1, as the runs of screen points that can be seen: one run,
@@ -100,23 +115,25 @@ export function trace<P>(
   return traceAll(at, t0, t1, place).seen
 }
 
-/** The runs of a curve that can be seen, and with `behind` those hidden behind the globe as well */
+/** The runs of a curve that can be seen, and with `behind` those hidden behind the globe or the bowl as well */
 export function traceAll<P>(
   at: (t: number) => P,
   t0: number,
   t1: number,
-  place: (p: P) => Charted,
+  place: (p: P) => Placed,
   behind = false,
 ): { seen: Point[][]; hidden: Point[][] } {
-  const samples: Charted[] = []
-  const refine = (ta: number, a: Charted, tb: number, b: Charted, depth: number) => {
+  const samples: Placed[] = []
+  const refine = (ta: number, a: Placed, tb: number, b: Placed, depth: number) => {
     const tm = (ta + tb) / 2
     const m = place(at(tm))
     const split =
-      a.visible !== b.visible
+      a.visible !== b.visible || Boolean(a.gone) !== Boolean(b.gone)
         ? depth < HORIZON_DEPTH
-        : (a.visible || behind) &&
+        : (a.visible || (behind && !a.gone)) &&
           depth < MAX_DEPTH &&
+          // All past one side of the screen: what it does there is not seen
+          !((a.off ?? 0) & (m.off ?? 0) & (b.off ?? 0)) &&
           Math.hypot(m.x - (a.x + b.x) / 2, m.y - (a.y + b.y) / 2) > TOLERANCE
     if (split) {
       refine(ta, a, tm, m, depth + 1)
@@ -137,7 +154,7 @@ export function traceAll<P>(
     const runs: Point[][] = []
     let run: Point[] = []
     samples.forEach((s, i) => {
-      if (s.visible === seen) {
+      if (s.visible === seen && !(s.gone && !seen)) {
         // A hidden run starts and ends on the outline, where the seen one stops
         if (!seen && run.length === 0 && i > 0)
           run.push({ x: samples[i - 1]!.x, y: samples[i - 1]!.y })
@@ -157,6 +174,9 @@ export function traceAll<P>(
 const pathOf = (runs: Point[][]) =>
   runs.map((run) => run.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`).join('')).join('')
 
+/** Points along each side of a polygon on the bowl */
+const BOWL_SIDE = 32
+
 export function draw<P>(
   figure: Figure<P>,
   state: VisualState,
@@ -165,11 +185,15 @@ export function draw<P>(
   geometry: Geometry<P> = PLANE as unknown as Geometry<P>,
   /** Words above whole figures: "acuto", "rombo" */
   captions: Readonly<Record<string, string>> = {},
+  /** What stands in the corner at the top right, over the figure: names keep out of it */
+  buttons?: { left: number; bottom: number },
 ): Shape[] {
   const { space, chart } = geometry
   const flat = chart.kind === 'plane'
-  /** On the globe what goes behind is drawn too, faint */
   const globe = chart.kind === 'hemisphere'
+  const bowl = chart.kind === 'bowl'
+  /** On the globe and on the bowl what goes behind is drawn too, faint */
+  const through = globe || bowl
   const place = placer(chart, view, size)
   /** A point a tiny step from p along the geodesic toward q: on screen, the direction of that geodesic at p */
   const toward = (p: P, q: P) => {
@@ -270,7 +294,7 @@ export function draw<P>(
     }
     /** A curve of the sphere or the disk: what can be seen, and on the globe what is behind */
     const curve = (at: (t: number) => P, t0: number, t1: number) => {
-      const runs = traceAll(at, t0, t1, place, globe)
+      const runs = traceAll(at, t0, t1, place, through)
       const d = pathOf(runs.seen)
       if (d) stroke(d)
       const h = pathOf(runs.hidden)
@@ -288,7 +312,7 @@ export function draw<P>(
       case 'point': {
         const p = place(v.at)
         if (!p.visible) {
-          if (globe)
+          if (through && !p.gone)
             behind.push({
               type: 'circle',
               key: `${name}-behind`,
@@ -350,8 +374,9 @@ export function draw<P>(
         }
         // A great circle closes on itself after 2π; a line of the disk goes on toward the edge
         const d = space.distance(v.a, v.b)
-        const [t0, t1] =
-          space.curvature === 1 ? [0, (2 * Math.PI) / d] : [-DISK_REACH / d, DISK_REACH / d]
+        // From a point on the bowl, all of a line that is on it is nearer than twice its height
+        const reach = bowl ? 2 * (chart.reach ?? 2) : DISK_REACH
+        const [t0, t1] = space.curvature === 1 ? [0, (2 * Math.PI) / d] : [-reach / d, reach / d]
         curve((t) => space.along(v.a, v.b, t), t0, t1)
         break
       }
@@ -424,6 +449,16 @@ export function draw<P>(
           if (!clip) break
           d = clip.d
           cut = clip.cut
+        } else if (bowl) {
+          // The surface lets it show through: the whole of it, when it is all on the bowl
+          const edge = v.vertices.flatMap((p, i) =>
+            Array.from({ length: BOWL_SIDE }, (_, k) =>
+              place(space.along(p, v.vertices[(i + 1) % v.vertices.length]!, k / BOWL_SIDE)),
+            ),
+          )
+          if (edge.some((p) => p.gone)) break
+          d = edge.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`).join('') + 'Z'
+          cut = edge.some((p) => !p.visible)
         } else {
           // The sides one after the other; a polygon partly out of sight is not filled
           const sides = v.vertices.map((p, i) =>
@@ -516,7 +551,12 @@ export function draw<P>(
         c.x - half > LABEL_CLEAR &&
         c.x + half < size.width - LABEL_CLEAR &&
         c.y > LABEL_CLEAR &&
-        c.y < size.height - LABEL_CLEAR
+        c.y < size.height - LABEL_CLEAR &&
+        !(
+          buttons &&
+          c.x + half + LABEL_CLEAR > buttons.left &&
+          c.y - SIZES.label / 2 < buttons.bottom
+        )
       const overlaps = taken.some(
         (t) =>
           Math.abs(t.at.x - c.x) < t.half + half + 2 * LABEL_CLEAR - 4 &&
@@ -877,43 +917,44 @@ export function backdrop(
   view: View,
   size: Size,
   coast?: readonly (readonly Vec3[])[],
+  paper = false,
 ): Shape[] {
   const kind = chart.kind
   if (kind === 'plane') return []
+  if (kind === 'disk' || kind === 'klein' || kind === 'half-plane' || kind === 'bowl')
+    return hyperbolicBackdrop(chart as Chart<Vec3>, view, size, paper)
   const o = toScreen(view, size, { x: 0, y: 0 })
   const r = view.scale
   const out: Shape[] = []
-  if (kind !== 'disk') {
-    const place = placer(chart as Chart<Vec3>, view, size)
-    const globe = kind === 'hemisphere'
-    const add = (key: string, at: (t: number) => Vec3) => {
-      const runs = traceAll(at, 0, 2 * Math.PI, place, globe)
-      const seen = pathOf(runs.seen)
-      if (seen) out.push({ type: 'path', key, d: seen, width: 1, className: 'graticule' })
-      const hidden = pathOf(runs.hidden)
-      if (hidden)
-        out.push({
-          type: 'path',
-          key: `${key}-behind`,
-          d: hidden,
-          width: 1,
-          className: 'graticule behind',
-        })
-    }
-    for (const l of PARALLELS) {
-      const [c, s] = [Math.cos(l * RADIANS), Math.sin(l * RADIANS)]
-      add(`parallel${l}`, (t) => [c * Math.cos(t), c * Math.sin(t), s])
-    }
-    for (const m of MERIDIANS) {
-      const [c, s] = [Math.cos(m * RADIANS), Math.sin(m * RADIANS)]
-      // Half a great circle, from pole to pole: the whole circle would draw each meridian twice
-      add(`meridian${m}`, (t) => {
-        const u = t / 2 - Math.PI / 2
-        return [Math.cos(u) * c, Math.cos(u) * s, Math.sin(u)]
+  const place = placer(chart as Chart<Vec3>, view, size)
+  const globe = kind === 'hemisphere'
+  const add = (key: string, at: (t: number) => Vec3) => {
+    const runs = traceAll(at, 0, 2 * Math.PI, place, globe)
+    const seen = pathOf(runs.seen)
+    if (seen) out.push({ type: 'path', key, d: seen, width: 1, className: 'graticule' })
+    const hidden = pathOf(runs.hidden)
+    if (hidden)
+      out.push({
+        type: 'path',
+        key: `${key}-behind`,
+        d: hidden,
+        width: 1,
+        className: 'graticule behind',
       })
-    }
-    if (coast) out.push(...coastlines(chart as Chart<Vec3>, view, size, coast))
   }
+  for (const l of PARALLELS) {
+    const [c, s] = [Math.cos(l * RADIANS), Math.sin(l * RADIANS)]
+    add(`parallel${l}`, (t) => [c * Math.cos(t), c * Math.sin(t), s])
+  }
+  for (const m of MERIDIANS) {
+    const [c, s] = [Math.cos(m * RADIANS), Math.sin(m * RADIANS)]
+    // Half a great circle, from pole to pole: the whole circle would draw each meridian twice
+    add(`meridian${m}`, (t) => {
+      const u = t / 2 - Math.PI / 2
+      return [Math.cos(u) * c, Math.cos(u) * s, Math.sin(u)]
+    })
+  }
+  if (coast) out.push(...coastlines(chart as Chart<Vec3>, view, size, coast))
   if (kind === 'flat') {
     const [a, b] = [
       toScreen(view, size, { x: -Math.PI, y: Math.PI / 2 }),
@@ -933,6 +974,65 @@ export function backdrop(
       cx: f(o.x),
       cy: f(o.y),
       r: f(r),
+      width: 1.5,
+      className: 'model-edge',
+    })
+  return out
+}
+
+/**
+ * Behind a map of the hyperbolic plane: its edge, and when asked the same paper on every map,
+ * circles about the centre at distances 1, 2 and 3 and six lines through it. The bowl always has
+ * its own, closer, or it would not read as a surface; its rim is where it is cut.
+ */
+function hyperbolicBackdrop(chart: Chart<Vec3>, view: View, size: Size, paper: boolean): Shape[] {
+  const bowl = chart.kind === 'bowl'
+  const cut = chart.reach ?? 2
+  const place = placer(chart, view, size)
+  const out: Shape[] = []
+  const add = (key: string, at: (t: number) => Vec3, t0: number, t1: number) => {
+    const runs = traceAll(at, t0, t1, place, bowl)
+    for (const [d, behind] of [
+      [pathOf(runs.seen), false],
+      [pathOf(runs.hidden), true],
+    ] as const)
+      if (d)
+        out.push({
+          type: 'path',
+          key: behind ? `${key}-behind` : key,
+          d,
+          width: 1,
+          className: behind ? 'graticule behind' : 'graticule',
+        })
+  }
+  if (bowl || paper) {
+    const reach = bowl ? cut : DISK_REACH
+    for (const r of bowl && cut <= 2 ? [0.5, 1, 1.5].filter((r) => r < cut) : [1, 2, 3])
+      add(`ring${r}`, (t) => fromCentre(r, t), 0, 2 * Math.PI)
+    for (let k = 0; k < 6; k++)
+      add(`ray${k}`, (t) => fromCentre(t, (k * Math.PI) / 6), -reach, reach)
+  }
+  const edge = (key: string, d: string) =>
+    out.push({ type: 'path', key, d, width: 1.5, className: 'model-edge' })
+  const o = toScreen(view, size, { x: 0, y: 0 })
+  if (bowl) {
+    // A hair inside the rim, or rounding would call some of it past the cut
+    edge('edge', pathOf(trace((t) => fromCentre(cut - 1e-9, t), 0, 2 * Math.PI, place)))
+    const outline = bowlOutline(chart.turn ?? IDENTITY)
+    // On the outline in front and behind meet: only what is past the rim is left out
+    const drawn = (p: Vec3) => {
+      const c = place(p)
+      return { ...c, visible: !c.gone }
+    }
+    if (outline) edge('outline', pathOf(trace(outline, -2 * cut, 2 * cut, drawn)))
+  } else if (chart.kind === 'half-plane') edge('edge', `M0 ${f(o.y)}H${f(size.width)}`)
+  else
+    out.push({
+      type: 'circle',
+      key: 'edge',
+      cx: f(o.x),
+      cy: f(o.y),
+      r: f(view.scale),
       width: 1.5,
       className: 'model-edge',
     })

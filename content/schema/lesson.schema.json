@@ -208,7 +208,10 @@
             "type": "string",
             "enum": [
               "flat",
-              "central"
+              "central",
+              "klein",
+              "half-plane",
+              "hyperboloid"
             ]
           },
           "earth": {
@@ -882,6 +885,57 @@
           "space",
           "points",
           "objects"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "views": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "of": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
+          "projection": {
+            "type": "string",
+            "enum": [
+              "flat",
+              "central",
+              "klein",
+              "half-plane",
+              "hyperboloid"
+            ]
+          },
+          "facing": {
+            "type": "array",
+            "prefixItems": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "number"
+              }
+            ],
+            "items": false,
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "grid": {
+            "type": "string",
+            "enum": [
+              "unit",
+              "none"
+            ]
+          }
+        },
+        "required": [
+          "of"
         ],
         "additionalProperties": false
       }

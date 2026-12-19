@@ -134,6 +134,7 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
       })
       continue
     }
+    expandViews(def, yaml, problems)
     const texts = {} as Record<Language, LessonText>
     for (const lang of LANGUAGES) {
       const tf = readTextFile(lf.texts[lang].path, lf.texts[lang].text, problems)
@@ -506,8 +507,13 @@ function checkLesson(
   for (const [name, a] of Object.entries(def.assumptions ?? {}))
     checkCitations(a.sources, ctx, file, ['assumptions', name, 'sources'], problems)
 
-  for (const [name, scene] of Object.entries(def.scenes ?? {}))
-    for (const p of checkScene(scene)) report(['scenes', name, ...p.path], p.message)
+  for (const [name, scene] of Object.entries(def.scenes ?? {})) {
+    // What a view takes from its scene is reported there, once
+    const view = def.views?.[name]
+    for (const p of checkScene(scene))
+      if (!view) report(['scenes', name, ...p.path], p.message)
+      else if (p.path[0]! in view) report(['views', name, ...p.path], p.message)
+  }
 
   const allStepIds = new Set<string>()
   const questionIds = new Set<string>()
@@ -621,6 +627,8 @@ function checkSection(
     else scenes.push([name, scene])
   })
   if (scenes.length !== sceneNames.length) return
+  /** One scene, or one scene and views of it: one figure to measure and to ask about */
+  const oneFigure = new Set(sceneNames.map((n) => baseOf(lesson, n))).size === 1
 
   const checkState = (
     statePath: Path,
@@ -717,7 +725,7 @@ function checkSection(
         if (found.length === 0)
           return report([...p, 'scene'], `this section has no scene "${m.scene}"`)
         target = found
-      } else if (scenes.length > 1)
+      } else if (scenes.length > 1 && !oneFigure)
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
       const field = (['values', 'equal', 'greater'] as const).find((f) => f in m) ?? 'sum'
       const kinds = new Set(
@@ -735,7 +743,7 @@ function checkSection(
     if (questionIds.has(q.id)) report([...qp, 'id'], `two questions are called "${q.id}"`)
     questionIds.add(q.id)
     if ('touch' in q) {
-      if (scenes.length !== 1)
+      if (!oneFigure)
         return report([...qp, 'touch'], 'a question to touch needs the section to show one scene')
       const shown = namesShown(scenes[0]![1], section)
       q.touch.forEach((n, j) => {
@@ -759,7 +767,7 @@ function checkSection(
     if (!('number' in q)) return
     const names = measuredNames(q)
     if (names.length === 0) return
-    if (scenes.length !== 1)
+    if (!oneFigure)
       return report(
         [...qp, 'number'],
         scenes.length
@@ -800,6 +808,24 @@ const MARKS = {
   polygon: 'there are three patterns for areas',
 }
 const plural = (kind: string) => `${kind}s`
+
+/** The scene whose points a scene has: the one a view is of, or itself */
+export const baseOf = (def: Pick<LessonDef, 'views'>, scene: string): string =>
+  def.views?.[scene]?.of ?? scene
+
+/** Every view becomes a scene like the others, with its own map */
+function expandViews(def: LessonDef, file: YamlFile, problems: Problem[]) {
+  const scenes = { ...def.scenes }
+  for (const [name, { of, ...own }] of Object.entries(def.views ?? {})) {
+    const report = (path: Path, message: string) =>
+      problems.push({ file: file.path, line: file.lineOf(path), message })
+    const base = def.scenes?.[of]
+    if (name in scenes) report(['views', name], `"${name}" is already the name of a scene`)
+    else if (!base) report(['views', name, 'of'], `no scene "${of}" in this lesson`)
+    else scenes[name] = { ...base, ...own }
+  }
+  if (def.views) def.scenes = scenes
+}
 
 /** A link in a text: [words](#/lesson/section/step) */
 export const LINK = /\[([^\]]+)\]\(#\/([^)\s]*)\)/g

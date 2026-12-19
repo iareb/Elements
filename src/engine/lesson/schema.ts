@@ -155,17 +155,23 @@ export const sceneDef = z.strictObject({
   space: spaceName,
   /**
    * The squares behind a figure of the plane, which otherwise follow the zoom: of side 1, when
-   * areas are read in them, or none, when counting them would spoil a comparison
+   * areas are read in them, or none, when counting them would spoil a comparison. In the
+   * hyperbolic plane, unit draws circles about the centre at distances 1, 2 and 3, with lines
+   * through it: the same paper on every map
    */
   grid: z.enum(['unit', 'none']).optional(),
-  /** On the sphere: the place in front at the start, [latitude, longitude] in degrees, north up */
+  /**
+   * On the sphere: the place in front at the start, [latitude, longitude] in degrees, north up.
+   * On the hyperboloid: from how high and from which side it is seen, in degrees
+   */
   facing: z.tuple([z.number(), z.number()]).optional(),
   /**
    * On the sphere, a map instead of the globe: flat, with meridians and parallels as evenly
    * spaced straight lines; central, seen from the centre on a plane touching the place faced,
-   * where every great circle is a straight line
+   * where every great circle is a straight line. In the hyperbolic plane, another map than the
+   * Poincaré disk: the Klein disk, the half-plane, or the hyperboloid, a bowl the reader turns
    */
-  projection: z.enum(['flat', 'central']).optional(),
+  projection: z.enum(['flat', 'central', 'klein', 'half-plane', 'hyperboloid']).optional(),
   /** On the sphere: the Earth, with its coastlines, and lengths in kilometres */
   earth: z.literal(true).optional(),
   points: named(pointDef),
@@ -393,6 +399,21 @@ export const lessonDef = z.strictObject({
   assumptions: z.record(id, z.strictObject({ sources: z.array(citation).optional() })).optional(),
   choices: z.array(id).optional(),
   scenes: z.record(id, sceneDef).optional(),
+  /**
+   * A scene again, on another map: the same points, which stay where the reader left them when
+   * the map changes. A section names a view as it names a scene
+   */
+  views: z
+    .record(
+      id,
+      z.strictObject({
+        of: id,
+        projection: sceneDef.shape.projection,
+        facing: sceneDef.shape.facing,
+        grid: sceneDef.shape.grid,
+      }),
+    )
+    .optional(),
   sections: z.array(sectionDef).min(1),
 })
 

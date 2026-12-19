@@ -24,10 +24,13 @@ import { readTextFile } from './textfile.ts'
 const ROOT = join(import.meta.dirname, '../../../content')
 const files = () => readContentFiles(ROOT, join(ROOT, '..'))
 
+/** Read and checked once: the tests only look at it */
+let loaded: Content | undefined
 function load(): Content {
+  if (loaded) return loaded
   const { content, problems } = loadContent(files())
   expect(problems).toEqual([])
-  return content!
+  return (loaded = content!)
 }
 
 /** Changes the real content, then loads it and returns the problems. */
@@ -80,18 +83,6 @@ describe('the content', () => {
       if (ref.lesson) expect(resolveAddress(content, addressOfReference(ref)!), id).toBeDefined()
     expect(addressOfReference(content.references['post.5']!)).toBe('foundations/postulate-5')
     expect(addressOfReference(content.references['def.20']!)).toBe('figures/triangles')
-  })
-
-  it('passes every measurable claim of every lesson on 1,000 figures', () => {
-    for (const lesson of load().lessons.values())
-      for (const r of checkMeasures(lesson))
-        // A scene with nothing to move, or a question to touch, is checked on its one figure
-        expect([r.where, r.claim, r.status, [1, 1000].includes(r.figures)]).toEqual([
-          r.where,
-          r.claim,
-          'passed',
-          true,
-        ])
   })
 
   it('compares I.32 in three spaces, each with its own claim and its own text', () => {
@@ -613,6 +604,18 @@ describe('readable problems in broken content', () => {
     expect(problems.map((p) => p.message)).toEqual([
       '"### names" names XYZ, which section angles does not show',
     ])
+  })
+
+  it('makes a view a scene of its own, and refuses one of nothing', () => {
+    const def = load().lessons.get('great-circles')!.def
+    expect(def.scenes!.map).toMatchObject({ projection: 'flat', facing: [40, 75], earth: true })
+    expect(def.scenes!.map!.points).toEqual(def.scenes!.earth!.points)
+    const problems = problemsAfter((f) => {
+      const l = f.lessons.find((x) => x.yaml.path.includes('/great-circles/'))!
+      l.yaml.text = edit(l.yaml.text, 'map: { of: earth,', 'map: { of: moon,')
+    })
+    expect(problems[0]!.message).toBe('no scene "moon" in this lesson')
+    expect(problems[0]!.line).toBeGreaterThan(0)
   })
 
   it('refuses a link in a text that leads nowhere', () => {

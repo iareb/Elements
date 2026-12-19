@@ -651,7 +651,7 @@ describe('routes on the sphere', () => {
   it('are refused off the sphere, and cannot stand for a line', () => {
     const plane = { ...routes, space: 'euclidean' as const, points: routes.points }
     expect(checkScene(scene({ ...plane, facing: [0, 0] })).map((p) => p.message)).toEqual([
-      'facing is for a scene on the sphere',
+      'facing is for what turns: the sphere and the hyperboloid',
       'around: only on the sphere does a segment go the long way, or straight on a map',
       'parallel: only on the sphere does a segment go the long way, or straight on a map',
       'Ap: only the sphere has opposite points',

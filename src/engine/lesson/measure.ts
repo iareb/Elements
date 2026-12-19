@@ -49,6 +49,7 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
   }
   // What a scene claims by itself: an angle said to be right is, on every figure
   for (const [name, scene] of Object.entries(lesson.def.scenes ?? {})) {
+    if (lesson.def.views?.[name]) continue // the scene it is a view of says it
     const moves = Object.values(scene.points).some((p) => p.movable)
     for (const [object, def] of Object.entries(scene.objects))
       if ('angle' in def && def.right)

@@ -31,38 +31,6 @@ scenes:
       d: { segment: [Roma, Tokyo], way: flat }
       whole: { line: [Roma, Tokyo] }
       equator: { line: [E1, E2], role: auxiliary }
-  # The same, on a flat map: meridians and parallels evenly spaced straight lines
-  map:
-    space: sphere
-    earth: true
-    projection: flat
-    facing: [40, 75]
-    points:
-      Roma: { at: [41.8919, 12.5113] }
-      Tokyo: { at: [35.6895, 139.6917] }
-      E1: { at: [0, 0] }
-      E2: { at: [0, 90] }
-    objects:
-      s: { segment: [Roma, Tokyo] }
-      d: { segment: [Roma, Tokyo], way: flat }
-      whole: { line: [Roma, Tokyo] }
-      equator: { line: [E1, E2], role: auxiliary }
-  # Seen from the centre of the Earth, on a plane that touches it where the route goes farthest north (V-40)
-  central:
-    space: sphere
-    earth: true
-    projection: central
-    facing: [61, 73]
-    points:
-      Roma: { at: [41.8919, 12.5113] }
-      Tokyo: { at: [35.6895, 139.6917] }
-      E1: { at: [0, 0] }
-      E2: { at: [0, 90] }
-    objects:
-      s: { segment: [Roma, Tokyo] }
-      d: { segment: [Roma, Tokyo], way: flat }
-      whole: { line: [Roma, Tokyo] }
-      equator: { line: [E1, E2], role: auxiliary }
   # Two points on one parallel: N holds up the parallel, a circle round the pole
   parallel:
     space: sphere
@@ -99,6 +67,12 @@ scenes:
       - { when: { coincident: [A, C] }, response: keep-last-valid }
       - { when: { collinear: [A, B, C] }, response: suspend-measures }
 
+views:
+  # On a flat map: meridians and parallels evenly spaced straight lines
+  map: { of: earth, projection: flat, facing: [40, 75] }
+  # From the centre of the Earth, on a plane that touches it where the route goes farthest north (V-40)
+  central: { of: earth, projection: central, facing: [61, 73] }
+
 sections:
   - { id: situation, kind: situation, level: 1 }
   - id: try-it
@@ -122,8 +96,7 @@ sections:
     show: [s, d, Roma, Tokyo]
     labels: { s: s, d: d }
     measure:
-      - { scene: map, greater: [d, s] }
-      - { scene: earth, greater: [d, s] }
+      - { greater: [d, s] }
     questions:
       - { id: shorter-on-map, choose: [straight, curved, same], answer: curved, reveal: figure }
     register: [V-40, V-41]

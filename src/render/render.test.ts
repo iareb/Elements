@@ -715,3 +715,46 @@ describe('names above figures', () => {
     expect(draw(figure, state, view, SIZE).some((s) => s.key.endsWith('-caption'))).toBe(false)
   })
 })
+
+describe('names and the buttons', () => {
+  it('a figure moves aside from the buttons only as much as it must', () => {
+    const box = { minX: -1, minY: -1, maxX: 1, maxY: 1 }
+    const rightOf = (width: number) => {
+      const size = { width, height: 250 }
+      const view = fit(box, size, 30, 14, 18, 86)
+      const left = toScreen(view, size, point(-1, 0)).x
+      return { left, right: width - toScreen(view, size, point(1, 0)).x }
+    }
+    // Room on both sides: it stays in the middle
+    expect(rightOf(433).left).toBeCloseTo(rightOf(433).right, 9)
+    expect(rightOf(330).right).toBeCloseTo(86, 9)
+    expect(rightOf(330).left).toBeGreaterThan(14)
+    // Hardly any: it is as small as it needs to be
+    expect(rightOf(220).right).toBeCloseTo(86, 9)
+    expect(rightOf(220).left).toBeCloseTo(14, 9)
+  })
+
+  it('a name keeps out of the corner where the buttons stand', () => {
+    const figure: Figure<ReturnType<typeof point>> = new Map([
+      ['Tokyo', { kind: 'point', at: point(0, 0) }],
+      ['Roma', { kind: 'point', at: point(-2, -0.2) }],
+    ])
+    const state: VisualState = {
+      scene: 's',
+      visible: ['Tokyo', 'Roma'],
+      highlighted: [],
+      classes: [],
+      roles: {},
+      labels: {},
+    }
+    const view = { center: point(-1, 0), scale: 100 }
+    const size = { width: 300, height: 240 }
+    const x = (corner?: { left: number; bottom: number }) => {
+      const shapes = draw(figure, state, view, size, undefined, {}, corner)
+      return (shapes.find((s) => s.key === 'Tokyo-label') as { x: number; y: number }) ?? {}
+    }
+    expect(x().x).toBeGreaterThan(260)
+    const moved = x({ left: 262, bottom: 140 })
+    expect(moved.x < 262 || moved.y > 140).toBe(true)
+  })
+})

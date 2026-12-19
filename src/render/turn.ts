@@ -7,6 +7,19 @@ import { multiply, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 
 export const transpose = (m: Mat3): Mat3 => [m[0], m[3], m[6], m[1], m[4], m[7], m[2], m[5], m[8]]
 
+const RADIANS = Math.PI / 180
+
+/**
+ * The rotation that brings latitude and longitude (degrees) in front, with north up: first
+ * round the axis of the poles, then tilting toward the viewer.
+ */
+export function facingTurn(latitude: number, longitude: number): Mat3 {
+  const [cl, sl] = [Math.cos(latitude * RADIANS), Math.sin(latitude * RADIANS)]
+  const [co, so] = [Math.cos(longitude * RADIANS), Math.sin(longitude * RADIANS)]
+  // Round the poles by −longitude, then about the axis pointing east by the latitude
+  return [cl * co, cl * so, sl, -so, co, 0, -sl * co, -sl * so, cl]
+}
+
 /** The rotation by an angle (radians) about a unit axis, turning to the left seen from its tip */
 export function rotation(axis: Vec3, angle: number): Mat3 {
   const [x, y, z] = axis
@@ -63,4 +76,19 @@ function between(from: Mat3, to: Mat3): { axis: Vec3; angle: number } {
 export function turning(from: Mat3, to: Mat3): (t: number) => Mat3 {
   const { axis, angle } = between(from, to)
   return (t) => (t >= 1 ? to : multiply(rotation(axis, t * angle), from))
+}
+
+/** The bowl is seen from at least this high, and at most from straight above, in degrees */
+const LOWEST = 20
+const HIGHEST = 90
+
+/**
+ * The bowl of the hyperboloid turned as on a potter's wheel, by so many degrees to the right, and
+ * tipped toward the reader by so many down: it never leans to a side.
+ */
+export function wheeled(turn: Mat3, right: number, down: number): Mat3 {
+  const degrees = 180 / Math.PI
+  const height = Math.atan2(turn[2], turn[8]) * degrees + down
+  const side = Math.atan2(-turn[3], turn[4]) * degrees - right
+  return facingTurn(Math.max(LOWEST, Math.min(HIGHEST, height)), side)
 }

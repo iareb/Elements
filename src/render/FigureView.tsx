@@ -11,20 +11,23 @@ import {
 import type { Point } from '../engine/plane.ts'
 import { arriving } from '../engine/lesson/motion.ts'
 import { segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
-import { sphere } from '../engine/space/curved.ts'
+import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import type { Mat3, Vec3 } from '../engine/space/vec3.ts'
 import type { SceneDef } from '../engine/lesson/schema.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { strings } from '../strings.ts'
 import {
+  bowlBounds,
+  bowlReach,
   chartOf,
+  halfPlaneChart,
   facingTurn,
   hemisphereChart,
   startTurn,
   type Chart,
   type Geometry,
 } from './chart.ts'
-import { dragged, keyed, turning } from './turn.ts'
+import { dragged, keyed, turning, wheeled } from './turn.ts'
 import { backdrop, draw, type Shape } from './draw.ts'
 import { useArrival } from './useArrival.ts'
 import {
@@ -77,6 +80,19 @@ export interface FigureViewProps<P> {
 
 /** A disk or a globe is fitted whole, edge included: its drawing is the unit disk */
 const MODEL_BOUNDS = { minX: -1, minY: -1, maxX: 1, maxY: 1 }
+/**
+ * Room around what is round, in pixels, where the figure is low, as on a phone: its height is all
+ * there is to use, so the buttons stand in a column beside it. The bowl needs less: the names on
+ * it are inside its rim; on a globe a pole has its name above it.
+ */
+const LOW = 360
+const COLUMN = 86
+/** The height of a button of the column, with the space below it */
+const BUTTON = 44
+const ROOM = {
+  round: { top: 30, bottom: 18, side: 14 },
+  bowl: { top: 14, bottom: 14, side: 14 },
+}
 /** Room above a figure for the names over its parts, in pixels */
 const FIT_CAPTION = 22
 /** A flat map of the whole sphere: longitude and latitude in radians */
@@ -142,6 +158,42 @@ function facing(figure: Figure<unknown>, name: string | undefined): Mat3 | undef
   return facingTurn(lat, lon)
 }
 
+/**
+ * The box of a figure on the half-plane: its points, the tops of the arcs between them, and the
+ * edge under them. Where two lines meet can be as high as you like, and is left out.
+ */
+function halfPlaneBounds(
+  figure: Figure<unknown>,
+  names: readonly string[],
+  roaming: ReadonlySet<string>,
+) {
+  const b = { minX: Infinity, minY: 0, maxX: -Infinity, maxY: 0 }
+  const add = (p: Vec3) => {
+    const c = halfPlaneChart.toChart(p)
+    b.minX = Math.min(b.minX, c.x)
+    b.maxX = Math.max(b.maxX, c.x)
+    b.maxY = Math.max(b.maxY, c.y)
+  }
+  for (const n of names) {
+    if (roaming.has(n)) continue
+    const v = (figure as Figure<Vec3>).get(n)
+    if (v?.kind === 'point') add(v.at)
+    else if (v?.kind === 'segment')
+      for (let i = 0; i <= 8; i++) add(hyperbolic.along(v.from, v.to, i / 8))
+    else if (v?.kind === 'polygon') v.vertices.forEach(add)
+    else if (v?.kind === 'circle') {
+      // A circle there is one for the eye too, its centre a little higher
+      const c = halfPlaneChart.toChart(v.center)
+      const [y, r] = [c.y * Math.cosh(v.radius), c.y * Math.sinh(v.radius)]
+      b.minX = Math.min(b.minX, c.x - r)
+      b.maxX = Math.max(b.maxX, c.x + r)
+      b.maxY = Math.max(b.maxY, y + r)
+    }
+  }
+  if (b.minX > b.maxX) return { minX: -2, minY: 0, maxX: 2, maxY: 2.5 }
+  return b
+}
+
 /** The box a central map fits: where the points of the objects shown fall on it */
 function chartedBounds(chart: Chart<unknown>, figure: Figure<unknown>, names: readonly string[]) {
   const xs: number[] = []
@@ -193,7 +245,15 @@ type Drag =
   /** The globe turning under the finger */
   | { kind: 'turn'; id: number; x: number; y: number }
   /** view: frozen while a point is dragged, so the point stays under the pointer */
-  | { kind: 'point'; id: number; name: string; dx: number; dy: number; view: View }
+  | {
+      kind: 'point'
+      id: number
+      name: string
+      dx: number
+      dy: number
+      view: View
+      reach: number
+    }
 
 export function FigureView<P>({
   figure,
@@ -245,11 +305,25 @@ export function FigureView<P>({
   }, [stateKey])
   useEffect(() => stopTurning, [])
 
-  const chart = useMemo(() => chartOf(scene, turn) as Chart<P>, [scene, turn])
+  const [drag, setDrag] = useState<Drag | undefined>(undefined)
+  // The bowl is as high as its figure asks, but keeps its rim while a point is dragged on it
+  const reach = useMemo(() => {
+    if (scene.projection !== 'hyperboloid') return 2
+    if (drag?.kind === 'point') return drag.reach
+    return bowlReach(
+      fitNames.flatMap((n) => {
+        const v = (figure as Figure<unknown> as Figure<Vec3>).get(n)
+        return v?.kind === 'point' ? [v.at] : []
+      }),
+    )
+  }, [scene.projection, drag, figure, fitNames])
+  const chart = useMemo(() => chartOf(scene, turn, reach) as Chart<P>, [scene, turn, reach])
   const geometry = useMemo(() => ({ space: given.space, chart }), [given.space, chart])
   const globe = chart.kind === 'hemisphere'
+  const bowl = chart.kind === 'bowl'
+  const turns = globe || bowl
   const coast = useCoast(Boolean(scene.earth))
-  const model = chart.kind === 'disk' || globe
+  const model = chart.kind === 'disk' || chart.kind === 'klein' || globe
   const box = useRef<HTMLDivElement>(null)
   /** The patterns are named in the whole page: each figure has its own */
   const patterns = `pattern-${useId().replace(/\W/g, '')}`
@@ -257,7 +331,6 @@ export function FigureView<P>({
   /** Fitting is on until the reader zooms or pans; "fit" turns it on again */
   const [fitting, setFitting] = useState(true)
   const [manual, setManual] = useState<View | undefined>(undefined)
-  const [drag, setDrag] = useState<Drag | undefined>(undefined)
 
   useLayoutEffect(() => {
     const el = box.current
@@ -274,25 +347,48 @@ export function FigureView<P>({
     ([name, text]) =>
       text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
   )
+  /** Low and round: the buttons go beside it */
+  const low = (model || bowl) && size.height < LOW
+  const room = bowl ? ROOM.bowl : low ? ROOM.round : undefined
   const fitted = useMemo(
     () =>
       fit(
         model
           ? MODEL_BOUNDS
-          : chart.kind === 'flat'
-            ? MAP_BOUNDS
-            : chart.kind === 'central'
-              ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
-              : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
+          : bowl
+            ? bowlBounds(turn, reach)
+            : chart.kind === 'flat'
+              ? MAP_BOUNDS
+              : chart.kind === 'central'
+                ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
+                : chart.kind === 'half-plane'
+                  ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
+                  : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
         size,
         // A disk or a globe is round: it leaves the corner with the buttons free by itself;
         // names above the figures need a line more
-        (model ? FIT_MARGIN : FIT_TOP) +
+        (room ? room.top : model ? FIT_MARGIN : FIT_TOP) +
           (captions && Object.keys(captions).length ? FIT_CAPTION : 0),
-        written ? FIT_SIDE_LABELS : FIT_MARGIN,
+        room ? room.side : written ? FIT_SIDE_LABELS : FIT_MARGIN,
+        room ? room.bottom : FIT_MARGIN,
+        low ? COLUMN : undefined,
       ),
     // A central map turns only toward what a step shows, and is fitted again on its way
-    [model, chart, figure, fitNames, roaming, size, written, captions],
+    [
+      model,
+      bowl,
+      low,
+      room,
+      turn,
+      reach,
+      chart,
+      figure,
+      fitNames,
+      roaming,
+      size,
+      written,
+      captions,
+    ],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
   const play = useArrival(state.arrival && stateKey)
@@ -302,11 +398,23 @@ export function FigureView<P>({
   )
   const drawn = play.t < 1 && onTheWay ? onTheWay(play.t) : figure
   const shapes = useMemo(
-    () => draw(drawn, state, view, size, geometry, captions),
-    [drawn, state, view, size, geometry, captions],
+    () =>
+      draw(
+        drawn,
+        state,
+        view,
+        size,
+        geometry,
+        captions,
+        low ? { left: size.width - COLUMN, bottom: 8 + BUTTON * (play.replay ? 4 : 3) } : undefined,
+      ),
+    [drawn, state, view, size, geometry, captions, low, play.replay],
   )
   const press = useRef<{ name: string; x: number; y: number } | undefined>(undefined)
-  const behind = useMemo(() => backdrop(chart, view, size, coast), [chart, view, size, coast])
+  const behind = useMemo(
+    () => backdrop(chart, view, size, coast, scene.grid === 'unit'),
+    [chart, view, size, coast, scene.grid],
+  )
   // The grid of the plane only: in a model or a map it would suggest Euclidean measures
   const grid = useMemo(
     () =>
@@ -342,9 +450,9 @@ export function FigureView<P>({
       if (p?.kind !== 'point') return
       const c = chart.toChart(p.at)
       const s = toScene(view, size, at)
-      setDrag({ kind: 'point', id: e.pointerId, name, dx: c.x - s.x, dy: c.y - s.y, view })
+      setDrag({ kind: 'point', id: e.pointerId, name, dx: c.x - s.x, dy: c.y - s.y, view, reach })
       ;(target as SVGGElement).focus()
-    } else setDrag({ kind: globe ? 'turn' : 'pan', id: e.pointerId, ...at })
+    } else setDrag({ kind: turns ? 'turn' : 'pan', id: e.pointerId, ...at })
   }
 
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
@@ -352,6 +460,11 @@ export function FigureView<P>({
     const at = local(e)
     if (drag.kind === 'pan') {
       change(pan(view, at.x - drag.x, at.y - drag.y))
+      setDrag({ ...drag, ...at })
+    } else if (drag.kind === 'turn' && bowl) {
+      // As on a potter's wheel: the side toward the reader goes with the finger
+      const degrees = 180 / Math.PI / (view.scale * Math.sinh(reach))
+      setTurn((m) => wheeled(m, (at.x - drag.x) * degrees, (at.y - drag.y) * degrees))
       setDrag({ ...drag, ...at })
     } else if (drag.kind === 'turn') {
       // What was under the finger stays under it, as on a globe held in the hand
@@ -387,15 +500,16 @@ export function FigureView<P>({
 
   const onGlobeKey = (e: KeyboardEvent<SVGSVGElement>) => {
     const dir = ARROWS[e.key]
-    if (!globe || !dir || e.target !== e.currentTarget) return
+    if (!turns || !dir || e.target !== e.currentTarget) return
     e.preventDefault()
     stopTurning()
-    setTurn((m) => keyed(m, dir[0], dir[1], e.shiftKey ? FINE_TURN : KEY_TURN))
+    const by = e.shiftKey ? FINE_TURN : KEY_TURN
+    setTurn((m) => (bowl ? wheeled(m, dir[0] * by, dir[1] * by) : keyed(m, dir[0], dir[1], by)))
   }
 
   const refit = () => {
     setFitting(true)
-    if (scene.space === 'sphere')
+    if (turns || scene.space === 'sphere')
       turnTo(facing(figure as Figure<unknown>, state.face) ?? startTurn(scene))
   }
 
@@ -409,9 +523,9 @@ export function FigureView<P>({
             viewBox={`0 0 ${size.width} ${size.height}`}
             role="group"
             aria-labelledby="figure-title figure-desc"
-            aria-roledescription={globe ? strings.globe : undefined}
-            aria-keyshortcuts={globe ? 'ArrowLeft ArrowRight ArrowUp ArrowDown' : undefined}
-            tabIndex={globe ? 0 : undefined}
+            aria-roledescription={globe ? strings.globe : bowl ? strings.bowl : undefined}
+            aria-keyshortcuts={turns ? 'ArrowLeft ArrowRight ArrowUp ArrowDown' : undefined}
+            tabIndex={turns ? 0 : undefined}
             onKeyDown={onGlobeKey}
             onPointerDown={onPointerDown}
             onPointerMove={onPointerMove}
@@ -500,7 +614,11 @@ export function FigureView<P>({
           </svg>
         )}
       </div>
-      <div className="view-controls" role="toolbar" aria-label={strings.viewControls}>
+      <div
+        className={low ? 'view-controls column' : 'view-controls'}
+        role="toolbar"
+        aria-label={strings.viewControls}
+      >
         {play.replay && (
           <button type="button" onClick={play.replay}>
             ↻ {strings.replay}

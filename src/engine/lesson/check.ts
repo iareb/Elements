@@ -15,6 +15,8 @@ export interface SceneProblem {
 
 type Kind = Value<unknown>['kind']
 
+const HYPERBOLIC_MAPS = ['klein', 'half-plane', 'hyperboloid'] as const
+
 export function checkScene(scene: SceneDef): SceneProblem[] {
   const problems: SceneProblem[] = []
   const report = (path: Path, message: string) => problems.push({ path, message })
@@ -27,9 +29,19 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     const d = scene.objects[n]
     return d !== undefined && 'segment' in d && d.way !== undefined
   }
-  for (const field of ['facing', 'projection', 'earth'] as const)
-    if (scene[field] !== undefined && !sphere)
-      report([field], `${field} is for a scene on the sphere`)
+  const maps = { euclidean: [], sphere: ['flat', 'central'], 'poincare-disk': HYPERBOLIC_MAPS }
+  if (scene.projection && !(maps[scene.space] as readonly string[]).includes(scene.projection))
+    report(
+      ['projection'],
+      `${scene.projection} is a map of ${
+        (HYPERBOLIC_MAPS as readonly string[]).includes(scene.projection)
+          ? 'the hyperbolic plane'
+          : 'the sphere'
+      }, and this scene is in another space`,
+    )
+  if (scene.earth !== undefined && !sphere) report(['earth'], 'earth is for a scene on the sphere')
+  if (scene.facing && !sphere && scene.projection !== 'hyperboloid')
+    report(['facing'], 'facing is for what turns: the sphere and the hyperboloid')
   if (scene.facing && (Math.abs(scene.facing[0]) > 90 || Math.abs(scene.facing[1]) > 180))
     report(['facing'], 'facing is [latitude, longitude] in degrees, as a point of the sphere')
 
