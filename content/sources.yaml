@@ -119,3 +119,31 @@ mactutor-hipparchus:
   title: 'Hipparchus of Rhodes, in MacTutor (University of St Andrews, updated April 1999)'
   year: 1999
   url: https://mathshistory.st-andrews.ac.uk/Biographies/Hipparchus/
+
+# The history and the maps of the hyperbolic plane (M5). All rights reserved: facts are cited,
+# nothing is copied.
+cannon-1997:
+  author: J. W. Cannon, W. J. Floyd, R. Kenyon, W. R. Parry
+  title: 'Hyperbolic Geometry, in Flavors of Geometry (MSRI Publications 31)'
+  publisher: Cambridge University Press
+  year: 1997
+  url: https://library.slmath.org/books/Book31/files/cannon.pdf
+
+acampo-2014:
+  author: N. A’Campo, A. Papadopoulos
+  title: "On Klein's So-called Non-Euclidean geometry"
+  year: 2014
+  url: https://arxiv.org/abs/1406.7309v1
+
+zenginoglu-2024:
+  author: A. Zenginoğlu
+  title: 'Hyperbolic times in Minkowski space (version 2)'
+  year: 2024
+  url: https://arxiv.org/abs/2404.01528v2
+
+# The translation by W. J. Greenstreet, read on Wikisource, which shows no page numbers.
+poincare-1905:
+  author: H. Poincaré
+  title: 'Science and Hypothesis (translated by W. J. Greenstreet)'
+  year: 1905
+  url: https://en.wikisource.org/wiki/Science_and_Hypothesis/Chapter_4

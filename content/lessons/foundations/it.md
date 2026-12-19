@@ -258,6 +258,8 @@ Qui valgono i primi quattro postulati, ma non il quinto. Per questo il quinto no
 
 Se trascini C o D verso il basso, la retta per P finisce per incontrare quella per A e B: il punto d’incontro si chiama X oppure Y.
 
+Su questo spazio c’è una lezione intera: [Il piano iperbolico](#/hyperbolic-plane).
+
 ## section history
 title: Un po’ di storia
 

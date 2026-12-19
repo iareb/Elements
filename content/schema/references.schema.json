@@ -89,7 +89,7 @@
             },
             "register": {
               "type": "string",
-              "pattern": "^[FV]-\\d{2}$"
+              "pattern": "^[FV]-\\d{2,3}$"
             }
           },
           "required": [

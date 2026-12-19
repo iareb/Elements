@@ -32,7 +32,7 @@ export const level = z.number().int().min(1).max(4)
 /** An entry of content/register.yaml: F-04 (checked on a source), V-10 (checked by a calculation) */
 export const registerId = z
   .string()
-  .regex(/^[FV]-\d{2}$/, 'a register entry looks like F-04 or V-10')
+  .regex(/^[FV]-\d{2,3}$/, 'a register entry looks like F-04 or V-10')
 
 /** Languages every text must exist in. English joins in M7. */
 export const LANGUAGES = ['it'] as const

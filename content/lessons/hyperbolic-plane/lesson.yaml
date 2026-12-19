@@ -1,0 +1,235 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The hyperbolic plane: a world that shrinks toward its edge, the shortest way in it, at least two
+# parallels, a little history, one triangle on four maps, and where the name comes from.
+# Structure only: the text is in it.md.
+
+id: hyperbolic-plane
+order: 801
+
+entries:
+  - id: hyperbolic-plane
+    kind: definition
+    topic: spaces
+    target: two-parallels
+    sources:
+      - { source: petrunin-2025, at: { it: 'Affermazione 12.20, p. 101' }, register: F-48 }
+      - { source: petrunin-2025, at: { it: 'capitolo 11, pp. 88–89' }, register: F-56 }
+  - id: point-at-infinity
+    kind: definition
+    topic: lines
+    target: name
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 12, p. 92' }, register: F-53 }
+
+scenes:
+  # Equal steps from the centre: A, B, C, D and E are 1, 2, 3, 4 and 5 steps away
+  steps:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      A: { at: [0.293, 0.062], movable: true }
+    objects:
+      B: { along: { from: O, direction: [O, A], times: 2 } }
+      C: { along: { from: O, direction: [O, A], times: 3 } }
+      D: { along: { from: O, direction: [O, A], times: 4 } }
+      E: { along: { from: O, direction: [O, A], times: 5 } }
+      OA: { segment: [O, A] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+    degenerate:
+      - { when: { coincident: [O, A] }, response: keep-last-valid }
+  # s is the shortest way; P starts halfway along the line that looks straight on the map
+  shortest:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      A: { at: [-0.74, 0.5], movable: true }
+      B: { at: [0.74, 0.5], movable: true }
+      P: { at: [0, 0.5], movable: true }
+    objects:
+      s: { segment: [A, B] }
+      AP: { segment: [A, P] }
+      PB: { segment: [P, B] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # Two lines through P that do not meet the line AB
+  parallels:
+    space: poincare-disk
+    points:
+      A: { at: [-0.5, -0.4] }
+      B: { at: [0.5, -0.4] }
+      P: { at: [0, 0.25] }
+      C: { at: [0.5, 0.42], movable: true }
+      D: { at: [-0.5, 0.42], movable: true }
+    objects:
+      r: { line: [A, B] }
+      m: { line: [P, C] }
+      n: { line: [P, D] }
+      X: { intersection: [r, m], optional: true }
+      Y: { intersection: [r, n], optional: true }
+    degenerate:
+      - { when: { coincident: [P, C] }, response: keep-last-valid }
+      - { when: { coincident: [P, D] }, response: keep-last-valid }
+  triangle:
+    space: poincare-disk
+    grid: unit
+    points:
+      A: { at: [0.05, 0.5], movable: true }
+      B: { at: [-0.45, -0.1], movable: true }
+      C: { at: [0.4, -0.25], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      ABC: { polygon: [A, B, C] }
+      CAB: { angle: [C, A, B] }
+      CBA: { angle: [C, B, A] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # Q is the foot of the perpendicular from P
+  corner:
+    space: poincare-disk
+    points:
+      A: { at: [-0.153, -0.524], movable: true }
+      B: { at: [0.671, -0.336], movable: true }
+      P: { at: [0.489, 0.242], movable: true }
+    objects:
+      r: { line: [A, B] }
+      P1: { mirror: { point: P, in: [A, B] } }
+      Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
+      p: { line: [P, Q] }
+      PQB: { angle: [P, Q, B], right: true }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, P] }, response: keep-last-valid }
+  # A line and its two ends
+  ends:
+    space: poincare-disk
+    points:
+      A: { at: [-0.45, 0.05], movable: true }
+      B: { at: [0.4, 0.25], movable: true }
+    objects:
+      r: { line: [A, B] }
+      I: { ideal: [A, B] }
+      J: { ideal: [B, A] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # A is the clock at rest, B and C two that move
+  clocks:
+    space: poincare-disk
+    projection: hyperboloid
+    grid: unit
+    points:
+      A: { at: [0, 0] }
+      B: { at: [0.33, 0.12], movable: true }
+      C: { at: [-0.5, 0.25], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+
+views:
+  klein: { of: triangle, projection: klein }
+  half: { of: triangle, projection: half-plane }
+  bowl: { of: triangle, projection: hyperboloid }
+  corner-klein: { of: corner, projection: klein }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: steps
+    show: [OA, AB, BC, CD, DE, O, A, B, C, D, E]
+    equal: [[OA, AB, BC, CD, DE]]
+    measure:
+      - equal: [OA, AB, BC, CD, DE]
+    questions:
+      - { id: reach-edge, choose: [ten, thousand, never], answer: never, reveal: figure }
+    sources:
+      - {
+          source: poincare-1905,
+          at: { it: 'capitolo IV, «The Non-Euclidean World»' },
+          register: F-97,
+        }
+    register: [V-51]
+  - id: shortest
+    kind: exploration
+    level: 2
+    scene: shortest
+    show: [s, AP, PB, O, A, B, P]
+    labels: { s: s }
+    measure:
+      - { sum: [AP, PB], at-least: s }
+    questions:
+      - { id: which-side, choose: [straight, centre, edge], answer: centre, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 12, p. 92' }, register: F-100 }
+    register: [V-52]
+  - id: two-parallels
+    kind: statement
+    level: 3
+    scene: parallels
+    show: [r, m, n, X, Y, A, B, P, C, D]
+    questions:
+      - { id: how-many, choose: [two, endless], answer: endless, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Affermazione 12.20, p. 101' }, register: F-48 }
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–104' }, register: F-53 }
+    register: [V-15, V-53]
+  - id: history
+    kind: note
+    level: 2
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 211–212' }, register: F-101 }
+      - { source: cannon-1997, at: { it: 'sezione 2, pp. 60–62' }, register: F-101 }
+      - { source: petrunin-2025, at: { it: 'capitolo 11, p. 89' }, register: F-56 }
+  - id: four-maps
+    kind: exploration
+    level: 3
+    scenes: [triangle, klein, half, bowl]
+    show: [AB, BC, CA, ABC, CAB, CBA, ACB]
+    labels: { CAB: α, CBA: β, ACB: γ }
+    measure:
+      - { values: [CAB, CBA, ACB] }
+      - { values: [AB, BC, CA] }
+    questions:
+      - { id: what-changes, choose: [lengths, angles, nothing], answer: nothing, reveal: figure }
+    sources:
+      - { source: cannon-1997, at: { it: 'sezione 7, pp. 69–70' }, register: F-100 }
+      - { source: petrunin-2025, at: { it: 'capitoli 12 e 17, pp. 91 e 139' }, register: F-100 }
+  - id: true-angles
+    kind: exploration
+    level: 3
+    scenes: [corner, corner-klein]
+    show: [r, p, PQB, A, B, P]
+    measure:
+      - { values: [PQB] }
+    questions:
+      - { id: which-map, choose: [poincare, klein, both], answer: poincare, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 12, p. 93' }, register: F-51 }
+      - { source: petrunin-2025, at: { it: 'Teorema 13.10, p. 107' }, register: F-40 }
+    register: [V-54]
+  - id: name
+    kind: exploration
+    level: 4
+    scene: ends
+    show: [r, I, J, A, B]
+    questions:
+      - { id: how-many-ends, choose: [none, one, two], answer: two, reveal: figure }
+    sources:
+      - { source: acampo-2014, at: { it: 'sezione 4, p. 18' }, register: F-98 }
+  - id: clocks
+    kind: return
+    level: 4
+    scene: clocks
+    show: [AB, AC, A, B, C]
+    questions:
+      - { id: clock-at-rest, choose: [bottom, side, rim], answer: bottom, reveal: figure }
+    sources:
+      - { source: zenginoglu-2024, at: { it: 'sezione III, pp. 9–10' }, register: F-99 }
+      - { source: cannon-1997, at: { it: 'sezione 3, pp. 63–64' }, register: F-99 }
+    register: [V-55]

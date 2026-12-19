@@ -57,14 +57,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card hyperbolic-plane
-title: Il piano iperbolico
-
-Lo spazio in cui, per un punto fuori da una retta, passano almeno due parallele. Lobačevskij e Bolyai ne pubblicarono la geometria, ciascuno per conto suo. Gauss ne scrisse soltanto in lettere private.
-
-### how
-Una breve storia, poi più mappe dello stesso spazio da confrontare.
-
 ## card hyperbolic-triangles
 title: Triangoli iperbolici
 

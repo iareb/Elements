@@ -749,6 +749,60 @@ V-04:
     By calculation, adding the displacements along the two directions: 2 + 0, 0 + 2 and 2 + 2 in
     the first; 1 + 1, 1 + 1 and 2 + 0 in the second. The angle is the ordinary one, 90° in both.
 
+F-97:
+  claim: >-
+    Poincaré imagines a world in a sphere, hottest at the centre, whose temperature falls to
+    absolute zero at the edge as R² − r²; everything shrinks with it. Who lives there takes it for
+    infinite: their steps shrink too, and they never reach the edge. Their geometry is not Euclid's.
+  status: checked
+  sources:
+    - { source: poincare-1905, at: 'chapter IV, “The Non-Euclidean World”' }
+
+F-98:
+  claim: >-
+    The names hyperbolic, elliptic and parabolic geometry are Klein's (1871), for the geometry of
+    Lobachevsky and Bolyai, that of the sphere and Euclid's, according to the points at infinity of
+    a line: two real ones, two imaginary ones, or two that coincide. A hyperbola meets the line at
+    infinity in two points, a parabola in one, an ellipse in none. The name is older than
+    relativity, and does not come from the hyperboloid, as Cannon and others suggest (§ 3, p. 64).
+  status: checked
+  sources:
+    - { source: acampo-2014, at: 'section 4, p. 18, which quotes Klein' }
+
+F-99:
+  claim: >-
+    In relativity, clocks that leave one event at different constant speeds show the same time at
+    the points of a hyperboloid (in one dimension of space, a hyperbola); measured with the metric
+    of space and time, that surface is the hyperbolic plane.
+  status: checked
+  sources:
+    - { source: zenginoglu-2024, at: 'section III, pp. 9–10' }
+    - { source: cannon-1997, at: 'section 3, pp. 63–64' }
+
+F-100:
+  claim: >-
+    Beltrami found both disks, the conformal one, usually named after Poincaré, and the projective
+    one, named after Klein. In the first, lines are arcs at right angles to the edge, or diameters;
+    in the second, chords; in the half-plane, half circles and vertical half lines; on the
+    hyperboloid, sections by planes through the origin. Maps of one plane, with exact ways from one
+    to another.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 12, pp. 91–92; chapter 17, pp. 139–141' }
+    - { source: cannon-1997, at: 'section 7, pp. 69–74' }
+
+F-101:
+  claim: >-
+    Saccheri (1733) supposed the fifth postulate false to find a contradiction, and so proved
+    propositions found again by Lobachevsky and Bolyai. Lobachevsky was the first to publish, in
+    1829; Bolyai's work came out a few years later as an appendix to a book by his father, who had
+    tried in vain to prove the postulate and to keep his son from it. Gauss had a clear picture by
+    1817, and wrote of it only in letters, unwilling to face the controversy.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 5, pp. 211–212' }
+    - { source: cannon-1997, at: 'section 2, pp. 60–62' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -1175,3 +1229,54 @@ V-50:
     A whole turn is 2π radians, so 2π × 180/π = 360° (F-95). Two right angles make a straight line
     (Euclid, Def. 10 and I.13), so half a turn is 180° and a right angle 90°. 360/12 = 30; at two
     o'clock the minute hand is on the 12 and the hour hand on the 2.
+
+V-51:
+  claim: >-
+    In the Poincaré disk equal steps from the centre get shorter on the map and never reach the
+    edge: n steps of length 1 end at tanh(n/2) of the radius. After ten, on a disk of radius 10 cm,
+    less than a hundredth of a millimetre is left.
+  status: checked
+  how: >-
+    The distance from the centre is 2·artanh(r), which grows without end as r nears 1. 1 − tanh 5 ≈
+    0.0000908; on 100 mm, 0.00908 mm. A shrinking as R² − r² (F-97) gives these same distances, up
+    to the unit: the integral of 2/(1 − r²) is 2·artanh(r).
+
+V-52:
+  claim: >-
+    In the Poincaré disk the shortest way between two points bends toward the centre, and is
+    straight only when the centre is in line with them.
+  status: checked
+  how: >-
+    It lies on a circle that meets the edge at right angles (F-100), whose centre is outside the
+    disk; the arc inside bulges toward the centre of the disk, so between A and B it is on the
+    centre's side of the chord. Computed on 1,000 random pairs: the middle point of the shortest way
+    is always nearer the centre than the place where its ray meets the chord.
+
+V-53:
+  claim: >-
+    In the hyperbolic plane endless lines pass through a point without meeting a given line: all
+    those between two such lines, on the side away from it.
+  status: checked
+  how: >-
+    Two such lines exist (F-48). One between them, on both sides of P, stays in the two opposite
+    angles they make that do not contain the given line; to meet it, it would have to cross one of
+    the two again, and two lines meet only once.
+
+V-54:
+  claim: >-
+    No map of the hyperbolic plane draws every line straight and every angle true.
+  status: checked
+  how: >-
+    On such a map a triangle would be one of the plane of Euclid with the same angles, which add up
+    to 180° (I.32); in the hyperbolic plane they add up to less (F-40).
+
+V-55:
+  claim: >-
+    Of the clocks that leave one event and show the same time, the one at rest is at the lowest
+    point of the hyperboloid, and the faster the others, the farther from it. The speed of light is
+    never reached.
+  status: checked
+  how: >-
+    With the speed of light as unit, the points have t² − x² − y² = 1, so t = 1 at rest and more
+    otherwise. At distance d from the lowest point the speed is tanh d, which grows with d and stays
+    under 1.

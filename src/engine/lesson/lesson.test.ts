@@ -69,6 +69,7 @@ describe('the content', () => {
       'great-circles',
       'spherical-triangles',
       'euclid-on-the-sphere',
+      'hyperbolic-plane',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -553,7 +554,7 @@ describe('readable problems in broken content', () => {
 
   it('refuses a citation of a register entry that does not exist', () => {
     const problems = problemsAfter((f) => {
-      f.register.text = edit(f.register.text, 'F-05:', 'F-99:')
+      f.register.text = edit(f.register.text, 'F-05:', 'F-999:')
     })
     // Cited by Euclid on the sphere, and by the assumption of I.1, its prediction question and its critical note
     expect(problems.map((p) => [p.where, p.message])).toEqual([
