@@ -12,6 +12,7 @@ import type { Point } from '../engine/plane.ts'
 import { arriving } from '../engine/lesson/motion.ts'
 import { segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
+import { cycleAt } from '../engine/space/ideal.ts'
 import type { Mat3, Vec3 } from '../engine/space/vec3.ts'
 import type { SceneDef } from '../engine/lesson/schema.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
@@ -178,9 +179,14 @@ function halfPlaneBounds(
     if (roaming.has(n)) continue
     const v = (figure as Figure<Vec3>).get(n)
     if (v?.kind === 'point') add(v.at)
+    // At infinity on the edge, or, at the top, nowhere on the map
+    else if (v?.kind === 'ideal' && halfPlaneChart.toChart(v.at).y < 1) add(v.at)
+    else if (v?.kind === 'segment' && v.length === Infinity)
+      for (let i = 0; i <= 4; i++) add(hyperbolic.along(v.from, v.to, i / 4 / 10))
     else if (v?.kind === 'segment')
       for (let i = 0; i <= 8; i++) add(hyperbolic.along(v.from, v.to, i / 8))
-    else if (v?.kind === 'polygon') v.vertices.forEach(add)
+    else if (v?.kind === 'polygon') (v.sides ? [] : v.vertices).forEach(add)
+    else if (v?.kind === 'cycle') for (let s = -1; s <= 1; s += 0.25) add(cycleAt(v.cycle)(s))
     else if (v?.kind === 'circle') {
       // A circle there is one for the eye too, its centre a little higher
       const c = halfPlaneChart.toChart(v.center)
@@ -671,7 +677,16 @@ function Patterns({ id }: { id: string }) {
 }
 
 /** Small things above large ones, so each can be reached */
-const DEPTH: Value<unknown>['kind'][] = ['polygon', 'circle', 'line', 'segment', 'angle', 'point']
+const DEPTH: Value<unknown>['kind'][] = [
+  'polygon',
+  'circle',
+  'cycle',
+  'line',
+  'segment',
+  'angle',
+  'ideal',
+  'point',
+]
 
 /** What the reader can touch, with room for a finger around it; with the keyboard, Tab and Enter */
 function TargetLayer({

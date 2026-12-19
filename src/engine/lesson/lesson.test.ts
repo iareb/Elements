@@ -618,6 +618,26 @@ describe('readable problems in broken content', () => {
     expect(problems[0]!.line).toBeGreaterThan(0)
   })
 
+  it('refuses to measure what goes on to infinity', () => {
+    const problems = problemsAfter((f) => {
+      const l = f.lessons.find((x) => x.yaml.path.includes('/i32/'))!
+      l.yaml.text = edit(
+        l.yaml.text,
+        '  disk:\n    space: poincare-disk\n',
+        '  disk:\n    space: poincare-disk\n    grid: none\n',
+      )
+      const at = l.yaml.text.indexOf('  disk:')
+      const cut = l.yaml.text.indexOf('AB: { segment: [A, B] }', at)
+      l.yaml.text = `${l.yaml.text.slice(0, cut)}I: { ideal: [A, B] }\n      AB: { segment: [A, I] }${l.yaml.text.slice(cut + 'AB: { segment: [A, B] }'.length)}`
+      l.yaml.text = edit(
+        l.yaml.text,
+        '      - { scene: disk, sum:',
+        '      - { scene: disk, values: [AB] }\n      - { scene: disk, sum:',
+      )
+    })
+    expect(problems.map((p) => p.message)).toEqual(['AB goes on to infinity: it has no length'])
+  })
+
   it('refuses a link in a text that leads nowhere', () => {
     const problems = problemsAfter((f) => {
       const l = i1(f)
@@ -634,7 +654,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon, antipode, lune; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

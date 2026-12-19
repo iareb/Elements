@@ -654,7 +654,7 @@ function checkSection(
     }
     state.quiet?.forEach((n, i) => {
       const kind = checkName([...statePath, 'quiet', i], n, scenes, report)
-      if (kind && kind !== 'point')
+      if (kind && kind !== 'point' && kind !== 'ideal')
         report([...statePath, 'quiet', i], `${n} is a ${kind}: only points can be left out`)
     })
     for (const [target, source] of Object.entries(state.arrive ?? {})) {
@@ -681,7 +681,7 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : kind === 'line' || kind === 'circle'
+          : kind === 'line' || kind === 'circle' || kind === 'cycle'
             ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
             : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
@@ -750,7 +750,8 @@ function checkSection(
         const p = [...qp, 'touch', j]
         const kind = checkName(p, n, scenes, report)
         if (!kind) return
-        if (kind === 'line') report(p, `${n} is a line: it has no place to touch`)
+        if (['line', 'cycle', 'ideal'].includes(kind))
+          report(p, `${n} is a ${kind}: it has no place to touch`)
         else if (!shown.has(n)) report(p, `${n} is not shown: add it to show`)
         const measured =
           {
@@ -888,6 +889,12 @@ function checkName(
       )
       return undefined
     }
+    const def = scene.objects[name]
+    if (allowed && def && 'segment' in def)
+      if (def.segment.some((n) => kindsOf(scene).get(n) === 'ideal')) {
+        report(path, `${name} goes on to infinity: it has no length`)
+        return undefined
+      }
     kind = k
   }
   return kind

@@ -3,14 +3,15 @@
 // A lesson says "the circle with centre A through B" or "where cA meets cB"; the space
 // decides how to compute it, and a renderer decides how to draw it.
 
-import type { Mat3 } from './vec3.ts'
+import type { Mat3, Vec3 } from './vec3.ts'
 
 export type SpaceKind = 'euclidean' | 'spherical' | 'hyperbolic'
 
-/** A line (the whole geodesic through a and b) or a circle. */
+/** A line (the whole geodesic through a and b), a circle or, in the hyperbolic plane, the section by any plane ⟨p, normal⟩ = level: a horocycle, an equidistant (ideal.ts). */
 export type Curve<P> =
   | { readonly kind: 'line'; readonly a: P; readonly b: P }
   | { readonly kind: 'circle'; readonly center: P; readonly radius: number }
+  | { readonly kind: 'section'; readonly normal: Vec3; readonly level: number }
 
 export interface Space<P> {
   readonly kind: SpaceKind

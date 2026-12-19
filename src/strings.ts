@@ -161,6 +161,8 @@ export const strings = {
   degrees: (name: string, value: number) => `${name} = ${decimal.format(value)}°`,
   kilometres: (name: string, value: number) => `${name} = ${kilometres.format(value)} km`,
   squareKilometres: (name: string, value: number) => `${name} = ${kilometres.format(value)} km²`,
+  /** An area in the hyperbolic plane, as what the angles of a triangle lack */
+  defect: (name: string, value: number) => `${name} = ${decimal.format(value)}° di difetto`,
   /** An area on the sphere, as a share of the whole sphere */
   shareOfSphere: (name: string, value: number) => `${name} = ${decimal.format(value)}% della sfera`,
   area: (name: string) => `area ${name}`,

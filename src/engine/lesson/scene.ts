@@ -6,18 +6,37 @@
 import { hyperbolic, sphere } from '../space/curved.ts'
 import { euclidean } from '../space/euclidean.ts'
 import { line, type Curve, type Space } from '../space/space.ts'
+import {
+  betweenIdeals,
+  equidistant,
+  FAR,
+  horocycle,
+  idealEnd,
+  nearestOnCycle,
+  sectionOf,
+  sideBetween,
+  standIn,
+  toIdeal,
+  type Cycle,
+} from '../space/ideal.ts'
 import type { Vec3 } from '../space/vec3.ts'
 import type { SceneDef, SpaceName } from './schema.ts'
 
 export type Value<P> =
   | { kind: 'point'; at: P }
+  /** A segment to a point at infinity has no end: its length is Infinity, and `to` only far enough to draw it */
   | { kind: 'segment'; from: P; to: P; length: number; way?: Way }
   /** The whole line through two points */
   | { kind: 'line'; a: P; b: P }
   | { kind: 'circle'; center: P; radius: number }
+  /** A point at infinity of the hyperbolic plane: its direction, and an ordinary point to draw it by */
+  | { kind: 'ideal'; direction: Vec3; at: P }
+  /** A horocycle or an equidistant of the hyperbolic plane */
+  | { kind: 'cycle'; cycle: Cycle }
   /** The angle from-vertex-to, in degrees, in [0, 180] */
   | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true }
-  | { kind: 'polygon'; vertices: P[]; area: number }
+  /** `sides`: the way along each one, when a corner is at infinity */
+  | { kind: 'polygon'; vertices: P[]; area: number; sides?: ((t: number) => P)[] }
 
 /** How a segment of the sphere goes: the long way round, or straight on a flat map */
 export type Way = 'long' | 'flat'
@@ -102,6 +121,8 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     if ('segment' in def) kinds.set(name, 'segment')
     else if ('line' in def) kinds.set(name, 'line')
     else if ('circle' in def) kinds.set(name, 'circle')
+    else if ('ideal' in def) kinds.set(name, 'ideal')
+    else if ('horocycle' in def || 'equidistant' in def) kinds.set(name, 'cycle')
     else if (
       'intersection' in def ||
       'along' in def ||
@@ -133,6 +154,17 @@ export function evaluate<P>(
   const pointOf = (name: string): P | undefined => {
     const v = figure.get(name)
     return v?.kind === 'point' ? v.at : undefined
+  }
+
+  /** A point at infinity: its direction (check.ts keeps them in the hyperbolic plane, where a point is a Vec3) */
+  const idealOf = (name: string): Vec3 | undefined => {
+    const v = figure.get(name)
+    return v?.kind === 'ideal' ? v.direction : undefined
+  }
+  /** A point, or one on the way to a point at infinity: as good, to say which way a line goes */
+  const wayOf = (name: string, from: P): P | undefined => {
+    const n = idealOf(name)
+    return n ? (toIdeal(from as Vec3, n, 1) as P) : pointOf(name)
   }
 
   for (const name of Object.keys(scene.points)) {
@@ -175,6 +207,7 @@ export function evaluate<P>(
     if (v?.kind === 'circle') return { kind: 'circle', center: v.center, radius: v.radius }
     if (v?.kind === 'segment') return line(v.from, v.to)
     if (v?.kind === 'line') return line(v.a, v.b)
+    if (v?.kind === 'cycle') return sectionOf(v.cycle) as Curve<P>
     return undefined
   }
 
@@ -193,11 +226,48 @@ export function evaluate<P>(
     if (done !== undefined) settle(done)
     if (halted()) return { ok: true, figure, ...verdict }
     done = name
-    if ('segment' in def) {
+    if ('ideal' in def) {
+      const [a, b] = def.ideal.map(pointOf)
+      if (a === undefined || b === undefined) continue
+      if (space.distance(a, b) < DEGENERATE_EPSILON)
+        return {
+          ok: false,
+          reason: `${name}: ${def.ideal.join(' and ')} coincide, so no direction`,
+        }
+      const direction = idealEnd(a as Vec3, b as Vec3)
+      figure.set(name, { kind: 'ideal', direction, at: standIn(direction) as P })
+    } else if ('horocycle' in def) {
+      const [n, p] = [idealOf(def.horocycle.center), pointOf(def.horocycle.through)]
+      if (n === undefined || p === undefined) continue
+      figure.set(name, { kind: 'cycle', cycle: horocycle(n, p as Vec3) })
+    } else if ('equidistant' in def) {
+      const [l, p] = [curveOf(def.equidistant.of), pointOf(def.equidistant.through)]
+      if (l?.kind !== 'line' || p === undefined) continue
+      figure.set(name, { kind: 'cycle', cycle: equidistant(l.a as Vec3, l.b as Vec3, p as Vec3) })
+    } else if ('segment' in def && def.segment.some(idealOf)) {
+      const [i, j] = def.segment.some((n, k) => k === 0 && idealOf(n)) ? [1, 0] : [0, 1]
+      const [from, n] = [pointOf(def.segment[i]!), idealOf(def.segment[j]!)]
+      if (from === undefined || n === undefined) continue
+      const to = toIdeal(from as Vec3, n, FAR) as P
+      figure.set(name, { kind: 'segment', from, to, length: Infinity })
+    } else if ('segment' in def) {
       const [a, b] = def.segment.map(pointOf)
       if (a === undefined || b === undefined) continue
       const s = { from: a, to: b, ...(def.way && { way: def.way }) }
       figure.set(name, { kind: 'segment', ...s, length: segmentLength(space, s) })
+    } else if ('line' in def && def.line.some(idealOf)) {
+      const [m, n] = def.line.map(idealOf)
+      const p = def.line.map(pointOf).find((x) => x !== undefined)
+      if (m && n) {
+        if (Math.hypot(m[0] - n[0], m[1] - n[1]) < DEGENERATE_EPSILON)
+          return {
+            ok: false,
+            reason: `${name}: ${def.line.join(' and ')} are one point at infinity`,
+          }
+        const [a, b] = betweenIdeals(m, n) as [P, P]
+        figure.set(name, { kind: 'line', a, b })
+      } else if (p !== undefined)
+        figure.set(name, { kind: 'line', a: p, b: toIdeal(p as Vec3, (m ?? n)!, 1) as P })
     } else if ('line' in def) {
       const [a, b] = def.line.map(pointOf)
       if (a === undefined || b === undefined) continue
@@ -296,8 +366,10 @@ export function evaluate<P>(
       if (p === undefined) continue
       figure.set(name, { kind: 'point', at: [-p[0], -p[1], -p[2]] as unknown as P })
     } else if ('angle' in def) {
-      const [a, v, b] = def.angle.map(pointOf)
-      if (a === undefined || v === undefined || b === undefined) continue
+      const v = pointOf(def.angle[1])
+      if (v === undefined) continue
+      const [a, b] = [wayOf(def.angle[0], v), wayOf(def.angle[2], v)]
+      if (a === undefined || b === undefined) continue
       const degrees = (space.angle(v, a, b) * 180) / Math.PI
       figure.set(name, {
         kind: 'angle',
@@ -306,6 +378,31 @@ export function evaluate<P>(
         to: b,
         degrees,
         ...(def.right && { right: true }),
+      })
+    } else if (def.polygon.some(idealOf)) {
+      // A triangle with corners at infinity, where the angle is 0: its area is the defect
+      const corners = def.polygon.map((n) => {
+        const v = figure.get(n)
+        return v?.kind === 'ideal' || v?.kind === 'point' ? v.at : undefined
+      })
+      if (corners.some((p) => p === undefined)) continue
+      const angles = def.polygon.map((n, i) => {
+        const v = pointOf(n)
+        if (v === undefined) return 0
+        const [a, b] = [1, 2].map((k) => wayOf(def.polygon[(i + k) % 3]!, v)) as [P, P]
+        return space.angle(v, a, b)
+      })
+      figure.set(name, {
+        kind: 'polygon',
+        vertices: corners as P[],
+        area: Math.PI - angles.reduce((s, x) => s + x, 0),
+        sides: def.polygon.map((n, i) => {
+          const [p, q] = [n, def.polygon[(i + 1) % 3]!].map((name) => {
+            const ideal = idealOf(name)
+            return ideal ? { ideal } : { point: pointOf(name) as Vec3 }
+          })
+          return sideBetween(p!, q!) as (t: number) => P
+        }),
       })
     } else {
       const vertices = def.polygon.map(pointOf)
@@ -365,6 +462,7 @@ function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
     const reach = space.distance(v.center, toward)
     return space.along(v.center, toward, v.radius / reach)
   }
+  if (v.kind === 'cycle') return nearestOnCycle(v.cycle, p as Vec3) as P
   if (v.kind !== 'line' && v.kind !== 'segment') return p
   const [a, b] = v.kind === 'line' ? [v.a, v.b] : [v.from, v.to]
   if (space.distance(a, b) < DEGENERATE_EPSILON) return a

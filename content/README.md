@@ -164,6 +164,23 @@ grid: unit # circles about the centre at distances 1, 2 and 3, with lines throug
 
 The bowl is cut as far up as the figure needs. From higher than 45° all of it is seen; from lower, the near side hides something, which shows through dotted.
 
+### Points at infinity
+
+Every line of the hyperbolic plane ends at two points that are not in it, on the edge of the disk. They are drawn as open dots.
+
+```yaml
+objects:
+  I: { ideal: [A, B] } # where the line from A through B ends, beyond B
+  a: { line: [P, I] } # the line through P that meets AB only there: asymptotic
+  s: { segment: [P, I] } # without end, so it has no length to measure or mark equal
+  QPI: { angle: [Q, P, I] } # with Q the foot of P on AB, the angle of parallelism
+  T: { polygon: [P, I, J] } # a triangle can have corners at infinity, where its angle is 0
+  h: { horocycle: { center: I, through: P } } # a circle whose centre is at infinity
+  e: { equidistant: { of: r, through: P } } # the points as far as P from the line r, on its side
+```
+
+A point can be bound to a horocycle or an equidistant (`on: e`), and they meet lines and circles like any curve, with a `pick`. An area of the hyperbolic plane is shown as the defect, what the angles of a triangle lack to 180°.
+
 ## One scene on several maps
 
 A view is a scene again, on another map. The points are the same, and stay where the reader left them when the map changes. A section names it as it names a scene.

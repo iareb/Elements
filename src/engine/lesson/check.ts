@@ -15,6 +15,7 @@ export interface SceneProblem {
 
 type Kind = Value<unknown>['kind']
 
+const HYPERBOLIC_KINDS = { ideal: 'point at infinity', cycle: 'horocycle or equidistant' }
 const HYPERBOLIC_MAPS = ['klein', 'half-plane', 'hyperboloid'] as const
 
 export function checkScene(scene: SceneDef): SceneProblem[] {
@@ -60,10 +61,21 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       )
   }
 
+  /** Kinds in words, leaving out of a choice those this space does not have */
+  const kindNames = (list: Kind[]) =>
+    list
+      .filter(
+        (k) => list.length === 1 || scene.space === 'poincare-disk' || !(k in HYPERBOLIC_KINDS),
+      )
+      .map((k) => HYPERBOLIC_KINDS[k as keyof typeof HYPERBOLIC_KINDS] ?? k)
+      .join(' or ')
   const need = (path: Path, name: string, ok: Kind[], what: string) => {
     if (!defined.has(name)) report(path, `${what} ${name} is not defined above`)
     else if (!ok.includes(kinds.get(name)!))
-      report(path, `${what} ${name} should be a ${ok.join(' or ')}, but it is a ${kinds.get(name)}`)
+      report(
+        path,
+        `${what} ${name} should be a ${kindNames(ok)}, but it is a ${kindNames([kinds.get(name)!])}`,
+      )
   }
 
   // A point bound to a curve can be named only after it
@@ -75,7 +87,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     if (!(p.on in scene.objects)) report(['points', name, 'on'], `${p.on} is not in this scene`)
     else if (winding(p.on))
       report(['points', name, 'on'], `${name} cannot stay on ${p.on}, which is not the shorter arc`)
-    else if (kind !== 'segment' && kind !== 'line' && kind !== 'circle')
+    else if (kind !== 'segment' && kind !== 'line' && kind !== 'circle' && kind !== 'cycle')
       report(
         ['points', name, 'on'],
         `${name} can stay on a segment, a line or a circle, but ${p.on} is a ${kind}`,
@@ -86,8 +98,26 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
   for (const [name, def] of Object.entries(scene.objects)) {
     const p = ['objects', name]
     if (defined.has(name)) report(p, `the name ${name} is used twice in this scene`)
-    if ('segment' in def) {
-      def.segment.forEach((n) => need(p, n, ['point'], 'the endpoint'))
+    const hyperbolicOnly = (what: string) =>
+      scene.space !== 'poincare-disk' && report(p, `${name}: only the hyperbolic plane has ${what}`)
+    /** How many of some names are points at infinity */
+    const ideals = (names: readonly string[]) =>
+      names.filter((n) => defined.has(n) && kinds.get(n) === 'ideal').length
+    if ('ideal' in def) {
+      def.ideal.forEach((n) => need(p, n, ['point'], 'the point'))
+      hyperbolicOnly('points at infinity')
+    } else if ('horocycle' in def) {
+      need(p, def.horocycle.center, ['ideal'], 'the centre')
+      need(p, def.horocycle.through, ['point'], 'the point')
+      hyperbolicOnly('horocycles')
+    } else if ('equidistant' in def) {
+      need(p, def.equidistant.of, ['line', 'segment'], 'the line')
+      need(p, def.equidistant.through, ['point'], 'the point')
+      hyperbolicOnly('these curves: in the plane they are lines')
+    } else if ('segment' in def) {
+      def.segment.forEach((n) => need(p, n, ['point', 'ideal'], 'the endpoint'))
+      if (ideals(def.segment) === 2)
+        report(p, `${name}: between two points at infinity there is a whole line (line)`)
       if (def.way && !sphere)
         report(
           p,
@@ -99,7 +129,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('antipode' in def) {
       need(p, def.antipode, ['point'], 'the point')
       if (!sphere) report(p, `${name}: only the sphere has opposite points`)
-    } else if ('line' in def) def.line.forEach((n) => need(p, n, ['point'], 'the point'))
+    } else if ('line' in def) def.line.forEach((n) => need(p, n, ['point', 'ideal'], 'the point'))
     else if ('corner' in def) {
       def.corner.forEach((n) => need(p, n, ['point'], 'the point'))
       if (scene.space !== 'euclidean')
@@ -113,7 +143,9 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       else if (typeof def.circle.radius === 'string')
         need(p, def.circle.radius, ['segment'], 'the radius')
     } else if ('intersection' in def) {
-      def.intersection.forEach((n) => need(p, n, ['circle', 'segment', 'line'], 'the curve'))
+      def.intersection.forEach((n) =>
+        need(p, n, ['circle', 'segment', 'line', 'cycle'], 'the curve'),
+      )
       for (const n of def.intersection.filter(winding))
         report(p, `${name}: ${n} is not the shorter arc, so it does not stand for its line`)
       if (def.intersection[0] === def.intersection[1])
@@ -123,7 +155,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
         by.forEach((n) => need(p, n, ['point'], 'the point'))
       } else if (
         scene.space === 'sphere' ||
-        def.intersection.some((n) => kinds.get(n) === 'circle')
+        def.intersection.some((n) => ['circle', 'cycle'].includes(kinds.get(n) ?? ''))
       )
         report(
           p,
@@ -140,8 +172,13 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('mirror' in def) {
       need(p, def.mirror.point, ['point'], 'the point')
       def.mirror.in.forEach((n) => need(p, n, ['point'], 'the point'))
-    } else if ('angle' in def) def.angle.forEach((n) => need(p, n, ['point'], 'the point'))
-    else def.polygon.forEach((n) => need(p, n, ['point'], 'the vertex'))
+    } else if ('angle' in def)
+      def.angle.forEach((n, i) => need(p, n, i === 1 ? ['point'] : ['point', 'ideal'], 'the point'))
+    else {
+      def.polygon.forEach((n) => need(p, n, ['point', 'ideal'], 'the vertex'))
+      if (ideals(def.polygon) > 0 && def.polygon.length !== 3)
+        report(p, `${name}: only a triangle can have a vertex at infinity`)
+    }
     defined.add(name)
     for (const point of bound.get(name) ?? []) defined.add(point)
   }

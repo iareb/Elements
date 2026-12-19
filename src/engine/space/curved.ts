@@ -108,6 +108,7 @@ function makeCurved(k: K): Space<Vec3> {
       const n = Math.hypot(...g)
       return { g: [g[0] / n, g[1] / n, g[2] / n], h: 0 }
     }
+    if (c.kind === 'section') return { g: lower(c.normal), h: c.level }
     // Circle: ⟨p, c⟩ = cos r on the sphere, −cosh r on the hyperboloid
     return { g: lower(c.center), h: k * C(c.radius) }
   }

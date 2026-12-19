@@ -134,6 +134,18 @@ export const objectDef = z.union([
    * other two, as far as the point opposite to it; a polygon, whose area is twice its angle
    */
   z.strictObject({ lune: z.tuple([objectName, objectName, objectName]), role }),
+  /**
+   * In the hyperbolic plane: the point at infinity where the line from the first point through
+   * the second ends. A segment can go to it, without end; a line, an angle, a triangle can have it
+   */
+  z.strictObject({ ideal: pair, role }),
+  /** In the hyperbolic plane: the circle through a point whose centre is at infinity */
+  z.strictObject({
+    horocycle: z.strictObject({ center: objectName, through: objectName }),
+    role,
+  }),
+  /** In the hyperbolic plane: the points as far from a line as a point is, on its side of it */
+  z.strictObject({ equidistant: z.strictObject({ of: objectName, through: objectName }), role }),
 ])
 
 export const spaceName = z.enum(['euclidean', 'poincare-disk', 'sphere'])

@@ -1565,6 +1565,13 @@ select {
   stroke-opacity: 0.15;
 }
 
+/* A point at infinity: on the edge of the map, not in the plane */
+.point.ideal {
+  fill: var(--raised);
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
 .point.behind {
   fill: none;
   stroke: var(--ink);

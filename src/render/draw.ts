@@ -9,6 +9,7 @@
 
 import type { Point } from '../engine/plane.ts'
 import { segmentAt, type Figure } from '../engine/lesson/scene.ts'
+import { cycleAt, FAR } from '../engine/space/ideal.ts'
 import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { MARKS } from '../palette/palette.ts'
@@ -273,8 +274,8 @@ export function draw<P>(
   const visiblePoints: Point[] = []
   for (const name of state.visible) {
     const v = figure.get(name)
-    const p = v?.kind === 'point' ? place(v.at) : undefined
-    if (p?.visible) visiblePoints.push(p)
+    const p = v?.kind === 'point' || v?.kind === 'ideal' ? place(v.at) : undefined
+    if (p?.visible && !p.off) visiblePoints.push(p)
   }
   const centroid = visiblePoints.length
     ? {
@@ -336,6 +337,27 @@ export function draw<P>(
             className: 'halo-fill',
           })
         points.push({ type: 'point', key: name, name, cx: p.x, cy: p.y, r, className: 'point' })
+        break
+      }
+      case 'ideal': {
+        // On the edge of the map, where the map has one there: an open dot, for what is not a point
+        const p = place(v.at)
+        if (p.gone || !p.visible) break
+        points.push({
+          type: 'point',
+          key: name,
+          name,
+          cx: p.x,
+          cy: p.y,
+          r: SIZES.point,
+          className: 'point ideal',
+        })
+        break
+      }
+      case 'cycle': {
+        // Twice this far from where it begins: near the edge, or past the rim of the bowl
+        const s = bowl ? (chart.reach ?? 2) + 1 : FAR / 2
+        curve(cycleAt(v.cycle) as unknown as (t: number) => P, -s, s)
         break
       }
       case 'segment': {
@@ -429,6 +451,13 @@ export function draw<P>(
         break
       }
       case 'polygon': {
+        /** The way along each side, from 0 to 1 */
+        const ways =
+          v.sides ??
+          v.vertices.map((p, i) => {
+            const q = v.vertices[(i + 1) % v.vertices.length]!
+            return (t: number) => space.along(p, q, t)
+          })
         let d: string
         /** On the globe a polygon partly behind is cut along the outline, which is not one of its sides */
         let cut = false
@@ -451,19 +480,15 @@ export function draw<P>(
           cut = clip.cut
         } else if (bowl) {
           // The surface lets it show through: the whole of it, when it is all on the bowl
-          const edge = v.vertices.flatMap((p, i) =>
-            Array.from({ length: BOWL_SIDE }, (_, k) =>
-              place(space.along(p, v.vertices[(i + 1) % v.vertices.length]!, k / BOWL_SIDE)),
-            ),
+          const edge = ways.flatMap((way) =>
+            Array.from({ length: BOWL_SIDE }, (_, k) => place(way(k / BOWL_SIDE))),
           )
           if (edge.some((p) => p.gone)) break
           d = edge.map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`).join('') + 'Z'
           cut = edge.some((p) => !p.visible)
         } else {
           // The sides one after the other; a polygon partly out of sight is not filled
-          const sides = v.vertices.map((p, i) =>
-            trace((t) => space.along(p, v.vertices[(i + 1) % v.vertices.length]!, t), 0, 1, place),
-          )
+          const sides = ways.map((way) => trace(way, 0, 1, place))
           if (!v.vertices.every((p) => place(p).visible) || sides.some((r) => r.length !== 1)) break
           d =
             sides
@@ -482,16 +507,7 @@ export function draw<P>(
         })
         if (cut && !sided) {
           // The outline follows the sides only, not the edge of the globe
-          const outline = v.vertices
-            .map((p, i) =>
-              trace(
-                (t) => space.along(p, v.vertices[(i + 1) % v.vertices.length]!, t),
-                0,
-                1,
-                place,
-              ),
-            )
-            .flat()
+          const outline = ways.flatMap((way) => trace(way, 0, 1, place))
           lines.push({
             type: 'path',
             key: `${name}-outline`,
@@ -678,9 +694,15 @@ export function draw<P>(
     if (!a.visible || !b.visible || len < SHORTEST_WRITTEN) continue
     const [nx, ny] = [-(b.y - a.y) / len, (b.x - a.x) / len]
     const half = spineOf(text)
-    const spots = [0.5, 0.4, 0.6, 0.3, 0.7].map((t) =>
-      flat ? { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) } : place(segmentAt(space, v)(t)),
-    )
+    // Beside its first part, when it goes on to infinity
+    const part = v.length === Infinity ? 1.5 / FAR : 1
+    const spots = [0.5, 0.4, 0.6, 0.3, 0.7]
+      .map((s) => s * part)
+      .map((t) =>
+        flat
+          ? { x: a.x + t * (b.x - a.x), y: a.y + t * (b.y - a.y) }
+          : place(segmentAt(space, v)(t)),
+      )
     const out = (spots[0]!.x - centroid.x) * nx + (spots[0]!.y - centroid.y) * ny < 0 ? -1 : 1
     const candidates = [out, -out].flatMap((side) =>
       spots.map((m) => beside(m, nx * side, ny * side, half, SIZES.labelOffset)),

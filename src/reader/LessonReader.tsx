@@ -565,7 +565,7 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
   )
 }
 
-/** The mean radius of the Earth, in kilometres (NASA, Earth fact sheet: F-90) */
+/** The mean radius of the Earth, in kilometres (NASA, Earth fact sheet: F-88) */
 const EARTH_RADIUS = 6371
 
 function Measures({
@@ -598,9 +598,17 @@ function Measures({
   const sphere = scene.space === 'sphere'
   const lengthOf = (radians: number) =>
     !sphere ? radians : scene.earth ? radians * EARTH_RADIUS : (radians * 180) / Math.PI
-  // An area on the sphere is a share of the whole sphere; on the Earth, square kilometres
+  // An area on the sphere is a share of the whole sphere; on the Earth, square kilometres. In the
+  // hyperbolic plane it is what the angles lack (F-40), so it is read in degrees
+  const hyperbolic = scene.space === 'poincare-disk'
   const areaOf = (area: number) =>
-    !sphere ? area : scene.earth ? area * EARTH_RADIUS ** 2 : (100 * area) / (4 * Math.PI)
+    hyperbolic
+      ? (area * 180) / Math.PI
+      : !sphere
+        ? area
+        : scene.earth
+          ? area * EARTH_RADIUS ** 2
+          : (100 * area) / (4 * Math.PI)
   const values = shown.flatMap((names) => {
     let total = 0
     let unit: 'degrees' | 'length' | 'area' = 'length'
@@ -617,7 +625,10 @@ function Measures({
         unit = 'degrees'
       } else return []
     }
+    // An angle whose sides have no direction, with two points in one place: there is none to show
+    if (!Number.isFinite(total)) return []
     const called = names.map(callOf).join(' + ')
+    if (unit === 'area' && hyperbolic) return [strings.defect(called, total)]
     if (unit === 'area' && sphere)
       return [(scene.earth ? strings.squareKilometres : strings.shareOfSphere)(called, total)]
     if (unit === 'degrees') return [strings.degrees(called, total)]
