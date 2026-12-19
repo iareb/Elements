@@ -49,4 +49,8 @@ December 18, 2026, M4 step 4.1, on the maintainer's phone (Motorola edge 60, Chr
 
 At rest the display runs at 60 Hz, during a gesture at 90 Hz, as in the sphere-r3f spike. All the slow frames but one came in the first swipe of each figure, while the display was changing its rate. The other one took 22 ms, in the last swipe of the first measure of the Earth; in every other later swipe the longest frame took at most 11.4 ms. A frame counts as slow when it takes more than half again the median.
 
+### The bowl
+
+December 19, 2026, M5 step 5.1, on the same phone and in the same way, the bowl of the hyperboloid with a triangle on it, in a trial lesson kept out of the repository: 1,274 frames, 11.1 ms median, 11.2 ms at the 95th percentile, 22.2 ms the longest, 4 slow, three of them in the first swipe. The points had moved after the swipes: the bowl did turn. It was then about half as wide as it is now: that it was too small to read came from the maintainer's eyes, not from the numbers. The larger one was not measured again.
+
 **Still not tried:** a real finger, which only the maintainer can try; an older or cheaper phone; a screen reader on the globe.
