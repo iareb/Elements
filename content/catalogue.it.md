@@ -57,14 +57,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card hyperbolic-triangles
-title: Triangoli iperbolici
-
-La somma degli angoli è sempre minore di 180°. E due triangoli con gli stessi angoli sono uguali: qui non puoi ingrandire un triangolo senza cambiargli gli angoli.
-
-### how
-Triangoli da trascinare sul disco, con angoli e area che cambiano insieme.
-
 ## card hyperbolic-parallels
 title: Due tipi di parallele
 

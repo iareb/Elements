@@ -201,6 +201,7 @@ F-40:
         source: petrunin-2025,
         at: 'Theorems 13.10 and 13.11, pp. 107–108; the defect and the area, p. 90',
       }
+    - { source: cannon-1997, at: 'section 13, fact 3, pp. 88–90' }
 
 F-41:
   claim: >-
@@ -803,6 +804,34 @@ F-101:
     - { source: heath-1908-1, at: 'note on Postulate 5, pp. 211–212' }
     - { source: cannon-1997, at: 'section 2, pp. 60–62' }
 
+F-102:
+  claim: >-
+    Gauss, in a letter of 1824: if the angle sum is under 180°, the angles of a triangle become as
+    small as one likes when its sides are long enough, yet its area never exceeds a limit, nor
+    reaches it.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 11, pp. 89–90, which quotes the letter' }
+
+F-103:
+  claim: >-
+    Lambert, in a work published after his death, found that without the fifth postulate the area
+    of a triangle is proportional to the difference between its angle sum and 180°, and that on
+    the sphere the sum is greater and the excess proportional to the area.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 5, pp. 212–213' }
+
+F-104:
+  claim: >-
+    In the hyperbolic plane a circle of radius r is 2π sinh r long and has area 2π(cosh r − 1). Both
+    grow exponentially, and almost all the area of a large circle is near its edge; for small r the
+    formulas are close to Euclid's.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Proposition 13.14, pp. 110–111, for the length' }
+    - { source: cannon-1997, at: 'section 13, fact 5, pp. 92–93' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -1280,3 +1309,62 @@ V-55:
     With the speed of light as unit, the points have t² − x² − y² = 1, so t = 1 at rest and more
     otherwise. At distance d from the lowest point the speed is tanh d, which grows with d and stays
     under 1.
+
+V-56:
+  claim: >-
+    Seven equal equilateral triangles fit round a point of the hyperbolic plane, each with three
+    angles of 360°/7, about 51.4°, adding up to about 154.3°; their sides are 1.09 long. In the
+    plane of Euclid angles of 60° leave room for six; seven make 420°, and five 300°.
+  status: checked
+  how: >-
+    In a right triangle with angles α and α/2, half of the equilateral one, cosh of half the side is
+    1/(2 sin(α/2)): with α = 360°/7 the side is 1.0905, and the vertices are at 0.49697 from the
+    centre of the disk. The angles measured on the figure are 51.43°. Three angles fix the triangle
+    (F-40), so its sides are the same everywhere.
+
+V-57:
+  claim: >-
+    When a triangle is cut by a segment from a vertex to the opposite side, its defect is the sum of
+    those of the two parts.
+  status: checked
+  how: >-
+    The two parts have the angles of the whole and two more on one line, 180° in all (I.13):
+    2 × 180° − (α + β + γ + 180°) = 180° − (α + β + γ). Checked on 1,000 figures by pnpm lessons.
+
+V-58:
+  claim: >-
+    The defect of a triangle of the hyperbolic plane is under 180°; with its three corners at
+    infinity the angles are 0°, and the defect is 180°.
+  status: checked
+  how: >-
+    The angles of a triangle are greater than 0°. Two lines with the same end at infinity make there
+    an angle that tends to 0° (the case of α = β = γ = 0 in F-40; computed as the corner goes away).
+
+V-59:
+  claim: >-
+    If two sides of a triangle of the hyperbolic plane are doubled from their common vertex, the
+    two other angles get smaller, taken together.
+  status: checked
+  how: >-
+    The larger triangle contains the smaller, so its area, and its defect, is greater (V-57), and the
+    angle at the vertex is the same. Computed on 1,000 random triangles, apart from the lesson.
+
+V-60:
+  claim: >-
+    In the hyperbolic plane a circle of radius 10 is about 69,198 long, against 62.8 in the plane of
+    Euclid. One more unit of radius multiplies the length by about e ≈ 2.718. Of the area of the
+    circle of radius 10, 63% is beyond radius 9, against 19%.
+  status: checked
+  how: >-
+    From F-104: 2π sinh 10 = 69,198.2; sinh(r + 1)/sinh r tends to e; 1 − (cosh 9 − 1)/(cosh 10 − 1)
+    = 0.632; in the plane 1 − 0.81 = 0.19.
+
+V-61:
+  claim: >-
+    With seven triangles round every point, the points at 1, 2, 3 and 4 steps from the centre are 7,
+    21, 56 and 147; with six, 6, 12, 18 and 24.
+  status: checked
+  how: >-
+    Ring by ring: a point has one or two neighbours in the ring before and two in its own, the others
+    go outward, and two neighbouring points of a ring share one outside. The same count gives 6 more
+    each time with six. The ratio tends to 2.618, (3 + √5)/2.

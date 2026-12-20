@@ -1,0 +1,291 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Triangles of the hyperbolic plane: seven paper triangles round a point, the sum under 180°, why
+# what is missing behaves as an area, the largest triangle, no scale models, and circles that
+# grow without measure. Structure only: the text is in it.md. Areas are shown as the defect.
+
+id: hyperbolic-triangles
+order: 802
+
+entries:
+  - id: defect
+    kind: definition
+    topic: triangles
+    target: statement
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'capitolo 11, p. 90; Teorema 13.10, p. 107' },
+          register: F-40,
+        }
+  - id: hyperbolic-angle-sum
+    kind: proposition
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 13.10, pp. 107–108' }, register: F-40 }
+      - { source: cannon-1997, at: { it: 'sezione 13, fatto 3, pp. 88–90' }, register: F-40 }
+
+givens: [triangle]
+
+assumptions:
+  area:
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 11, p. 90' }, register: F-40 }
+      - { source: cannon-1997, at: { it: 'sezione 13, fatto 3, pp. 88–89' }, register: F-40 }
+
+scenes:
+  # Seven equal triangles round O, each with three angles of 360°/7 (V-56)
+  seven:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      V1: { at: [0.496970425395181, 0] }
+    objects:
+      V2: { turn: { point: V1, around: O, by: 51.42857142857143 } }
+      V3: { turn: { point: V2, around: O, by: 51.42857142857143 } }
+      V4: { turn: { point: V3, around: O, by: 51.42857142857143 } }
+      V5: { turn: { point: V4, around: O, by: 51.42857142857143 } }
+      V6: { turn: { point: V5, around: O, by: 51.42857142857143 } }
+      V7: { turn: { point: V6, around: O, by: 51.42857142857143 } }
+      O1: { segment: [O, V1] }
+      O2: { segment: [O, V2] }
+      O3: { segment: [O, V3] }
+      O4: { segment: [O, V4] }
+      O5: { segment: [O, V5] }
+      O6: { segment: [O, V6] }
+      O7: { segment: [O, V7] }
+      s1: { segment: [V1, V2] }
+      s2: { segment: [V2, V3] }
+      s3: { segment: [V3, V4] }
+      s4: { segment: [V4, V5] }
+      s5: { segment: [V5, V6] }
+      s6: { segment: [V6, V7] }
+      s7: { segment: [V7, V1] }
+      t1: { polygon: [O, V1, V2] }
+      t2: { polygon: [O, V2, V3] }
+      t3: { polygon: [O, V3, V4] }
+      t4: { polygon: [O, V4, V5] }
+      t5: { polygon: [O, V5, V6] }
+      t6: { polygon: [O, V6, V7] }
+      t7: { polygon: [O, V7, V1] }
+      a1: { angle: [V1, O, V2] }
+  # D cuts the triangle in two, for the proof; it runs from B1 to C1, so it never reaches a corner
+  triangle:
+    space: poincare-disk
+    points:
+      A: { at: [0, 0.5], movable: true }
+      B: { at: [-0.68, -0.4], movable: true }
+      C: { at: [0.68, -0.4], movable: true }
+      D: { at: [0, -0.15], movable: true, on: inner }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      B1: { along: { from: B, direction: [B, C], times: 0.06 } }
+      C1: { along: { from: B, direction: [B, C], times: 0.94 } }
+      inner: { segment: [B1, C1] }
+      AD: { segment: [A, D] }
+      T: { polygon: [A, B, C] }
+      T1: { polygon: [A, B, D] }
+      T2: { polygon: [A, D, C] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      BAD: { angle: [B, A, D] }
+      DAC: { angle: [D, A, C] }
+      ADB: { angle: [A, D, B] }
+      ADC: { angle: [A, D, C] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # Three corners at infinity: A, B and C only say where they are, seen from the centre O
+  largest:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      A: { at: [0, 0.75], movable: true }
+      B: { at: [-0.65, -0.375], movable: true }
+      C: { at: [0.65, -0.375], movable: true }
+    objects:
+      I: { ideal: [O, A] }
+      J: { ideal: [O, B] }
+      K: { ideal: [O, C] }
+      IJ: { line: [I, J] }
+      JK: { line: [J, K] }
+      KI: { line: [K, I] }
+      T: { polygon: [I, J, K] }
+    degenerate:
+      - { when: { coincident: [O, A] }, response: keep-last-valid }
+      - { when: { coincident: [O, B] }, response: keep-last-valid }
+      - { when: { coincident: [O, C] }, response: keep-last-valid }
+  # AD is twice AB and AE twice AC
+  doubled:
+    space: poincare-disk
+    points:
+      A: { at: [0, 0.4], movable: true }
+      B: { at: [-0.4, -0.02], movable: true }
+      C: { at: [0.43, 0.02], movable: true }
+    objects:
+      D: { along: { from: A, direction: [A, B], times: 2 } }
+      E: { along: { from: A, direction: [A, C], times: 2 } }
+      AD: { segment: [A, D] }
+      AE: { segment: [A, E] }
+      BC: { segment: [B, C] }
+      DE: { segment: [D, E] }
+      small: { polygon: [A, B, C] }
+      large: { polygon: [A, D, E] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      ADE: { angle: [A, D, E] }
+      AED: { angle: [A, E, D] }
+    degenerate:
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # Circles of radius 1, 2, 3 and 4
+  circles:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      A: { at: [0.46211715726000973, 0] }
+    objects:
+      B: { along: { from: O, direction: [O, A], times: 2 } }
+      C: { along: { from: O, direction: [O, A], times: 3 } }
+      D: { along: { from: O, direction: [O, A], times: 4 } }
+      c1: { circle: { center: O, radius: 1 } }
+      c2: { circle: { center: O, radius: 2 } }
+      c3: { circle: { center: O, radius: 3 } }
+      c4: { circle: { center: O, radius: 4 } }
+      OA: { segment: [O, A] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: seven
+    show: [O1, O2, O3, O4, O5, O6, O7, s1, s2, s3, s4, s5, s6, s7, t1, t2, t3, t4, t5, t6, t7, a1]
+    quiet: [O, V1, V2, V3, V4, V5, V6, V7]
+    labels: { a1: α }
+    measure:
+      - { values: [a1] }
+    questions:
+      - { id: seventh, choose: [flat, dome, ruffle], answer: ruffle, reveal: figure }
+    register: [V-56]
+  - id: grow
+    kind: exploration
+    level: 2
+    scene: triangle
+    show: [AB, BC, CA, T, BAC, ABC, ACB, A, B, C]
+    quiet: [D]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - { values: [BAC, ABC, ACB], total: true }
+    questions:
+      - { id: larger-sum, choose: [up, same, down], answer: down, reveal: figure }
+    register: [F-40]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: triangle
+    show: [AB, BC, CA, T, BAC, ABC, ACB, A, B, C]
+    quiet: [D]
+    labels: { BAC: α, ABC: β, ACB: γ, T: T }
+    measure:
+      - { values: [BAC, ABC, ACB], total: true }
+      - { values: [T] }
+    questions:
+      - { id: missing, number: { answer: 30 } }
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 212–213' }, register: F-103 }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: triangle
+    register: [V-57]
+    steps:
+      - id: cut
+        show: [AB, BC, CA, AD, BAD, DAC, ABC, ACB]
+        labels: { BAD: α₁, DAC: α₂, ABC: β, ACB: γ }
+        refs: [given.triangle, post.1]
+        measure:
+          - { sum: [BAD, DAC], equals: BAC }
+      - id: foot
+        show: [BC, AD, ADB, ADC]
+        labels: { ADB: δ₁, ADC: δ₂ }
+        refs: [prop.I.13]
+        measure:
+          - { sum: [ADB, ADC], equals: 180 }
+      - id: add
+        show: [AB, BC, CA, AD, T1, T2]
+        highlight: [T1, T2]
+        labels: { T1: T₁, T2: T₂, T: T }
+        refs: [step.cut, step.foot]
+        measure:
+          - { sum: [T1, T2], equals: T }
+      - id: area
+        show: [AB, BC, CA, T]
+        labels: { T: T }
+        refs: [step.add, assume.area]
+        measure:
+          - { values: [T] }
+  - id: largest
+    kind: exploration
+    level: 3
+    scene: largest
+    show: [IJ, JK, KI, T, I, J, K, A, B, C]
+    quiet: [O]
+    labels: { T: T }
+    measure:
+      - { values: [T] }
+    questions:
+      - { id: how-large, choose: [endless, limit], answer: limit, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 11, pp. 89–90' }, register: F-102 }
+    register: [V-58]
+  - id: no-models
+    kind: exploration
+    level: 3
+    scene: doubled
+    show: [AD, AE, BC, DE, small, large, ABC, ACB, ADE, AED, A, B, C, D, E]
+    measure:
+      - { values: [ABC, ACB, ADE, AED] }
+    questions:
+      - { id: double-sides, choose: [same, larger, smaller], answer: smaller, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 13.11, pp. 108–109' }, register: F-40 }
+      - { source: cannon-1997, at: { it: 'sezione 13, fatto 3, pp. 88–90' }, register: F-40 }
+    register: [V-59, V-56]
+  - id: circles
+    kind: exploration
+    level: 4
+    scene: circles
+    show: [c1, c2, c3, c4, OA, AB, BC, CD, O, A, B, C, D]
+    equal: [[OA, AB, BC, CD]]
+    measure:
+      - { equal: [OA, AB, BC, CD] }
+    questions:
+      - {
+          id: how-long,
+          choose: [same, ten-times, thousand-times],
+          answer: thousand-times,
+          reveal: figure,
+        }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Proposizione 13.14, pp. 110–111' }, register: F-104 }
+      - { source: cannon-1997, at: { it: 'sezione 13, fatto 5, pp. 92–93' }, register: F-104 }
+    register: [V-60]
+  - id: paper
+    kind: return
+    level: 3
+    scene: seven
+    show: [O1, O2, O3, O4, O5, O6, O7, s1, s2, s3, s4, s5, s6, s7, t1, t2, t3, t4, t5, t6, t7]
+    quiet: [O, V1, V2, V3, V4, V5, V6, V7]
+    questions:
+      - {
+          id: next-ring,
+          choose: [seventy-seven, one-hundred, one-forty-seven],
+          answer: one-forty-seven,
+        }
+    register: [V-61]

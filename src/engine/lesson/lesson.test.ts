@@ -70,6 +70,7 @@ describe('the content', () => {
       'spherical-triangles',
       'euclid-on-the-sphere',
       'hyperbolic-plane',
+      'hyperbolic-triangles',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {

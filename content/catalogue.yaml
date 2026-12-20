@@ -26,12 +26,6 @@ cards:
       - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
     register: [F-58]
 
-  hyperbolic-triangles:
-    levels: [4]
-    start: [i32/other-spaces]
-    sources:
-      - { source: petrunin-2025, at: { it: 'Teoremi 13.10 e 13.11, pp. 107–108' }, register: F-40 }
-
   hyperbolic-parallels:
     levels: [4]
     start: [foundations/in-the-disk, foundations/parallels]
