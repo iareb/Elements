@@ -370,7 +370,7 @@ Notes:
 6. **Why they are consistent:** the models of Beltrami, Klein and Poincaré show that hyperbolic geometry is as consistent as Euclidean geometry.
 7. **Where they are used:** GPS, cosmology, relativity.
 
-**Toward calculus** (chosen by the maintainer on December 24, 2026): a second branch of the path, beside the spaces. Similar triangles, trigonometry, coordinates, the circle and waves, slopes and graphs; then calculus, told with figures. It keeps the question of the app, what holds in which space: the sine as a ratio of two sides belongs to the plane of Euclid alone. The lessons are in the [roadmap](roadmap.md#toward-calculus).
+**Toward calculus** (chosen by the maintainer on December 24, 2026): a second branch of the path, beside the spaces. Similar triangles, coordinates, the circle and waves, then trigonometry, slopes and graphs; after them calculus, told with figures. It keeps the question of the app, what holds in which space: the sine as a ratio of two sides belongs to the plane of Euclid alone. The lessons are in the [roadmap](roadmap.md#toward-calculus).
 
 ### The thread that ties everything
 
