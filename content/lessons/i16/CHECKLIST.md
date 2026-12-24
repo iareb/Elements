@@ -1,6 +1,6 @@
 # The exterior angle is greater · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 16, 2026, when the lesson was written in M3 step 3.6. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 16, 2026, when the lesson was written in M3 step 3.6, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Not applicable: the lesson tells none |
 | 9 | Return to reality | Yes: which turn is possible at the third corner of the bed (`again`) |
 | 10 | Level | Yes: level 1 for the opening, 2 for the statement and the return, 3 for the proof and what it is for, 4 for the disk and the sphere |
-| 11 | Palette and layouts | Yes: equal parts share colour, ticks and arcs. The text fits one screen in the three layouts, at 1366 × 768 and at 375 × 812 |
+| 11 | Palette and layouts | Yes: equal parts share colour, ticks and arcs. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the movement is skipped for who prefers less motion. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
