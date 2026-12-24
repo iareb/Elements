@@ -1,6 +1,6 @@
 # I.1 · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 14, 2026, when the lesson landed in M1. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 14, 2026, when the lesson landed in M1, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|

@@ -1509,3 +1509,12 @@ V-70:
   status: checked
   how: >-
     Half of the triangle is a right triangle: sin(α/2) = 1/(2 cosh(AB/2)).
+
+V-71:
+  claim: >-
+    Two circles of the same radius, with different centres, have common points as long as the centres
+    are no farther apart than twice the radius. In I.1 the distance is the radius, so they meet.
+  status: checked
+  how: >-
+    A common point lies on the perpendicular bisector of the centres, at height h with
+    h² = r² − (d/2)², which is not negative exactly when d ≤ 2r.

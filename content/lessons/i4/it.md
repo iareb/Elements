@@ -33,12 +33,22 @@ Si è rotta una piastrella a forma di triangolo. Il piastrellista è al telefono
 
 Un triangolo ha tre lati e tre angoli: sei misure. Ogni misura in più è un’occasione per sbagliare. Quante ne bastano, e quali?
 
+### explain
+Dettare tutte e sei le misure sembra la scelta più sicura. Ma se una è un po’ sbagliata, non va più d’accordo con le altre, e il piastrellista non sa a quale credere.
+
+Cerchiamo quindi un gruppo di misure piccolo, che però decida tutto il triangolo. Le altre devono venire da sole.
+
 ## section try-it
 title: Provalo
 
 Disegna un angolo su un foglio. Su un lato segna un punto a 4 centimetri dal vertice, sull’altro a 6 centimetri. Unisci i due punti: hai un triangolo.
 
 Ora chiedi a un’altra persona di disegnarne uno, senza vedere il tuo. Puoi dirle solo tre cose: i due lati e quanto è aperto l’angolo.
+
+### explain
+Non far vedere il tuo disegno e non aggiungere altro, nemmeno «viene un po’ stretto». Il gioco è capire se le tre informazioni bastano davvero.
+
+Di’ anche dove sta l’angolo: è quello fra i due lati che hai misurato. Sembra ovvio, ma più avanti vedremo che senza questa parola le cose cambiano.
 
 ## question same-triangle
 always: Sì, sempre
@@ -58,6 +68,11 @@ title: Come un compasso
 Due aste sono fissate in A, come quelle di un compasso. Le loro lunghezze, AB e AC, non cambiano. Trascina C e guarda il terzo lato, BC.
 
 Finché non decidi l’apertura, il terzo lato può avere tante lunghezze diverse. Deciso l’angolo in A, ne resta una sola.
+
+### explain
+Un triangolo ha tre lati, ma qui due sono già decisi. L’unica cosa che puoi ancora cambiare è l’apertura. Prova a fermarti due volte sulla stessa apertura: ritrovi lo stesso terzo lato.
+
+È l’idea di tutta la lezione: due lati e l’angolo fra loro non lasciano più niente da scegliere.
 
 ### more
 Che a un angolo più aperto corrisponda un terzo lato più lungo, Euclide lo dimostra nella I.24.
@@ -79,9 +94,12 @@ Se due triangoli hanno due lati uguali, ciascuno a ciascuno, e uguale l’angolo
 
 Nella figura AB = DE, AC = DF, e gli angoli in A e in D sono α. Trascina i punti: anche il terzo lato resta uguale, BC = EF.
 
-### more
-Il secondo triangolo è costruito solo con quelle tre misure prese dal primo. Il terzo lato e gli altri due angoli non li abbiamo copiati: vengono uguali da soli.
+### explain
+Le parole «ciascuno a ciascuno» dicono come si abbinano i lati: AB con DE, e AC con DF. L’angolo giusto è quello in cui i due lati si toccano: in A nel primo triangolo, in D nel secondo.
 
+Il secondo triangolo è costruito solo con quelle tre misure, prese dal primo. Il terzo lato e gli altri due angoli non li abbiamo copiati: vengono uguali da soli. È questo che il teorema regala: controlli tre cose e ne sai sei.
+
+### more
 Nei libri di scuola questo enunciato si chiama spesso *primo criterio di congruenza*.
 
 ## section proof
@@ -89,15 +107,26 @@ title: Perché vale
 
 Euclide fa quello che avete fatto con i fogli: mette un triangolo sopra l’altro.
 
+### explain
+L’idea è seguire i vertici uno alla volta. Se il primo triangolo, appoggiato sul secondo, manda ogni vertice sul suo compagno, allora i due triangoli sono la stessa figura in due posti diversi.
+
+Guarda a che cosa serve ogni dato: un lato mette a posto B, l’angolo e l’altro lato mettono a posto C.
+
 ## step givens
 title: Che cosa sappiamo
 
 Sappiamo che AB = DE, che AC = DF e che gli angoli in A e in D sono uguali. Del terzo lato, ancora niente.
 
+### explain
+Conviene sempre separare quello che sappiamo da quello che vogliamo. Sappiamo tre uguaglianze, segnate nella figura. Vogliamo le altre tre: BC con EF, e gli angoli che restano. Finché non le abbiamo dimostrate non possiamo usarle, anche se nel disegno si vedono.
+
 ## step lay
 title: Uno sopra l’altro
 
 Metti il triangolo ABC sopra DEF: A su D, e il lato AB lungo DE. Se serve ribaltalo, così C cade dalla stessa parte di F.
+
+### explain
+Possiamo scegliere noi dove appoggiare A e in che direzione mettere AB. Sono le due sole scelte. Da qui in poi non decidiamo più niente: dove cadono B e C lo dicono i dati.
 
 ### more
 Il ribaltamento lo aggiungiamo noi: Euclide non ne parla. Trascina A oltre il lato BC e premi «Rivedi»: il triangolo si piega come una pagina.
@@ -107,15 +136,28 @@ title: B cade su E
 
 AB e DE partono dallo stesso punto e vanno nella stessa direzione. Sono lunghi uguali, quindi finiscono nello stesso punto: B cade su E.
 
+### explain
+Servono tutte e due le cose: la stessa direzione e la stessa lunghezza. Se AB fosse più corto, B cadrebbe prima di E. Se fosse più lungo, lo supererebbe.
+
 ## step second-side
 title: C cade su F
 
 Gli angoli in A e in D sono uguali, quindi anche AC si appoggia lungo DF. E AC è lungo come DF, quindi C cade su F.
 
+### explain
+È qui che serve l’angolo. Il lato AB è già al suo posto: se l’angolo in A è uguale a quello in D, il secondo lato parte nella direzione giusta. Con un angolo più grande o più piccolo, AC finirebbe di fianco a DF.
+
+Poi serve la lunghezza, come nel passo di prima.
+
 ## step third-side
 title: Il terzo lato
 
 B è su E, e C è su F. Fra due punti c’è un segmento solo, quindi BC ed EF sono lo stesso segmento: BC = EF.
+
+### explain
+È il punto della dimostrazione in cui otteniamo qualcosa di nuovo: del terzo lato non sapevamo niente. Non l’abbiamo misurato. Sappiamo dove sono i suoi estremi, e questo lo decide per intero.
+
+Se fra due punti ci fossero due segmenti diversi, il ragionamento si romperebbe proprio qui.
 
 ### more
 Che il segmento fra due punti sia uno solo, Euclide lo intende nel postulato 1.
@@ -127,14 +169,22 @@ title: Tutto il resto
 
 I tre vertici combaciano e i tre lati anche. Combaciano quindi anche gli altri due angoli: i due triangoli sono uguali in tutto.
 
+### explain
+Gli angoli sono fatti dai lati: se i lati si sovrappongono, si sovrappongono anche le aperture.
+
+Quando usi questo teorema, abbina bene gli angoli. Sono uguali quelli che stanno di fronte a lati uguali: l’angolo in B è di fronte ad AC, l’angolo in E è di fronte a DF.
+
 ## section not-between
 title: Perché «compreso»
 
 L’enunciato vuole l’angolo **fra** i due lati. È una pignoleria, o senza quella parola non vale più?
 
-### more
+### explain
 Prova con il compasso. Disegna l’angolo β e il lato AB. Poi punta il compasso in A, con l’apertura uguale al secondo lato: l’arco taglia la base in due punti, C e D.
 
+Che cosa manca, rispetto alla dimostrazione? L’angolo in B dice in che direzione va la base, ma non dove finisce. Il secondo lato può toccarla in due posti, e nessun dato sceglie fra i due.
+
+### more
 Non succede sempre. Se il secondo lato è più lungo di AB, sulla semiretta c’è un punto solo.
 
 ## question how-many
@@ -154,21 +204,27 @@ Spostare un triangolo e appoggiarlo su un altro sembra innocuo. Ma nessun postul
 
 Per Heath, Euclide usava questo metodo controvoglia: dove poteva, lo evitava.
 
+### explain
+Perché è un problema? Perché una dimostrazione dovrebbe appoggiarsi solo su regole dette prima. Che spostando una figura le sue misure non cambino ci sembra ovvio, perché è così che si comportano gli oggetti di tutti i giorni. Ma è una proprietà dello spazio, e va detta. Più avanti in questa lezione vedrai una città in cui non vale.
+
+**Come si fa oggi.** Si può mettere l’enunciato fra i punti di partenza. Hilbert prende come assioma che gli altri due angoli sono uguali, e da lì dimostra che è uguale anche il terzo lato. Petrunin prende come assioma l’enunciato intero.
+
 ### more
 La nozione comune 4, «cose che coincidono sono uguali», sembra messa lì apposta per giustificarlo. Per Heath, però, è più probabile che l’abbia aggiunta qualcun altro.
 
 L’obiezione è vecchia. Nel 1557 Jacques Peletier osservava che, se bastasse sovrapporre le figure, tutta la geometria sarebbe piena di dimostrazioni così.
-
-**Come si fa oggi.** Si può mettere l’enunciato fra i punti di partenza. Hilbert prende come assioma che gli altri due angoli sono uguali, e da lì dimostra che è uguale anche il terzo lato. Petrunin prende come assioma l’enunciato intero.
 
 ## section other-spaces
 title: In altri spazi
 
 La dimostrazione non usa mai il quinto postulato. Usa due cose: che una figura si possa spostare senza cambiarla, e che fra due punti ci sia un segmento solo.
 
-### more
-È il contrario di quello che succede alla somma degli angoli, che cambia da uno spazio all’altro.
+### explain
+Per sapere se un teorema vale altrove non serve rifarlo da capo. Basta guardare che cosa usa la dimostrazione, e chiedersi se nel nuovo spazio c’è ancora. Qui c’è.
 
+La somma degli angoli, invece, cambia da uno spazio all’altro.
+
+### more
 Sulla sfera c’è un’eccezione da conoscere: fra due punti opposti, come i due poli, i percorsi più brevi sono infiniti. Nei triangoli di questa figura non capita, perché due vertici non sono mai opposti.
 
 Che cosa resta vero sulla sfera, e che cosa no: [Euclide sulla sfera](#/euclid-on-the-sphere/what-stays); nel piano iperbolico: [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/up-to-28).
@@ -198,11 +254,14 @@ title: Con la distanza del taxi
 
 Torna nella città a isolati, dove una distanza è la somma di quanto ti sposti in orizzontale e in verticale. Vale ancora «lato, angolo, lato»?
 
-### more
+### explain
 I numeri nella figura sono distanze del taxi. DE, per esempio, è un isolato in orizzontale più uno in verticale: 2. BC è due isolati più due: 4.
 
 Che cosa si rompe? In questa città non puoi girare una figura come vuoi. Se giri il primo triangolo di 45°, i suoi lati cambiano lunghezza. E allora metterlo sopra l’altro non serve più.
 
+È proprio la proprietà che la nota critica chiedeva di dire apertamente.
+
+### more
 Hilbert usa un’idea simile: cambia il modo di misurare le lunghezze, e mostra che gli altri suoi assiomi valgono ancora e questo no. Quindi non si può ricavare da quelli.
 
 ## question third-side
@@ -218,6 +277,9 @@ Può essere diverso: nel primo triangolo è lungo 4, nel secondo 2. I due lati e
 title: Dove lo ritrovi
 
 Torna al telefono. Il piastrellista vuole poche misure e nessun dubbio.
+
+### explain
+Per ogni gruppo di misure chiediti: con questi numeri il piastrellista potrebbe tagliare due triangoli diversi? Se la risposta è sì, manca qualcosa.
 
 ## question on-the-phone
 angles: I tre angoli

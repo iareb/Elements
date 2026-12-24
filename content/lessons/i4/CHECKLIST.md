@@ -1,6 +1,6 @@
 # Side, angle, side · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M3 step 3.3. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M3 step 3.3, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: Peletier's objection of 1557, reported by Heath |
 | 9 | Return to reality | Yes: what to say on the phone (`again`), and why the angles alone are not enough |
 | 10 | Level | Yes: level 1 for the opening, 2 for the rods and the statement, 3 for the proof and the critical note, 4 for other spaces and the taxicab |
-| 11 | Palette and layouts | Yes: three classes of sides and three of angles at most, with ticks and arcs. The text fits one screen in the three layouts at 1366 × 768 and at 375 × 812 |
+| 11 | Palette and layouts | Yes: three classes of sides and three of angles at most, with ticks and arcs. No name is covered or cut in the three layouts, at 1366 × 768 and at 375 × 812. With the open explanations the longer texts scroll beside the figure |
 | 12 | Accessibility | In part: points move with the arrows, the movement is skipped for who prefers less motion. Not tried with a screen reader. On a phone two lengths of the taxicab figure have no room beside their sides and are read among the measures |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |

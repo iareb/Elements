@@ -32,10 +32,20 @@ title: Situazione
 
 Hai già fissato un listello come base di una cornice triangolare. Dove appoggi la punta se i tre lati devono essere lunghi uguali?
 
+### explain
+Tagliare gli altri due listelli è facile: basta la stessa misura della base. Il difficile è sapere dove si incontrano le loro punte. Se appoggi la punta a occhio, un lato viene giusto e l’altro no: correggi quello, e si sposta il primo.
+
+Cerchiamo un modo che dia il punto esatto al primo colpo, senza tentativi.
+
 ## section try-it
 title: Provalo
 
 Prendi uno spago lungo quanto la base e usalo per trovare i punti alla distanza giusta da ciascun estremo. Prima di usare il secondo estremo, prevedi dove potrebbe stare il punto comune.
+
+### explain
+Tieni fermo lo spago su un estremo e fai girare l’altro capo, ben teso. Tutti i punti che tocchi hanno la stessa distanza da quell’estremo. Sono tanti, e per un solo lato vanno tutti bene.
+
+La punta della cornice però deve soddisfare due richieste insieme: la distanza giusta dal primo estremo e la distanza giusta dal secondo. È il secondo giro di spago che fa la scelta.
 
 ## question meeting-points
 one: Uno solo
@@ -52,10 +62,20 @@ title: Dal concreto al disegno
 
 A e B rappresentano gli estremi della base. Ogni circonferenza raccoglie le posizioni alla distanza AB dal suo centro. Trascina A o B e osserva come si spostano le intersezioni.
 
+### explain
+Lo spago teso è diventato il raggio, e il giro dello spago una circonferenza. Dove le due linee si tagliano, tutte e due le distanze sono giuste: lì può stare la punta.
+
+Se allontani A da B crescono anche i cerchi, perché il raggio è proprio AB. Per questo la figura cambia grandezza ma non forma.
+
 ## section statement
 title: Enunciato
 
 Su un segmento dato di estremi distinti, nel piano euclideo, si può costruire un triangolo equilatero: un triangolo che ha i tre lati uguali.
+
+### explain
+Questo enunciato non dice che una cosa è vera: dice che una cosa si può fare. Euclide ne ha di tutti e due i tipi. Per uno come questo servono due parti: le istruzioni per costruire la figura, e la prova che la figura costruita è proprio quella richiesta.
+
+Le istruzioni usano solo la riga e il compasso, cioè i postulati 1 e 3. Con la riga si uniscono due punti, ma non si misura.
 
 ### more
 Euclide dice soltanto «su una retta finita data»: oggi la chiamiamo segmento. Che gli estremi siano distinti e che si lavori nel piano euclideo qui lo diciamo apertamente; negli *Elementi* è sottinteso.
@@ -65,20 +85,34 @@ title: Perché vale
 
 La costruzione a passi, con la ragione di ogni uguaglianza.
 
+### explain
+I primi cinque passi costruiscono, gli ultimi tre dimostrano. La differenza conta: finito il disegno il triangolo sembra equilatero, ma non sappiamo ancora perché lo è.
+
 ## step given
 title: Il dato
 
 Parti da un segmento di estremi distinti. La sua lunghezza sarà quella di ciascun lato.
+
+### explain
+AB è l’unica cosa che ci viene data. Può essere lungo o corto, dritto o inclinato: trascina i suoi estremi. Quello che facciamo dopo deve funzionare in ogni caso.
 
 ## step circle-a
 title: Cerchio di centro A
 
 Traccia la circonferenza di centro A e raggio AB. Su di essa stanno le posizioni che hanno la distanza richiesta da A.
 
+### explain
+Perché proprio il raggio AB? Perché il lato che partirà da A deve essere lungo come la base. Un raggio diverso darebbe un triangolo con due lati uguali e la base no.
+
+Il postulato 3 permette di tracciare un cerchio se si conoscono il centro e un raggio. Qui li abbiamo tutti e due.
+
 ## step circle-b
 title: Cerchio di centro B
 
 Traccia la circonferenza di centro B e raggio BA. Le due circonferenze esprimono i due vincoli sul vertice.
+
+### explain
+È la stessa mossa, fatta dall’altro estremo. Il primo cerchio passa per B, il secondo passa per A: ognuno passa per il centro dell’altro. I due cerchi sono quindi grandi uguali.
 
 ### more
 AB e BA indicano la lunghezza dello stesso segmento.
@@ -88,6 +122,11 @@ title: Intersezione
 
 Scegli un punto comune alle due circonferenze. C soddisfa entrambi i vincoli.
 
+### explain
+C sta sul primo cerchio, quindi ha la distanza giusta da A. Sta anche sul secondo, quindi ha la distanza giusta da B. È il punto che cercavamo per la punta della cornice.
+
+I punti comuni sono due. Prendi quello che vuoi: con l’altro il triangolo viene uguale, solo capovolto.
+
 ### more
 Che il punto comune esista è un'ipotesi: Euclide la usa senza enunciarla. La nota critica mostra quando due cerchi si incontrano e quando no.
 
@@ -96,27 +135,55 @@ title: Congiungi i lati
 
 Congiungi A e B a C. Il triangolo è costruito: ora si giustificano le uguaglianze.
 
+### explain
+Il postulato 1 permette di unire due punti con un segmento. La costruzione finisce qui, e bastano una riga e un compasso.
+
+Adesso i cerchi non servono più per disegnare. Servono per ragionare: AC e BC sono anche dei raggi.
+
 ## step radii-a
 title: Raggi di A
 
 AC = AB, perché sono raggi della stessa circonferenza di centro A.
+
+### explain
+Non serve misurare. Un cerchio è fatto apposta così: tutti i suoi punti hanno la stessa distanza dal centro. B e C stanno tutti e due sul cerchio di centro A, quindi AB e AC sono uguali.
 
 ## step radii-b
 title: Raggi di B
 
 BC = BA, perché sono raggi della stessa circonferenza di centro B. BA ha la stessa misura di AB.
 
+### explain
+Attenzione a non usare il cerchio sbagliato. AC è un raggio del primo cerchio, BC del secondo. L’unico segmento che è raggio di tutti e due è AB, ed è lui che permette di confrontare gli altri.
+
 ## step conclusion
 title: Conclusione
 
 AC e BC sono uguali alla stessa lunghezza AB, quindi sono uguali fra loro. Il triangolo ABC è equilatero.
+
+### explain
+Non abbiamo mai confrontato AC e BC direttamente. Li abbiamo confrontati tutti e due con AB. È la prima nozione comune: cose uguali a una stessa cosa sono uguali fra loro.
+
+Così i tre lati sono uguali, ed è la definizione di triangolo equilatero. Nessun passo dipende da quanto è lungo AB: vale per ogni segmento.
 
 ## section again
 title: Dove lo ritrovi
 
 Torna alla cornice. Se devi montarla dall'altra parte della base, cerca la posizione riflessa rispetto ad AB: è l'altra intersezione delle due circonferenze.
 
+### explain
+In pratica non servono i cerchi interi. Bastano due archetti, uno per estremo, vicino al punto in cui ti aspetti la punta. Dove si incrociano, appoggi.
+
+Il metodo serve anche quando i lati non sono uguali: si danno ai due archi due raggi diversi, uno per ogni lato da montare. Se i lati sono troppo corti rispetto alla base, però, gli archi non si incontrano.
+
 ## section critical-note
 title: Nota critica
 
 Heath segnala che Euclide assume, senza dirlo, che le due circonferenze si incontrino. Avvicina e allontana i centri di due circonferenze con lo stesso raggio e guarda quando i punti comuni ci sono e quando spariscono.
+
+### explain
+Con due raggi uguali i cerchi si incontrano finché la distanza fra i centri non supera il doppio del raggio. Nella nostra costruzione quella distanza è uguale al raggio, quindi i punti comuni ci sono.
+
+Il disegno lo mostra bene. Ma un disegno non è una ragione: bisogna dire da quale regola di partenza segue, e fra i postulati di Euclide questa regola non c’è.
+
+La costruzione non è sbagliata. Le manca un pezzo, e il pezzo si può aggiungere.

@@ -1,6 +1,6 @@
 # The angles at the base · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 16, 2026, when the lesson was written in M3 step 3.5. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 16, 2026, when the lesson was written in M3 step 3.5, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: Thales as tradition, Aristotle's earlier proof as documented; the origin of *pons asinorum* is said to be unclear |
 | 9 | Return to reality | Yes: the second slope of the roof, without moving the ladder (`again`) |
 | 10 | Level | Yes: level 1 for the opening, 2 for the cardboard, the statement and the return, 3 for the two proofs and the note, 4 for other spaces and the taxicab |
-| 11 | Palette and layouts | Yes: in Euclid's proof each pair of sides keeps its colour from step to step. The text fits one screen in the three layouts, at 1366 × 768 and at 375 × 812 |
+| 11 | Palette and layouts | Yes: in Euclid's proof each pair of sides keeps its colour from step to step. No name is covered or cut in the three layouts, at 1366 × 768 and at 375 × 812. With the open explanations the longer texts scroll beside the figure |
 | 12 | Accessibility | In part: points move with the arrows, the movements are skipped for who prefers less motion. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |

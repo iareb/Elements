@@ -119,6 +119,6 @@ sections:
   - id: critical-note
     kind: note
     level: 3
-    register: [F-05]
+    register: [F-05, V-71]
     scene: circles-meet
     show: [PQ, c1, c2, X, Y]
