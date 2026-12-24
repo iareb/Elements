@@ -196,9 +196,9 @@ title: Dove lo ritrovi
 Torna all’aiuola. Conosci gli angoli di due punte: 50° e 60°. Giri intorno alla terza.
 
 ### explain
-Con la sola I.16 sai che devi girare più di 60°. Non sai di quanto, ma basta per scartare due risposte su tre.
+La I.16 ti dà un limite: l’angolo di cui giri deve superare tutti e due gli angoli lontani. Non ti dice di quanto li supera.
 
-Con la I.32 puoi dire il numero esatto: 50° + 60° = 110°. È la differenza fra un limite e una misura.
+Un limite sembra poco, ma spesso basta: serve a scartare le risposte che non ci arrivano.
 
 ## question which-turn
 small: 45°
@@ -208,4 +208,4 @@ large: 110°
 Uno solo di questi può essere l’angolo di cui giri. Quale?
 
 ### answer
-110°. Deve essere maggiore di 50° e anche di 60°, quindi 45° e 55° non vanno bene.
+110°. Deve essere maggiore di 50° e anche di 60°, quindi 45° e 55° non vanno bene. Con la I.32 si trova anche il numero esatto: 50° + 60° = 110°.
