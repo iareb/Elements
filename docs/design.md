@@ -350,7 +350,7 @@ Level 4 explores non-Euclidean geometries in depth. The sample path offers a fir
 | Poincaré disk (then Klein and half-plane) | SVG; "lines" are circular arcs perpendicular to the boundary; angles are true (conformal model) | medium-low | numerical precision near the boundary; heavy tilings (canvas or shader) |
 | Sphere | SVG, turned by a rotation (decided December 16, 2026; three.js until then) | medium-low | smoothness on the phone, to be measured in step 4.1 |
 | Hyperboloid and projections to the models | SVG, a bowl turned as the globe is (decided December 18, 2026) | medium | there is no complete hyperbolic plane in R³ (Hilbert's theorem): that is why models are needed |
-| Parallel transport, Gaussian curvature | R3F + computation, to be settled in M6 | medium-high | the most abstract part |
+| Parallel transport, surfaces of changing curvature | R3F + computation, after 1.0 (M6 stays in SVG, decided December 24, 2026) | medium-high | the most abstract part |
 | The `Space` abstraction | plain TypeScript | medium | the main risk |
 
 Notes:
@@ -411,7 +411,7 @@ Four layers, with sharp borders:
 
 1. **Content:** YAML/JSON and Markdown files per language. No logic.
 2. **Engine:** the `Space`s, the construction evaluator, the state of each step, the checking of claims. Plain TypeScript, **without React**: it is tested from the command line.
-3. **Renderers:** SVG for the plane, the sphere, the disk, Klein, the half-plane and the hyperboloid; R3F for curved surfaces, if M6 needs it; shaders later. All read the state of a step and the palette.
+3. **Renderers:** SVG for the plane, the sphere, the disk, Klein, the half-plane and the hyperboloid; R3F for surfaces of changing curvature, after 1.0; shaders later. All read the state of a step and the palette.
 4. **Interface (React):** lesson, map and paths, citations, i18n, progress.
 
 The borders make every choice reversible: the engine can be rewritten without touching the content, a renderer changed without touching the engine.

@@ -27,7 +27,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M3 — Book I and levels 1–2 | Steps 3.1–3.12 built (Dec 16, 2026): fifteen lessons online, tagged `v0.2.0`. To close: the maintainer's trial on the phone and the reading of the lessons | **0.2** |
 | M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
-| M6 — Fifth postulate and curvature | | |
+| M6 — Fifth postulate and curvature | Planned in detail (Dec 24, 2026): five lessons, no 3D | **0.5** |
 | Toward calculus | Planned (Dec 24, 2026), after M6: similar shapes, coordinates, the circle and waves; then trigonometry, radians and slopes | |
 | M7 — English, PWA, polish | | **1.0** |
 
@@ -192,11 +192,54 @@ Four lessons, and four maps of one plane. Planned in detail on December 18, 2026
 - *Relativity:* Cannon, section 3, for the hyperboloid of space and time; nothing more than what it says.
 - *Everyday examples* in the design (lettuce, coral): no source read; without one, no lesson says them.
 
-## M6 — Fifth postulate and curvature
+## M6 — Fifth postulate and curvature (0.5)
 
-Hilbert's axioms, as a lesson beside Euclid's postulates (F-58 to F-61).
+Five lessons that say why the attempts to prove the fifth postulate failed, and what holds the three spaces together. Planned in detail on December 24, 2026.
 
-Why the fifth postulate troubled geometers, the attempts to prove it, equivalent statements (Playfair, angle sum); Gaussian curvature, area and angle sum; why the models show hyperbolic geometry is as consistent as Euclidean geometry; where these geometries are used.
+**Not the history again.** Four lessons already tell of Proclus, Clavius, Wallis and Saccheri. M6 gives the reason behind them all: each used, without noticing, a sentence worth as much as the postulate.
+
+**A fifth lesson, on what stands without the postulate** (decided by the maintainer on December 24, 2026). The angle sum never exceeds 180°: a long proof made to be seen, with a row of equal triangles, and it breaks on the sphere at one step that can be shown.
+
+**Hilbert last** (decided by the maintainer on December 24, 2026). His lesson is of level 4: in the stage of the foundations a beginner would meet it far too early. It closes the stage of M6 instead.
+
+**No 3D** (decided by the maintainer on December 24, 2026). The three spaces and a rolled sheet are enough, all in SVG. Surfaces whose curvature changes from point to point, an egg or a saddle, go with Gauss–Bonnet after 1.0.
+
+```text
+I.32 → fifth-postulate → at-most-180 → consistency → curvature → hilbert
+```
+
+This is the order of reading; what each proof rests on comes from its citations.
+
+| Step | Content |
+| --- | --- |
+| 6.1 The stage | In the catalogue the card of Hilbert moves to the end of the stage of M6, and a card for the new lesson comes second. The links to both keep working |
+| 6.2 Lesson: the fifth in disguise | `fifth-postulate`, levels 2–4. Sentences that look obvious, to be judged first and then tried in the three spaces: there is a rectangle; a circle passes through any three points not in a line; two parallels stay at one distance. Legendre's attempt: through a point inside an angle a line always meets both sides; in the disk, for a point far enough from the corner, none does. Then a proof after Legendre: if the angles of every triangle make 180°, the parallel through a point is one |
+| 6.3 A row of triangles | In the engine, equal triangles side by side along a line, as many as the reader chooses, in the three spaces |
+| 6.4 Lesson: never more than 180° | `at-most-180`, levels 2–4. Legendre's first proof: suppose the sum exceeds 180°; then the tips of the triangles are closer than their bases, and a row long enough makes a broken line shorter than the straight one. In the disk the sum can be less, and the tips are farther apart. On the sphere the row comes back on itself, and the step that fails is the one that takes a line to be endless |
+| 6.5 Lesson: why it can be trusted | `consistency`, levels 3–4. A dictionary between the disk and the plane of Euclid: a line is an arc at right angles to the edge, a point a point inside. Each postulate translated and checked, the fifth that becomes false; a contradiction there would be one here. It proves that one stands if the other does, and not that either stands: for that Hilbert goes back to arithmetic (F-61) |
+| 6.6 A sphere that grows, a sheet that rolls | In the engine, a sphere with a radius the reader changes while the triangle keeps its size, and a sheet with a triangle on it that rolls into a cylinder, in SVG |
+| 6.7 Lesson: curvature | `curvature`, levels 2–4. One number for the three spaces: angle sum less 180°, over area (F-55). On a sphere of radius r it is 1/r²: a triangle of area 1 exceeds 180° by about 57° when the radius is 1, by 0.6° when it is 10. The rolled sheet looks curved, yet its triangle still makes 180°. It ends with the shape of the universe, measured with one huge triangle |
+| 6.8 Lesson: Hilbert's axioms | `hilbert`, level 4. What Euclid read off the figure: "between", a line that enters a triangle and must leave it, the circles of I.1 that meet, the superposition of I.4 (F-60). Five groups of axioms beside the five postulates: what stays, what is added, what becomes a theorem (F-58) |
+| 6.9 Version 0.5 | The earlier lessons open the new ones where they speak of these things; the whole path opened in the three layouts; the checklists; README and version |
+
+**For every lesson** the same rule as in M3–M5: facts in the register before the text, numerical claims on 1,000 random figures, the card removed from the catalogue, the checklist, the maintainer's reading; an explanation always open (`### explain`) from the start.
+
+**Not in M6:** the defect and why it behaves as an area, already in `hyperbolic-triangles`; surfaces of changing curvature, Gauss–Bonnet, parallel transport and tilings, after 1.0; GPS, unless a source is read.
+
+**Sources**
+
+- *The fifth in disguise:* Heath, note on Postulate 5: the alternatives, p. 220, and Legendre's theorems, pp. 216–219; Petrunin, Theorem 11.16, p. 88, which states the equivalences and does not prove them. The lesson says which ones it proves.
+- *Never more than 180°:* the proof is in both Heath (pp. 216–217) and Petrunin (Theorem 11.10, pp. 86–87). Heath also notes that it takes a line to be endless, as I.16 does.
+- *Consistency:* Petrunin, Theorem 11.17, p. 89, and chapter 12.
+- *Curvature:* Petrunin, pp. 90 and 177. For the rolled sheet, the notes of Oregon State University on [surfaces](https://sites.science.oregonstate.edu/physics/coursewikis/GDF/book/gdf/surfaces3d.html). For the universe, two pages of NASA on WMAP: [the triangle](https://imagine.gsfc.nasa.gov/observatories/satellite/wmap/shape.html), and [the result](https://map.gsfc.nasa.gov/universe/uni_shape.html), flat to within 0.4%.
+- *Hilbert:* already in the register (F-58 to F-61).
+
+**To check before writing**
+
+- *Later measures of the universe:* what the Planck mission found, from its own papers, before the lesson gives a number.
+- *The rectangle and the three points on the sphere:* which of the sentences of 6.2 hold there too, on random figures.
+- *That the angles of a triangle stay 180° on the rolled sheet:* no source says it in these words. It follows from lengths that do not change, and the lesson must show it so.
+- *The disk seen with the tools of Euclid:* whether 6.5 needs the arcs drawn with their centres, outside the edge.
 
 ## Toward calculus
 
