@@ -207,7 +207,7 @@ Per Heath, Euclide usava questo metodo controvoglia: dove poteva, lo evitava.
 ### explain
 Perché è un problema? Perché una dimostrazione dovrebbe appoggiarsi solo su regole dette prima. Che spostando una figura le sue misure non cambino ci sembra ovvio, perché è così che si comportano gli oggetti di tutti i giorni. Ma è una proprietà dello spazio, e va detta. Più avanti in questa lezione vedrai una città in cui non vale.
 
-**Come si fa oggi.** Si può mettere l’enunciato fra i punti di partenza. Hilbert prende come assioma che gli altri due angoli sono uguali, e da lì dimostra che è uguale anche il terzo lato. Petrunin prende come assioma l’enunciato intero.
+**Come si fa oggi.** Si può mettere l’enunciato fra i punti di partenza. Hilbert prende come assioma che gli altri due angoli sono uguali, e da lì dimostra che è uguale anche il terzo lato. Petrunin prende come assioma l’enunciato intero. Le altre regole di Hilbert sono in [Gli assiomi di Hilbert](#/hilbert/groups).
 
 ### more
 La nozione comune 4, «cose che coincidono sono uguali», sembra messa lì apposta per giustificarlo. Per Heath, però, è più probabile che l’abbia aggiunta qualcun altro.
@@ -262,7 +262,7 @@ Che cosa si rompe? In questa città non puoi girare una figura come vuoi. Se gir
 È proprio la proprietà che la nota critica chiedeva di dire apertamente.
 
 ### more
-Hilbert usa un’idea simile: cambia il modo di misurare le lunghezze, e mostra che gli altri suoi assiomi valgono ancora e questo no. Quindi non si può ricavare da quelli.
+Hilbert usa un’idea simile: cambia il modo di misurare le lunghezze, e mostra che gli altri suoi assiomi valgono ancora e questo no. Quindi non si può ricavare da quelli. Come si controlla che nessuna regola sia di troppo: [Regole che stanno in piedi](#/hilbert/held-together).
 
 ## question third-side
 equal: Per forza uguale

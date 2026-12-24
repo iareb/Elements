@@ -161,6 +161,8 @@ Sotto la figura ci sono gli angoli, con la loro somma, e le lunghezze dei lati. 
 
 Quello che supera 180° segue l’area, non la lunghezza dei lati. In un triangolo piccolo, se tutti i lati diventano la metà, l’area diventa circa un quarto.
 
+Si può anche fare il contrario: tenere fermo il triangolo e [far crescere la sfera](#/curvature/growing).
+
 Prima di rispondere, chiediti quanto è più piccola l’area, non quanto sono più corti i lati.
 
 ## question one-km

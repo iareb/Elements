@@ -210,7 +210,7 @@ Sembra ovvio, ma dice qualcosa sullo spazio. Per confrontare due angoli retti bi
 
 Viene prima del quinto per una ragione: il quinto usa «due angoli retti» come misura, e una misura deve essere sempre la stessa.
 
-*Storia documentata.* Nel 1899 David Hilbert ha riscritto i punti di partenza della geometria. Fra i suoi assiomi questo non c’è: lo dimostra, e osserva che Euclide ha sbagliato a metterlo fra i postulati.
+*Storia documentata.* Nel 1899 David Hilbert ha riscritto i punti di partenza della geometria. Fra i suoi assiomi questo non c’è: lo dimostra, e osserva che Euclide ha sbagliato a metterlo fra i postulati. Che cos’altro cambia posto: [Gli assiomi di Hilbert](#/hilbert/now-theorems).
 
 ## section postulate-5
 title: Postulato 5
@@ -333,6 +333,8 @@ Guarda la retta per C e quella per D. Tutte e due passano per P e, finché non l
 ### more
 Qui valgono i primi quattro postulati, ma non il quinto. Per questo il quinto non si può ricavare dagli altri: se ne fosse una conseguenza, varrebbe anche qui.
 
+E se questo spazio, un giorno, si contraddicesse? La risposta è in [Perché ci si può fidare](#/consistency).
+
 Se trascini C o D verso il basso, la retta per P finisce per incontrare quella per A e B: il punto d’incontro si chiama X oppure Y.
 
 Su questo spazio c’è una lezione intera: [Il piano iperbolico](#/hyperbolic-plane).
@@ -350,7 +352,7 @@ Perché insistere tanto? Perché gli altri postulati si capiscono guardando una 
 Per far vedere che una regola *non* segue dalle altre, non basta non riuscirci. Bisogna trovare uno spazio dove le altre valgono e lei no. È quello che hai visto con il disco.
 
 ### more
-Molti, senza accorgersene, usavano al suo posto una frase equivalente. La più nota dice che due rette che si incontrano non possono essere tutte e due parallele a una stessa retta. Si chiama assioma di Playfair, ma si trova già in Proclo.
+Molti, senza accorgersene, usavano al suo posto una frase equivalente. La più nota dice che due rette che si incontrano non possono essere tutte e due parallele a una stessa retta. Si chiama assioma di Playfair, ma si trova già in Proclo. Altre frasi così, messe alla prova in altri spazi: [Il quinto travestito](#/fifth-postulate).
 
 Un’altra idea molto diffusa è che i postulati servano a dichiarare riga e compasso come unici strumenti ammessi. Per Heath non ha alcun fondamento.
 

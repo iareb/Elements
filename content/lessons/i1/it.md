@@ -187,3 +187,5 @@ Con due raggi uguali i cerchi si incontrano finché la distanza fra i centri non
 Il disegno lo mostra bene. Ma un disegno non è una ragione: bisogna dire da quale regola di partenza segue, e fra i postulati di Euclide questa regola non c’è.
 
 La costruzione non è sbagliata. Le manca un pezzo, e il pezzo si può aggiungere.
+
+Il triangolo equilatero si può anche costruire [senza cerchi](#/hilbert/proof): è più lungo, e usa Pitagora.

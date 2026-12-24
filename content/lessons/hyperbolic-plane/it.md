@@ -117,7 +117,7 @@ Nell’Ottocento qualcuno ci credette. Nel 1829 Nikolaj Lobačevskij la pubblic�
 
 Le conseguenze che trovava erano strane, ma non impossibili. Fra strano e impossibile c’è una bella differenza: una cosa strana non contraddice niente, solo le nostre abitudini.
 
-Per credere a quella geometria serviva cambiare domanda: non più «dov’è l’errore?», ma «e se fosse un altro mondo?».
+Per credere a quella geometria serviva cambiare domanda: non più «dov’è l’errore?», ma «e se fosse un altro mondo?». E come si fa a sapere che in quel mondo l’errore non c’è? Lo racconta [Perché ci si può fidare](#/consistency).
 
 ### more
 Carl Friedrich Gauss c’era arrivato prima, ma ne parlò solo nelle lettere agli amici. Non voleva le polemiche.

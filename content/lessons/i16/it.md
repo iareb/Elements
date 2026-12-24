@@ -179,6 +179,8 @@ Il punto debole è il quarto passo. Qui BF è lungo mezzo giro della sfera, e F 
 
 Se allontani ancora i vertici, F cade fuori, e l’angolo esterno diventa **minore** di quello in A. Nei triangoli piccoli invece va tutto bene: per questo in un giardino la regola non sbaglia mai.
 
+C’è un’altra dimostrazione che cade per lo stesso motivo: [Mai più di 180°](#/at-most-180/sphere-step).
+
 Che cosa ne segue per le parallele: [Euclide sulla sfera](#/euclid-on-the-sphere/what-falls) e [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/up-to-28).
 
 ## question on-a-ball

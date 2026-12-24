@@ -226,7 +226,9 @@ Trascina i vertici in tutti e tre gli spazi e guarda la somma. Nel piano non si 
 
 **E la dimostrazione?** Sulla sfera si ferma subito: due cerchi massimi si incontrano sempre, quindi la parallela per C non esiste. Nel piano iperbolico le parallele ci sono, ma la I.29 non vale.
 
-**Di quanto supera 180°, o quanto gli manca?** Sulla sfera lo dice la formula di Girard: [Triangoli sulla sfera](#/spherical-triangles/statement). Nel piano iperbolico il difetto: [Triangoli iperbolici](#/hyperbolic-triangles/statement).
+**Di quanto supera 180°, o quanto gli manca?** Sulla sfera lo dice la formula di Girard: [Triangoli sulla sfera](#/spherical-triangles/statement). Nel piano iperbolico il difetto: [Triangoli iperbolici](#/hyperbolic-triangles/statement). Un numero solo li mette insieme: [La curvatura](#/curvature).
+
+**Senza il quinto postulato, che cosa resta?** Che la somma non supera 180°. La dimostrazione è in [Mai più di 180°](#/at-most-180).
 
 ## scene plane
 title: Piano

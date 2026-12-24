@@ -236,7 +236,7 @@ Il piano iperbolico rende visibile l’errore. Qui valgono i primi quattro postu
 ### more
 Nel Cinquecento Clavio partì da un’altra idea: che i punti alla stessa distanza da una retta formino una retta. Si accorse che andava dimostrata, e ci provò. Hai appena visto perché non si può: nel piano iperbolico quei punti formano una curva.
 
-Molti tentativi sono finiti così: per dimostrare il quinto postulato usavano, senza accorgersene, una frase che vale quanto lui. Un altro esempio è nella lezione [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/wallis).
+Molti tentativi sono finiti così: per dimostrare il quinto postulato usavano, senza accorgersene, una frase che vale quanto lui. Un altro esempio è nella lezione [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/wallis), e altri in [Il quinto travestito](#/fifth-postulate).
 
 ## section rails
 title: Dove lo ritrovi

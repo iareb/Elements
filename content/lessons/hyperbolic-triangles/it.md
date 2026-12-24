@@ -98,7 +98,7 @@ Sotto la figura l’area di T è scritta proprio così, in gradi di difetto.
 **La differenza con il piano.** Lì a nessun triangolo manca niente, né ai piccoli né ai grandi. Dagli angoli non puoi sapere l’area. Qui sì.
 
 ### more
-*Storia documentata.* Lo scrisse già Johann Heinrich Lambert, in un libro uscito dopo la sua morte. Osservò che sulla [sfera](#/spherical-triangles/statement) succede il contrario: lì la somma supera 180°, e l’area è proporzionale a quanto avanza.
+*Storia documentata.* Lo scrisse già Johann Heinrich Lambert, in un libro uscito dopo la sua morte. Osservò che sulla [sfera](#/spherical-triangles/statement) succede il contrario: lì la somma supera 180°, e l’area è proporzionale a quanto avanza. Il numero che lega le due cose è [la curvatura](#/curvature/definition).
 
 Se gli angoli si misurano in radianti e le lunghezze sono quelle delle figure, l’area è proprio π − (α + β + γ).
 
