@@ -27,13 +27,6 @@ themes:
   - { id: later, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:
-  at-most-180:
-    levels: [2, 3, 4]
-    start: [i32/other-spaces, euclid-in-the-hyperbolic-plane/up-to-28]
-    sources:
-      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 216–217' }, register: F-112 }
-      - { source: petrunin-2025, at: { it: 'Teorema 11.10, pp. 86–87' }, register: F-112 }
-
   consistency:
     levels: [4]
     start: [foundations/in-the-disk]

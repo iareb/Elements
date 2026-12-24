@@ -1,0 +1,251 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Never more than 180°: what can be said of the angle sum without the fifth postulate. A row of
+# equal triangles, two roads along it, Legendre's proof, and the step that fails on the sphere.
+# Structure only: the text is in it.md.
+
+id: at-most-180
+order: 902
+
+entries:
+  - id: at-most-180
+    kind: proposition
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 11.10, pp. 86–87' }, register: F-112 }
+
+givens: [more-than-180]
+
+assumptions:
+  endless-line:
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 217' }, register: F-112 }
+
+scenes:
+  # ABC and its copies slid along AC: D is the tip after B, E the corner after C
+  plane:
+    space: euclidean
+    counts: &counts { n: { at: 3, from: 2, to: 8 } }
+    points:
+      A: { at: [0, 0], movable: true }
+      B: { at: [0.8, 1.6], movable: true }
+      C: { at: [2, 0], movable: true }
+    objects: &row
+      D: { carry: { point: B, from: A, to: C } }
+      E: { carry: { point: C, from: A, to: C } }
+      triangles: { row: { triangle: [A, B, C], count: n, of: triangles }, role: auxiliary }
+      bases: { row: { triangle: [A, B, C], count: n, of: bases } }
+      tips: { row: { triangle: [A, B, C], count: n, of: tips, next: D } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      CE: { segment: [C, E] }
+      BD: { segment: [B, D] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      BCD: { angle: [B, C, D] }
+      DCE: { angle: [D, C, E] }
+    degenerate: &flat
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  disk:
+    space: poincare-disk
+    counts: *counts
+    points:
+      A: { at: [-0.62, -0.2], movable: true }
+      B: { at: [-0.45, 0.3], movable: true }
+      C: { at: [-0.25, -0.24], movable: true }
+    objects: *row
+    degenerate: *flat
+  # The base stays on the equator and B on a meridian, so that the angles at A and C are under 90°
+  sphere:
+    space: sphere
+    facing: [28, 50]
+    counts: *counts
+    points:
+      A: { at: [0, 0] }
+      C: { at: [0, 55] }
+      U: { at: [10, 25] }
+      W: { at: [70, 25] }
+      B: { at: [45, 25], movable: true, on: up }
+    objects:
+      up: { segment: [U, W] }
+      D: { carry: { point: B, from: A, to: C } }
+      E: { carry: { point: C, from: A, to: C } }
+      triangles: { row: { triangle: [A, B, C], count: n, of: triangles }, role: auxiliary }
+      bases: { row: { triangle: [A, B, C], count: n, of: bases } }
+      tips: { row: { triangle: [A, B, C], count: n, of: tips, next: D } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      CE: { segment: [C, E] }
+      BD: { segment: [B, D] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      BCD: { angle: [B, C, D] }
+      DCE: { angle: [D, C, E] }
+  # The same row seen from the other side, where the shorter way from A to Z passes
+  far-side:
+    space: sphere
+    facing: [45, -70]
+    counts: { m: { at: 4, from: 1, to: 6 } }
+    points:
+      A: { at: [0, 0] }
+      B: { at: [45, 25] }
+      C: { at: [0, 55] }
+    objects:
+      triangles: { row: { triangle: [A, B, C], count: m, of: triangles }, role: auxiliary }
+      bases: { row: { triangle: [A, B, C], count: m, of: bases } }
+      Z: { along: { from: A, direction: [A, C], times: m } }
+      AZ: { segment: [A, Z] }
+  # A base of 60°: a sixth of the way round
+  ball:
+    space: sphere
+    facing: [35, 90]
+    counts: { n: { at: 3, from: 1, to: 6 } }
+    points:
+      A: { at: [0, 0] }
+      B: { at: [45, 30] }
+      C: { at: [0, 60] }
+    objects:
+      triangles: { row: { triangle: [A, B, C], count: n, of: triangles } }
+      bases: { row: { triangle: [A, B, C], count: n, of: bases } }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: tips
+    kind: activity
+    level: 2
+    scenes: [plane, disk, sphere]
+    show: [triangles, AC, BD, A, B, C, D]
+    equal: [[AC], [BD]]
+    measure:
+      - { scene: plane, equal: [AC, BD] }
+      - { scene: disk, greater: [BD, AC] }
+      - { scene: sphere, greater: [AC, BD] }
+    questions:
+      - { id: nearer-tips, choose: [disk, sphere, nowhere], answer: sphere, reveal: figure }
+    register: [V-83]
+  - id: statement
+    kind: statement
+    level: 3
+    scenes: [plane, disk]
+    show: [AB, BC, AC, BAC, ABC, ACB, A, B, C]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - { scene: plane, sum: [BAC, ABC, ACB], equals: 180 }
+      - { scene: disk, sum: [BAC, ABC, ACB], less-than: 180 }
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 216–217' }, register: F-112 }
+      - { source: petrunin-2025, at: { it: 'Teorema 11.10, pp. 86–87' }, register: F-112 }
+  - id: two-roads
+    kind: exploration
+    level: 3
+    scenes: [plane, disk, sphere]
+    show: [triangles, bases, tips, AB, A, B, C, D]
+    equal: [[bases], [tips]]
+    measure:
+      - { scene: plane, sum: [AB, tips, BC], at-least: bases }
+      - { scene: disk, sum: [AB, tips, BC], at-least: bases }
+      - { scene: sphere, values: [bases] }
+      - { scene: sphere, values: [AB, tips, BC], total: true }
+    questions:
+      - { id: shorter-above, choose: ['no', 'yes'], answer: 'yes', reveal: figure }
+    register: [V-84]
+  - id: proof
+    kind: proof
+    level: 4
+    scenes: [sphere, plane, disk]
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 216–217' }, register: F-112 }
+      - { source: petrunin-2025, at: { it: 'Teorema 11.10, pp. 86–87' }, register: F-112 }
+    register: [V-83, V-84]
+    steps:
+      - id: copy
+        show: [AB, BC, AC, CD, DE, CE, BAC, DCE, A, B, C, D, E]
+        equal: [[AB, CD], [AC, CE], [BC, DE], [BAC, DCE]]
+        refs: [post.2, prop.I.3, prop.I.23, prop.I.4]
+        measure:
+          - { scene: sphere, equal: [BAC, DCE] }
+          - { scene: plane, equal: [BAC, DCE] }
+          - { scene: disk, equal: [BAC, DCE] }
+      - id: angle-left
+        show: [AB, BC, AC, CD, DE, CE, ABC, BCD, ACB, DCE, A, B, C, D, E]
+        labels: { ABC: β, BCD: δ }
+        refs: [given.more-than-180, step.copy, prop.I.13]
+        measure:
+          - { scene: sphere, sum: [ACB, BCD, DCE], equals: 180 }
+          - { scene: sphere, greater: [ABC, BCD] }
+          - { scene: plane, sum: [ACB, BCD, DCE], equals: 180 }
+          - { scene: plane, equal: [ABC, BCD] }
+          - { scene: disk, sum: [ACB, BCD, DCE], equals: 180 }
+          - { scene: disk, greater: [BCD, ABC] }
+      - id: tips-nearer
+        show: [AB, BC, AC, CD, BD, ABC, BCD, A, B, C, D]
+        equal: [[AB, CD]]
+        labels: { ABC: β, BCD: δ }
+        highlight: [AC, BD]
+        refs: [step.angle-left, prop.I.24]
+        measure:
+          - { scene: sphere, greater: [AC, BD] }
+          - { scene: plane, equal: [AC, BD] }
+          - { scene: disk, greater: [BD, AC] }
+      - id: long-row
+        show: [triangles, bases, tips, AB, A, B, C, D]
+        equal: [[bases], [tips]]
+        refs: [step.tips-nearer]
+        measure:
+          - { scene: sphere, values: [bases] }
+          - { scene: sphere, values: [AB, tips, BC], total: true }
+          - { scene: plane, sum: [AB, tips, BC], at-least: bases }
+          - { scene: disk, sum: [AB, tips, BC], at-least: bases }
+      - id: impossible
+        show: [triangles, bases, tips, AB, A, B, C, D]
+        equal: [[bases], [tips]]
+        refs: [step.long-row, prop.I.20, assume.endless-line]
+        measure:
+          - { scene: sphere, values: [bases] }
+          - { scene: sphere, values: [AB, tips, BC], total: true }
+          - { scene: plane, sum: [AB, tips, BC], at-least: bases }
+          - { scene: disk, sum: [AB, tips, BC], at-least: bases }
+  - id: sphere-step
+    kind: exploration
+    level: 4
+    scene: far-side
+    show: [triangles, bases, AZ, A, C, Z]
+    equal: [[bases]]
+    highlight: [AZ]
+    measure:
+      - { values: [bases, AZ] }
+    questions:
+      - { id: still-shortest, choose: ['yes', 'no'], answer: 'no', reveal: figure }
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 217' }, register: F-112 }
+    register: [V-84]
+  - id: what-is-left
+    kind: note
+    level: 3
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'Teorema 11.10 e sezione 11D, pp. 86–89' },
+          register: F-39,
+        }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 213–219' }, register: F-113 }
+    register: [F-111, F-112]
+  - id: round-the-ball
+    kind: return
+    level: 2
+    scene: ball
+    show: [triangles, bases, A, B, C]
+    equal: [[bases]]
+    measure:
+      - { values: [bases] }
+    questions:
+      - { id: how-many, number: { answer: 6 }, reveal: figure }
+    register: [V-85]

@@ -74,6 +74,7 @@ describe('the content', () => {
       'hyperbolic-parallels',
       'euclid-in-the-hyperbolic-plane',
       'fifth-postulate',
+      'at-most-180',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -382,7 +383,9 @@ describe('"Consulta" with nothing typed', () => {
       'Proposizione I.11',
       'Proposizione I.13',
       'Proposizione I.14',
+      'Proposizione I.20 · Due lati insieme',
       'Proposizione I.23',
+      'Proposizione I.24 · L’angolo più aperto',
       'Proposizione I.31',
       'Proposizione I.41',
       'Proposizione I.46',
@@ -667,7 +670,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, mirror, angle, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, carry, row, mirror, angle, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

@@ -49,14 +49,6 @@ title: Più avanti
 
 Approfondimenti previsti dopo la versione 1.0.
 
-## card at-most-180
-title: Mai più di 180°
-
-Senza il quinto postulato non si può dire quanto fa la somma degli angoli di un triangolo. Una cosa però si dimostra lo stesso: non supera mai 180°.
-
-### how
-Una fila di triangoli uguali, sempre più lunga, e un confronto fra due strade. Poi la stessa fila sulla sfera, per vedere quale passo non vale più.
-
 ## card consistency
 title: Perché ci si può fidare
 

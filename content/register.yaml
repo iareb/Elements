@@ -900,7 +900,7 @@ F-111:
 
 F-112:
   claim: >-
-    Without the fifth postulate, the angle sum of a triangle is never more than two right angles (Legendre). The proof takes for granted that a line has no end and does not return into itself.
+    Without the fifth postulate, the angle sum of a triangle is never more than two right angles (Legendre). The proof takes for granted that a line has no end and does not return into itself. Earlier proofs are by Saccheri and Lambert.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on Postulate 5, pp. 216–217' }
@@ -912,6 +912,13 @@ F-113:
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on Postulate 5, pp. 218–219' }
+
+F-114:
+  claim: >-
+    I.20: in any triangle two sides together are greater than the third. I.24: if two triangles have two sides equal to two sides, but the angle between them greater in the first, the base is greater in the first too. Neither proof uses the fifth postulate.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Prop. 20, pp. 286–287; Prop. 24, pp. 296–297' }
 
 V-05:
   claim: >-
@@ -1632,3 +1639,24 @@ V-82:
   status: checked
   how: >-
     Computed: directly for the large one, and as area over the square of the radius for the small one (F-41).
+
+V-83:
+  claim: >-
+    When a triangle ABC slides along its base AC until A is at C, its tip B moves by as much as AC in the plane, by more in the hyperbolic plane, by less on the sphere.
+  status: checked
+  how: >-
+    Computed for 1,000 random triangles in each space, and checked again on the figures of the lesson by pnpm lessons.
+
+V-84:
+  claim: >-
+    In a row of equal triangles the road over the tips is never shorter than the road of the bases in the plane and in the hyperbolic plane. On the sphere, with a base of 55° and the tip at latitude 45° over the 25th degree of it, it is shorter from the fourth triangle on, when the bases pass 180°: 220° against about 217°.
+  status: checked
+  how: >-
+    Computed, and checked on 1,000 random figures with 2 to 8 triangles by pnpm lessons. On the sphere the road over the tips is never shorter than the shortest way between the ends.
+
+V-85:
+  claim: >-
+    Six triangles with a base of 60° on a great circle go round the sphere.
+  status: checked
+  how: >-
+    6 × 60° = 360°; the last corner of the row falls on the first.

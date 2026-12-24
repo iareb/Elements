@@ -26,7 +26,13 @@ describe('what a lesson rests on', () => {
   })
 
   it('says the other way round where a lesson is used', () => {
-    expect(usedBy(content, 'i4')).toEqual(['i5', 'i16', 'i47', 'hyperbolic-parallels'])
+    expect(usedBy(content, 'i4')).toEqual([
+      'i5',
+      'i16',
+      'i47',
+      'hyperbolic-parallels',
+      'at-most-180',
+    ])
     expect(usedBy(content, 'iii31')).toEqual([])
     for (const [id, ps] of parents) for (const p of ps) expect(usedBy(content, p)).toContain(id)
   })

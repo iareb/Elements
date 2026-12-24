@@ -200,10 +200,20 @@ title: Proposizione I.13
 
 Una retta innalzata su un’altra retta forma con essa due angoli retti, oppure due angoli che insieme valgono due angoli retti: in tutto 180°.
 
+## ref prop.I.20
+title: Proposizione I.20 · Due lati insieme
+
+In ogni triangolo due lati, comunque presi, sono insieme maggiori del terzo.
+
 ## ref prop.I.23
 title: Proposizione I.23
 
 Su una retta data, in un suo punto, si può costruire un angolo uguale a un angolo dato.
+
+## ref prop.I.24
+title: Proposizione I.24 · L’angolo più aperto
+
+Se due triangoli hanno due lati uguali a due lati, ciascuno a ciascuno, ma l’angolo compreso è maggiore nel primo, anche la base è maggiore nel primo.
 
 ## ref prop.I.27
 title: Proposizione I.27
