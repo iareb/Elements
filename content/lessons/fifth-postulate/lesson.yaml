@@ -1,0 +1,280 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The fifth postulate in disguise: a rectangle, a circle through three points and Legendre's line
+# inside an angle, tried in other spaces, and the proof that the angle sum of 180° gives one
+# parallel. Structure only: the text is in it.md.
+
+id: fifth-postulate
+order: 901
+
+entries:
+  - id: equivalent
+    kind: definition
+    topic: lines
+    target: equivalent
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 220' }, register: F-110 }
+      - { source: petrunin-2025, at: { it: 'Teorema 11.16, p. 88' }, register: F-39 }
+
+givens: [angle-sum]
+
+scenes:
+  # Right angles at A, B and D, by construction; C, where the last two sides meet, may be missing
+  plane:
+    space: euclidean
+    points:
+      A: { at: [0, 0], movable: true }
+      B: { at: [4, 0], movable: true }
+      D: { at: [0, 2.5], movable: true, on: up }
+    objects: &rectangle
+      A1: { turn: { point: B, around: A, by: 90 } }
+      N1: { along: { from: A, direction: [A, A1], times: 0.2 } }
+      up: { segment: [N1, A1] }
+      B1: { turn: { point: A, around: B, by: 90, clockwise: true } }
+      D1: { turn: { point: A, around: D, by: 90 } }
+      p: { line: [B, B1], role: auxiliary }
+      q: { line: [D, D1], role: auxiliary }
+      C: { intersection: [p, q], pick: { right-of: [B, D] }, optional: true }
+      AB: { segment: [A, B] }
+      AD: { segment: [A, D] }
+      BC: { segment: [B, C] }
+      DC: { segment: [D, C] }
+      BAD: { angle: [B, A, D], right: true }
+      ABC: { angle: [A, B, B1], right: true }
+      ADC: { angle: [A, D, D1], right: true }
+      BCD: { angle: [B, C, D] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.3, -0.3], movable: true }
+      B: { at: [0.1, -0.3], movable: true }
+      D: { at: [-0.3, 0], movable: true, on: up }
+    objects: *rectangle
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  sphere:
+    space: sphere
+    facing: [22, 62]
+    points:
+      A: { at: [0, 40], movable: true }
+      B: { at: [0, 85], movable: true }
+      D: { at: [35, 40], movable: true, on: up }
+    objects: *rectangle
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # The perpendicular bisectors of AB and BC, and the circle when they meet
+  circle-plane:
+    space: euclidean
+    points:
+      A: { at: [-2.5, -0.5], movable: true }
+      B: { at: [0, 1.5], movable: true }
+      C: { at: [2.5, -0.5], movable: true }
+    objects: &three-points
+      M: { along: { from: A, direction: [A, B], times: 0.5 } }
+      N: { along: { from: B, direction: [B, C], times: 0.5 } }
+      M1: { turn: { point: B, around: M, by: 90 } }
+      N1: { turn: { point: C, around: N, by: 90 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      a: { line: [M, M1] }
+      b: { line: [N, N1] }
+      O: { intersection: [a, b], optional: true }
+      c: { circle: { center: O, through: A }, role: auxiliary }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+  circle-disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.45, -0.1], movable: true }
+      B: { at: [0, 0.35], movable: true }
+      C: { at: [0.45, -0.1], movable: true }
+    objects: *three-points
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+  # An angle of about 50°, less than Legendre's 60°. X and Y run on its sides, which end at I and J
+  inside:
+    space: poincare-disk
+    points:
+      V: { at: [-0.5, 0] }
+      F: { at: [-0.2, 0.17] }
+      G: { at: [-0.2, -0.17] }
+      D: { at: [0.72, 0.05], movable: true }
+      X: { at: [0.2, 0.3], movable: true, on: a }
+      Y: { at: [0.2, -0.3], movable: true, on: b }
+    objects:
+      I: { ideal: [V, F] }
+      J: { ideal: [V, G] }
+      a: { segment: [V, I] }
+      b: { segment: [V, J] }
+      XY: { segment: [X, Y] }
+      s: { line: [I, J], role: auxiliary }
+      GVF: { angle: [G, V, F] }
+  # Isosceles triangles on r, one after the other: QR = PQ, RS = PR, ST = PS
+  halving:
+    space: euclidean
+    points:
+      P: { at: [0, 1.6], movable: true }
+      Q: { at: [0, 0], movable: true }
+    objects:
+      R: { turn: { point: P, around: Q, by: 90, clockwise: true } }
+      M: { turn: { point: Q, around: P, by: 90 } }
+      r: { line: [Q, R] }
+      PM: { line: [P, M] }
+      PQ: { segment: [P, Q] }
+      QR: { segment: [Q, R] }
+      PR: { segment: [P, R] }
+      S: { along: { from: R, direction: [Q, R], length: PR } }
+      RS: { segment: [R, S] }
+      PS: { segment: [P, S] }
+      T: { along: { from: S, direction: [Q, R], length: PS } }
+      ST: { segment: [S, T] }
+      PT: { segment: [P, T] }
+      W: { turn: { point: M, around: P, by: 16, clockwise: true } }
+      PH: { line: [P, W] }
+      H: { intersection: [PH, r] }
+      PQR: { angle: [P, Q, R], right: true }
+      MPQ: { angle: [M, P, Q], right: true }
+      QRP: { angle: [Q, R, P] }
+      QPR: { angle: [Q, P, R] }
+      RSP: { angle: [R, S, P] }
+      RPS: { angle: [R, P, S] }
+      STP: { angle: [S, T, P] }
+      SPT: { angle: [S, P, T] }
+      QPT: { angle: [Q, P, T] }
+      QPW: { angle: [Q, P, W] }
+      MPW: { angle: [M, P, W] }
+    degenerate:
+      - { when: { coincident: [P, Q] }, response: keep-last-valid }
+  # Three right angles on the Earth, with sides of about 1,000 km
+  earth:
+    space: sphere
+    earth: true
+    facing: [44, 12]
+    points:
+      A: { at: [40, 6], movable: true }
+      B: { at: [40, 17.7], movable: true }
+      D: { at: [49, 6], movable: true, on: up }
+    objects: *rectangle
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: rectangle
+    kind: activity
+    level: 2
+    scenes: [plane, disk, sphere]
+    show: [AB, AD, BC, DC, p, q, BAD, ABC, ADC, BCD, A, B, C, D]
+    quiet: [A1, B1, D1]
+    labels: { BCD: γ }
+    measure:
+      - { scene: plane, values: [BCD] }
+      - { scene: disk, values: [BCD] }
+      - { scene: sphere, values: [BCD] }
+    questions:
+      - {
+          id: fourth-angle,
+          choose: [always, only-plane, never],
+          answer: only-plane,
+          reveal: figure,
+        }
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 220' }, register: F-110 }
+    register: [V-78]
+  - id: equivalent
+    kind: statement
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 220' }, register: F-110 }
+      - { source: petrunin-2025, at: { it: 'Teorema 11.16, p. 88' }, register: F-39 }
+  - id: three-points
+    kind: exploration
+    level: 3
+    scenes: [circle-plane, circle-disk]
+    show: [AB, BC, a, b, c, A, B, C, O]
+    quiet: [M, N, M1, N1]
+    questions:
+      - { id: always-a-circle, choose: [always, not-always], answer: not-always, reveal: figure }
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 220' }, register: F-110 }
+    register: [V-79]
+  - id: inside-an-angle
+    kind: exploration
+    level: 3
+    scene: inside
+    show: [a, b, XY, GVF, V, X, Y, D]
+    quiet: [I, J, F, G]
+    questions:
+      - { id: through-d, choose: ['yes', far, 'no'], answer: 'no' }
+    register: [V-80]
+  - id: legendre
+    kind: note
+    level: 4
+    scene: inside
+    show: [a, b, s, XY, V, X, Y, D, I, J]
+    quiet: [F, G]
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 213–215 e 220' }, register: F-111 }
+    register: [V-80]
+  - id: proof
+    kind: proof
+    level: 4
+    scene: halving
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 218–219' }, register: F-113 }
+    register: [V-81]
+    steps:
+      - id: one-parallel
+        show: [r, PM, PQ, PQR, MPQ, P, Q, M]
+        quiet: [R, S, T, W, H]
+        refs: [prop.I.28]
+        measure:
+          - { sum: [MPQ, PQR], equals: 180 }
+      - id: first-triangle
+        show: [r, PM, PQ, QR, PR, PQR, QRP, QPR, P, Q, R, M]
+        quiet: [S, T, W, H]
+        equal: [[PQ, QR], [QRP, QPR]]
+        refs: [given.angle-sum, prop.I.3, prop.I.5]
+        measure:
+          - { equal: [QRP, QPR] }
+          - { sum: [PQR, QRP, QPR], equals: 180 }
+      - id: half
+        show: [r, PM, PQ, PR, RS, PS, QRP, RSP, RPS, P, Q, R, S, M]
+        quiet: [T, W, H]
+        equal: [[PR, RS], [RSP, RPS]]
+        refs: [step.first-triangle, given.angle-sum, prop.I.5, prop.I.13]
+        measure:
+          - { equal: [RSP, RPS] }
+          - { sum: [RSP, RPS], equals: QRP }
+      - id: again
+        show: [r, PM, PQ, PR, PS, ST, PT, RSP, STP, SPT, P, Q, R, S, T, M]
+        quiet: [W, H]
+        equal: [[PS, ST], [STP, SPT]]
+        refs: [step.half, prop.I.5, prop.I.13]
+        measure:
+          - { sum: [STP, SPT], equals: RSP }
+          - { values: [QRP, RSP, STP] }
+      - id: meets
+        show: [r, PM, PH, PQ, PT, STP, MPW, P, Q, T, H, M]
+        quiet: [W, R, S]
+        highlight: [PH]
+        labels: { MPW: δ }
+        refs: [step.one-parallel, step.again, given.angle-sum]
+        measure:
+          - { greater: [QPT, QPW] }
+          - { values: [STP, MPW] }
+  - id: courtyard
+    kind: return
+    level: 2
+    scene: earth
+    show: [AB, AD, BC, DC, BAD, ABC, ADC, BCD, A, B, C, D]
+    quiet: [A1, B1, D1]
+    labels: { BCD: γ }
+    measure:
+      - { values: [BCD, AB, AD] }
+    questions:
+      - { id: does-it-prove, choose: [proves, too-small], answer: too-small, reveal: figure }
+    register: [V-82]

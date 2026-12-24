@@ -884,6 +884,35 @@ F-109:
     - { source: petrunin-2025, at: 'Exercise 13.2, p. 104' }
     - { source: heath-1908-1, at: 'note on Postulate 5, p. 212 (Props. XXIII and XXX–XXXII)' }
 
+F-110:
+  claim: >-
+    Among the statements suggested in place of the fifth postulate, or taken for granted: a single parallel (already in Proclus); a triangle with an angle sum of two right angles (Legendre); a circle through any three points not on a line (Legendre, W. Bolyai); if three angles of a quadrilateral are right, so is the fourth (Clairaut, 1741).
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 5, p. 220' }
+
+F-111:
+  claim: >-
+    Legendre tried to prove that the angle sum of a triangle is not less than two right angles by building triangles that contain the first at least twice, so that what is missing at least doubles. The construction needs a line, through a point inside an angle less than two thirds of a right angle, that meets both sides: this is equivalent to the postulate. He gave the method up in his ninth edition, and tried another in the twelfth.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 5, pp. 213–215 and 220' }
+
+F-112:
+  claim: >-
+    Without the fifth postulate, the angle sum of a triangle is never more than two right angles (Legendre). The proof takes for granted that a line has no end and does not return into itself.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 5, pp. 216–217' }
+    - { source: petrunin-2025, at: 'Theorem 11.10, pp. 86–87' }
+
+F-113:
+  claim: >-
+    If the angle sum of a triangle is two right angles, only one parallel to a line passes through a point. The proof builds isosceles triangles along the line, whose angle is at least halved each time; Heath gives it among the propositions of Legendre.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on Postulate 5, pp. 218–219' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -1568,3 +1597,38 @@ V-77:
   how: >-
     A change of observer (a boost) keeps t² − x² − y², so it carries the hyperboloid onto itself;
     computed for 1,000 random triples of clocks.
+
+V-78:
+  claim: >-
+    In a quadrilateral with three right angles the fourth is acute in the hyperbolic plane, where the last two sides may also not meet, and obtuse on the sphere.
+  status: checked
+  how: >-
+    Computed on 1,000 random figures in each space, with sides up to 1.5 units; follows from the angle sums (F-40, F-41), as two triangles make the quadrilateral.
+
+V-79:
+  claim: >-
+    In the hyperbolic plane some triples of points not on a line are on no circle; on the sphere every triple is on one.
+  status: checked
+  how: >-
+    Computed for 1,000 random triples in each: in the hyperboloid model the plane through the three points must have its normal inside the cone. On the sphere any plane that meets it cuts a circle.
+
+V-80:
+  claim: >-
+    In the hyperbolic plane a segment from one side of an angle to the other never passes beyond the line that joins the ends of the two sides at infinity.
+  status: checked
+  how: >-
+    In the Klein disk the angle with its ends is a triangle, and the segment stays in it, since a triangle is convex; computed for 1,000 random angles and segments.
+
+V-81:
+  claim: >-
+    With PQ perpendicular to r, and R, S, T on r with QR = PQ, RS = PR, ST = PS, the angles at R, S and T are 45°, 22.5° and 11.25°.
+  status: checked
+  how: >-
+    From I.5, I.13 and the angle sum; the equalities are checked on 1,000 figures by pnpm lessons.
+
+V-82:
+  claim: >-
+    On a sphere of 6,371 km, with three right angles and sides from the first of about 1,000 km, the fourth angle is about 91.4°; with 100 m and 60 m it exceeds 90° by about 8.5 thousand-millionths of a degree.
+  status: checked
+  how: >-
+    Computed: directly for the large one, and as area over the square of the radius for the small one (F-41).

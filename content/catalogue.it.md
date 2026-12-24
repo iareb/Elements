@@ -49,21 +49,13 @@ title: Più avanti
 
 Approfondimenti previsti dopo la versione 1.0.
 
-## card hilbert
-title: Gli assiomi di Hilbert
+## card at-most-180
+title: Mai più di 180°
 
-Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta: dice come stanno fra loro, con cinque gruppi di assiomi. Così diventa esplicito anche ciò che Euclide leggeva dalla figura, per esempio che cosa vuol dire «fra».
-
-### how
-Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
-
-## card fifth-postulate
-title: Il problema del quinto postulato
-
-Per più di duemila anni molti hanno cercato di dimostrarlo. Spesso, senza accorgersene, usavano una frase che vale quanto lui: per un punto passa una sola parallela; c’è un triangolo con somma 180°; c’è un rettangolo.
+Senza il quinto postulato non si può dire quanto fa la somma degli angoli di un triangolo. Una cosa però si dimostra lo stesso: non supera mai 180°.
 
 ### how
-Un tentativo celebre da leggere a passi, per trovare il punto in cui la frase nascosta entra in gioco.
+Una fila di triangoli uguali, sempre più lunga, e un confronto fra due strade. Poi la stessa fila sulla sfera, per vedere quale passo non vale più.
 
 ## card consistency
 title: Perché ci si può fidare
@@ -80,6 +72,14 @@ Un solo numero dice quanto la somma degli angoli si allontana da 180°, in rappo
 
 ### how
 Lo stesso triangolo nei tre spazi, con area e somma degli angoli una accanto all’altra.
+
+## card hilbert
+title: Gli assiomi di Hilbert
+
+Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta: dice come stanno fra loro, con cinque gruppi di assiomi. Così diventa esplicito anche ciò che Euclide leggeva dalla figura, per esempio che cosa vuol dire «fra».
+
+### how
+Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
 ## card parallel-transport
 title: Il trasporto parallelo

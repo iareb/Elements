@@ -27,7 +27,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M3 — Book I and levels 1–2 | Steps 3.1–3.12 built (Dec 16, 2026): fifteen lessons online, tagged `v0.2.0`. To close: the maintainer's trial on the phone and the reading of the lessons | **0.2** |
 | M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
-| M6 — Fifth postulate and curvature | Planned in detail (Dec 24, 2026): five lessons, no 3D | **0.5** |
+| M6 — Fifth postulate and curvature | Steps 6.1 and 6.2 of nine built (Dec 24, 2026): the stage, and the first of five lessons | **0.5** |
 | Toward calculus | Planned (Dec 24, 2026), after M6: similar shapes, coordinates, the circle and waves; then trigonometry, radians and slopes | |
 | M7 — English, PWA, polish | | **1.0** |
 
@@ -212,8 +212,8 @@ This is the order of reading; what each proof rests on comes from its citations.
 
 | Step | Content |
 | --- | --- |
-| 6.1 The stage | In the catalogue the card of Hilbert moves to the end of the stage of M6, and a card for the new lesson comes second. The links to both keep working |
-| 6.2 Lesson: the fifth in disguise | `fifth-postulate`, levels 2–4. Sentences that look obvious, to be judged first and then tried in the three spaces: there is a rectangle; a circle passes through any three points not in a line; two parallels stay at one distance. Legendre's attempt: through a point inside an angle a line always meets both sides; in the disk, for a point far enough from the corner, none does. Then a proof after Legendre: if the angles of every triangle make 180°, the parallel through a point is one |
+| 6.1 The stage **(done)** | The card of Hilbert closes the stage of M6, and a card for the new lesson, `at-most-180`, comes second, with its drawing |
+| 6.2 Lesson: the fifth in disguise **(done)** | `fifth-postulate`, eight sections, levels 2–4. Three right angles, and the fourth in the three spaces (V-78); what "equivalent" means (F-39, F-110); the circle through three points, which the disk may not have, while the sphere always does (V-79); a point inside an angle that no segment between the sides reaches (V-80), and the attempt of Legendre that needed it (F-111); a proof in five steps after Legendre: if every triangle makes 180°, the parallel is one (F-113); a courtyard, and the same figure with sides of 1,000 km (V-82). That two parallels stay at one distance is only linked: `hyperbolic-parallels` has it |
 | 6.3 A row of triangles | In the engine, equal triangles side by side along a line, as many as the reader chooses, in the three spaces |
 | 6.4 Lesson: never more than 180° | `at-most-180`, levels 2–4. Legendre's first proof: suppose the sum exceeds 180°; then the tips of the triangles are closer than their bases, and a row long enough makes a broken line shorter than the straight one. In the disk the sum can be less, and the tips are farther apart. On the sphere the row comes back on itself, and the step that fails is the one that takes a line to be endless |
 | 6.5 Lesson: why it can be trusted | `consistency`, levels 3–4. A dictionary between the disk and the plane of Euclid: a line is an arc at right angles to the edge, a point a point inside. Each postulate translated and checked, the fifth that becomes false; a contradiction there would be one here. It proves that one stands if the other does, and not that either stands: for that Hilbert goes back to arithmetic (F-61) |
@@ -237,7 +237,6 @@ This is the order of reading; what each proof rests on comes from its citations.
 **To check before writing**
 
 - *Later measures of the universe:* what the Planck mission found, from its own papers, before the lesson gives a number.
-- *The rectangle and the three points on the sphere:* which of the sentences of 6.2 hold there too, on random figures.
 - *That the angles of a triangle stay 180° on the rolled sheet:* no source says it in these words. It follows from lengths that do not change, and the lesson must show it so.
 - *The disk seen with the tools of Euclid:* whether 6.5 needs the arcs drawn with their centres, outside the edge.
 

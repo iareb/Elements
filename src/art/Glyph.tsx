@@ -461,6 +461,40 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       )}
     </>
   ),
+  // Equal triangles in a row, whose tips are not nearer than their bases
+  'at-most-180': () => (
+    <>
+      {[4, 23, 42].map((x) => (
+        <g key={x}>
+          {fill(
+            path(
+              [
+                [x, 46],
+                [x + 6, 22],
+                [x + 18, 46],
+              ],
+              true,
+            ),
+            1,
+          )}
+        </g>
+      ))}
+      {line(
+        path([
+          [2, 46],
+          [62, 46],
+        ]),
+      )}
+      {line(
+        path([
+          [10, 22],
+          [29, 22],
+          [48, 22],
+        ]),
+        'dashed',
+      )}
+    </>
+  ),
   // The disk as a map inside the plane
   consistency: () => (
     <>

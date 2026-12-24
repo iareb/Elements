@@ -73,6 +73,7 @@ describe('the content', () => {
       'hyperbolic-triangles',
       'hyperbolic-parallels',
       'euclid-in-the-hyperbolic-plane',
+      'fifth-postulate',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -412,7 +413,7 @@ describe('the catalogue', () => {
       problemsAfter((f) => {
         f.catalogue.text = edit(f.catalogue.text, from, to)
       }).map((p) => p.message)
-    expect(messages('items: [space, foundations, hilbert]', 'items: [space, hilbert]')).toEqual([
+    expect(messages('items: [space, foundations]', 'items: [space]')).toEqual([
       'lesson "foundations" is in no theme',
     ])
     expect(messages('start: [foundations/in-the-disk]', 'start: [foundations/in-a-disk]')).toEqual([

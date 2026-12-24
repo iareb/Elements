@@ -8,7 +8,7 @@ sample: i32
 
 themes:
   - { id: first-steps, items: [figures, symmetries, measuring] }
-  - { id: foundations, items: [space, foundations, hilbert] }
+  - { id: foundations, items: [space, foundations] }
   - { id: triangles, items: [i1, i4, i5, i15, i16] }
   - { id: parallels, items: [i27, i32] }
   - { id: pythagoras, items: [i47, i48, iii31] }
@@ -23,24 +23,16 @@ themes:
           euclid-in-the-hyperbolic-plane,
         ],
     }
-  - { id: curvature-theme, items: [fifth-postulate, consistency, curvature] }
+  - { id: curvature-theme, items: [fifth-postulate, at-most-180, consistency, curvature, hilbert] }
   - { id: later, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:
-  hilbert:
-    levels: [4]
-    start: [foundations/postulate-4, foundations/common-notions, i4/critical-note]
+  at-most-180:
+    levels: [2, 3, 4]
+    start: [i32/other-spaces, euclid-in-the-hyperbolic-plane/up-to-28]
     sources:
-      - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
-      - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
-    register: [F-58]
-
-  fifth-postulate:
-    levels: [4]
-    start: [foundations/postulate-5, foundations/history]
-    sources:
-      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 202–220' }, register: F-13 }
-      - { source: petrunin-2025, at: { it: 'Teorema 11.16, p. 88' }, register: F-39 }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 216–217' }, register: F-112 }
+      - { source: petrunin-2025, at: { it: 'Teorema 11.10, pp. 86–87' }, register: F-112 }
 
   consistency:
     levels: [4]
@@ -53,6 +45,14 @@ cards:
     start: [i32/other-spaces]
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 11, p. 90, e p. 177' }, register: F-55 }
+
+  hilbert:
+    levels: [4]
+    start: [foundations/postulate-4, foundations/common-notions, i4/critical-note]
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
+      - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
+    register: [F-58]
 
   parallel-transport:
     levels: [4]
