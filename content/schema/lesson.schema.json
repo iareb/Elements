@@ -218,6 +218,38 @@
             "type": "boolean",
             "const": true
           },
+          "counts": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "from": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                },
+                "to": {
+                  "type": "integer",
+                  "exclusiveMinimum": 0,
+                  "maximum": 9007199254740991
+                }
+              },
+              "required": [
+                "at",
+                "from",
+                "to"
+              ],
+              "additionalProperties": false
+            }
+          },
           "points": {
             "type": "object",
             "propertyNames": {
@@ -532,7 +564,15 @@
                           ]
                         },
                         "times": {
-                          "type": "number"
+                          "anyOf": [
+                            {
+                              "type": "number"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                            }
+                          ]
                         }
                       },
                       "required": [
@@ -639,6 +679,112 @@
                   },
                   "required": [
                     "turn"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "carry": {
+                      "type": "object",
+                      "properties": {
+                        "point": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        },
+                        "from": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        },
+                        "to": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        }
+                      },
+                      "required": [
+                        "point",
+                        "from",
+                        "to"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "carry"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "row": {
+                      "type": "object",
+                      "properties": {
+                        "triangle": {
+                          "type": "array",
+                          "prefixItems": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 3,
+                          "maxItems": 3
+                        },
+                        "count": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        },
+                        "of": {
+                          "type": "string",
+                          "enum": [
+                            "triangles",
+                            "bases",
+                            "tips"
+                          ]
+                        },
+                        "next": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                        }
+                      },
+                      "required": [
+                        "triangle",
+                        "count",
+                        "of"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "row"
                   ],
                   "additionalProperties": false
                 },

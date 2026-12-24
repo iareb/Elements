@@ -35,6 +35,10 @@ export type Value<P> =
   | { kind: 'cycle'; cycle: Cycle }
   /** The angle from-vertex-to, in degrees, in [0, 180] */
   | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true }
+  /** Triangles side by side, each by its corners */
+  | { kind: 'row'; triangles: P[][] }
+  /** Equal segments one after the other: the bases of a row, or from tip to tip */
+  | { kind: 'road'; stops: P[]; length: number }
   /** `sides`: the way along each one, when a corner is at infinity */
   | { kind: 'polygon'; vertices: P[]; area: number; sides?: ((t: number) => P)[] }
 
@@ -129,10 +133,12 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
       'corner' in def ||
       'turn' in def ||
       'mirror' in def ||
+      'carry' in def ||
       'antipode' in def
     )
       kinds.set(name, 'point')
     else if ('angle' in def) kinds.set(name, 'angle')
+    else if ('row' in def) kinds.set(name, def.row.of === 'triangles' ? 'row' : 'road')
     else if ('lune' in def) kinds.set(name, 'polygon')
     else kinds.set(name, 'polygon')
   }
@@ -144,6 +150,31 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
  * line when their triangle's area is under this many times the square of its longest side.
  */
 export const DEGENERATE_EPSILON = 1e-9
+
+/** The scene with its counts where the reader has set them, each within its limits */
+export function withCounts(scene: SceneDef, set: Readonly<Record<string, number>>): SceneDef {
+  if (!scene.counts || !Object.keys(scene.counts).some((n) => n in set)) return scene
+  return {
+    ...scene,
+    counts: Object.fromEntries(
+      Object.entries(scene.counts).map(([n, c]) => [
+        n,
+        { ...c, at: Math.min(c.to, Math.max(c.from, set[n] ?? c.at)) },
+      ]),
+    ),
+  }
+}
+
+/** The counts some objects of a scene depend on */
+export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
+  const used = names.flatMap((n) => {
+    const def = scene.objects[n]
+    if (!def) return []
+    if ('row' in def) return [def.row.count]
+    return 'along' in def && typeof def.along.times === 'string' ? [def.along.times] : []
+  })
+  return [...new Set(used)]
+}
 
 export function evaluate<P>(
   space: Space<P>,
@@ -337,7 +368,9 @@ export function evaluate<P>(
       const ahead = space.apply(space.translation(d1, from), d2)
       const wanted = lengthOf(def.along.length ?? length)
       if (wanted === undefined) continue
-      const times = def.along.times ?? wanted / length
+      const many = def.along.times
+      const times = typeof many === 'string' ? scene.counts?.[many]?.at : (many ?? wanted / length)
+      if (times === undefined) continue
       const at = space.along(from, ahead, times)
       figure.set(name, { kind: 'point', at })
     } else if ('turn' in def) {
@@ -349,6 +382,19 @@ export function evaluate<P>(
       const degrees = typeof by === 'number' ? by : angle?.kind === 'angle' ? angle.degrees : 0
       const theta = ((def.turn.clockwise ? -degrees : degrees) * Math.PI) / 180
       figure.set(name, { kind: 'point', at: space.apply(space.rotation(o, theta), p) })
+    } else if ('carry' in def) {
+      const [p, a, b] = [def.carry.point, def.carry.from, def.carry.to].map(pointOf)
+      if (p === undefined || a === undefined || b === undefined) continue
+      if (space.distance(a, b) < DEGENERATE_EPSILON)
+        return { ok: false, reason: `${name}: from and to coincide, so no direction` }
+      figure.set(name, { kind: 'point', at: space.apply(space.translation(a, b), p) })
+    } else if ('row' in def) {
+      const [a, b, c] = def.row.triangle.map(pointOf)
+      const count = scene.counts?.[def.row.count]?.at
+      if (a === undefined || b === undefined || c === undefined || count === undefined) continue
+      if (space.distance(a, c) < DEGENERATE_EPSILON)
+        return { ok: false, reason: `${name}: the base has no length, so no row` }
+      figure.set(name, row(space, [a, b, c], count, def.row.of))
     } else if ('mirror' in def) {
       const p = pointOf(def.mirror.point)
       const [a, b] = def.mirror.in.map(pointOf)
@@ -428,6 +474,28 @@ export function polygonArea<P>(space: Space<P>, vertices: readonly P[]): number 
     total += Math.sign(space.side(first, a, b)) * space.area(first, a, b)
   }
   return Math.abs(total)
+}
+
+/**
+ * A triangle ABC and its copies, each slid from the one before by as much as A from C: one
+ * motion of the space repeated, so on the sphere the row goes round and comes back.
+ */
+export function row<P>(
+  space: Space<P>,
+  triangle: readonly P[],
+  count: number,
+  of: 'triangles' | 'bases' | 'tips',
+): Extract<Value<P>, { kind: 'row' | 'road' }> {
+  const [a, b, c] = triangle as [P, P, P]
+  const slide = space.translation(a, c)
+  const triangles = [[a, b, c]]
+  while (triangles.length < count)
+    triangles.push(triangles.at(-1)!.map((p) => space.apply(slide, p)))
+  if (of === 'triangles') return { kind: 'row', triangles }
+  const stops = of === 'tips' ? triangles.map((t) => t[1]!) : [a, ...triangles.map((t) => t[2]!)]
+  // Its pieces are equal, whatever the way round: on the sphere the road can be longer than a turn
+  const piece = stops.length > 1 ? space.distance(stops[0]!, stops[1]!) : 0
+  return { kind: 'road', stops, length: piece * (stops.length - 1) }
 }
 
 /** Points along each half great circle of a slice of the sphere */

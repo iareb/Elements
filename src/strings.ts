@@ -154,6 +154,10 @@ export const strings = {
   movablePoint: (name: string) =>
     `Punto ${name}, si può spostare: trascinalo, oppure usa le frecce (con Maiuscole per passi piccoli)`,
   measures: 'Misure della figura',
+  /** How many triangles are in a row: two buttons and the number */
+  triangles: 'Triangoli in fila',
+  oneFewer: 'Un triangolo in meno',
+  oneMore: 'Un triangolo in più',
   measuresNote: 'Misurate su questa figura: non sono una prova.',
   /** Which space to draw, in a section that compares several */
   chooseScene: 'Spazio',

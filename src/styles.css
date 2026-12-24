@@ -1307,6 +1307,40 @@ select {
   display: none;
 }
 
+.stepper {
+  display: flex;
+  flex: none;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.35rem 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.9rem;
+}
+
+.stepper button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: var(--raised);
+  color: inherit;
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.stepper button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper output {
+  min-width: 1.5ch;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
 .measures {
   flex: none;
   padding: 0.35rem 1rem 0.5rem;

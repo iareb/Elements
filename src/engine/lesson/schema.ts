@@ -99,7 +99,8 @@ export const objectDef = z.union([
         direction: pair,
         /** How far to go: a length, as a number or as a segment above has it, or so many times the distance between the two points of direction (once, when neither is given) */
         length: z.union([z.number().positive(), objectName]).optional(),
-        times: z.number().optional(),
+        /** A number, or a count of the scene */
+        times: z.union([z.number(), objectName]).optional(),
       })
       .refine((a) => a.length === undefined || a.times === undefined, {
         message: 'use either length or times, not both',
@@ -116,6 +117,29 @@ export const objectDef = z.union([
       by: z.union([z.number(), objectName]),
       clockwise: z.literal(true).optional(),
     }),
+    role,
+  }),
+  /** A point carried by the slide that takes `from` to `to` along their line */
+  z.strictObject({
+    carry: z.strictObject({ point: objectName, from: objectName, to: objectName }),
+    role,
+  }),
+  /**
+   * Equal triangles side by side: ABC, slid along AC again and again, as many as a count says.
+   * `of` says what is meant: the triangles; the road of their bases, so many times AC; the road
+   * from tip to tip, one piece fewer, each as long as B and `next`, the tip after it
+   */
+  z.strictObject({
+    row: z
+      .strictObject({
+        triangle: z.tuple([objectName, objectName, objectName]),
+        count: objectName,
+        of: z.enum(['triangles', 'bases', 'tips']),
+        next: objectName.optional(),
+      })
+      .refine((r) => (r.of === 'tips') === (r.next !== undefined), {
+        message: 'next names the second tip: tips need it, triangles and bases do not take it',
+      }),
     role,
   }),
   /** The mirror image of a point in the line through two others */
@@ -186,6 +210,16 @@ export const sceneDef = z.strictObject({
   projection: z.enum(['flat', 'central', 'klein', 'half-plane', 'hyperboloid']).optional(),
   /** On the sphere: the Earth, with its coastlines, and lengths in kilometres */
   earth: z.literal(true).optional(),
+  /** Whole numbers the reader changes with two buttons: how many triangles in a row */
+  counts: named(
+    z
+      .strictObject({
+        at: z.int().positive(),
+        from: z.int().positive(),
+        to: z.int().positive(),
+      })
+      .refine((c) => c.from <= c.at && c.at <= c.to, { message: 'at must be between from and to' }),
+  ).optional(),
   points: named(pointDef),
   objects: named(objectDef),
   degenerate: z

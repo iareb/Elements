@@ -4,11 +4,13 @@ import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
 import {
+  countsOf,
   defaultPositions,
   evaluate,
   kindsOf,
   spaceOf,
   type Figure,
+  withCounts,
 } from '../engine/lesson/scene.ts'
 import { restsOn, usedBy } from '../engine/lesson/graph.ts'
 import { readings } from '../engine/lesson/measure.ts'
@@ -75,6 +77,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
       ]),
     ),
   )
+  // How many triangles are in a row: one number for the whole lesson, so spaces can be compared
+  const [counts, setCounts] = useState<Record<string, number>>({})
   const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
   const progress = useProgress()
   const tabs = useRef<HTMLElement>(null)
@@ -120,7 +124,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   // A section that compares several scenes shows one at a time, the one picked
   const [picked, setPicked] = useState<Record<string, string>>({})
   const sceneName = section.scene ?? picked[section.id] ?? section.scenes?.[0]
-  const scene = sceneName ? def.scenes?.[sceneName] : undefined
+  const written = sceneName ? def.scenes?.[sceneName] : undefined
+  const scene = useMemo(() => written && withCounts(written, counts), [written, counts])
   const geometry = scene && geometryOf(scene.space)
   const space = geometry?.space
   const shown = step ?? (steps ? steps[steps.length - 1] : undefined)
@@ -367,6 +372,13 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}
             </p>
+            {countsOf(scene!, state!.visible).map((name) => (
+              <Stepper
+                key={name}
+                count={scene!.counts![name]!}
+                onChange={(n) => setCounts((c) => ({ ...c, [name]: n }))}
+              />
+            ))}
             {measures && figure && (
               <Measures
                 measures={measures}
@@ -618,6 +630,38 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
   )
 }
 
+/** Two buttons and the number between them */
+function Stepper({
+  count,
+  onChange,
+}: {
+  count: { at: number; from: number; to: number }
+  onChange: (n: number) => void
+}) {
+  return (
+    <div className="stepper" role="group" aria-label={strings.triangles}>
+      <span>{strings.triangles}</span>
+      <button
+        type="button"
+        aria-label={strings.oneFewer}
+        disabled={count.at <= count.from}
+        onClick={() => onChange(count.at - 1)}
+      >
+        −
+      </button>
+      <output aria-live="polite">{count.at}</output>
+      <button
+        type="button"
+        aria-label={strings.oneMore}
+        disabled={count.at >= count.to}
+        onClick={() => onChange(count.at + 1)}
+      >
+        +
+      </button>
+    </div>
+  )
+}
+
 /** The mean radius of the Earth, in kilometres (NASA, Earth fact sheet: F-88) */
 const EARTH_RADIUS = 6371
 
@@ -639,7 +683,14 @@ function Measures({
   // Two equal angles share their letter in the figure: here each needs its own name
   const letters = [...new Set(shown.flat())].map((n) => labels[n])
   const callOf = (n: string) => {
-    const kind = figure.get(n)?.kind
+    const v = figure.get(n)
+    const kind = v?.kind
+    if (v?.kind === 'road') {
+      const def = scene.objects[n]
+      const [a, b, c] = def && 'row' in def ? def.row.triangle : []
+      const piece = def && 'row' in def && def.row.next ? `${b}${def.row.next}` : `${a}${c}`
+      return `${v.stops.length - 1}·${piece}`
+    }
     const written = kind === 'angle' || kind === 'polygon' ? labels[n] : undefined
     // A sum written in the figure, α + β, is no name: beside the sum of α and β it would say nothing
     const letter = written?.includes(' ') ? undefined : written
@@ -667,7 +718,7 @@ function Measures({
     let unit: 'degrees' | 'length' | 'area' = 'length'
     for (const n of names) {
       const v = figure.get(n)
-      if (v?.kind === 'segment') {
+      if (v?.kind === 'segment' || v?.kind === 'road') {
         total += lengthOf(v.length)
         if (sphere && !scene.earth) unit = 'degrees'
       } else if (v?.kind === 'polygon' && !suspended) {

@@ -12,6 +12,7 @@ import {
   spaceOf,
   type Figure,
   type Value,
+  withCounts,
 } from './scene.ts'
 import { sceneDef, type SceneDef } from './schema.ts'
 
@@ -705,5 +706,80 @@ describe('slices of the sphere', () => {
     expect(checkScene(scene(plane)).map((p) => p.message)).toContain(
       'quarter: only the sphere has slices between half great circles',
     )
+  })
+})
+
+describe('a row of equal triangles', () => {
+  const objects = {
+    D: { carry: { point: 'B', from: 'A', to: 'C' } },
+    all: { row: { triangle: ['A', 'B', 'C'], count: 'n', of: 'triangles' } },
+    bases: { row: { triangle: ['A', 'B', 'C'], count: 'n', of: 'bases' } },
+    tips: { row: { triangle: ['A', 'B', 'C'], count: 'n', of: 'tips', next: 'D' } },
+    BD: { segment: ['B', 'D'] },
+    AC: { segment: ['A', 'C'] },
+    Z: { along: { from: 'A', direction: ['A', 'C'], times: 'n' } },
+  }
+  const counts = { n: { at: 3, from: 1, to: 6 } }
+  const make = (space: string, a: number[], b: number[], c: number[]) =>
+    scene({ space, counts, points: { A: { at: a }, B: { at: b }, C: { at: c } }, objects })
+  const places: [string, SceneDef][] = [
+    ['the plane', make('euclidean', [0, 0], [1, 2], [2, 0])],
+    ['the disk', make('poincare-disk', [-0.5, -0.1], [-0.3, 0.3], [-0.2, -0.1])],
+    ['the sphere', make('sphere', [0, 0], [45, 25], [0, 60])],
+  ]
+  const read = (s: SceneDef, n: number) => {
+    const space = spaceOf(s.space)
+    const e = evaluate(space, withCounts(s, { n }), defaultPositions(space, s))
+    if (!e.ok) throw new Error(e.reason)
+    const f = e.figure as Figure<unknown>
+    const road = (name: string) => f.get(name) as Extract<Value<unknown>, { kind: 'road' }>
+    const long = (name: string) => (f.get(name) as { length: number }).length
+    const place = (name: string) => (f.get(name) as { at: unknown }).at
+    const all = (f.get('all') as Extract<Value<unknown>, { kind: 'row' }>).triangles
+    return { space, road, long, place, all }
+  }
+
+  it.each(places)(
+    'has as many as the count says, all equal, each from where the last ends, on %s',
+    (_, s) => {
+      for (const n of [1, 2, 5]) {
+        const { space, road, long, place, all } = read(s, n)
+        expect(all).toHaveLength(n)
+        const sides = (t: unknown[]) => [0, 1, 2].map((i) => space.distance(t[i], t[(i + 1) % 3]))
+        all.forEach((t, i) => {
+          sides(t).forEach((x, k) => expect(x).toBeCloseTo(sides(all[0]!)[k]!, 9))
+          if (i > 0) expect(space.distance(t[0], all[i - 1]![2])).toBeCloseTo(0, 6)
+        })
+        expect(road('bases').length).toBeCloseTo(n * long('AC'), 9)
+        expect(road('tips').length).toBeCloseTo((n - 1) * long('BD'), 9)
+        expect(space.distance(place('Z'), road('bases').stops.at(-1))).toBeCloseTo(0, 6)
+      }
+    },
+  )
+
+  it('closes on the sphere: six bases of 60° go round, and are 360° long', () => {
+    const { space, road, place } = read(places[2]![1], 6)
+    expect(space.distance(road('bases').stops.at(-1), place('A'))).toBeCloseTo(0, 6)
+    expect(road('bases').length).toBeCloseTo(2 * Math.PI, 9)
+  })
+
+  it('keeps a count within its limits', () => {
+    const s = places[0]![1]
+    expect(withCounts(s, { n: 99 }).counts!.n!.at).toBe(6)
+    expect(withCounts(s, { n: 0 }).counts!.n!.at).toBe(1)
+    expect(withCounts(s, {})).toBe(s)
+  })
+
+  it('refuses a count that is not there, and one with the name of an object', () => {
+    const bad = scene({
+      space: 'euclidean',
+      counts: { A: counts.n },
+      points: { A: { at: [0, 0] }, B: { at: [1, 2] }, C: { at: [2, 0] } },
+      objects: { all: { row: { triangle: ['A', 'B', 'C'], count: 'n', of: 'triangles' } } },
+    })
+    expect(checkScene(bad).map((p) => p.message)).toEqual([
+      'the name A is used twice in this scene',
+      'the count n is not in this scene: list it under counts',
+    ])
   })
 })

@@ -71,10 +71,24 @@ objects:
   F: { along: { from: D, direction: [D, E], length: AB } } # as long as AB; a circle's radius can be a segment too
   D: { turn: { point: B, around: A, by: 60 } } # to the left, in degrees or by an angle above; clockwise: true for the right
   E: { mirror: { point: C, in: [A, B] } } # the mirror image of C in the line AB
+  D: { carry: { point: B, from: A, to: C } } # B carried by the slide that takes A to C
   ABC: { angle: [A, B, C], right: true } # marked with a square, and checked on the random figures
 ```
 
 A free point can be bound to a segment, a line or a circle: `P: { at: [1, 2], movable: true, on: c }` stays at the place of `c` nearest to where it is put.
+
+A row of equal triangles is as long as the reader makes it, with two buttons under the figure. The number is a `count` of the scene, and keeps its value from one scene to another with the same name:
+
+```yaml
+counts: { n: { at: 3, from: 2, to: 8 } } # it starts at 3
+objects:
+  all: { row: { triangle: [A, B, C], count: n, of: triangles } } # ABC, slid along AC again and again
+  bases: { row: { triangle: [A, B, C], count: n, of: bases } } # a road: n times AC
+  tips: { row: { triangle: [A, B, C], count: n, of: tips, next: D } } # from tip to tip: n − 1 times BD
+  Z: { along: { from: A, direction: [A, C], times: n } } # the end of the row
+```
+
+A road can be marked `equal`, piece by piece, and measured as a segment can; on the sphere it may be longer than a turn. The random figures draw the count too.
 
 A measure can claim something (`equal`, `greater`, or a `sum` with its comparison), checked on the random figures, or only show values:
 

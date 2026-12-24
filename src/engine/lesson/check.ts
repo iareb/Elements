@@ -61,6 +61,12 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       )
   }
 
+  for (const name of Object.keys(scene.counts ?? {}))
+    if (kinds.has(name)) report(['counts', name], `the name ${name} is used twice in this scene`)
+  const needCount = (path: Path, name: string) =>
+    name in (scene.counts ?? {}) ||
+    report(path, `the count ${name} is not in this scene: list it under counts`)
+
   /** Kinds in words, leaving out of a choice those this space does not have */
   const kindNames = (list: Kind[]) =>
     list
@@ -165,6 +171,14 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       need(p, def.along.from, ['point'], 'the point')
       def.along.direction.forEach((n) => need(p, n, ['point'], 'the point'))
       if (typeof def.along.length === 'string') need(p, def.along.length, ['segment'], 'the length')
+      if (typeof def.along.times === 'string') needCount(p, def.along.times)
+    } else if ('carry' in def) {
+      for (const n of [def.carry.point, def.carry.from, def.carry.to])
+        need(p, n, ['point'], 'the point')
+    } else if ('row' in def) {
+      def.row.triangle.forEach((n) => need(p, n, ['point'], 'the vertex'))
+      if (def.row.next) need(p, def.row.next, ['point'], 'the next tip')
+      needCount(p, def.row.count)
     } else if ('turn' in def) {
       need(p, def.turn.point, ['point'], 'the point')
       need(p, def.turn.around, ['point'], 'the centre')

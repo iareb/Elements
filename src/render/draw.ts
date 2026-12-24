@@ -23,6 +23,8 @@ export const SIZES = {
   point: 4.5,
   tick: 6,
   tickGap: 5,
+  /** The shortest piece of a road that carries its marks */
+  markedPiece: 24,
   arc: 22,
   arcGap: 5,
   /** The arc of an angle around others already marked at its vertex */
@@ -296,9 +298,10 @@ export function draw<P>(
     /** A curve of the sphere or the disk: what can be seen, and on the globe what is behind */
     const curve = (at: (t: number) => P, t0: number, t1: number) => {
       const runs = traceAll(at, t0, t1, place, through)
-      const d = pathOf(runs.seen)
+      strokes(pathOf(runs.seen), pathOf(runs.hidden))
+    }
+    const strokes = (d: string, h: string) => {
       if (d) stroke(d)
-      const h = pathOf(runs.hidden)
       if (h)
         behind.push({
           type: 'path',
@@ -377,6 +380,28 @@ export function draw<P>(
         const ahead = middle === undefined ? b : place(path(0.5 + 1e-4))
         if (m.visible && Math.hypot(b.x - a.x, b.y - a.y) >= 1)
           marks.push(...ticks(name, m, ahead, state.classes[cls]!.mark.count))
+        break
+      }
+      case 'row':
+      case 'road': {
+        // Side by side, two triangles share no side: every one is drawn whole
+        const chains = v.kind === 'road' ? [v.stops] : v.triangles.map((t) => [...t, t[0]!])
+        const pieces = chains.flatMap((c) => c.slice(1).map((q, i) => [c[i]!, q] as const))
+        const runs = pieces.map(([p, q]) =>
+          traceAll((t) => space.along(p, q, t), 0, 1, place, through),
+        )
+        strokes(pathOf(runs.flatMap((r) => r.seen)), pathOf(runs.flatMap((r) => r.hidden)))
+        const cls = classOf.get(name)
+        if (cls === undefined || v.kind === 'row') break
+        pieces.forEach(([p, q], i) => {
+          const m = place(space.along(p, q, 0.5))
+          const ahead = place(space.along(p, q, 0.5 + 1e-4))
+          // Near the edge of the disk a piece is too short for its marks: they would run together
+          const [start, end] = [place(p), place(q)]
+          const long = Math.hypot(end.x - start.x, end.y - start.y) >= SIZES.markedPiece
+          if (m.visible && long)
+            marks.push(...ticks(`${name}-${i + 1}`, m, ahead, state.classes[cls]!.mark.count))
+        })
         break
       }
       case 'line': {

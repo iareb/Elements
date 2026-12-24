@@ -4,7 +4,7 @@
 import { seededRandom } from '../random.ts'
 import type { Lesson } from './load.ts'
 import { rightTouch } from './question.ts'
-import { defaultPositions, evaluate, kindsOf, spaceOf, type Figure } from './scene.ts'
+import { defaultPositions, evaluate, kindsOf, spaceOf, withCounts, type Figure } from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
 
 export interface MeasureReport {
@@ -129,7 +129,16 @@ function checkOne(
               p.movable ? space.random(random) : written[n],
             ]),
           )
-    const evaluation = evaluate(space, scene, positions)
+    // How many triangles are in a row is the reader's to choose, like the place of a point
+    const counts = Object.fromEntries(
+      run === 0
+        ? []
+        : Object.entries(scene.counts ?? {}).map(([n, c]) => [
+            n,
+            c.from + Math.floor(random() * (c.to - c.from + 1)),
+          ]),
+    )
+    const evaluation = evaluate(space, withCounts(scene, counts), positions)
     if (!evaluation.ok || evaluation.degenerate) {
       report.skipped++
       continue
@@ -145,6 +154,7 @@ function checkOne(
               .map((x) => x.toFixed(3))
               .join(', ')})`,
         )
+        .concat(Object.entries(counts).map(([n, c]) => `${n}=${c}`))
         .join(' ')
       return { ...report, status: 'failed', counterexample: `${failure} with ${where}` }
     }
@@ -154,7 +164,7 @@ function checkOne(
 
 function valueOf(figure: Figure<unknown>, name: string): number | undefined {
   const v = figure.get(name)
-  if (v?.kind === 'segment') return v.length
+  if (v?.kind === 'segment' || v?.kind === 'road') return v.length
   if (v?.kind === 'angle') return v.degrees
   if (v?.kind === 'polygon') return v.area
   return undefined

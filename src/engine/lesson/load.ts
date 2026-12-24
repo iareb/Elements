@@ -681,7 +681,7 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : kind === 'line' || kind === 'circle' || kind === 'cycle'
+          : ['line', 'circle', 'cycle', 'row', 'road'].includes(kind)
             ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
             : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
@@ -693,8 +693,8 @@ function checkSection(
     state.equal?.forEach((cls, ci) => {
       const kinds = new Set<string>()
       cls.forEach((n, i) => {
-        const kind = checkName([...statePath, 'equal', ci, i], n, scenes, report, [...MEASURED])
-        if (kind) kinds.add(kind)
+        const kind = checkName([...statePath, 'equal', ci, i], n, scenes, report, [...LONG])
+        if (kind) kinds.add(asLong(kind))
         if (seen.has(n))
           report([...statePath, 'equal', ci, i], `${n} is in two classes of equal objects`)
         seen.add(n)
@@ -729,7 +729,10 @@ function checkSection(
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
       const field = (['values', 'equal', 'greater'] as const).find((f) => f in m) ?? 'sum'
       const kinds = new Set(
-        namesIn(m).map((n, j) => checkName([...p, field, j], n, target, report, [...MEASURED])),
+        namesIn(m).map((n, j) => {
+          const kind = checkName([...p, field, j], n, target, report, [...LONG])
+          return kind && asLong(kind)
+        }),
       )
       // Values are only shown, so lengths and angles can stand side by side
       if (kinds.size > 1 && !('values' in m))
@@ -803,6 +806,9 @@ function checkSection(
 
 /** What has a measure: a length, an opening, an area */
 const MEASURED = ['segment', 'angle', 'polygon'] as const
+/** A road is made of equal segments, and has a length as they do */
+const LONG = [...MEASURED, 'road'] as const
+const asLong = (kind: string) => (kind === 'road' ? 'segment' : kind)
 const MARKS = {
   segment: 'marks go from one to three ticks',
   angle: 'marks go from one to three arcs',

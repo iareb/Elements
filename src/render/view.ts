@@ -103,6 +103,12 @@ export function boundsOf(
       case 'polygon':
         for (const p of v.vertices) add(p.x, p.y)
         break
+      case 'row':
+        for (const p of v.triangles.flat()) add(p.x, p.y)
+        break
+      case 'road':
+        for (const p of v.stops) add(p.x, p.y)
+        break
     }
   }
   const extent = (x: Bounds) => Math.max(x.maxX - x.minX, x.maxY - x.minY)
