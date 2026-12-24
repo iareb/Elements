@@ -210,16 +210,31 @@ export const sceneDef = z.strictObject({
   projection: z.enum(['flat', 'central', 'klein', 'half-plane', 'hyperboloid']).optional(),
   /** On the sphere: the Earth, with its coastlines, and lengths in kilometres */
   earth: z.literal(true).optional(),
-  /** Whole numbers the reader changes with two buttons: how many triangles in a row */
+  /**
+   * Whole numbers the reader changes: how many triangles in a row, with two buttons; with a
+   * slider, the radius of the sphere, or how much of a tube a sheet makes, in hundredths
+   */
   counts: named(
     z
       .strictObject({
-        at: z.int().positive(),
-        from: z.int().positive(),
+        at: z.int().nonnegative(),
+        from: z.int().nonnegative(),
         to: z.int().positive(),
       })
       .refine((c) => c.from <= c.at && c.at <= c.to, { message: 'at must be between from and to' }),
   ).optional(),
+  /**
+   * On the sphere: the count that gives its radius. Lengths written as numbers keep their
+   * size while it grows, and are measured in the same unit; places stay latitudes and longitudes
+   */
+  radius: objectName.optional(),
+  /** In the plane: a sheet of paper around the origin, so wide and so high, rolled as a count says */
+  roll: z
+    .strictObject({
+      by: objectName,
+      sheet: z.tuple([z.number().positive(), z.number().positive()]),
+    })
+    .optional(),
   points: named(pointDef),
   objects: named(objectDef),
   degenerate: z
@@ -261,6 +276,11 @@ export const measureDef = z.union([
     /** Their sum as well */
     total: z.literal(true).optional(),
   }),
+  /**
+   * No claim: of a triangle, its area, how far its angle sum is from 180°, and the second for
+   * each unit of the first, which is the curvature of the space
+   */
+  z.strictObject({ scene: id.optional(), curvature: objectName }),
 ])
 
 const visualState = {

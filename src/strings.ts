@@ -158,6 +158,15 @@ export const strings = {
   triangles: 'Triangoli in fila',
   oneFewer: 'Un triangolo in meno',
   oneMore: 'Un triangolo in più',
+  /** The two sliders: how large the sphere is, how much of a tube the sheet makes */
+  sliders: {
+    radius: { name: 'Raggio della sfera', value: (n: number) => String(n) },
+    roll: { name: 'Foglio arrotolato', value: (n: number) => `${n}%` },
+  },
+  /** A triangle, its area, how far its angles are from 180°, and the second for each unit of the first */
+  excess: (value: number) => `somma − 180° = ${decimal.format(value).replace('-', '−')}°`,
+  forEachUnit: (value: number) =>
+    `(somma − 180°) : area = ${decimal.format(value).replace('-', '−')}°`,
   measuresNote: 'Misurate su questa figura: non sono una prova.',
   /** Which space to draw, in a section that compares several */
   chooseScene: 'Spazio',

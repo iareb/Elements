@@ -7,6 +7,8 @@ import type { Space } from '../space/space.ts'
 import { checkScene } from './check.ts'
 import {
   defaultPositions,
+  bending,
+  countsOf,
   evaluate,
   polygonArea,
   spaceOf,
@@ -780,6 +782,60 @@ describe('a row of equal triangles', () => {
     expect(checkScene(bad).map((p) => p.message)).toEqual([
       'the name A is used twice in this scene',
       'the count n is not in this scene: list it under counts',
+    ])
+  })
+})
+
+describe('a sphere that grows', () => {
+  // I.1 on a sphere: three sides of length 1, whatever the radius
+  const s = scene({
+    space: 'sphere',
+    counts: { r: { at: 1, from: 1, to: 10 } },
+    radius: 'r',
+    points: { O: { at: [0, 0] }, E: { at: [0, 90] } },
+    objects: {
+      B: { along: { from: 'O', direction: ['O', 'E'], length: 1 } },
+      c1: { circle: { center: 'O', through: 'B' } },
+      c2: { circle: { center: 'B', through: 'O' } },
+      C: { intersection: ['c1', 'c2'], pick: { 'left-of': ['O', 'B'] } },
+      T: { polygon: ['O', 'B', 'C'] },
+    },
+  })
+  const at = (r: number) => {
+    const grown = withCounts(s, { r })
+    const space = spaceOf('sphere')
+    const e = evaluate(space, grown, defaultPositions(space, grown))
+    if (!e.ok) throw new Error(e.reason)
+    const T = e.figure.get('T') as Extract<Value<unknown>, { kind: 'polygon' }>
+    const side = space.distance(T.vertices[0], T.vertices[1]) * r
+    return { side, ...bending(grown, T) }
+  }
+
+  it('keeps the sides, and the excess for each unit of area is 1/r²', () => {
+    for (const r of [1, 2, 5, 10]) {
+      const { side, area, excess } = at(r)
+      expect(side).toBeCloseTo(1, 9)
+      expect((excess / area) * (Math.PI / 180)).toBeCloseTo(1 / r ** 2, 6)
+    }
+    // Toward the triangle of the plane, of area √3/4
+    expect(at(10).area).toBeCloseTo(Math.sqrt(3) / 4, 2)
+  })
+
+  it('shows its slider whatever is drawn', () => {
+    expect(countsOf(s, ['T'])).toEqual(['r'])
+  })
+
+  it('refuses a radius off the sphere, or one that starts from 0', () => {
+    const plane = scene({
+      space: 'euclidean',
+      counts: { r: { at: 1, from: 0, to: 3 } },
+      radius: 'r',
+      points: { A: { at: [0, 0] } },
+      objects: {},
+    })
+    expect(checkScene(plane).map((p) => p.message)).toEqual([
+      'radius is for a scene on the sphere',
+      'the radius of a sphere starts from 1 or more',
     ])
   })
 })

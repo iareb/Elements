@@ -727,6 +727,8 @@ function checkSection(
         target = found
       } else if (scenes.length > 1 && !oneFigure)
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
+      if ('curvature' in m)
+        return void checkName([...p, 'curvature'], m.curvature, target, report, ['polygon'])
       const field = (['values', 'equal', 'greater'] as const).find((f) => f in m) ?? 'sum'
       const kinds = new Set(
         namesIn(m).map((n, j) => {

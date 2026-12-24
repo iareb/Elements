@@ -167,13 +167,38 @@ export function withCounts(scene: SceneDef, set: Readonly<Record<string, number>
 
 /** The counts some objects of a scene depend on */
 export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
+  const whole = [scene.radius, scene.roll?.by].filter((n) => n !== undefined)
   const used = names.flatMap((n) => {
     const def = scene.objects[n]
     if (!def) return []
     if ('row' in def) return [def.row.count]
     return 'along' in def && typeof def.along.times === 'string' ? [def.along.times] : []
   })
-  return [...new Set(used)]
+  return [...new Set([...whole, ...used])]
+}
+
+/** The radius of the sphere a scene is on: 1 unless the reader changes it */
+export const radiusOf = (scene: SceneDef): number =>
+  (scene.radius !== undefined && scene.counts?.[scene.radius]?.at) || 1
+
+/**
+ * The area of a triangle and how far its angle sum is from 180°, in degrees. The area is in the
+ * units of the scene's lengths; the angles are measured one by one, at each corner.
+ */
+export function bending(
+  scene: SceneDef,
+  triangle: Extract<Value<unknown>, { kind: 'polygon' }>,
+): { area: number; excess: number } {
+  const space = spaceOf(scene.space)
+  const v = triangle.vertices
+  const sum = v.reduce<number>(
+    (s, p, i) => s + space.angle(p, v[(i + 1) % v.length], v[(i + v.length - 1) % v.length]),
+    0,
+  )
+  return {
+    area: triangle.area * radiusOf(scene) ** 2,
+    excess: ((sum - (v.length - 2) * Math.PI) * 180) / Math.PI,
+  }
 }
 
 export function evaluate<P>(
@@ -227,7 +252,8 @@ export function evaluate<P>(
 
   /** A length written as a number, or as the name of a segment already there */
   const lengthOf = (length: number | string): number | undefined => {
-    if (typeof length === 'number') return length
+    // The engine's sphere has radius 1: on a larger one the same length is a smaller arc
+    if (typeof length === 'number') return length / radiusOf(scene)
     const v = figure.get(length)
     return v?.kind === 'segment' ? v.length : undefined
   }

@@ -228,12 +228,12 @@
               "properties": {
                 "at": {
                   "type": "integer",
-                  "exclusiveMinimum": 0,
+                  "minimum": 0,
                   "maximum": 9007199254740991
                 },
                 "from": {
                   "type": "integer",
-                  "exclusiveMinimum": 0,
+                  "minimum": 0,
                   "maximum": 9007199254740991
                 },
                 "to": {
@@ -249,6 +249,40 @@
               ],
               "additionalProperties": false
             }
+          },
+          "radius": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+          },
+          "roll": {
+            "type": "object",
+            "properties": {
+              "by": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+              },
+              "sheet": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                ],
+                "items": false,
+                "minItems": 2,
+                "maxItems": 2
+              }
+            },
+            "required": [
+              "by",
+              "sheet"
+            ],
+            "additionalProperties": false
           },
           "points": {
             "type": "object",
@@ -1412,6 +1446,23 @@
                     "values"
                   ],
                   "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
+                    "curvature": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                    }
+                  },
+                  "required": [
+                    "curvature"
+                  ],
+                  "additionalProperties": false
                 }
               ]
             }
@@ -1613,6 +1664,23 @@
                         },
                         "required": [
                           "values"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scene": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                          },
+                          "curvature": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                          }
+                        },
+                        "required": [
+                          "curvature"
                         ],
                         "additionalProperties": false
                       }

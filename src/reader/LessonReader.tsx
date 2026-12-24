@@ -4,10 +4,12 @@ import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
 import type { Lesson } from '../engine/lesson/load.ts'
 import {
+  bending,
   countsOf,
   defaultPositions,
   evaluate,
   kindsOf,
+  radiusOf,
   spaceOf,
   type Figure,
   withCounts,
@@ -372,13 +374,17 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}
             </p>
-            {countsOf(scene!, state!.visible).map((name) => (
-              <Stepper
-                key={name}
-                count={scene!.counts![name]!}
-                onChange={(n) => setCounts((c) => ({ ...c, [name]: n }))}
-              />
-            ))}
+            {countsOf(scene!, state!.visible).map((name) => {
+              const count = scene!.counts![name]!
+              const onChange = (n: number) => setCounts((c) => ({ ...c, [name]: n }))
+              const slider =
+                name === scene!.radius ? 'radius' : name === scene!.roll?.by ? 'roll' : undefined
+              return slider ? (
+                <Slider key={name} what={slider} count={count} onChange={onChange} />
+              ) : (
+                <Stepper key={name} count={count} onChange={onChange} />
+              )
+            })}
             {measures && figure && (
               <Measures
                 measures={measures}
@@ -571,7 +577,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               measured={
                 [section, ...(steps ?? [])]
                   .flatMap((s) => s.measure ?? [])
-                  .filter((m) => !('values' in m)).length
+                  .filter((m) => !('values' in m || 'curvature' in m)).length
               }
             />
           </article>
@@ -627,6 +633,33 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
     Object.entries(scene.objects).flatMap(([name, def]) =>
       'intersection' in def && def.intersection.every((n) => kinds.get(n) === 'line') ? [name] : [],
     ),
+  )
+}
+
+/** How large the sphere is, or how much the sheet is rolled */
+function Slider({
+  what,
+  count,
+  onChange,
+}: {
+  what: keyof typeof strings.sliders
+  count: { at: number; from: number; to: number }
+  onChange: (n: number) => void
+}) {
+  const { name, value } = strings.sliders[what]
+  return (
+    <label className="stepper">
+      <span>{name}</span>
+      <input
+        type="range"
+        min={count.from}
+        max={count.to}
+        value={count.at}
+        aria-valuetext={value(count.at)}
+        onChange={(e) => onChange(Number(e.target.value))}
+      />
+      <output>{value(count.at)}</output>
+    </label>
   )
 }
 
@@ -700,19 +733,29 @@ function Measures({
   }
   // On the sphere a length is the angle at the centre, in degrees; on the Earth, in kilometres
   const sphere = scene.space === 'sphere'
+  // With a radius the reader changes, lengths and areas are in the unit the radius is in
+  const radius = scene.radius === undefined ? undefined : radiusOf(scene)
   const lengthOf = (radians: number) =>
-    !sphere ? radians : scene.earth ? radians * EARTH_RADIUS : (radians * 180) / Math.PI
+    radius !== undefined
+      ? radians * radius
+      : !sphere
+        ? radians
+        : scene.earth
+          ? radians * EARTH_RADIUS
+          : (radians * 180) / Math.PI
   // An area on the sphere is a share of the whole sphere; on the Earth, square kilometres. In the
   // hyperbolic plane it is what the angles lack (F-40), so it is read in degrees
   const hyperbolic = scene.space === 'poincare-disk'
   const areaOf = (area: number) =>
-    hyperbolic
-      ? (area * 180) / Math.PI
-      : !sphere
-        ? area
-        : scene.earth
-          ? area * EARTH_RADIUS ** 2
-          : (100 * area) / (4 * Math.PI)
+    radius !== undefined
+      ? area * radius ** 2
+      : hyperbolic
+        ? (area * 180) / Math.PI
+        : !sphere
+          ? area
+          : scene.earth
+            ? area * EARTH_RADIUS ** 2
+            : (100 * area) / (4 * Math.PI)
   const values = shown.flatMap((names) => {
     let total = 0
     let unit: 'degrees' | 'length' | 'area' = 'length'
@@ -720,7 +763,7 @@ function Measures({
       const v = figure.get(n)
       if (v?.kind === 'segment' || v?.kind === 'road') {
         total += lengthOf(v.length)
-        if (sphere && !scene.earth) unit = 'degrees'
+        if (sphere && !scene.earth && radius === undefined) unit = 'degrees'
       } else if (v?.kind === 'polygon' && !suspended) {
         total += areaOf(v.area)
         unit = 'area'
@@ -733,11 +776,23 @@ function Measures({
     if (!Number.isFinite(total)) return []
     const called = names.map(callOf).join(' + ')
     if (unit === 'area' && hyperbolic) return [strings.defect(called, total)]
-    if (unit === 'area' && sphere)
+    if (unit === 'area' && sphere && radius === undefined)
       return [(scene.earth ? strings.squareKilometres : strings.shareOfSphere)(called, total)]
     if (unit === 'degrees') return [strings.degrees(called, total)]
     return [(sphere && scene.earth ? strings.kilometres : strings.length)(called, total)]
   })
+  for (const m of measures) {
+    const v = 'curvature' in m && !suspended ? figure.get(m.curvature) : undefined
+    if (!('curvature' in m) || v?.kind !== 'polygon') continue
+    const { area, excess } = bending(scene, v)
+    // Not −0,00 for what is 0 but for rounding
+    const clean = (n: number) => (Math.abs(n) < 0.005 ? 0 : n)
+    values.push(
+      strings.length(callOf(m.curvature), area),
+      strings.excess(clean(excess)),
+      strings.forEachUnit(clean(excess / area)),
+    )
+  }
   if (values.length === 0) return null
   return (
     <div className="measures" aria-live="polite">

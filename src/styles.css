@@ -1334,6 +1334,14 @@ select {
   cursor: default;
 }
 
+.stepper input {
+  flex: 1;
+  min-width: 0;
+  max-width: 22rem;
+  height: 2.75rem;
+  accent-color: var(--ink);
+}
+
 .stepper output {
   min-width: 1.5ch;
   font-weight: 600;

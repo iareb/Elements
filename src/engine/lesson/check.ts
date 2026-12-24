@@ -63,9 +63,22 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
 
   for (const name of Object.keys(scene.counts ?? {}))
     if (kinds.has(name)) report(['counts', name], `the name ${name} is used twice in this scene`)
-  const needCount = (path: Path, name: string) =>
-    name in (scene.counts ?? {}) ||
+  const needCount = (path: Path, name: string): boolean => {
+    if (name in (scene.counts ?? {})) return true
     report(path, `the count ${name} is not in this scene: list it under counts`)
+    return false
+  }
+  if (scene.radius !== undefined) {
+    if (!sphere) report(['radius'], 'radius is for a scene on the sphere')
+    if (scene.earth) report(['radius'], 'the Earth has its own radius')
+    if (needCount(['radius'], scene.radius) && scene.counts![scene.radius]!.from < 1)
+      report(['counts', scene.radius], 'the radius of a sphere starts from 1 or more')
+  }
+  if (scene.roll) {
+    if (scene.space !== 'euclidean') report(['roll'], 'roll is for a sheet of the plane')
+    if (needCount(['roll', 'by'], scene.roll.by) && scene.counts![scene.roll.by]!.to > 100)
+      report(['counts', scene.roll.by], 'a sheet is rolled up to 100, when its edges touch')
+  }
 
   /** Kinds in words, leaving out of a choice those this space does not have */
   const kindNames = (list: Kind[]) =>
@@ -178,7 +191,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('row' in def) {
       def.row.triangle.forEach((n) => need(p, n, ['point'], 'the vertex'))
       if (def.row.next) need(p, def.row.next, ['point'], 'the next tip')
-      needCount(p, def.row.count)
+      if (needCount(p, def.row.count) && scene.counts![def.row.count]!.from < 1)
+        report(['counts', def.row.count], 'a row starts from 1 triangle or more')
     } else if ('turn' in def) {
       need(p, def.turn.point, ['point'], 'the point')
       need(p, def.turn.around, ['point'], 'the centre')

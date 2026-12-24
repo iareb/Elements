@@ -195,8 +195,9 @@ export function draw<P>(
   const flat = chart.kind === 'plane'
   const globe = chart.kind === 'hemisphere'
   const bowl = chart.kind === 'bowl'
-  /** On the globe and on the bowl what goes behind is drawn too, faint */
-  const through = globe || bowl
+  const sheet = chart.kind === 'sheet'
+  /** On the globe, on the bowl and on a rolled sheet what goes behind is drawn too, faint */
+  const through = globe || bowl || sheet
   const place = placer(chart, view, size)
   /** A point a tiny step from p along the geodesic toward q: on screen, the direction of that geodesic at p */
   const toward = (p: P, q: P) => {
@@ -503,7 +504,7 @@ export function draw<P>(
           if (!clip) break
           d = clip.d
           cut = clip.cut
-        } else if (bowl) {
+        } else if (bowl || sheet) {
           // The surface lets it show through: the whole of it, when it is all on the bowl
           const edge = ways.flatMap((way) =>
             Array.from({ length: BOWL_SIDE }, (_, k) => place(way(k / BOWL_SIDE))),
@@ -972,6 +973,7 @@ export function backdrop(
   if (kind === 'plane') return []
   if (kind === 'disk' || kind === 'klein' || kind === 'half-plane' || kind === 'bowl')
     return hyperbolicBackdrop(chart as Chart<Vec3>, view, size, paper)
+  if (kind === 'sheet') return sheetBackdrop(chart as Chart<Point>, view, size)
   const o = toScreen(view, size, { x: 0, y: 0 })
   const r = view.scale
   const out: Shape[] = []
@@ -1034,6 +1036,39 @@ export function backdrop(
  * circles about the centre at distances 1, 2 and 3 and six lines through it. The bowl always has
  * its own, closer, or it would not read as a surface; its rim is where it is cut.
  */
+/** The squares of a sheet of paper, of side 1, and its edge */
+function sheetBackdrop(chart: Chart<Point>, view: View, size: Size): Shape[] {
+  const [w, h] = chart.sheet!.map((n) => n / 2) as [number, number]
+  const place = placer(chart, view, size)
+  const out: Shape[] = []
+  const add = (key: string, a: Point, b: Point, edge: boolean) => {
+    const at = (t: number) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t })
+    const runs = traceAll(at, 0, 1, place, true)
+    const width = edge ? 1.5 : 1
+    const className = edge ? 'model-edge' : 'graticule'
+    // From above the whole rim at the top is in sight, over the opening of the tube
+    const rim = key === 'edge-top'
+    const seen = pathOf(rim ? [...runs.seen, ...runs.hidden] : runs.seen)
+    const hidden = rim ? '' : pathOf(runs.hidden)
+    if (seen) out.push({ type: 'path', key, d: seen, width, className })
+    if (hidden)
+      out.push({
+        type: 'path',
+        key: `${key}-behind`,
+        d: hidden,
+        width: 1,
+        className: 'graticule behind',
+      })
+  }
+  for (let x = Math.ceil(-w); x <= w; x++) add(`x${x}`, { x, y: -h }, { x, y: h }, false)
+  for (let y = Math.ceil(-h); y <= h; y++) add(`y${y}`, { x: -w, y }, { x: w, y }, false)
+  add('edge-bottom', { x: -w, y: -h }, { x: w, y: -h }, true)
+  add('edge-top', { x: -w, y: h }, { x: w, y: h }, true)
+  add('edge-left', { x: -w, y: -h }, { x: -w, y: h }, true)
+  add('edge-right', { x: w, y: -h }, { x: w, y: h }, true)
+  return out
+}
+
 function hyperbolicBackdrop(chart: Chart<Vec3>, view: View, size: Size, paper: boolean): Shape[] {
   const bowl = chart.kind === 'bowl'
   const cut = chart.reach ?? 2

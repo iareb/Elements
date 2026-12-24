@@ -41,12 +41,15 @@ export interface Chart<P> {
    * plane: the scene's own coordinates; disk and hemisphere (the globe): the unit disk, drawn
    * with its edge; flat: longitude and latitude in radians; central: the plane touching the
    * sphere in front, at distance 1 from its centre; klein: the unit disk; half-plane: the points
-   * above y = 0; bowl: the hyperboloid seen from far away, in its own units, its middle at 0
+   * above y = 0; bowl: the hyperboloid seen from far away, in its own units, its middle at 0;
+   * sheet: a sheet of the plane, rolled into a tube or on its way, seen from a little above
    */
   readonly kind:
-    'plane' | 'disk' | 'hemisphere' | 'flat' | 'central' | 'klein' | 'half-plane' | 'bowl'
+    'plane' | 'disk' | 'hemisphere' | 'flat' | 'central' | 'klein' | 'half-plane' | 'bowl' | 'sheet'
   /** On the sphere: the rotation that brings what is in front to latitude 0, longitude 0; the bowl's own */
   readonly turn?: Mat3
+  /** The sheet: its width and height */
+  readonly sheet?: readonly [number, number]
   /** How far from its lowest point the bowl is cut */
   readonly reach?: number
   toChart(p: P): Charted
@@ -320,6 +323,46 @@ export function bowlOutline(turn: Mat3): ((s: number) => Vec3) | undefined {
   }
 }
 
+/** From how high a sheet is seen, in radians */
+const SHEET_TILT = 24 * RADIANS
+
+/**
+ * A sheet of paper around the origin, bent away from the reader about upright lines: `part` of a
+ * whole turn, from 0, flat, to 1, a tube whose edges touch. No length on it changes, so its
+ * lines and angles are the plane's. Its far side is hidden once it curves round.
+ */
+export function sheetChart(sheet: readonly [number, number], part: number): Chart<Point> {
+  const bend = (2 * Math.PI * Math.min(1, Math.max(0, part))) / sheet[0]
+  const [c, s] = [Math.cos(SHEET_TILT), Math.sin(SHEET_TILT)]
+  const flat = bend < 1e-9
+  /** How far behind the sheet's middle line it is, at x */
+  const depth = (x: number) => (flat ? 0 : (1 - Math.cos(bend * x)) / bend)
+  const clamp = (x: number, half: number) => Math.max(-half, Math.min(half, x))
+  return {
+    kind: 'sheet',
+    sheet,
+    toChart: (p) => ({
+      x: flat ? p.x : Math.sin(bend * p.x) / bend,
+      y: p.y * c + depth(p.x) * s,
+      visible: Math.cos(bend * p.x) >= 0,
+    }),
+    fromChart: (d) => {
+      const x = clamp(
+        flat ? d.x : Math.asin(Math.max(-1, Math.min(1, d.x * bend))) / bend,
+        sheet[0] / 2,
+      )
+      return point(x, clamp((d.y - depth(x) * s) / c, sheet[1] / 2))
+    },
+  }
+}
+
+/** The room a sheet needs, flat or rolled: the same all the way, so that it does not jump */
+export function sheetBounds([w, h]: readonly [number, number]) {
+  const [c, s] = [Math.cos(SHEET_TILT), Math.sin(SHEET_TILT)]
+  // On the way its edges are farther behind than when they touch: at most 0.3623 of the width
+  return { minX: -w / 2, maxX: w / 2, minY: (-h / 2) * c, maxY: (h / 2) * c + 0.3623 * w * s }
+}
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const CHARTS: Record<SpaceName, Chart<any>> = {
   euclidean: planeChart,
@@ -357,6 +400,8 @@ export function startTurn(scene: SceneDef): Mat3 {
 /** The chart a scene is drawn in, with the globe turned as the reader left it, and the bowl as high as its figure asks */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function chartOf(scene: SceneDef, turn: Mat3, reach?: number): Chart<any> {
+  if (scene.roll)
+    return sheetChart(scene.roll.sheet, (scene.counts?.[scene.roll.by]?.at ?? 0) / 100)
   if (scene.projection === 'klein') return kleinChart
   if (scene.projection === 'half-plane') return halfPlaneChart
   if (scene.projection === 'hyperboloid') return bowlChart(turn, reach)

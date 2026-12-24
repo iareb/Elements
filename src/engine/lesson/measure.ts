@@ -39,11 +39,11 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
       ),
     ]
     for (const { where, m } of all) {
-      if ('values' in m) continue // shown to the reader, with no claim to check
+      if ('values' in m || 'curvature' in m) continue // shown to the reader, with no claim to check
       const sceneName = sceneOf(m)!
       const scene = lesson.def.scenes![sceneName]!
       // Points the reader cannot move stay where they are written: with none to move, one figure is all there is
-      const moves = Object.values(scene.points).some((p) => p.movable)
+      const moves = Boolean(scene.counts) || Object.values(scene.points).some((p) => p.movable)
       reports.push(checkOne(where, sceneName, scene, m, moves ? runs : 1, seed))
     }
   }
@@ -78,7 +78,7 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
   return reports
 }
 
-type Claim = Exclude<MeasureDef, { values: string[] }> | { right: string }
+type Claim = Exclude<MeasureDef, { values: string[] } | { curvature: string }> | { right: string }
 
 /** `unit` follows a number the claim compares with: ° for angles */
 function describe(m: Claim, unit: string): string {
@@ -173,6 +173,7 @@ function valueOf(figure: Figure<unknown>, name: string): number | undefined {
 /** Every segment, angle and polygon a measure reads, once each, in the order it is written. */
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
+  if ('curvature' in m) return [m.curvature]
   if ('equal' in m) return m.equal
   if ('greater' in m) return m.greater
   const others = [m.equals, m['at-least']].flat().filter((n) => typeof n === 'string')
@@ -186,6 +187,7 @@ export function namesIn(m: MeasureDef): string[] {
 export function readings(measures: readonly MeasureDef[]): string[][] {
   const all = measures.flatMap((m): string[][] => {
     const each = (names: string[]) => names.map((n) => [n])
+    if ('curvature' in m) return [] // read as three numbers (bending in scene.ts)
     if ('values' in m) return [...each(m.values), ...(m.total ? [m.values] : [])]
     if ('equal' in m) return each(m.equal)
     if ('greater' in m) return each(m.greater)

@@ -10,7 +10,7 @@ import {
 } from 'react'
 import type { Point } from '../engine/plane.ts'
 import { arriving } from '../engine/lesson/motion.ts'
-import { segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
+import { radiusOf, segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import { cycleAt } from '../engine/space/ideal.ts'
 import type { Mat3, Vec3 } from '../engine/space/vec3.ts'
@@ -22,6 +22,7 @@ import {
   bowlReach,
   chartOf,
   halfPlaneChart,
+  sheetBounds,
   facingTurn,
   hemisphereChart,
   startTurn,
@@ -81,6 +82,9 @@ export interface FigureViewProps<P> {
 
 /** A disk or a globe is fitted whole, edge included: its drawing is the unit disk */
 const MODEL_BOUNDS = { minX: -1, minY: -1, maxX: 1, maxY: 1 }
+/** A larger sphere, drawn with its figure at the same size: the screen holds a smaller part of it */
+const boxOfRadius = (r: number) =>
+  r === 1 ? MODEL_BOUNDS : { minX: -1 / r, minY: -1 / r, maxX: 1 / r, maxY: 1 / r }
 /**
  * Room around what is round, in pixels, where the figure is low, as on a phone: its height is all
  * there is to use, so the buttons stand in a column beside it. The bowl needs less: the names on
@@ -353,23 +357,27 @@ export function FigureView<P>({
     ([name, text]) =>
       text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
   )
-  /** Low and round: the buttons go beside it */
-  const low = (model || bowl) && size.height < LOW
-  const room = bowl ? ROOM.bowl : low ? ROOM.round : undefined
+  const sheet = chart.kind === 'sheet'
+  /** Low, and with an outline of its own: the buttons go beside it */
+  const low = (model || bowl || sheet) && size.height < LOW
+  // The names on a sheet are inside its edge, as those on the bowl
+  const room = bowl || (sheet && low) ? ROOM.bowl : low ? ROOM.round : undefined
   const fitted = useMemo(
     () =>
       fit(
         model
-          ? MODEL_BOUNDS
-          : bowl
-            ? bowlBounds(turn, reach)
-            : chart.kind === 'flat'
-              ? MAP_BOUNDS
-              : chart.kind === 'central'
-                ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
-                : chart.kind === 'half-plane'
-                  ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
-                  : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
+          ? boxOfRadius(radiusOf(scene))
+          : scene.roll
+            ? sheetBounds(scene.roll.sheet)
+            : bowl
+              ? bowlBounds(turn, reach)
+              : chart.kind === 'flat'
+                ? MAP_BOUNDS
+                : chart.kind === 'central'
+                  ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
+                  : chart.kind === 'half-plane'
+                    ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
+                    : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
         size,
         // A disk or a globe is round: it leaves the corner with the buttons free by itself;
         // names above the figures need a line more
@@ -382,6 +390,7 @@ export function FigureView<P>({
     // A central map turns only toward what a step shows, and is fitted again on its way
     [
       model,
+      scene,
       bowl,
       low,
       room,

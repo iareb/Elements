@@ -90,6 +90,19 @@ objects:
 
 A road can be marked `equal`, piece by piece, and measured as a segment can; on the sphere it may be longer than a turn. The random figures draw the count too.
 
+A count can also be moved with a slider, when it is the radius of a sphere or how far a sheet is rolled:
+
+```yaml
+globe:
+  space: sphere
+  counts: { r: { at: 1, from: 1, to: 10 } }
+  radius: r # along … length: 1 stays long 1 while the sphere grows; points stay at their latitude and longitude
+sheet:
+  space: euclidean
+  counts: { rolled: { at: 0, from: 0, to: 100 } } # hundredths: at 100 the edges touch
+  roll: { by: rolled, sheet: [8, 5] } # width and height, around the origin; no length on it changes
+```
+
 A measure can claim something (`equal`, `greater`, or a `sum` with its comparison), checked on the random figures, or only show values:
 
 ```yaml
@@ -97,6 +110,7 @@ measure:
   - { sum: [AK, KB], equals: [AH, HB] } # or a number, or one name
   - { sum: [AM, MB], at-least: AB }
   - { values: [RPQ, PQS], total: true } # shown, with no claim; total adds their sum
+  - { curvature: ABC } # shown: the area of a triangle, its angle sum less 180°, and the second over the first
 ```
 
 The reader sees the parts of a sum and the sum; two sums compared with each other are shown as sums only.
