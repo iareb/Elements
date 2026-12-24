@@ -27,6 +27,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M3 — Book I and levels 1–2 | Steps 3.1–3.12 built (Dec 16, 2026): fifteen lessons online, tagged `v0.2.0`. To close: the maintainer's trial on the phone and the reading of the lessons | **0.2** |
 | M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
+| Toward calculus | Planned (Dec 24, 2026): similar triangles, trigonometry, coordinates, the circle and waves; whether it comes before M6 is still to be decided | |
 | M6 — Fifth postulate and curvature | | |
 | M7 — English, PWA, polish | | **1.0** |
 
@@ -190,6 +191,61 @@ Four lessons, and four maps of one plane. Planned in detail on December 18, 2026
 - *The angle of parallelism and horocycles:* Petrunin, sections 13A and 13C.
 - *Relativity:* Cannon, section 3, for the hyperboloid of space and time; nothing more than what it says.
 - *Everyday examples* in the design (lettuce, coral): no source read; without one, no lesson says them.
+
+## Toward calculus
+
+Ten lessons, from a triangle that grows to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus. Its place, before or after M6, and its number are still to be decided.
+
+**Why before calculus.** The slope of a curve is a tangent, sine and cosine are among the first functions to study, and calculus speaks of graphs, which the app does not have yet.
+
+**Similar triangles first.** The sine of an angle is a ratio of two sides. It depends on the angle alone because triangles with equal angles have their sides in proportion (VI.4). Without that, a sine is a key on a calculator.
+
+**Coordinates in two parts.** The maintainer chose similar triangles, trigonometry, the circle, coordinates, in this order. Planning showed a knot: past 90° a sine or a cosine can be negative, and that sign is a coordinate. So the plane with numbers comes before the circle, and graphs with slopes stay last, next to calculus.
+
+**What only Elements can show.** In the hyperbolic plane there are no scale models, so the ratio of two sides depends on the size of the triangle too. With an angle of 30° the side opposite is half the hypotenuse in the plane of Euclid; in the hyperbolic plane it is about 0.56 of it when the hypotenuse is 1, and 0.68 when it is 2. The sine as a ratio belongs to Euclid's plane.
+
+```text
+I.32, areas → VI.2 → VI.4 → sine, cosine, tangent → any triangle
+                      │              └→ circle → radians → waves
+                      └→ VI.8 → Pythagoras again      ↑
+I.47 → coordinates ───────────────────────────────────┘
+       coordinates, tangent → slopes and graphs → calculus
+```
+
+| Step | Content |
+| --- | --- |
+| A. Ratios in the engine | A measure that claims two ratios are equal, checked on the random figures as sums are now, and one that shows a ratio. A figure that grows from a point, with a factor the reader drags. Colours stay for equality: sides in proportion are not equal, and need a mark of their own, to be tried before any lesson |
+| B. Lesson: larger and smaller | `similarity`, levels 1–2: a photo enlarged, a map, a scale model. Angles stay, sides are multiplied by one number, areas by its square (VI.19) |
+| C. Lesson: a line parallel to a side | `vi2`, levels 2–3: VI.2, with Euclid's proof by areas. It rests on I.38 and VI.1, triangles under the same height, short citations to add with no lesson of their own. Level 4: what a ratio is when no unit measures both sides, and how Euclid deals with it in Book V |
+| D. Lesson: equal angles, sides in proportion | `vi4`, levels 2–4: VI.4 and its converse VI.5; the altitude of a right triangle (VI.8), and Pythagoras' theorem once more, by similar triangles. In the other spaces: no models, and Wallis (F-108) |
+| E. Lesson: sine, cosine, tangent | `right-triangle`, levels 2–4: the height of a tree from its shadow, then three ratios that depend on the angle alone. In the other spaces: the ratio changes with the size |
+| F. Lesson: any triangle | `any-triangle`, levels 3–4: Pythagoras corrected when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines; the law of sines, with the circle through the three vertices (III.20, III.21). The three theorems of Pythagoras side by side (F-81) |
+| G. Axes and signs in the engine | Axes with numbers, coordinates and differences that can be negative, an arc with its length, a curve given by a rule, and a point that draws it while another moves |
+| H. Lesson: the plane with numbers | `coordinates`, levels 1–3: finding a place with two numbers, the four quadrants, the distance between two points by Pythagoras. History: Descartes, with what he did not have, the pair of axes of today |
+| I. Lesson: a point that goes round | `unit-circle`, levels 2–3: sine and cosine as the coordinates of the point, so past 90° too, with their signs; sin² + cos² = 1 is Pythagoras |
+| J. Lesson: angles measured with the radius | `radians`, levels 2–4: the arc as long as the radius, wound round the circle; why the ratio of arc and radius depends on the angle alone (VI.33). For very small angles the arc and the sine are nearly the same: the first door to calculus |
+| K. Lesson: waves | `waves`, levels 2–4: the height of the point that goes round, drawn along time; period, height, shift. The sine of a sum, told with Ptolemy's lemma (after VI.D in Heath) |
+| L. Lesson: slopes and graphs | `slopes`, levels 2–4: a line that tilts, its slope as a tangent, its equation; then graphs that are not lines, and the question that opens calculus: what is the slope of a curve at one point? |
+| M. The version | The whole path opened in the three layouts, checklists, home page with two or three new stages, "Consulta", README, version number |
+
+Letters, and not numbers, until the place of the milestone is decided. **For every lesson** the same rule as in M3–M5, with an explanation always open (`### explain`) from the start.
+
+**Not here:** the inverse functions, but for finding an angle from its ratio; identities to learn by heart; vectors, complex numbers and conic sections, which rest on this path and can follow it. A lesson on the diagonal of the square, which no fraction of the side measures, could stand after `i47` or beside step C: still to be decided.
+
+**Sources**
+
+- *Similar triangles:* Heath, vol. II, Book VI (VI.2, VI.4, VI.5, VI.8, VI.19, VI.33), III.20 and III.21, with Ptolemy's lemma among his additions to Book VI; Petrunin, chapter 6 (pp. 44–48). The propositions were found in the text; page numbers are to be read on the scan, lesson by lesson.
+- *The other spaces:* Petrunin, section 12E and Theorems 13.11, 13.16 and 16.12.
+- *History of trigonometry:* MacTutor, *The trigonometric functions*: Hipparchus' chords, Ptolemy, the half chords of Aryabhata, how *jya* became *sinus*, tangents born from shadows. To be set beside a second source.
+- *The radian:* NIST, SP 811, already in use for the degree (F-95): it gives the radian as m/m; the definition by the arc is to be read there or in the SI Brochure.
+- *Coordinates:* the *Stanford Encyclopedia of Philosophy* on Descartes' mathematics, which speaks of oblique coordinates. A source on Fermat is still to be found.
+- *School:* the Italian guidelines of 2010 ask for Thales' theorem and similarity, then circular functions and the solving of triangles; the ministry's text of April 2026 starts from the ratios of a right triangle and extends them to a function that repeats. The order here is the same.
+
+**To check before writing:** the ratios in the hyperbolic plane go into the register with the lesson; how a mark for proportion reads beside ticks and colours; whether a curve that is drawn while a point moves stays fluid on the maintainer's phone.
+
+## Calculus
+
+After the path above, and not yet planned. A first lesson could be the area of the circle, by polygons with more and more sides; then the slope of a curve, and the area under it.
 
 ## M6 — Fifth postulate and curvature
 

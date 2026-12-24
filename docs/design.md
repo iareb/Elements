@@ -370,6 +370,8 @@ Notes:
 6. **Why they are consistent:** the models of Beltrami, Klein and Poincaré show that hyperbolic geometry is as consistent as Euclidean geometry.
 7. **Where they are used:** GPS, cosmology, relativity.
 
+**Toward calculus** (chosen by the maintainer on December 24, 2026): a second branch of the path, beside the spaces. Similar triangles, trigonometry, coordinates, the circle and waves, slopes and graphs; then calculus, told with figures. It keeps the question of the app, what holds in which space: the sine as a ratio of two sides belongs to the plane of Euclid alone. The lessons are in the [roadmap](roadmap.md#toward-calculus).
+
 ### The thread that ties everything
 
 Propositions I.1–I.28 do not use the fifth postulate; I.29 is the first that needs it (checked in Heath). It is where the path forks: *"what stays true if I drop the fifth?"*. Not all the earlier propositions survive everywhere: I.16 (the exterior angle) stays true in hyperbolic geometry and fails in spherical geometry, where lines have finite length. To be told in the lessons.
