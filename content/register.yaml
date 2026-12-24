@@ -1527,3 +1527,10 @@ V-72:
   how: >-
     25 + 36 = 61, and 8 × 8 = 64. By I.47 a right angle would make them equal; it could only face the
     longest side.
+
+V-73:
+  claim: >-
+    360 can be divided by 2, 3, 4, 5, 6 and 8 without a remainder.
+  status: checked
+  how: >-
+    180, 120, 90, 72, 60 and 45.

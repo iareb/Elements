@@ -30,10 +30,20 @@ Hai visto uno scaffale usato e vuoi sapere se entra nell’angolo della cucina. 
 
 Come fai a saperlo prima di comprarlo?
 
+### explain
+Lo spago non ha numeri, ma può ricordare una lunghezza. Lo tendi sullo scaffale, segni con un nodo dove finisce, e la lunghezza viene a casa con te.
+
+A te non serve sapere *quanto* è largo lo scaffale. Ti serve sapere se è più largo o più stretto dell’angolo della cucina.
+
 ## section try-it
 title: Provalo
 
 Prendi una striscia di carta. Appoggiala sullo schermo lungo AB e segna con la matita dove finisce. Poi portala su CD.
+
+### explain
+Uno dei due segmenti è sdraiato, l’altro è in piedi. L’occhio li confronta male, perché non può metterli uno accanto all’altro. La striscia sì.
+
+Fai combaciare un estremo con il bordo della striscia, e segna l’altro con precisione. Se il segno è grosso, il confronto è incerto.
 
 ## question which-longer
 lying: AB
@@ -51,6 +61,13 @@ title: Confrontare senza numeri
 Guarda il segmento CD: si sposta su AB come una striscia di carta, e il segno arriva in E.
 
 I trattini dicono che sono lunghi uguali. Trascina A, B, C o D e guarda dove va E.
+
+### explain
+I due segmenti partono dallo stesso punto e vanno nella stessa direzione. A questo punto basta guardare dove finiscono. È la regola di ogni confronto: prima si allinea un estremo, poi si guarda l’altro.
+
+Possono succedere solo tre cose: il segno E cade prima di B, cade oltre, oppure ci va proprio sopra.
+
+Se CD cambia posto ma non lunghezza, il segno E non si muove. Il posto non conta, conta solo quanto è lungo.
 
 ### more
 È il lavoro che fa il compasso: lo apri su C e D, poi punti in A.
@@ -73,6 +90,13 @@ title: Contare
 
 Trascina B. Se cade fra due segni, il numero ha la virgola.
 
+### explain
+L’unità la scegli tu: una matita, un passo, un centimetro. Deve solo restare la stessa fino alla fine.
+
+I pezzi vanno messi uno di seguito all’altro, senza lasciare spazi e senza sovrapporli. Altrimenti il conto è sbagliato, anche se hai contato bene.
+
+Il vantaggio dei numeri è che viaggiano. Per portare uno spago in negozio devi averlo in tasca, un numero lo puoi dire al telefono.
+
 ### more
 Un numero da solo non basta: «lungo 6» non dice niente, se non si sa 6 di che cosa.
 
@@ -91,6 +115,13 @@ title: Coprire con quadretti
 Una striscia non basta per confrontare due tappeti. Qui si coprono tutti e due con quadretti uguali, e si conta.
 
 Il numero di quadretti che coprono una figura è la sua **area**.
+
+### explain
+L’altezza non basta, e nemmeno la larghezza: un tappeto può essere più lungo e l’altro più largo. L’area tiene conto di tutte e due le cose insieme.
+
+I quadretti devono essere uguali nei due tappeti. Con quadretti di grandezza diversa i due numeri non si possono confrontare.
+
+Conviene contare per file: si fa prima, e si sbaglia meno.
 
 ### more
 In un rettangolo non serve contarli uno per uno: basta moltiplicare i quadretti di una fila per il numero delle file.
@@ -111,6 +142,11 @@ Una rete lunga 12 metri chiude un prato rettangolare. Trascina B: quello che tog
 
 La lunghezza del contorno si chiama **perimetro**.
 
+### explain
+Due lati vicini fanno insieme metà della rete, cioè 6 metri. Se uno è lungo 4, l’altro è 2. Se uno è 5, l’altro è 1.
+
+Il contorno si misura in metri, come una corda. L’area si misura in quadretti, come un tappeto. Sono due cose diverse: guarda se, quando una resta ferma, resta ferma anche l’altra.
+
 ### more
 *Storia documentata.* Proclo racconta di persone che, dividendo la terra con i compagni, davano agli altri i campi con il contorno più lungo ma con meno area. Così ci guadagnavano, e passavano anche per oneste.
 
@@ -130,6 +166,11 @@ title: Tagliare e spostare
 Su un parallelogramma i quadretti non si appoggiano bene: i lati inclinati li tagliano.
 
 Immagina di tagliare via il triangolo a sinistra, lungo una linea dritta che scende dal vertice in alto, e di attaccarlo a destra.
+
+### explain
+Il triangolo tagliato a sinistra ha lo stesso lato inclinato che manca a destra. Per questo si incastra senza lasciare buchi: i lati di fronte del parallelogramma sono uguali e hanno la stessa inclinazione.
+
+Attenzione a che cosa si misura. L’altezza è la linea dritta DH, che scende sulla base ad angolo retto. Non è il lato inclinato DA, che è più lungo. È l’errore più comune.
 
 ### more
 Il parallelogramma ABCD è diventato il rettangolo HKCD. La sua area si trova quindi moltiplicando la base per l’altezza.
@@ -153,6 +194,13 @@ Guarda il triangolo ABC: una copia fa mezzo giro e si mette accanto a lui. Insie
 
 Trascina i vertici: succede con ogni triangolo.
 
+### explain
+La copia non viene ribaltata, viene solo girata. Il lato BC resta in comune: è la linea lungo cui i due triangoli si toccano.
+
+Perché viene proprio un parallelogramma? Dopo mezzo giro ogni lato ha la stessa inclinazione di prima. Quindi BD è parallelo ad AC, e DC è parallelo ad AB.
+
+È un trucco che torna spesso: se una figura è scomoda, se ne prendono due.
+
 ### more
 L’area di un triangolo si trova quindi moltiplicando la base per l’altezza e dividendo per due.
 
@@ -167,6 +215,11 @@ Vale {ABC}: i due triangoli sono uguali, quindi ciascuno è la metà del paralle
 title: La punta che scorre
 
 Il triangolo ABP ha la punta su una retta parallela alla base AB. Trascina P lungo la retta, anche molto lontano.
+
+### explain
+Mentre P scorre, il triangolo diventa sempre più lungo e sottile. L’occhio guarda la lunghezza dei lati, e si fa un’idea.
+
+Per l’area però contano solo due cose: quanto è lunga la base AB, e quanto è alta la punta sopra di lei. Controlla se cambiano, mentre trascini.
 
 ### more
 Il contorno invece cresce quanto vuoi.
@@ -187,6 +240,11 @@ Resta la stessa. La base è sempre AB, e P resta alla stessa altezza: il triango
 title: Dove lo ritrovi
 
 Per comprare la vernice o le piastrelle serve l’area. Per il battiscopa o per una cornice serve il perimetro.
+
+### explain
+Per scegliere fra le due misure chiediti che cosa stai facendo. Se *copri* qualcosa, serve l’area. Se *giri intorno* a qualcosa, serve il perimetro.
+
+Con le aree conviene non avere fretta: quando un lato cambia, la figura cambia in due direzioni.
 
 ### more
 Con due quadrati piccoli se ne può fare uno solo, grande quanto i due insieme? Sì, e il suo lato si trova con un triangolo rettangolo. È il teorema di Pitagora.

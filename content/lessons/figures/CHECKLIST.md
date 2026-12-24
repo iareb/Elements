@@ -1,6 +1,6 @@
 # Figures, sides and angles · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M3 step 3.2. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M3 step 3.2, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 Revised on December 18, 2026, when the section on degrees and the names above the figures were added at the maintainer's request.
 
@@ -16,7 +16,7 @@ Revised on December 18, 2026, when the section on degrees and the names above th
 | 8 | History | Yes, documented: the circle in 360 degrees in Hipparchus' tables. The usual Babylonian origin is left out: no source read states it (F-96) |
 | 9 | Return to reality | Yes: a broken tile to have cut again (`return`), which opens the question I.4 answers |
 | 10 | Level | Yes: level 1 throughout, short sentences, every new name in bold the first time |
-| 11 | Palette and layouts | Yes: equal sides share colour and ticks, the right angle has its square. Angles, triangles and quadrilaterals carry their names above them once the question is answered (December 18, 2026, asked by the maintainer). The text fits one screen in the three layouts, at 1366 × 768 and at 375 × 812. The question needs a scroll on a phone, and the figure stays in sight meanwhile |
+| 11 | Palette and layouts | Yes: equal sides share colour and ticks, the right angle has its square. Angles, triangles and quadrilaterals carry their names above them once the question is answered (December 18, 2026, asked by the maintainer). With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812. The question needs a scroll on a phone, and the figure stays in sight meanwhile |
 | 12 | Accessibility | In part: what can be touched is reached with Tab and chosen with Enter, and is named without giving the answer away; a point bound to the circle moves with the arrows. Movements are skipped for who prefers less motion. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |

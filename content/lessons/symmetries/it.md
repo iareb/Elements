@@ -24,10 +24,20 @@ Vuoi ritagliare un cuore di carta, con le due metà uguali. A mano libera una me
 
 C’è un modo per disegnarne solo metà.
 
+### explain
+Disegnare due metà uguali è difficile, perché bisogna copiare una curva al contrario. L’occhio nota subito la differenza, ma la mano non sa correggerla.
+
+Se una metà si facesse da sola, copiando l’altra, il problema non ci sarebbe più.
+
 ## section try-it
 title: Provalo
 
 Piega un foglio in due. Disegna mezzo cuore, partendo dalla piega e tornando alla piega. Ritaglia tenendo il foglio piegato, poi aprilo: le due metà sono uguali.
+
+### explain
+Le forbici tagliano tutti e due gli strati nello stesso momento. Le due metà non sono «quasi» uguali: sono state la stessa, finché il foglio era piegato.
+
+Il disegno deve cominciare e finire sulla piega. Se tagli via anche la piega, ti restano due pezzi staccati.
 
 ## question one-hole
 one: Uno
@@ -45,6 +55,13 @@ title: La piega
 La linea tratteggiata è la piega. Guarda la metà a sinistra: si ribalta e va a formare l’altra metà. La piega si chiama **asse di simmetria**.
 
 Trascina A o B: dall’altra parte il punto compagno si muove insieme.
+
+### explain
+Ogni punto ha un compagno dall’altra parte della piega. Per trovarlo parti dal punto, vai dritto verso la piega, attraversala e prosegui di altrettanto.
+
+E i punti che stanno proprio sulla piega? Non si muovono: sono compagni di se stessi.
+
+Trascina A lontano dalla piega: si allontana anche il compagno, dalla parte opposta.
 
 ### more
 Un punto e il suo compagno stanno alla stessa distanza dalla piega. Il segmento che li unisce la attraversa ad angolo retto.
@@ -68,6 +85,13 @@ Un rettangolo si può piegare a metà in due modi: per il lungo e per il largo. 
 
 C’è anche la diagonale, che unisce due angoli opposti e divide il rettangolo in due triangoli uguali.
 
+### explain
+Qui c’è una trappola. «Divide in due parti uguali» e «è un asse di simmetria» sembrano la stessa frase, ma non lo sono.
+
+Per un asse non basta che le due parti siano uguali. Devono anche andare una sopra l’altra *piegando*. Guarda la figura grigia, che è il rettangolo piegato: non coincide con quello di partenza.
+
+Se il rettangolo fosse un quadrato, invece, la diagonale andrebbe bene.
+
 ## question is-it-an-axis
 it-is: Sì
 it-is-not: No
@@ -84,6 +108,11 @@ Trascina P: la piega gira intorno al centro del quadrato. La figura grigia è il
 
 Quando il quadrato piegato va esattamente sopra l’altro, la piega è un asse di simmetria.
 
+### explain
+Muovi P piano, e guarda quanto la figura grigia esce dal quadrato. A volte molto, a volte poco. Un asse è una posizione in cui non resta fuori niente, nemmeno un angolino.
+
+Non fermarti al primo che trovi: continua il giro, e tieni il conto.
+
 ### more
 E un cerchio? Qualunque piega passi per il centro va bene: i suoi assi sono infiniti.
 
@@ -99,6 +128,11 @@ title: Chi non ha pieghe
 
 Non tutte le figure hanno un asse di simmetria. Alcune ne hanno uno, altre di più, altre nessuno.
 
+### explain
+Per provare una figura immagina di piegarla in tutte le direzioni, non solo in verticale e in orizzontale. Anche una piega storta può andare bene.
+
+E ricorda la trappola di prima: due metà uguali non bastano. Se hai un dubbio ricopia la figura su un foglietto, ritagliala e piega.
+
 ## question no-axis
 
 Una sola di queste figure non ha nessun asse di simmetria. Qual è?
@@ -110,6 +144,11 @@ Il parallelogramma in basso a sinistra. Comunque lo pieghi, qualcosa resta fuori
 title: Girare invece di piegare
 
 Il parallelogramma non ha pieghe buone. Ma un foglio si può anche girare, tenendo fermo un punto con un dito.
+
+### explain
+Piegare e girare sono due movimenti diversi. Piegando, il foglio si ribalta, e quello che stava sopra va sotto. Girando, il foglio resta sempre dalla stessa parte.
+
+Il punto che tieni fermo conta molto. Se lo scegli in un angolo, la figura va a finire da un’altra parte. Il punto giusto è quello dove si incrociano le due diagonali.
 
 ### more
 Il punto fermo, O, si chiama **centro di simmetria**.
@@ -130,6 +169,11 @@ title: Un triangolo da piegare
 
 Un triangolo isoscele ha due lati uguali. Qui sono AB e AC. Immagina di piegarlo lungo la linea che parte da A e taglia BC a metà.
 
+### explain
+La piega parte da A, dove si incontrano i due lati uguali. I due lati partono dalla stessa punta, con la stessa inclinazione rispetto alla piega, e sono lunghi uguali. Per questo il lato AB va a coprire AC, e B arriva su C.
+
+Se i due lati fossero diversi, la piega non funzionerebbe: una delle due punte resterebbe fuori.
+
 ### more
 Trascina A e B: il triangolo cambia, ma i due angoli restano uguali fra loro.
 
@@ -149,6 +193,11 @@ Sull’angolo in C, e lo copre esattamente. Quindi i due angoli sono uguali.
 title: Dove lo ritrovi
 
 La stessa idea serve per i fiocchi di neve di carta. Più volte pieghi il foglio, più copie ottieni con un taglio solo.
+
+### explain
+Un taglio fatto lontano dalle pieghe passa per tutti gli strati di carta. Un buco fatto proprio su una piega si conta in un altro modo: quando apri, le sue due metà si uniscono in un buco solo.
+
+Se il risultato non è quello che ti aspettavi, ripiega il foglio e guarda quanti strati c’erano in quel punto.
 
 ## question two-folds
 

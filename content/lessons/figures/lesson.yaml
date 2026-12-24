@@ -200,7 +200,7 @@ sections:
     sources:
       - { source: nist-sp811, at: { it: 'capitolo 5, tabella 6' }, register: F-95 }
       - { source: mactutor-hipparchus, at: { it: 'Ipparco' }, register: F-96 }
-    register: [V-50]
+    register: [V-50, V-73]
   - id: triangles
     kind: exploration
     level: 1
