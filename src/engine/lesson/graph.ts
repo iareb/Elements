@@ -132,7 +132,12 @@ export interface MapNode {
   row: number
   /** The middle of the lesson across the map, from 0 to 1 */
   x: number
+  /** How wide its card can be, from 0 to 1, without covering the one beside it: never over a third */
+  width: number
 }
+
+/** The part of its place a card takes, the rest being the gap to the next one */
+const CARD = 0.93
 
 export interface MapEdge {
   from: string
@@ -247,7 +252,10 @@ export function mapOf(parents: ReadonlyMap<string, readonly string[]>): LessonMa
 
   return {
     rows: rows.length,
-    nodes: ids.map((id) => ({ id, row: rowOf.get(id)!, x: x(rowOf.get(id)!, id) })),
+    nodes: ids.map((id) => {
+      const row = rowOf.get(id)!
+      return { id, row, x: x(row, id), width: CARD / Math.max(3, rows[row]!.length) }
+    }),
     edges: ways.map((w) => ({
       from: w.from,
       to: w.to,

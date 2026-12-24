@@ -81,6 +81,13 @@ describe('the map of the lessons', () => {
     ]
     expect(new Set(places).size).toBe(places.length)
   })
+
+  it('covers no card with another', () => {
+    for (const a of map.nodes)
+      for (const b of map.nodes)
+        if (a !== b && a.row === b.row)
+          expect(Math.abs(a.x - b.x)).toBeGreaterThan((a.width + b.width) / 2)
+  })
 })
 
 describe('the path', () => {

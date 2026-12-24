@@ -42,7 +42,11 @@ export function PathMap() {
           return (
             <li
               key={n.id}
-              style={{ left: `${n.x * 100}%`, top: `${((n.row + 0.5) / map.rows) * 100}%` }}
+              style={{
+                left: `${n.x * 100}%`,
+                top: `${((n.row + 0.5) / map.rows) * 100}%`,
+                width: `min(${n.width * 100}%, 13.5rem)`,
+              }}
             >
               <a
                 className={`path-node${on(Boolean(lit?.has(n.id)))}`}

@@ -367,7 +367,6 @@ select {
 
 .path-map li {
   position: absolute;
-  width: min(31%, 13.5rem);
   transform: translate(-50%, -50%);
 }
 
