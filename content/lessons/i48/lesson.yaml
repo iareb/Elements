@@ -135,6 +135,7 @@ sections:
     scene: proof
     show: [AB, AC, BC, BAC]
     labels: { BAC: '?' }
+    register: [V-72]
   - id: proof
     kind: proof
     level: 3

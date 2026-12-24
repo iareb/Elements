@@ -1,6 +1,6 @@
 # I.32 · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M2 step 2.5. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M2 step 2.5, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: the Pythagorean proof, marked as documented, from Eudemus through Proclus and Heath (F-50) |
 | 9 | Return to reality | Yes: the torn corner of a pennant, worked out from the other two (`again`); why a triangle in a courtyard gives 180° on a round Earth (`other-spaces`) |
 | 10 | Level | Yes: 1 for the paper, 2 for drawing, statement and missing angle, 3 for the two proofs, 4 for the other spaces |
-| 11 | Palette and layouts | Yes: three classes of angles, vermillion, blue and bluish green with one, two and three arcs; α, β and γ always name the angles at A, B and C and those equal to them. Text, and citations in the proof, fit one screen in the three layouts, at 1366 × 768 and at 375 × 812. The explanation after a question needs a scroll |
+| 11 | Palette and layouts | Yes: three classes of angles, vermillion, blue and bluish green with one, two and three arcs; α, β and γ always name the angles at A, B and C and those equal to them. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: the arrows move every movable point in the three spaces and the focus stays; opening what a citation uses keeps the focus in its box. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |

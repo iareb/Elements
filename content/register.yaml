@@ -1518,3 +1518,12 @@ V-71:
   how: >-
     A common point lies on the perpendicular bisector of the centres, at height h with
     h² = r² − (d/2)², which is not negative exactly when d ≤ 2r.
+
+V-72:
+  claim: >-
+    A triangle with sides 5, 6 and 8 has no right angle: the square of the longest side is not the
+    sum of the squares of the other two.
+  status: checked
+  how: >-
+    25 + 36 = 61, and 8 × 8 = 64. By I.47 a right angle would make them equal; it could only face the
+    longest side.

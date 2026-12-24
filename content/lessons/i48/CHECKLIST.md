@@ -1,6 +1,6 @@
 # From the sides to the right angle · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 16, 2026, when the lesson was written in M3 step 3.9. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 16, 2026, when the lesson was written in M3 step 3.9, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: Vitruvius as tradition; the cord of the Egyptians as a supposition, not a fact |
 | 9 | Return to reality | Yes: checking the corner between two walls with a tape measure (`again`) |
 | 10 | Level | Yes: level 1 for the string, 2 for the figure and the statement, 3 for the proof and the note |
-| 11 | Palette and layouts | Yes: equal sides share colour and ticks. The text fits one screen in the three layouts, at 1366 × 768 and at 375 × 812 |
+| 11 | Palette and layouts | Yes: equal sides share colour and ticks. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the angles to touch are reached with Tab. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
