@@ -1559,3 +1559,12 @@ V-76:
   status: checked
   how: >-
     Counted at a random point of the sphere, for 1,000 random triangles.
+
+V-77:
+  claim: >-
+    Any of the clocks of V-55 can be taken as the one at rest: seen by who travels with it, it is at
+    the lowest point, the others lie on the same hyperboloid, and their distances do not change.
+  status: checked
+  how: >-
+    A change of observer (a boost) keeps t² − x² − y², so it carries the hyperboloid onto itself;
+    computed for 1,000 random triples of clocks.

@@ -9,7 +9,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 3 | An action before the explanation | Yes: seven questions, each before its answer, with the figure hidden until then |
 | 4 | What, why, what it rests on | In part: the axiom is stated with its source, not proved; why no map is right in everything is argued from the angle sum (V-54) |
 | 5 | Numerical claims on random figures | Yes: the equal steps, and the way through P never shorter than s, on 1,000 figures each. The bend toward the centre (V-52) was computed on 1,000 pairs apart from the lesson |
-| 6 | Sources and register | Yes: Petrunin; Cannon and others; Heath; A'Campo and Papadopoulos; Zenginoğlu; Poincaré. F-40, F-48, F-51, F-53, F-56, F-97–F-101, V-15, V-51–V-55 |
+| 6 | Sources and register | Yes: Petrunin; Cannon and others; Heath; A'Campo and Papadopoulos; Zenginoğlu; Poincaré. F-40, F-48, F-51, F-53, F-56, F-97–F-101, V-15, V-51–V-55, V-77 |
 | 7 | Departures from Euclid | Yes: the fifth postulate does not hold, and the lesson says so (`two-parallels`). The comparison with his propositions comes in `euclid-in-the-hyperbolic-plane` |
 | 8 | History | Yes, marked as documented: Saccheri, Lobachevsky, Bolyai, Gauss (`history`), Beltrami's disks, Klein's name, Poincaré's world. The year of Bolyai's appendix is left out: the sources do not agree |
 | 9 | Return to reality | Yes: the clocks of relativity (`clocks`) |

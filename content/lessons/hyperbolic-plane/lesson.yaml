@@ -232,4 +232,4 @@ sections:
     sources:
       - { source: zenginoglu-2024, at: { it: 'sezione III, pp. 9–10' }, register: F-99 }
       - { source: cannon-1997, at: { it: 'sezione 3, pp. 63–64' }, register: F-99 }
-    register: [V-55]
+    register: [V-55, V-77]
