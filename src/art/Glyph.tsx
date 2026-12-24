@@ -421,6 +421,15 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       {line(diskLine(O, R, 330, 450))}
     </>
   ),
+  // Two lines at right angles to a third, which move apart
+  'euclid-in-the-hyperbolic-plane': () => (
+    <>
+      {round()}
+      {line(diskLine(O, R, 205, 335))}
+      {line(diskLine(O, R, 115, 245))}
+      {line(diskLine(O, R, 295, 425))}
+    </>
+  ),
   // Both share a point of the edge with the line below
   'hyperbolic-parallels': () => (
     <>

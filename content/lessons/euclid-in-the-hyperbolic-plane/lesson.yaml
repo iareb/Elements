@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Euclid in the hyperbolic plane: which postulates hold, the propositions up to I.28 that stay, the
+# ones after the fifth postulate that change, Wallis' attempt, and the rope of 3, 4 and 5 parts.
+# Structure only: the text is in it.md.
+
+id: euclid-in-the-hyperbolic-plane
+order: 804
+
+entries:
+  - id: euclid-hyperbolic
+    kind: definition
+    topic: spaces
+    target: postulates
+    sources:
+      - { source: heath-1908-1, at: { it: 'I.28 e I.29, pp. 309–312' }, register: F-09 }
+
+scenes:
+  # Two lines at right angles to r
+  upright:
+    space: poincare-disk
+    points:
+      A: { at: [-0.93, -0.3] }
+      B: { at: [0.93, -0.3] }
+      M: { at: [-0.3, -0.2], movable: true, on: r }
+      Q: { at: [0.3, -0.2], movable: true, on: r }
+    objects:
+      r: { line: [A, B] }
+      M1: { turn: { point: B, around: M, by: 90 } }
+      Q1: { turn: { point: B, around: Q, by: 90 } }
+      m: { line: [M, M1] }
+      q: { line: [Q, Q1] }
+      BMM: { angle: [B, M, M1], right: true }
+      BQQ: { angle: [B, Q, Q1], right: true }
+    degenerate:
+      - { when: { coincident: [M, Q] }, response: keep-last-valid }
+  # I.1, the first construction
+  equilateral:
+    space: poincare-disk
+    points:
+      A: { at: [-0.35, -0.2], movable: true }
+      B: { at: [0.35, -0.2], movable: true }
+    objects:
+      c1: { circle: { center: A, through: B }, role: auxiliary }
+      c2: { circle: { center: B, through: A }, role: auxiliary }
+      C: { intersection: [c1, c2], pick: { left-of: [A, B] } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # I.29: a does not meet r, yet the alternate angles are not equal
+  alternate:
+    space: poincare-disk
+    points:
+      A: { at: [-0.6, -0.35], movable: true }
+      B: { at: [0.6, -0.35], movable: true }
+      P: { at: [0, 0.35], movable: true }
+    objects:
+      r: { line: [A, B] }
+      I: { ideal: [A, B] }
+      P1: { mirror: { point: P, in: [A, B] } }
+      Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
+      t: { line: [P, Q] }
+      a: { line: [P, I] }
+      QPI: { angle: [Q, P, I] }
+      PQA: { angle: [P, Q, A], right: true }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, P] }, response: keep-last-valid }
+  # III.31: C on the circle of diameter AB
+  semicircle:
+    space: poincare-disk
+    points:
+      O: { at: [0, -0.1], movable: true }
+      A: { at: [-0.65, -0.1], movable: true }
+      C: { at: [0.2, 0.5], movable: true, on: c }
+    objects:
+      B: { along: { from: A, direction: [A, O], times: 2 } }
+      c: { circle: { center: O, through: A }, role: auxiliary }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      CB: { segment: [C, B] }
+      ACB: { angle: [A, C, B] }
+      BAC: { angle: [B, A, C] }
+      CBA: { angle: [C, B, A] }
+    degenerate:
+      - { when: { coincident: [O, A] }, response: keep-last-valid }
+      - { when: { collinear: [A, O, C] }, response: suspend-measures }
+  # The triangle of a rope of 3, 4 and 5 parts; U sets the length of a part
+  rope:
+    space: poincare-disk
+    points:
+      A: { at: [0, 0] }
+      U: { at: [0.18, 0], movable: true }
+    objects:
+      B: { along: { from: A, direction: [A, U], times: 4 } }
+      F: { along: { from: A, direction: [A, U], times: 3 } }
+      G: { along: { from: A, direction: [A, U], times: 5 } }
+      three: { segment: [A, F] }
+      five: { segment: [A, G] }
+      c1: { circle: { center: A, radius: three } }
+      c2: { circle: { center: B, radius: five } }
+      C: { intersection: [c1, c2], pick: { left-of: [A, B] } }
+      AU: { segment: [A, U] }
+      AB: { segment: [A, B] }
+      CA: { segment: [C, A] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+    degenerate:
+      - { when: { coincident: [A, U] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: upright
+    show: [r, m, q, BMM, BQQ, M, Q]
+    quiet: [A, B, M1, Q1]
+    questions:
+      - { id: do-they-meet, choose: [once, twice, never], answer: never, reveal: figure }
+    register: [V-64]
+  - id: postulates
+    kind: statement
+    level: 2
+    register: [V-15, F-48]
+  - id: equilateral
+    kind: exploration
+    level: 2
+    scene: equilateral
+    show: [AB, BC, CA, c1, c2, A, B, C]
+    equal: [[AB, BC, CA]]
+    measure:
+      - { equal: [AB, BC, CA] }
+    questions:
+      - { id: always-built, choose: [always, not-too-far], answer: always, reveal: figure }
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.1, pp. 242–243' }, register: F-05 }
+    register: [V-65]
+  - id: up-to-28
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'I.28 e I.29, pp. 309–312' }, register: F-09 }
+    register: [F-64, V-27, V-28, V-30, V-65]
+  - id: i29
+    kind: exploration
+    level: 3
+    scene: alternate
+    show: [r, a, t, QPI, PQA, I, A, B, P, Q]
+    labels: { QPI: θ }
+    measure:
+      - { values: [QPI, PQA] }
+    questions:
+      - { id: alternate-equal, choose: [equal, different], answer: different, reveal: figure }
+    sources:
+      - { source: heath-1908-1, at: { it: 'I.29, pp. 311–312' }, register: F-72 }
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–105' }, register: F-105 }
+    register: [V-31]
+  - id: changed
+    kind: exploration
+    level: 3
+    scene: semicircle
+    show: [AB, AC, CB, c, ACB, BAC, CBA, O, A, B, C]
+    labels: { ACB: γ, BAC: α, CBA: β }
+    measure:
+      - { sum: [BAC, CBA], equals: ACB }
+    questions:
+      - { id: semicircle-angle, choose: [greater, right, smaller], answer: smaller, reveal: figure }
+    register: [F-40, F-81, V-39]
+  - id: wallis
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 210–211' }, register: F-108 }
+      - { source: cannon-1997, at: { it: 'sezione 2, p. 61' }, register: F-108 }
+  - id: rope
+    kind: return
+    level: 2
+    scene: rope
+    show: [AB, CA, BC, AU, BAC, A, B, C, U]
+    labels: { BAC: α }
+    measure:
+      - { values: [BAC, AU] }
+    questions:
+      - { id: rope-angle, choose: [right, narrower, wider], answer: narrower, reveal: figure }
+    register: [V-66]

@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Two kinds of parallels: a line that turns about P and stops meeting r, the asymptotic parallels
+# that share an end with it, the angle of parallelism, and the points at a fixed distance from a
+# line, which do not lie on a line. Structure only: the text is in it.md.
+
+id: hyperbolic-parallels
+order: 803
+
+entries:
+  - id: asymptotic
+    kind: definition
+    topic: lines
+    target: two-kinds
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–104' }, register: F-53 }
+  - id: angle-of-parallelism
+    kind: definition
+    topic: angles
+    target: angle
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–104' }, register: F-105 }
+  - id: equidistant
+    kind: definition
+    topic: lines
+    target: same-distance
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 106–107' }, register: F-106 }
+
+scenes:
+  # The line through P and D turns as D runs on the circle
+  turning:
+    space: poincare-disk
+    points:
+      A: { at: [-0.6, -0.4] }
+      B: { at: [0.6, -0.4] }
+      P: { at: [0, 0.2] }
+      D: { at: [0.3, -0.2], movable: true, on: round }
+    objects:
+      round: { circle: { center: P, radius: 1.1 }, role: auxiliary }
+      r: { line: [A, B] }
+      t: { line: [P, D] }
+      X: { intersection: [r, t], optional: true }
+  # a and b reach the two ends of r; u is at right angles to PQ, as r is
+  kinds:
+    space: poincare-disk
+    points:
+      A: { at: [-0.55, -0.4], movable: true }
+      B: { at: [0.55, -0.4], movable: true }
+      P: { at: [0, 0.25], movable: true }
+    objects:
+      r: { line: [A, B] }
+      I: { ideal: [A, B] }
+      J: { ideal: [B, A] }
+      P1: { mirror: { point: P, in: [A, B] } }
+      Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
+      PQ: { segment: [P, Q], role: auxiliary }
+      a: { line: [P, I] }
+      b: { line: [P, J] }
+      U: { turn: { point: Q, around: P, by: 90 } }
+      u: { line: [P, U], role: auxiliary }
+      QPI: { angle: [Q, P, I] }
+      PQB: { angle: [P, Q, B], right: true }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, P] }, response: keep-last-valid }
+  # E runs on the curve of the points as far from r as P is; F is its foot on r
+  distance:
+    space: poincare-disk
+    points:
+      A: { at: [-0.5, -0.3], movable: true }
+      B: { at: [0.5, -0.3], movable: true }
+      P: { at: [-0.45, 0.2], movable: true }
+      E: { at: [0.45, 0.2], movable: true, on: e }
+    objects:
+      r: { line: [A, B] }
+      e: { equidistant: { of: r, through: P } }
+      P1: { mirror: { point: P, in: [A, B] } }
+      Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
+      E1: { mirror: { point: E, in: [A, B] } }
+      F: { along: { from: E, direction: [E, E1], times: 0.5 } }
+      PQ: { segment: [P, Q] }
+      EF: { segment: [E, F] }
+      g: { line: [P, E], role: auxiliary }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, P] }, response: keep-last-valid }
+      - { when: { coincident: [P, E] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: try-it
+    kind: activity
+    level: 1
+    scene: turning
+    show: [r, t, round, A, B, P, D, X]
+    questions:
+      - { id: how-many-directions, choose: [none, one, many], answer: many, reveal: figure }
+    register: [F-48, V-53]
+  - id: two-kinds
+    kind: statement
+    level: 2
+    scene: kinds
+    show: [r, a, b, u, I, J, A, B, P]
+    quiet: [Q, U]
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–104' }, register: F-53 }
+    register: [V-62]
+  - id: angle
+    kind: exploration
+    level: 3
+    scene: kinds
+    show: [r, a, PQ, QPI, PQB, I, A, B, P, Q]
+    labels: { QPI: θ }
+    measure:
+      - { values: [QPI, PQ] }
+    questions:
+      - { id: move-away, choose: [grows, same, shrinks], answer: shrinks, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–105' }, register: F-105 }
+    register: [V-63]
+  - id: same-distance
+    kind: exploration
+    level: 3
+    scene: distance
+    show: [r, e, g, PQ, EF, A, B, P, E, Q, F]
+    equal: [[PQ, EF]]
+    measure:
+      - { equal: [PQ, EF] }
+    questions:
+      - { id: is-it-straight, choose: [straight, curved], answer: curved, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 106–107' }, register: F-106 }
+      - { source: cannon-1997, at: { it: 'sezione 13, fatto 2, p. 88' }, register: F-106 }
+  - id: proclus
+    kind: note
+    level: 3
+    sources:
+      - {
+          source: heath-1908-1,
+          at: { it: 'nota al Post. 5, pp. 207–208; nota alla Def. 23, p. 194' },
+          register: F-107,
+        }
+      - { source: cannon-1997, at: { it: 'sezione 13, fatto 2, p. 88' }, register: F-106 }
+  - id: rails
+    kind: return
+    level: 2
+    scene: distance
+    show: [r, e, PQ, EF]
+    quiet: [A, B, P, E, Q, F]
+    equal: [[PQ, EF]]
+    questions:
+      - { id: two-rails, choose: [both, one, neither], answer: one, reveal: figure }
+    register: [F-106]

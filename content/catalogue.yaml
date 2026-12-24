@@ -13,7 +13,16 @@ themes:
   - { id: parallels, items: [i27, i32] }
   - { id: pythagoras, items: [i47, i48, iii31] }
   - { id: sphere, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
-  - { id: hyperbolic, items: [hyperbolic-plane, hyperbolic-triangles, hyperbolic-parallels] }
+  - {
+      id: hyperbolic,
+      items:
+        [
+          hyperbolic-plane,
+          hyperbolic-triangles,
+          hyperbolic-parallels,
+          euclid-in-the-hyperbolic-plane,
+        ],
+    }
   - { id: curvature-theme, items: [fifth-postulate, consistency, curvature] }
   - { id: later, items: [parallel-transport, gauss-bonnet, tilings] }
 
@@ -25,12 +34,6 @@ cards:
       - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
       - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
     register: [F-58]
-
-  hyperbolic-parallels:
-    levels: [4]
-    start: [foundations/in-the-disk, foundations/parallels]
-    sources:
-      - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–104' }, register: F-53 }
 
   fifth-postulate:
     levels: [4]

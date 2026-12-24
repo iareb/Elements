@@ -71,6 +71,8 @@ describe('the content', () => {
       'euclid-on-the-sphere',
       'hyperbolic-plane',
       'hyperbolic-triangles',
+      'hyperbolic-parallels',
+      'euclid-in-the-hyperbolic-plane',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -302,6 +304,7 @@ describe('"Consulta" with nothing typed', () => {
       'Angolo retto e perpendicolare',
       'Angolo ottuso (Def. 11)',
       'Angolo acuto (Def. 12)',
+      'Angolo di parallelismo',
     ])
 
     const names = sorted('name').map((r) => r.title)
@@ -557,8 +560,12 @@ describe('readable problems in broken content', () => {
     const problems = problemsAfter((f) => {
       f.register.text = edit(f.register.text, 'F-05:', 'F-999:')
     })
-    // Cited by Euclid on the sphere, and by the assumption of I.1, its prediction question and its critical note
+    // Cited by Euclid in the hyperbolic plane and on the sphere, and by the assumption of I.1, its prediction question and its critical note
     expect(problems.map((p) => [p.where, p.message])).toEqual([
+      [
+        'section equilateral › sources #1 › register',
+        'no entry F-05 in register.yaml: check the fact and add it',
+      ],
       [
         'section equilateral › sources #1 › register',
         'no entry F-05 in register.yaml: check the fact and add it',
@@ -573,8 +580,11 @@ describe('readable problems in broken content', () => {
         'no entry F-05 in register.yaml: check the fact and add it',
       ],
     ])
-    expect(problems[0]?.file).toBe('content/lessons/euclid-on-the-sphere/lesson.yaml')
-    expect(problems[1]?.file).toBe('content/lessons/i1/lesson.yaml')
+    expect(problems.slice(0, 3).map((p) => p.file)).toEqual([
+      'content/lessons/euclid-in-the-hyperbolic-plane/lesson.yaml',
+      'content/lessons/euclid-on-the-sphere/lesson.yaml',
+      'content/lessons/i1/lesson.yaml',
+    ])
   })
 
   it('refuses a register entry that says neither where nor how it was checked', () => {

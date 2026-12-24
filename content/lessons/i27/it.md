@@ -194,6 +194,8 @@ Trascina A. L’angolo in E cambia, e per un bel po’ le due rette continuano a
 
 Sulla sfera invece cade tutto: due cerchi massimi si incontrano sempre, quindi parallele non ce ne sono.
 
+Quali sono le parallele di confine, e come cambiano con la distanza: [Due tipi di parallele](#/hyperbolic-parallels).
+
 ## question which-one-fails
 both-hold: Valgono tutte e due le frasi
 first-holds: Vale la prima, non la seconda

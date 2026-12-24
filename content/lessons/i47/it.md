@@ -172,7 +172,7 @@ Su una sfera non esistono nemmeno i quadrati: nessuna figura ha quattro lati ugu
 
 Se il triangolo è piccolo rispetto alla sfera, però, la differenza quasi non si vede. Per questo in giardino il teorema funziona.
 
-Questo triangolo è un ottavo della sfera: [Un ottavo di Terra](#/spherical-triangles/octant).
+Questo triangolo è un ottavo della sfera: [Un ottavo di Terra](#/spherical-triangles/octant). Nel piano iperbolico, che cosa succede alla corda da 3, 4 e 5: [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/rope).
 
 ## question still-true
 it-holds: Sì

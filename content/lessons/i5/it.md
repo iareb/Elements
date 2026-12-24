@@ -138,7 +138,7 @@ Dove vale «lato, angolo, lato», valgono anche gli angoli alla base: basta guar
 
 Nel disco i due lati uguali possono sembrare diversi, perché la mappa rimpicciolisce verso il bordo. Gli angoli invece si vedono come sono.
 
-Che cosa resta vero sulla sfera, e che cosa no: [Euclide sulla sfera](#/euclid-on-the-sphere/what-stays).
+Che cosa resta vero sulla sfera, e che cosa no: [Euclide sulla sfera](#/euclid-on-the-sphere/what-stays); nel piano iperbolico: [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/up-to-28).
 
 ## scene disk
 title: Disco

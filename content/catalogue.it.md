@@ -57,14 +57,6 @@ Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta
 ### how
 Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
 
-## card hyperbolic-parallels
-title: Due tipi di parallele
-
-Per un punto fuori da una retta passano due parallele speciali, le asintotiche: ciascuna raggiunge il bordo del disco in uno dei due punti in cui ci arriva la retta. Le altre parallele si chiamano ultraparallele.
-
-### how
-Una retta che gira intorno a un punto, per vedere quando smette di incontrare l’altra.
-
 ## card fifth-postulate
 title: Il problema del quinto postulato
 
