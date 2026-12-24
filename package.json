@@ -1,7 +1,7 @@
 {
   "name": "elements",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond",
   "license": "MIT",
   "type": "module",

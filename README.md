@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** version 0.4, in Italian: https://iareb.github.io/Elements/. Twenty-two lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. Four take place in the hyperbolic plane: one figure on four maps, triangles whose missing degrees are their area, two kinds of parallels, and what is left of Euclid there. The other 7 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
+> **Status:** version 0.5, in Italian: https://iareb.github.io/Elements/. Twenty-seven lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. Four take place in the hyperbolic plane: one figure on four maps, triangles whose missing degrees are their area, two kinds of parallels, and what is left of Euclid there. Five ask what holds the three spaces together: the sentences worth as much as the fifth postulate, what is left without it, why hyperbolic geometry can be trusted, curvature, and Hilbert's axioms. The other 3 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -31,8 +31,9 @@ For learners of every age: the path is organised by level of competence (looking
 - The whole path, with the lessons to come
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section
+- A row of triangles to make longer, a sphere that grows and a sheet that rolls into a tube, each under the reader's hand
 
-Still to come: more lessons, curvature, English, offline use once installed.
+Still to come: more lessons, toward calculus among them; English, offline use once installed.
 
 Built with [React](https://react.dev), TypeScript, [Vite](https://vite.dev) and SVG. See the [design document](docs/design.md) for the full plan and the [principles](docs/principles.md) every lesson follows.
 
