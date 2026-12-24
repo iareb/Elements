@@ -1101,6 +1101,56 @@ select {
   line-height: 1.55;
 }
 
+/* A name of the figure in a text. The underline tells the class without colour, as the patterns of
+   the areas do: straight, dotted, wavy; thin and grey when the part is in no class */
+.name {
+  position: relative;
+  /* The height of the other buttons would push the lines apart */
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0.2rem;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline 1px solid color-mix(in srgb, var(--muted) 55%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+/* More room for a finger, without moving the lines of the text */
+.name::after {
+  position: absolute;
+  inset: -0.4rem -0.15rem;
+  content: '';
+}
+
+.name.in-class-1 {
+  color: var(--equal-1-text);
+  text-decoration: underline 2px solid var(--equal-1);
+}
+
+.name.in-class-2 {
+  color: var(--equal-2-text);
+  text-decoration: underline 2px dotted var(--equal-2);
+}
+
+.name.in-class-3 {
+  color: var(--equal-3-text);
+  text-decoration: underline 1.5px wavy var(--equal-3);
+}
+
+.name:hover,
+.name[aria-pressed='true'] {
+  background: var(--surface);
+  box-shadow: 0 0 0 0.15rem var(--surface);
+}
+
+.name[aria-pressed='true'] {
+  outline: 1.5px solid currentColor;
+  outline-offset: 0.12rem;
+}
+
 .more {
   margin: 0.75rem 0;
 }

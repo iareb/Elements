@@ -10,7 +10,7 @@ import {
   VISIONS,
   type Rgb,
 } from './colour.ts'
-import { AREA_TINT, cssVariables, PALETTE, type Theme } from './palette.ts'
+import { AREA_TINT, cssVariables, PALETTE, textColour, type Theme } from './palette.ts'
 
 const THEMES: Theme[] = ['light', 'dark']
 const WHITE = fromHex('#ffffff')
@@ -77,7 +77,12 @@ describe.each(THEMES)('the %s palette', (theme) => {
   })
 
   it('writes text at 4.5:1 or more on every ground (WCAG 1.4.3)', () => {
-    for (const hex of [p.ink, p.muted, p.link])
+    for (const hex of [
+      p.ink,
+      p.muted,
+      p.link,
+      ...([0, 1, 2] as const).map((c) => textColour(p, c)),
+    ])
       for (const ground of grounds)
         expect(contrast(fromHex(hex), fromHex(ground))).toBeGreaterThanOrEqual(4.5)
   })

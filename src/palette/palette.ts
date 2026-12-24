@@ -71,6 +71,21 @@ export const MARKS = {
   haloWidth: 4,
 } as const
 
+/**
+ * A name in the text wears the colour of its class. Lines need 3:1, words 4.5:1: as text the
+ * colour is mixed with this much ink. The underline below it has the full colour, and its shape
+ * tells the class without colour (styles.css).
+ */
+export const TEXT_INK = 0.3
+
+export function textColour(p: Palette, cls: 0 | 1 | 2): string {
+  const part = (hex: string, i: number) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16)
+  const mixed = [0, 1, 2].map((i) =>
+    Math.round(part(p.classes[cls], i) * (1 - TEXT_INK) + part(p.ink, i) * TEXT_INK),
+  )
+  return `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`
+}
+
 const names = (p: Palette) => ({
   background: p.background,
   raised: p.raised,
@@ -83,6 +98,9 @@ const names = (p: Palette) => ({
   'equal-1': p.classes[0],
   'equal-2': p.classes[1],
   'equal-3': p.classes[2],
+  'equal-1-text': textColour(p, 0),
+  'equal-2-text': textColour(p, 1),
+  'equal-3-text': textColour(p, 2),
 })
 
 /** How much colour lies under the pattern of an area: little, so the pattern stays at 3:1 on it */

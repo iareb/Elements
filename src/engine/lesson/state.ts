@@ -26,6 +26,8 @@ export interface VisualState {
   /** Every object drawn, in the scene's order: what a step shows, plus what its marks and highlights need */
   visible: string[]
   highlighted: string[]
+  /** What the reader points at from the text: highlighted, and outlined if it is an area */
+  pointed?: string
   classes: { members: string[]; mark: Mark }[]
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
   /** What to write beside a segment, inside an angle or a polygon, or after the name of a point */

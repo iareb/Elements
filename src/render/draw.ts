@@ -496,6 +496,8 @@ export function draw<P>(
               .map((p, i) => `${i ? 'L' : 'M'}${f(p.x)} ${f(p.y)}`)
               .join('') + 'Z'
         }
+        // An area pointed at from the text has its outline, over whatever crosses it
+        if (state.pointed === name) stroke(d, `${name}-outline`)
         const cls = classOf.get(name)
         // With no side drawn as a segment of its own, the figure has its outline
         const sided = state.visible.some((n) => {

@@ -139,6 +139,8 @@ scenes:
       K: { turn: { point: A, around: C, by: 90, clockwise: true } }
       BAC: { angle: [B, A, C], right: true }
       BAG: { angle: [B, A, G], right: true }
+      CAH: { angle: [C, A, H], right: true }
+      ABC: { angle: [A, B, C] }
       GC: { segment: [G, C] }
       BD: { segment: [B, D] }
       DE: { segment: [D, E] }
@@ -254,9 +256,10 @@ sections:
         highlight: [AL]
         refs: [prop.I.31]
       - id: two-triangles
-        show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, FC, M]
+        show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, FC, M, ABD, turned]
         quiet: [X, Y, Z]
-        equal: [[ABD, turned]]
+        # The two pairs of sides, not the triangles: they are why the triangles are equal
+        equal: [[BD, BC], [AB, BF]]
         arrive: { turned: ABD }
         refs: [step.squares, cn.2, prop.I.4]
         measure:
@@ -317,7 +320,7 @@ sections:
           at: { it: 'Teorema 13.16, pp. 112–113; Teorema 16.12, p. 137; p. 176' },
           register: F-81,
         }
-    register: [V-10, V-36]
+    register: [V-10, V-08, V-36]
   - id: again
     kind: return
     level: 2

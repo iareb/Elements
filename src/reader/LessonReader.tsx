@@ -21,6 +21,7 @@ import type {
 } from '../engine/lesson/schema.ts'
 import { answerFor, rightTouch } from '../engine/lesson/question.ts'
 import { namesOf } from '../engine/lesson/textfile.ts'
+import { namesIn, pointingAt } from '../engine/lesson/names.ts'
 import { addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
@@ -31,6 +32,7 @@ import { updateProgress, useProgress } from '../progressStore.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { Citations } from './Citations.tsx'
+import { FigureNamesContext, type FigureNames } from './figureNames.ts'
 import { Markdown } from './Markdown.tsx'
 import { Question } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
@@ -42,6 +44,9 @@ function savedLayout(): Layout {
   const saved = localStorage.getItem(LAYOUT_KEY)
   return saved && saved in strings.layouts ? (saved as Layout) : 'side'
 }
+
+/** The lessons whose texts are tied to the figure: a trial, on the most crowded one */
+const WITH_NAMES: ReadonlySet<string> = new Set(['i47'])
 
 interface Props {
   lesson: Lesson
@@ -230,6 +235,24 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   // "Predict, then look": the figure waits for the answer
   const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answerTo(q))
   const hasFigure = Boolean(figure && state && !waiting)
+  // A name in the text points at its part of the figure: under the mouse, or once touched. What was
+  // touched belongs to one state of the figure, and is forgotten in the next
+  const stateKey = `${here} ${sceneName}`
+  const [touchedName, setTouchedName] = useState<{ in: string; object: string } | undefined>()
+  const [hovered, setHovered] = useState<{ in: string; object: string } | undefined>()
+  const pointed = [hovered, touchedName].find((p) => p?.in === stateKey)?.object
+  const figureNames: FigureNames | undefined =
+    WITH_NAMES.has(def.id) && hasFigure
+      ? {
+          find: (text) => namesIn(text, scene!, state!),
+          pointed,
+          onPick: (object) =>
+            setTouchedName((t) =>
+              t?.in === stateKey && t.object === object ? undefined : { in: stateKey, object },
+            ),
+          onHover: (object) => setHovered(object ? { in: stateKey, object } : undefined),
+        }
+      : undefined
   // An explanation that a question holds back comes after its answer, where the reader is
   const explainAfter =
     Boolean(sectionBlock?.parts.explain) && section.questions?.some((q) => q.reveal === 'figure')
@@ -316,10 +339,10 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               key={sceneName}
               figure={figure!}
               scene={scene!}
-              stateKey={`${here} ${sceneName}`}
+              stateKey={stateKey}
               targets={targets}
               geometry={geometry!}
-              state={state!}
+              state={pointed ? pointingAt(state!, pointed) : state!}
               fitNames={fitNames}
               roaming={roaming}
               movable={Object.entries(scene!.points)
@@ -345,189 +368,191 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
           </section>
         )}
 
-        <article
-          className="text-pane"
-          ref={textPane}
-          onPointerDown={onSwipeStart}
-          onPointerUp={onSwipeEnd}
-          onPointerCancel={() => (swipe.current = undefined)}
-        >
-          <div className="text-top">
-            <p className="kicker">
-              <Level level={section.level} />
-            </p>
-            <button
-              type="button"
-              className="bookmark"
-              aria-pressed={bookmarked}
-              aria-label={bookmarked ? strings.removeBookmark : strings.addBookmark}
-              title={bookmarked ? strings.removeBookmark : strings.addBookmark}
-              onClick={() => updateProgress((p) => toggleBookmark(p, here))}
-            >
-              <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-                <path d="M4.5 2.5h9v13L9 12l-4.5 3.5z" />
-              </svg>
-            </button>
-          </div>
-          <div className="text-title">
-            <h1>{sectionBlock?.fields.title}</h1>
-            {!hasFigure && <Glyph id={def.id} />}
-          </div>
-          {section.scenes && hasFigure && (
-            <div className="scene-choice">
-              <div className="options" role="group" aria-label={strings.chooseScene}>
-                {section.scenes.map((name) => (
-                  <button
-                    key={name}
-                    type="button"
-                    className={name === sceneName ? 'option chosen' : 'option'}
-                    aria-pressed={name === sceneName}
-                    onClick={() => setPicked((p) => ({ ...p, [section.id]: name }))}
-                  >
-                    {block(`scene ${name}`)?.fields.title ?? name}
-                  </button>
-                ))}
-              </div>
-              <div aria-live="polite">
-                <Markdown text={block(`scene ${sceneName}`)?.body ?? ''} />
-              </div>
-            </div>
-          )}
-          {(!steps || !step) && sectionBlock && (
-            <Markdown
-              text={sectionBlock.body}
-              className={[
-                'essential',
-                section.kind === 'statement' && 'statement',
-                highlight && 'highlighted',
-              ]
-                .filter(Boolean)
-                .join(' ')}
-            />
-          )}
-          {!step && !explainAfter && deeper}
-
-          {!step &&
-            section.questions?.map((q) => {
-              const text = block(`question ${q.id}`)
-              return (
-                text && (
-                  <Question
-                    key={q.id}
-                    question={q}
-                    text={text}
-                    figure={figure}
-                    suspended={Boolean(suspended)}
-                    answer={answerTo(q)}
-                    onSeen={() => setRead((s) => (s.has(q.id) ? s : new Set([...s, q.id])))}
-                    onAnswer={(a) => updateProgress((p) => setAnswer(p, `${def.id}/${q.id}`, a))}
-                  />
-                )
-              )
-            })}
-
-          {!step && explainAfter && deeper}
-
-          {steps && !step && (
-            <a
-              className="button primary"
-              href={hrefOf({ page: 'lesson', address: at(section, steps[0]), highlight: false })}
-            >
-              {strings.openProof}
-            </a>
-          )}
-
-          {steps && step && (
-            <div className="proof">
-              <ol className="step-bar" aria-label={strings.steps} ref={stepBar}>
-                {steps.map((s, i) => (
-                  <li key={s.id}>
-                    <a
-                      href={hrefOf({ page: 'lesson', address: at(section, s), highlight: false })}
-                      aria-current={s === step ? 'step' : undefined}
-                      aria-label={`${strings.step(i + 1, steps.length)}: ${block(`step ${s.id}`)?.fields.title ?? ''}`}
-                    >
-                      {i + 1}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-              <p className="kicker">{strings.step(stepIndex + 1, steps.length)}</p>
-              <h2>{stepBlock?.fields.title}</h2>
-              {stepBlock && <Markdown text={stepBlock.body} className="essential" />}
-              <Citations
-                key={step.id}
-                refs={step.refs}
-                lesson={lesson}
-                section={section}
-                content={content}
-              />
-              {stepBlock?.parts.explain && (
-                <Markdown text={stepBlock.parts.explain} className="explain" />
-              )}
-              {stepBlock?.parts.more && (
-                <details className="more">
-                  <summary>{strings.more}</summary>
-                  <Markdown text={stepBlock.parts.more} />
-                </details>
-              )}
-            </div>
-          )}
-
-          <nav className="pager">
-            {previous ? (
-              <a
-                className="button"
-                href={hrefOf({ page: 'lesson', address: previous, highlight: false })}
+        <FigureNamesContext value={figureNames}>
+          <article
+            className="text-pane"
+            ref={textPane}
+            onPointerDown={onSwipeStart}
+            onPointerUp={onSwipeEnd}
+            onPointerCancel={() => (swipe.current = undefined)}
+          >
+            <div className="text-top">
+              <p className="kicker">
+                <Level level={section.level} />
+              </p>
+              <button
+                type="button"
+                className="bookmark"
+                aria-pressed={bookmarked}
+                aria-label={bookmarked ? strings.removeBookmark : strings.addBookmark}
+                title={bookmarked ? strings.removeBookmark : strings.addBookmark}
+                onClick={() => updateProgress((p) => toggleBookmark(p, here))}
               >
-                ← {strings.previous}
-              </a>
-            ) : (
-              <span />
+                <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+                  <path d="M4.5 2.5h9v13L9 12l-4.5 3.5z" />
+                </svg>
+              </button>
+            </div>
+            <div className="text-title">
+              <h1>{sectionBlock?.fields.title}</h1>
+              {!hasFigure && <Glyph id={def.id} />}
+            </div>
+            {section.scenes && hasFigure && (
+              <div className="scene-choice">
+                <div className="options" role="group" aria-label={strings.chooseScene}>
+                  {section.scenes.map((name) => (
+                    <button
+                      key={name}
+                      type="button"
+                      className={name === sceneName ? 'option chosen' : 'option'}
+                      aria-pressed={name === sceneName}
+                      onClick={() => setPicked((p) => ({ ...p, [section.id]: name }))}
+                    >
+                      {block(`scene ${name}`)?.fields.title ?? name}
+                    </button>
+                  ))}
+                </div>
+                <div aria-live="polite">
+                  <Markdown text={block(`scene ${sceneName}`)?.body ?? ''} />
+                </div>
+              </div>
             )}
-            {next && (
+            {(!steps || !step) && sectionBlock && (
+              <Markdown
+                text={sectionBlock.body}
+                className={[
+                  'essential',
+                  section.kind === 'statement' && 'statement',
+                  highlight && 'highlighted',
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              />
+            )}
+            {!step && !explainAfter && deeper}
+
+            {!step &&
+              section.questions?.map((q) => {
+                const text = block(`question ${q.id}`)
+                return (
+                  text && (
+                    <Question
+                      key={q.id}
+                      question={q}
+                      text={text}
+                      figure={figure}
+                      suspended={Boolean(suspended)}
+                      answer={answerTo(q)}
+                      onSeen={() => setRead((s) => (s.has(q.id) ? s : new Set([...s, q.id])))}
+                      onAnswer={(a) => updateProgress((p) => setAnswer(p, `${def.id}/${q.id}`, a))}
+                    />
+                  )
+                )
+              })}
+
+            {!step && explainAfter && deeper}
+
+            {steps && !step && (
               <a
                 className="button primary"
-                href={hrefOf({ page: 'lesson', address: next, highlight: false })}
+                href={hrefOf({ page: 'lesson', address: at(section, steps[0]), highlight: false })}
               >
-                {strings.next} →
+                {strings.openProof}
               </a>
             )}
-          </nav>
-          {/* What the proofs rest on before they begin, and where they serve once they are over */}
-          {sectionIndex === 0 && (
-            <Around
-              heading={strings.restsOnLessons}
-              lessons={[...restsOn(content, def.id)].map(([id, refs]) => ({
-                id,
-                why: refs.map((r) => content.references[r]!.label[LANG]).join(', '),
-              }))}
-            />
-          )}
-          {!next && (
-            <Around
-              heading={strings.usedByLessons}
-              lessons={usedBy(content, def.id).map((id) => ({ id }))}
-            />
-          )}
-          {!next && nextLesson && (
-            <p className="next-section">
-              <a href={hrefOf({ page: 'lesson', address: nextLesson.def.id, highlight: false })}>
-                {strings.nextLesson(nextLesson.texts[LANG].title)}
-              </a>
-            </p>
-          )}
 
-          <SourcesBox
-            {...sectionSources(content, lesson, section, LANG)}
-            // Values only shown to the reader claim nothing
-            measured={
-              [section, ...(steps ?? [])]
-                .flatMap((s) => s.measure ?? [])
-                .filter((m) => !('values' in m)).length
-            }
-          />
-        </article>
+            {steps && step && (
+              <div className="proof">
+                <ol className="step-bar" aria-label={strings.steps} ref={stepBar}>
+                  {steps.map((s, i) => (
+                    <li key={s.id}>
+                      <a
+                        href={hrefOf({ page: 'lesson', address: at(section, s), highlight: false })}
+                        aria-current={s === step ? 'step' : undefined}
+                        aria-label={`${strings.step(i + 1, steps.length)}: ${block(`step ${s.id}`)?.fields.title ?? ''}`}
+                      >
+                        {i + 1}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+                <p className="kicker">{strings.step(stepIndex + 1, steps.length)}</p>
+                <h2>{stepBlock?.fields.title}</h2>
+                {stepBlock && <Markdown text={stepBlock.body} className="essential" />}
+                <Citations
+                  key={step.id}
+                  refs={step.refs}
+                  lesson={lesson}
+                  section={section}
+                  content={content}
+                />
+                {stepBlock?.parts.explain && (
+                  <Markdown text={stepBlock.parts.explain} className="explain" />
+                )}
+                {stepBlock?.parts.more && (
+                  <details className="more">
+                    <summary>{strings.more}</summary>
+                    <Markdown text={stepBlock.parts.more} />
+                  </details>
+                )}
+              </div>
+            )}
+
+            <nav className="pager">
+              {previous ? (
+                <a
+                  className="button"
+                  href={hrefOf({ page: 'lesson', address: previous, highlight: false })}
+                >
+                  ← {strings.previous}
+                </a>
+              ) : (
+                <span />
+              )}
+              {next && (
+                <a
+                  className="button primary"
+                  href={hrefOf({ page: 'lesson', address: next, highlight: false })}
+                >
+                  {strings.next} →
+                </a>
+              )}
+            </nav>
+            {/* What the proofs rest on before they begin, and where they serve once they are over */}
+            {sectionIndex === 0 && (
+              <Around
+                heading={strings.restsOnLessons}
+                lessons={[...restsOn(content, def.id)].map(([id, refs]) => ({
+                  id,
+                  why: refs.map((r) => content.references[r]!.label[LANG]).join(', '),
+                }))}
+              />
+            )}
+            {!next && (
+              <Around
+                heading={strings.usedByLessons}
+                lessons={usedBy(content, def.id).map((id) => ({ id }))}
+              />
+            )}
+            {!next && nextLesson && (
+              <p className="next-section">
+                <a href={hrefOf({ page: 'lesson', address: nextLesson.def.id, highlight: false })}>
+                  {strings.nextLesson(nextLesson.texts[LANG].title)}
+                </a>
+              </p>
+            )}
+
+            <SourcesBox
+              {...sectionSources(content, lesson, section, LANG)}
+              // Values only shown to the reader claim nothing
+              measured={
+                [section, ...(steps ?? [])]
+                  .flatMap((s) => s.measure ?? [])
+                  .filter((m) => !('values' in m)).length
+              }
+            />
+          </article>
+        </FigureNamesContext>
       </div>
     </div>
   )
