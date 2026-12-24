@@ -190,6 +190,7 @@ sections:
     kind: proof
     level: 3
     scene: triangle
+    register: [V-76]
     steps:
       - id: slice
         show: [AB, BC, CA, BAC, lA]

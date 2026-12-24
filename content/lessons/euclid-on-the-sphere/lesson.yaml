@@ -176,4 +176,4 @@ sections:
     quiet: [E1, E2]
     questions:
       - { id: where-meet, choose: [never, pole, depends], answer: pole, reveal: figure }
-    register: [V-48]
+    register: [V-48, V-75]

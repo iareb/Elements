@@ -162,6 +162,7 @@ sections:
           at: { it: 'raggi equatoriale e polare, schiacciamento' },
           register: F-88,
         }
+    register: [V-74]
   - id: navigation
     kind: return
     level: 2

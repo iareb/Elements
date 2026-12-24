@@ -1534,3 +1534,28 @@ V-73:
   status: checked
   how: >-
     180, 120, 90, 72, 60 and 45.
+
+V-74:
+  claim: >-
+    On a globe with a radius of 15 cm, the difference between the equatorial and the polar radius
+    of the Earth would be about half a millimetre.
+  status: checked
+  how: >-
+    150 mm × 21/6,378 = 0.49 mm, with the radii of F-88.
+
+V-75:
+  claim: >-
+    At 60° of latitude the distance between two meridians, along the parallel, is half the one
+    along the equator.
+  status: checked
+  how: >-
+    A parallel is as long as the equator times the cosine of its latitude, and cos 60° = 1/2.
+
+V-76:
+  claim: >-
+    The three great circles of a triangle cut the sphere into eight pieces. The six slices, three
+    at the vertices and three opposite, cover the triangle and its opposite copy three times, and
+    each of the other six pieces once.
+  status: checked
+  how: >-
+    Counted at a random point of the sphere, for 1,000 random triangles.
