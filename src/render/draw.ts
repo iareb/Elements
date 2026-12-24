@@ -304,7 +304,7 @@ export function draw<P>(
           type: 'path',
           key: `${name}-behind`,
           d: h,
-          width: SIZES.auxiliary,
+          width: SIZES.auxiliary * (highlighted.has(name) ? MARKS.highlightWidth : 1),
           className: `${s.className.replace(' highlight', '')} behind`,
         })
     }
@@ -319,7 +319,7 @@ export function draw<P>(
               key: `${name}-behind`,
               cx: p.x,
               cy: p.y,
-              r: SIZES.point * 0.7,
+              r: SIZES.point * (highlighted.has(name) ? 1.5 : 0.7),
               width: 1,
               className: 'point behind',
             })
@@ -349,7 +349,7 @@ export function draw<P>(
           name,
           cx: p.x,
           cy: p.y,
-          r: SIZES.point,
+          r: highlighted.has(name) ? SIZES.point * 1.5 : SIZES.point,
           className: 'point ideal',
         })
         break
@@ -497,7 +497,7 @@ export function draw<P>(
               .join('') + 'Z'
         }
         // An area pointed at from the text has its outline, over whatever crosses it
-        if (state.pointed === name) stroke(d, `${name}-outline`)
+        if (state.pointed?.includes(name)) stroke(d, `${name}-pointed`)
         const cls = classOf.get(name)
         // With no side drawn as a segment of its own, the figure has its outline
         const sided = state.visible.some((n) => {

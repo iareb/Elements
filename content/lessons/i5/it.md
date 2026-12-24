@@ -104,7 +104,7 @@ title: Lato, angolo, lato
 Due lati uguali e l’angolo compreso uguale: per la I.4 i due triangoli sono uguali in tutto. L’angolo in B del primo corrisponde all’angolo in C del secondo. Quindi sono uguali.
 
 ### explain
-La I.4 dà uguali gli angoli che si corrispondono. Se avessimo confrontato ABC con ABC avremmo scoperto solo che ogni angolo è uguale a se stesso. Scambiando B e C, invece, otteniamo quello che cercavamo.
+La I.4 dà uguali gli angoli che si corrispondono. Se avessimo confrontato il triangolo ABC con ABC avremmo scoperto solo che ogni angolo è uguale a se stesso. Scambiando B e C, invece, otteniamo quello che cercavamo.
 
 ## section euclid
 title: La strada di Euclide
@@ -140,7 +140,7 @@ Ogni segmento va da un punto nuovo al vertice della base dalla parte opposta. Na
 ## step wide-pair
 title: La prima coppia
 
-Guarda AFC e AGB: AF = AG, AC = AB, e l’angolo in A è lo stesso. Per la I.4 sono uguali in tutto, anche in FC = GB.
+Guarda i triangoli AFC e AGB: AF = AG, AC = AB, e l’angolo in A è lo stesso. Per la I.4 sono uguali in tutto, anche in FC = GB.
 
 ### explain
 I lati uguali sono presi in modo incrociato: il lato lungo AF va con AG, il lato corto AC va con AB. L’angolo in A è fra i due, in tutti e due i triangoli.
@@ -171,7 +171,7 @@ La parte sugli angoli sotto la base è già dimostrata, prima di quella principa
 ## step subtract
 title: Togli e confronta
 
-ABG = ACF, per la prima coppia. Togli CBG dall’uno e BCF dall’altro, uguali per la seconda: restano i due angoli β, uguali.
+Gli angoli ABG e ACF sono uguali, per la prima coppia. Togli CBG dall’uno e BCF dall’altro, uguali per la seconda: restano i due angoli β, uguali.
 
 ### explain
 Guarda in B. L’angolo ABG è fatto di due pezzi: quello alla base, β, e CBG. In C succede lo stesso: ACF è fatto di β e di BCF. Gli interi sono uguali, i pezzi tolti sono uguali, quindi sono uguali anche quelli che restano.

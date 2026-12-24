@@ -2,11 +2,13 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readContentFiles } from '../../../scripts/content-files.ts'
 import { loadContent } from './load.ts'
-import { namesIn, pointingAt } from './names.ts'
+import { namesIn, pointingAt, sceneWith } from './names.ts'
+import { defaultPositions, evaluate, spaceOf } from './scene.ts'
 import { visualState } from './state.ts'
 
 const ROOT = join(import.meta.dirname, '../../../content')
-const lesson = loadContent(readContentFiles(ROOT, join(ROOT, '..'))).content!.lessons.get('i47')!
+const { lessons } = loadContent(readContentFiles(ROOT, join(ROOT, '..'))).content!
+const lesson = lessons.get('i47')!
 const scene = lesson.def.scenes!.euclid!
 const proof = lesson.def.sections.find((s) => s.id === 'proof')!
 const stateOf = (step: string) =>
@@ -18,7 +20,8 @@ const stateOf = (step: string) =>
 /** What is found in a text: "written → object", with the class if it has one */
 const found = (text: string, step: string) =>
   namesIn(text, scene, stateOf(step)).map(
-    (n) => `${text.slice(n.start, n.end)} → ${n.object}${n.colour ? ` ${n.colour}` : ''}`,
+    (n) =>
+      `${text.slice(n.start, n.end)} → ${n.objects.join(' ')}${n.colour ? ` ${n.colour}` : ''}`,
   )
 
 describe('names of the figure in a text', () => {
@@ -60,7 +63,7 @@ describe('names of the figure in a text', () => {
       lesson.def.scenes!.squares!,
       visualState(lesson, statement)!,
     )
-    expect(names.map((n) => n.object)).toEqual(['onAB', 'onAC', 'onBC'])
+    expect(names.flatMap((n) => n.objects)).toEqual(['onAB', 'onAC', 'onBC'])
   })
 
   it('leaves alone words, numbers of propositions and what is not drawn', () => {
@@ -72,7 +75,7 @@ describe('names of the figure in a text', () => {
 
   it('points at one thing at a time, in the colour it has', () => {
     const state = stateOf('one-line')
-    const pointed = pointingAt(state, 'BD')
+    const pointed = pointingAt(state, ['BD'])
     expect(state.highlighted).toEqual(['GC'])
     expect(pointed.highlighted).toEqual(['BD'])
     expect(pointed.classes).toEqual(state.classes)
@@ -94,5 +97,76 @@ describe('names of the figure in a text', () => {
         .map((n) => `${s.id}: ${n}`)
     })
     expect(missed).toEqual([])
+  })
+
+  it('lights both angles where the same Greek letter is written', () => {
+    const i15 = lessons.get('i15')!
+    const section = i15.def.sections.find((s) => s.id === 'statement')!
+    const names = namesIn('i due α', i15.def.scenes!.crossing!, visualState(i15, section)!)
+    expect(names.map((n) => [n.objects, n.colour])).toEqual([[['AEC', 'DEB'], 1]])
+  })
+
+  it('tells the triangle from the angle by the word before it, and makes what is not there', () => {
+    const { def } = lessons.get('iii31')!
+    const section = def.sections.find((s) => s.id === 'proof')!
+    const scene = def.scenes![section.scene!]!
+    const step = section.steps!.find((s) => s.id === 'whole-angle')!
+    const state = visualState(lessons.get('iii31')!, section, step)!
+    const objects = (text: string) => namesIn(text, scene, state).flatMap((n) => n.objects)
+    expect(objects('L’angolo BAC')).toEqual(['BAC'])
+    expect(objects('nel triangolo EAB')).toEqual(['polygon:EAB'])
+    expect(sceneWith(scene, ['polygon:EAB']).objects['polygon:EAB']).toEqual({
+      polygon: ['E', 'A', 'B'],
+    })
+    expect(sceneWith(scene, ['BAC'])).toBe(scene)
+  })
+
+  it('finds a segment drawn in two pieces, which have a colour that the whole has not', () => {
+    const i16 = lessons.get('i16')!
+    const section = i16.def.sections.find((s) => s.id === 'proof')!
+    const step = section.steps!.find((s) => s.id === 'beyond')!
+    const names = (text: string) =>
+      namesIn(text, i16.def.scenes!.plane!, visualState(i16, section, step)!)
+    expect(names('BF')).toEqual([{ start: 0, end: 2, objects: ['BE', 'EF'] }])
+    expect(names('BE')).toEqual([{ start: 0, end: 2, objects: ['BE'], colour: 2 }])
+  })
+
+  it('takes a letter that opens a sentence for a name when others follow', () => {
+    expect(found('A e B sono dati.', 'one-line')).toEqual(['A → A', 'B → B'])
+    expect(found('E poi? A che cosa serve?', 'one-line')).toEqual([])
+  })
+
+  // Every lesson: what a text can point at is in its figure
+  it.each([...lessons.keys()])('points only at what the figure of %s has', (id) => {
+    const lesson = lessons.get(id)!
+    const { blocks } = lesson.texts.it
+    const textOf = (key: string) => {
+      const b = blocks.get(key)
+      return b ? [b.body, ...Object.values(b.parts)] : []
+    }
+    const absent: string[] = []
+    for (const section of lesson.def.sections)
+      for (const sceneId of section.scenes ?? (section.scene ? [section.scene] : [])) {
+        const scene = lesson.def.scenes![sceneId]!
+        const space = spaceOf(scene.space)
+        const positions = defaultPositions(space, scene)
+        const now = evaluate(space, scene, positions)
+        const has = (o: string) => now.ok && now.figure.has(o)
+        for (const step of section.steps ?? [undefined]) {
+          const state = visualState(lesson, section, step, sceneId)!
+          const texts = [
+            ...textOf(`section ${section.id}`),
+            ...textOf(`scene ${sceneId}`),
+            ...(step ? textOf(`step ${step.id}`) : []),
+          ]
+          const objects = new Set(
+            texts.flatMap((t) => namesIn(t ?? '', scene, state, '', has)).flatMap((n) => n.objects),
+          )
+          const result = evaluate(space, sceneWith(scene, [...objects]), positions)
+          for (const o of objects)
+            if (!result.ok || !result.figure.has(o)) absent.push(`${section.id}: ${o}`)
+        }
+      }
+    expect(absent).toEqual([])
   })
 })

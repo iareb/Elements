@@ -21,7 +21,7 @@ import type {
 } from '../engine/lesson/schema.ts'
 import { answerFor, rightTouch } from '../engine/lesson/question.ts'
 import { namesOf } from '../engine/lesson/textfile.ts'
-import { namesIn, pointingAt } from '../engine/lesson/names.ts'
+import { namesIn, pointingAt, sceneWith } from '../engine/lesson/names.ts'
 import { addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
@@ -45,8 +45,11 @@ function savedLayout(): Layout {
   return saved && saved in strings.layouts ? (saved as Layout) : 'side'
 }
 
-/** The lessons whose texts are tied to the figure: a trial, on the most crowded one */
-const WITH_NAMES: ReadonlySet<string> = new Set(['i47'])
+/** What a name in the text points at, and the state of the figure it belongs to */
+interface Pointed {
+  in: string
+  objects: readonly string[]
+}
 
 interface Props {
   lesson: Lesson
@@ -238,21 +241,29 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   // A name in the text points at its part of the figure: under the mouse, or once touched. What was
   // touched belongs to one state of the figure, and is forgotten in the next
   const stateKey = `${here} ${sceneName}`
-  const [touchedName, setTouchedName] = useState<{ in: string; object: string } | undefined>()
-  const [hovered, setHovered] = useState<{ in: string; object: string } | undefined>()
-  const pointed = [hovered, touchedName].find((p) => p?.in === stateKey)?.object
-  const figureNames: FigureNames | undefined =
-    WITH_NAMES.has(def.id) && hasFigure
-      ? {
-          find: (text) => namesIn(text, scene!, state!),
-          pointed,
-          onPick: (object) =>
-            setTouchedName((t) =>
-              t?.in === stateKey && t.object === object ? undefined : { in: stateKey, object },
-            ),
-          onHover: (object) => setHovered(object ? { in: stateKey, object } : undefined),
-        }
+  const [touchedName, setTouchedName] = useState<Pointed | undefined>()
+  const [hovered, setHovered] = useState<Pointed | undefined>()
+  const pointed = [hovered, touchedName].find((p) => p?.in === stateKey)?.objects
+  const figureNames: FigureNames | undefined = hasFigure
+    ? {
+        find: (text, before) => namesIn(text, scene!, state!, before, (o) => figure!.has(o)),
+        pointed,
+        onPick: (objects) =>
+          setTouchedName((t) =>
+            t?.in === stateKey && t.objects.join() === objects.join()
+              ? undefined
+              : { in: stateKey, objects },
+          ),
+        onHover: (objects) => setHovered(objects && { in: stateKey, objects }),
+      }
+    : undefined
+  // What is pointed at may have only its points in the scene: it is made for the occasion
+  const pointedScene = scene && pointed ? sceneWith(scene, pointed) : scene
+  const made =
+    pointedScene !== scene && space && scenePositions
+      ? evaluate(space, pointedScene!, scenePositions)
       : undefined
+  const pointedFigure = made?.ok ? made.figure : figure
   // An explanation that a question holds back comes after its answer, where the reader is
   const explainAfter =
     Boolean(sectionBlock?.parts.explain) && section.questions?.some((q) => q.reveal === 'figure')
@@ -337,8 +348,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             {/* Zoom and pan belong to a scene: another one starts fitted */}
             <FigureView
               key={sceneName}
-              figure={figure!}
-              scene={scene!}
+              figure={pointedFigure!}
+              scene={pointedScene!}
               stateKey={stateKey}
               targets={targets}
               geometry={geometry!}

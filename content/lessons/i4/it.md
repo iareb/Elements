@@ -195,7 +195,7 @@ many: Quanti ne voglio
 Di un triangolo conosci due lati e un angolo: AB è lungo 3, AC è lungo 2,65 e l’angolo in B misura circa 53°. Quell’angolo non sta fra AB e AC. Quanti triangoli diversi puoi fare?
 
 ### answer
-Due: ABC e ABD. AC e AD sono lunghi uguali, e l’angolo in B è lo stesso, ma BC è molto più lungo di BD. Quindi la parola «compreso» serve: due lati e un angolo qualsiasi non bastano.
+Due: i triangoli ABC e ABD. AC e AD sono lunghi uguali, e l’angolo in B è lo stesso, ma BC è molto più lungo di BD. Quindi la parola «compreso» serve: due lati e un angolo qualsiasi non bastano.
 
 ## section critical-note
 title: Nota critica

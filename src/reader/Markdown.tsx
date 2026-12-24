@@ -15,7 +15,9 @@ export function Markdown({ text, className }: { text: string; className?: string
     <div className={className}>
       {paragraphs.map((p, i) => (
         <p key={i}>
-          {inline(p.replace(/\s*\n\s*/g, ' '), (t) => (names ? named(t, names, met) : t))}
+          {inline(p.replace(/\s*\n\s*/g, ' '), (t, before) =>
+            names ? named(t, before, names, met) : t,
+          )}
         </p>
       ))}
     </div>
@@ -23,42 +25,48 @@ export function Markdown({ text, className }: { text: string; className?: string
 }
 
 /** A run of plain text, with the names of the figure as small buttons */
-function named(text: string, names: FigureNames, met: Set<string>): ReactNode {
-  const found = names.find(text)
+function named(text: string, before: string, names: FigureNames, met: Set<string>): ReactNode {
+  const found = names.find(text, before)
+  const pointed = names.pointed?.join()
   if (found.length === 0) return text
   const out: ReactNode[] = []
   let last = 0
-  for (const { start, end, object, colour } of found) {
+  for (const { start, end, objects, colour } of found) {
+    const key = objects.join()
     out.push(text.slice(last, start))
     out.push(
       <button
         key={start}
         type="button"
         className={colour ? `name in-class-${colour}` : 'name'}
-        aria-pressed={names.pointed === object}
-        tabIndex={met.has(object) ? -1 : 0}
-        onClick={() => names.onPick(object)}
-        onPointerEnter={(e) => e.pointerType === 'mouse' && names.onHover(object)}
+        aria-pressed={pointed === key}
+        tabIndex={met.has(key) ? -1 : 0}
+        onClick={() => names.onPick(objects)}
+        onPointerEnter={(e) => e.pointerType === 'mouse' && names.onHover(objects)}
         onPointerLeave={(e) => e.pointerType === 'mouse' && names.onHover(undefined)}
       >
         {text.slice(start, end)}
       </button>,
     )
-    met.add(object)
+    met.add(key)
     last = end
   }
   out.push(text.slice(last))
   return out
 }
 
-function inline(text: string, plain: (text: string) => ReactNode): ReactNode[] {
+function inline(text: string, plain: (text: string, before: string) => ReactNode): ReactNode[] {
   const out: ReactNode[] = []
   const pattern = /\*\*(.+?)\*\*|\*(.+?)\*|\[([^\]]+)\]\(#\/([^)\s]*)\)/g
   let last = 0
   let i = 0
   for (const m of text.matchAll(pattern)) {
-    if (m.index > last) out.push(<Fragment key={i++}>{plain(text.slice(last, m.index))}</Fragment>)
-    if (m[1] !== undefined) out.push(<strong key={i++}>{plain(m[1])}</strong>)
+    if (m.index > last)
+      out.push(
+        <Fragment key={i++}>{plain(text.slice(last, m.index), text.slice(0, last))}</Fragment>,
+      )
+    if (m[1] !== undefined)
+      out.push(<strong key={i++}>{plain(m[1], text.slice(0, m.index))}</strong>)
     else if (m[2] !== undefined) out.push(<em key={i++}>{m[2]}</em>)
     else
       out.push(
@@ -68,6 +76,7 @@ function inline(text: string, plain: (text: string) => ReactNode): ReactNode[] {
       )
     last = m.index + m[0].length
   }
-  if (last < text.length) out.push(<Fragment key={i}>{plain(text.slice(last))}</Fragment>)
+  if (last < text.length)
+    out.push(<Fragment key={i}>{plain(text.slice(last), text.slice(0, last))}</Fragment>)
   return out
 }

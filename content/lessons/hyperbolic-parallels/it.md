@@ -214,7 +214,7 @@ La diagonale KG taglia il quadrilatero in due triangoli, ognuno con angoli che f
 ## step bend
 title: In N la linea piega
 
-Con l’altro quadrilatero è lo stesso: anche GNL è acuto. In N i due angoli KNG e GNL fanno insieme meno di 180°. Se K, N e L fossero su una retta, per la I.13 farebbero 180°. Quindi non lo sono.
+Con l’altro quadrilatero è lo stesso: anche l’angolo GNL è acuto. In N i due angoli KNG e GNL fanno insieme meno di 180°. Se K, N e L fossero su una retta, per la I.13 farebbero 180°. Quindi non lo sono.
 
 ### explain
 Non abbiamo scelto niente di speciale: né l’altezza dei pali, né la loro distanza. Perciò tre punti alla stessa distanza da una retta, dalla stessa parte, non sono **mai** in fila. Un’equidistante non contiene nemmeno un pezzetto di retta.

@@ -112,7 +112,7 @@ Prolunga BA fino a F. FAC è un angolo esterno del triangolo ABC: anche lui è u
 ## step so-right
 title: Due angoli uguali
 
-BAC e FAC sono uguali e stanno uno accanto all’altro, sulla retta BF. Per definizione sono retti.
+Gli angoli BAC e FAC sono uguali e stanno uno accanto all’altro, sulla retta BF. Per definizione sono retti.
 
 ## section inside-outside
 title: Dentro e fuori

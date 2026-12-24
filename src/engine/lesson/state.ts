@@ -27,7 +27,7 @@ export interface VisualState {
   visible: string[]
   highlighted: string[]
   /** What the reader points at from the text: highlighted, and outlined if it is an area */
-  pointed?: string
+  pointed?: string[]
   classes: { members: string[]; mark: Mark }[]
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
   /** What to write beside a segment, inside an angle or a polygon, or after the name of a point */
