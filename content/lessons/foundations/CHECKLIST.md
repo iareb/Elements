@@ -1,6 +1,6 @@
 # The foundations of Book I · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M2 step 2.4. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 15, 2026, when the lesson was written in M2 step 2.4, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: the attempts to prove Post. 5, marked as documented (`history`, F-13); the doubt on common notions 4 and 5 (F-01) |
 | 9 | Return to reality | Yes: the same set square on a shelf and on a window, which rests on Post. 4 (`return`) |
 | 10 | Level | Yes: 1 for the opening, 2 for the rules, 3 for the history, 4 for the sphere and the hyperbolic plane |
-| 11 | Palette and layouts | In part: one class, vermillion with one tick. Side by side, figure on top and classic, at 1366 × 768 everything essential fits one screen; at 375 × 812 `common-notions`, with its five rules, needs a scroll of about 50 px in the first two layouts |
+| 11 | Palette and layouts | In part: one class, vermillion with one tick. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: the arrows move every movable point, on the sphere and in the disk too, and the focus stays. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
