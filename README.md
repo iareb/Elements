@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** version 0.3, in Italian: https://iareb.github.io/Elements/. Eighteen lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. The other 10 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
+> **Status:** version 0.4, in Italian: https://iareb.github.io/Elements/. Twenty-two lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. Four take place in the hyperbolic plane: one figure on four maps, triangles whose missing degrees are their area, two kinds of parallels, and what is left of Euclid there. The other 7 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -24,6 +24,7 @@ For learners of every age: the path is organised by level of competence (looking
 - Figures that move as paper does: a triangle turns, folds or slides into its place, and keeps its shape on the way
 - Equal areas marked by a colour and a pattern, as equal sides are by ticks and equal angles by arcs
 - The same triangle in the plane, in the Poincaré disk and on the sphere
+- The hyperbolic plane on four maps: two disks, the half-plane, and a bowl to turn with a finger; a point moved on one is moved on all, and lines can be followed to infinity
 - A globe to turn with a finger, with the coastlines of the Earth, and two maps: a flat one and one where every shortest way is a straight line
 - "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
 - The whole path as one numbered way in stages, each lesson saying which ones come before it, read off the citations of the proofs; every lesson says what it rests on and where it is used, and a map shows it all
@@ -31,7 +32,7 @@ For learners of every age: the path is organised by level of competence (looking
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section
 
-Still to come: more lessons, the hyperbolic plane in full, English, offline use once installed.
+Still to come: more lessons, curvature, English, offline use once installed.
 
 Built with [React](https://react.dev), TypeScript, [Vite](https://vite.dev) and SVG. See the [design document](docs/design.md) for the full plan and the [principles](docs/principles.md) every lesson follows.
 
