@@ -207,6 +207,10 @@ measure:
   - { scene: disk, sum: [BAC, ABC, ACB], less-than: 180 }
 ```
 
+## How long a text is
+
+A section and a proof step have up to three texts. The body is the essential, a few sentences that stay beside the figure. `### explain` is the explanation, always open under it: what to look at, why this is done and not only why it may be, the mistake that is easy to make, how it ties to what comes before and after. `### more` holds what is really extra, a formula or a piece of history, behind a button. Where a question keeps the figure hidden, `### explain` and `### more` appear after its answer.
+
 ## Questions
 
 A section can ask questions, answered before the explanation is shown. In `lesson.yaml`:

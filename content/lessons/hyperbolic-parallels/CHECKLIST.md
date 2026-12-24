@@ -6,10 +6,10 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 |---|---|---|
 | 1 | Concrete situation | Yes: a torch turned along a straight wall (`situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: two pencils on the table, a line that turns in the disk, then the two kinds, the angle, the curve at a fixed distance |
-| 3 | An action before the explanation | Yes: four questions, each before its answer, with the figure hidden until then |
-| 4 | What, why, what it rests on | In part: the facts are stated with their sources and shown on the figure, not proved |
-| 5 | Numerical claims on random figures | Yes: the two distances of the equidistant, on 1,000 figures. The formula of the angle of parallelism is checked by the tests of the engine |
-| 6 | Sources and register | Yes: Petrunin; Cannon and others; Heath, followed where Cannon tells the attempt of Proclus otherwise. F-48, F-53, F-105, F-106, F-107, V-53, V-62, V-63 |
+| 3 | An action before the explanation | Yes: five questions, each before its answer, with the figure hidden until then |
+| 4 | What, why, what it rests on | Yes: that three points at one distance from a line are never on a line, in five steps. The other facts are stated with their sources and shown on the figure, not proved |
+| 5 | Numerical claims on random figures | Yes: the two distances of the equidistant, and in the proof the equal posts, diagonals and angles and the two sums under 180°, on 1,000 figures each. The formula of the angle of parallelism is checked by the tests of the engine |
+| 6 | Sources and register | Yes: Petrunin; Cannon and others; Heath, followed where Cannon tells the attempt of Proclus otherwise. F-48, F-53, F-40, F-105, F-106, F-107, F-109, V-53, V-62, V-63, V-67, V-68 |
 | 7 | Departures from Euclid | Yes: the parallel is not one, and its angle is not 90° |
 | 8 | History | Yes, marked as documented: the attempts of Proclus and Clavius |
 | 9 | Return to reality | Yes: the rails of a railway (`rails`) |

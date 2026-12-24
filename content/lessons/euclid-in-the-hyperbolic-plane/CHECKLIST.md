@@ -9,7 +9,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 3 | An action before the explanation | Yes: five questions, each before its answer, with the figure hidden until then |
 | 4 | What, why, what it rests on | In part: why I.1 to I.28 hold is argued from what they rest on; the proofs are in their own lessons |
 | 5 | Numerical claims on random figures | Yes: the sides of I.1, and the angle in a semicircle as the sum of the two others, on 1,000 figures each |
-| 6 | Sources and register | Yes: Heath; Petrunin; Cannon and others. F-05, F-09, F-40, F-48, F-64, F-72, F-81, F-105, F-108, V-15, V-27, V-28, V-30, V-31, V-39, V-64, V-65, V-66 |
+| 6 | Sources and register | Yes: Heath; Petrunin; Cannon and others. F-05, F-09, F-40, F-48, F-64, F-72, F-81, F-105, F-108, V-15, V-27, V-28, V-30, V-31, V-39, V-64, V-65, V-66, V-69, V-70 |
 | 7 | Departures from Euclid | Yes: the whole lesson is about them |
 | 8 | History | Yes, marked as documented: the attempt of Wallis |
 | 9 | Return to reality | Yes: the rope of 3, 4 and 5 parts, which makes no right angle here (`rope`) |

@@ -1095,6 +1095,12 @@ select {
   background: var(--surface);
 }
 
+/* The explanation under the essential text, always open */
+.explain {
+  margin: 0.75rem 0;
+  line-height: 1.55;
+}
+
 .more {
   margin: 0.75rem 0;
 }

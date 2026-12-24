@@ -75,8 +75,8 @@ const TEXT_FIELDS: Record<
   { required: string[]; optional: string[]; parts: string[]; anyField?: boolean }
 > = {
   entry: { required: ['title'], optional: ['search'], parts: [] },
-  section: { required: ['title'], optional: [], parts: ['more', 'names'] },
-  step: { required: ['title'], optional: [], parts: ['more'] },
+  section: { required: ['title'], optional: [], parts: ['explain', 'more', 'names'] },
+  step: { required: ['title'], optional: [], parts: ['explain', 'more'] },
   given: { required: ['title'], optional: [], parts: [] },
   assumption: { required: ['title'], optional: [], parts: [] },
   choice: { required: ['title'], optional: [], parts: [] },

@@ -136,7 +136,7 @@ sections:
       - { id: always-built, choose: [always, not-too-far], answer: always, reveal: figure }
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.1, pp. 242–243' }, register: F-05 }
-    register: [V-65]
+    register: [V-65, V-70]
   - id: up-to-28
     kind: note
     level: 3
@@ -167,7 +167,7 @@ sections:
       - { sum: [BAC, CBA], equals: ACB }
     questions:
       - { id: semicircle-angle, choose: [greater, right, smaller], answer: smaller, reveal: figure }
-    register: [F-40, F-81, V-39]
+    register: [F-40, F-81, V-39, V-69]
   - id: wallis
     kind: note
     level: 3

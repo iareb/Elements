@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema/lesson.schema.json
 # Two kinds of parallels: a line that turns about P and stops meeting r, the asymptotic parallels
 # that share an end with it, the angle of parallelism, and the points at a fixed distance from a
-# line, which do not lie on a line. Structure only: the text is in it.md.
+# line, which do not lie on a line, with a proof. Structure only: the text is in it.md.
 
 id: hyperbolic-parallels
 order: 803
@@ -25,6 +25,13 @@ entries:
     target: same-distance
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 106–107' }, register: F-106 }
+
+givens: [posts]
+
+assumptions:
+  angle-sum:
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 13.10, pp. 107–108' }, register: F-40 }
 
 scenes:
   # The line through P and D turns as D runs on the circle
@@ -85,6 +92,92 @@ scenes:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
       - { when: { collinear: [A, B, P] }, response: keep-last-valid }
       - { when: { coincident: [P, E] }, response: keep-last-valid }
+  # K walks on m; H is its foot on r. Here m and r have the common perpendicular PQ
+  ultra:
+    space: poincare-disk
+    points:
+      A: { at: [-0.6, -0.35] }
+      B: { at: [0.6, -0.35] }
+      P: { at: [0, 0.2] }
+      K: { at: [0.45, 0.28], movable: true, on: track }
+    objects:
+      r: { line: [A, B] }
+      P1: { mirror: { point: P, in: [A, B] } }
+      Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
+      S: { turn: { point: Q, around: P, by: 90 } }
+      m: { line: [P, S] }
+      M1: { along: { from: P, direction: [P, S], times: 2 } }
+      M2: { along: { from: P, direction: [P, S], times: -2 } }
+      track: { segment: [M1, M2] }
+      K1: { mirror: { point: K, in: [A, B] } }
+      H: { along: { from: K, direction: [K, K1], times: 0.5 } }
+      PQ: { segment: [P, Q] }
+      KH: { segment: [K, H] }
+      KHA: { angle: [K, H, A], right: true }
+  # The same, with m asymptotic to r
+  limit:
+    space: poincare-disk
+    points:
+      A: { at: [-0.6, -0.35] }
+      B: { at: [0.6, -0.35] }
+      P: { at: [0, 0.2] }
+      K: { at: [0.4, 0.02], movable: true, on: m }
+    objects:
+      r: { line: [A, B] }
+      I: { ideal: [A, B] }
+      P1: { mirror: { point: P, in: [A, B] } }
+      Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
+      # As in ultra, where it only holds up m: the two scenes need the same names
+      S: { turn: { point: Q, around: P, by: 90 } }
+      m: { line: [P, I] }
+      K1: { mirror: { point: K, in: [A, B] } }
+      H: { along: { from: K, direction: [K, K1], times: 0.5 } }
+      PQ: { segment: [P, Q] }
+      KH: { segment: [K, H] }
+      KHA: { angle: [K, H, A], right: true }
+  # Three posts of one height on r, at H, G and M
+  posts:
+    space: poincare-disk
+    points:
+      A: { at: [-0.75, -0.45] }
+      B: { at: [0.75, -0.45] }
+      N: { at: [0, 0.2], movable: true, on: up }
+      H: { at: [-0.5, -0.33], movable: true, on: left }
+      M: { at: [0.5, -0.33], movable: true, on: right }
+    objects:
+      r: { line: [A, B] }
+      G: { along: { from: A, direction: [A, B], times: 0.5 } }
+      H1: { along: { from: G, direction: [G, A], length: 0.4 } }
+      H2: { along: { from: G, direction: [G, A], length: 1.6 } }
+      M1: { along: { from: G, direction: [G, B], length: 0.4 } }
+      M2: { along: { from: G, direction: [G, B], length: 1.6 } }
+      left: { segment: [H1, H2] }
+      right: { segment: [M1, M2] }
+      G1: { turn: { point: B, around: G, by: 90 } }
+      N1: { along: { from: G, direction: [G, G1], length: 0.4 } }
+      N2: { along: { from: G, direction: [G, G1], length: 1.6 } }
+      up: { segment: [N1, N2] }
+      NG: { segment: [N, G] }
+      H3: { turn: { point: G, around: H, by: 90 } }
+      M3: { turn: { point: G, around: M, by: 90, clockwise: true } }
+      K: { along: { from: H, direction: [H, H3], length: NG } }
+      L: { along: { from: M, direction: [M, M3], length: NG } }
+      KH: { segment: [K, H] }
+      LM: { segment: [L, M] }
+      KN: { segment: [K, N] }
+      NL: { segment: [N, L] }
+      HG: { segment: [H, G] }
+      GM: { segment: [G, M] }
+      KG: { segment: [K, G] }
+      NH: { segment: [N, H] }
+      KHG: { angle: [K, H, G], right: true }
+      HGN: { angle: [H, G, N], right: true }
+      NGM: { angle: [N, G, M], right: true }
+      GML: { angle: [G, M, L], right: true }
+      HKN: { angle: [H, K, N] }
+      KNG: { angle: [K, N, G] }
+      GNL: { angle: [G, N, L] }
+      NLM: { angle: [N, L, M] }
 
 sections:
   - { id: situation, kind: situation, level: 1 }
@@ -104,7 +197,21 @@ sections:
     quiet: [Q, U]
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 103–104' }, register: F-53 }
+      - { source: petrunin-2025, at: { it: 'Esercizio 13.2, p. 104' }, register: F-109 }
+      - { source: heath-1908-1, at: { it: 'nota al Post. 5, p. 212' }, register: F-109 }
     register: [V-62]
+  - id: how-far
+    kind: exploration
+    level: 3
+    scenes: [ultra, limit]
+    show: [r, m, PQ, KH, KHA, P, Q, K, H]
+    quiet: [A, B, S]
+    measure:
+      - { scene: ultra, values: [KH, PQ] }
+      - { scene: limit, values: [KH, PQ] }
+    questions:
+      - { id: keep-distance, choose: [always, one-kind, never], answer: never, reveal: figure }
+    register: [V-67]
   - id: angle
     kind: exploration
     level: 3
@@ -131,6 +238,44 @@ sections:
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 13, pp. 106–107' }, register: F-106 }
       - { source: cannon-1997, at: { it: 'sezione 13, fatto 2, p. 88' }, register: F-106 }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: posts
+    register: [V-68]
+    steps:
+      - id: quadrilaterals
+        show: [r, KH, NG, LM, KN, NL, KHG, HGN, NGM, GML, H, G, M, K, N, L]
+        quiet: [A, B]
+        equal: [[KH, NG, LM]]
+        refs: [given.posts, post.1]
+        measure:
+          - { equal: [KH, NG, LM] }
+      - id: diagonals
+        show: [HG, KH, NG, KN, KG, NH, KHG, HGN, K, H, G, N]
+        equal: [[KH, NG], [KG, NH]]
+        refs: [given.posts, post.4, prop.I.4]
+        measure:
+          - { equal: [KG, NH] }
+      - id: top-angles
+        show: [HG, KH, NG, KN, KG, NH, HKN, KNG, K, H, G, N]
+        equal: [[KH, NG], [KG, NH], [HKN, KNG]]
+        refs: [step.diagonals, prop.I.8]
+        measure:
+          - { equal: [HKN, KNG] }
+      - id: acute
+        show: [HG, KH, NG, KN, KG, KHG, HGN, HKN, KNG, K, H, G, N]
+        equal: [[HKN, KNG]]
+        refs: [step.top-angles, assume.angle-sum]
+        measure:
+          - { sum: [HKN, KNG], less-than: 180 }
+      - id: bend
+        show: [r, KH, NG, LM, KN, NL, KNG, GNL, H, G, M, K, N, L]
+        quiet: [A, B]
+        highlight: [KN, NL]
+        refs: [step.acute, prop.I.13]
+        measure:
+          - { sum: [KNG, GNL], less-than: 180 }
   - id: proclus
     kind: note
     level: 3
@@ -150,4 +295,4 @@ sections:
     equal: [[PQ, EF]]
     questions:
       - { id: two-rails, choose: [both, one, neither], answer: one, reveal: figure }
-    register: [F-106]
+    register: [F-106, V-68]

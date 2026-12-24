@@ -900,7 +900,7 @@ describe('text files', () => {
     const problems: never[] = []
     const file = readTextFile(
       'x.md',
-      '<!-- note\nfor writers -->\n# Title\n\n## step a\ntitle: A\n\nFirst line.\n\nSecond.\n\n### more\nDeeper.\n',
+      '<!-- note\nfor writers -->\n# Title\n\n## step a\ntitle: A\n\nFirst line.\n\nSecond.\n\n### explain\nWhy.\n\n### more\nDeeper.\n',
       problems,
     )
     expect(problems).toEqual([])
@@ -912,7 +912,7 @@ describe('text files', () => {
         line: 5,
         fields: { title: 'A' },
         body: 'First line.\n\nSecond.',
-        parts: { more: 'Deeper.' },
+        parts: { explain: 'Why.', more: 'Deeper.' },
       },
     ])
   })

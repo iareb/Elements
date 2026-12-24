@@ -230,6 +230,24 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   // "Predict, then look": the figure waits for the answer
   const waiting = section.questions?.some((q) => q.reveal === 'figure' && !answerTo(q))
   const hasFigure = Boolean(figure && state && !waiting)
+  // An explanation that a question holds back comes after its answer, where the reader is
+  const explainAfter =
+    Boolean(sectionBlock?.parts.explain) && section.questions?.some((q) => q.reveal === 'figure')
+  // The explanation and what goes deeper speak of the figure, and would give the answer away:
+  // they wait with it
+  const deeper = !waiting && (
+    <>
+      {sectionBlock?.parts.explain && (
+        <Markdown text={sectionBlock.parts.explain} className="explain" />
+      )}
+      {sectionBlock?.parts.more && (
+        <details className="more">
+          <summary>{strings.more}</summary>
+          <Markdown text={sectionBlock.parts.more} />
+        </details>
+      )}
+    </>
+  )
   // "Touch it in the figure": the first question still open, or the last one answered
   const touches = step ? [] : (section.questions ?? []).filter((q) => 'touch' in q)
   const touch = touches.find((q) => !answerTo(q)) ?? touches.at(-1)
@@ -387,13 +405,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 .join(' ')}
             />
           )}
-          {/* What goes deeper speaks of the figure, and would give the answer away: it waits with it */}
-          {sectionBlock?.parts.more && !step && !waiting && (
-            <details className="more">
-              <summary>{strings.more}</summary>
-              <Markdown text={sectionBlock.parts.more} />
-            </details>
-          )}
+          {!step && !explainAfter && deeper}
 
           {!step &&
             section.questions?.map((q) => {
@@ -413,6 +425,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 )
               )
             })}
+
+          {!step && explainAfter && deeper}
 
           {steps && !step && (
             <a
@@ -448,6 +462,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 section={section}
                 content={content}
               />
+              {stepBlock?.parts.explain && (
+                <Markdown text={stepBlock.parts.explain} className="explain" />
+              )}
               {stepBlock?.parts.more && (
                 <details className="more">
                   <summary>{strings.more}</summary>
