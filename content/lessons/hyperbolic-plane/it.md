@@ -24,12 +24,22 @@ Immagina un mondo rotondo e piatto come un piatto. Al centro fa caldo, verso il 
 
 Ti incammini dal centro verso il bordo. Ti accorgeresti di rimpicciolire?
 
+### explain
+Per accorgerti che qualcosa cambia ti serve qualcosa che non cambi, con cui confrontarlo. Cercalo in questo mondo: il metro che hai in tasca, la porta di casa, la lunghezza del tuo passo.
+
+Tieni separati due sguardi. C’è chi sta fuori e vede il piatto intero, con il suo bordo. E c’è chi ci vive dentro. In tutta la lezione vedranno cose diverse, e servono tutti e due.
+
 ## section try-it
 title: Provalo
 
 Disegna un cerchio grande e parti dal centro. Con la matita copri metà della strada che manca al bordo. Poi metà di quella che resta, e ancora.
 
 Nel mondo del piatto si cammina più o meno così: ogni passo, visto da fuori, è più corto di quello prima. Per chi cammina, invece, i passi sono tutti uguali.
+
+### explain
+**L’errore da evitare.** Fidarsi di quello che si vede da fuori. OA sembra molto più lungo di DE, ma i trattini dicono che sono uguali. La figura è una mappa, e questa mappa rimpicciolisce tutto quello che sta vicino al bordo.
+
+**Il bordo non è un muro.** Niente ti ferma. Puoi sempre fare un altro passo, e dopo quello un altro ancora. È come con la matita: metà di quello che manca non è mai tutto quello che manca.
 
 ### more
 *Storia documentata.* Questo mondo lo immaginò Henri Poincaré nel libro *La scienza e l’ipotesi*. Visto da fuori ha un bordo; chi ci abita lo crede infinito.
@@ -51,6 +61,11 @@ title: La strada più breve
 
 Vicino al bordo i passi coprono poco spazio sulla mappa, vicino al centro molto di più. O è il centro. Devi andare da A a B con meno passi possibile.
 
+### explain
+**L’hai già visto con la Terra.** Sulla carta piana la strada più breve fra Roma e Tokyo sembrava una curva inutile. Anche qui è la mappa che deforma: per chi cammina lungo s, la strada è dritta.
+
+**Che cosa provare.** Sposta P e guarda le misure: AP e PB insieme, e poi s. Cerca il punto in cui la somma è più piccola. Lo trovi quando P arriva sopra s.
+
 ### more
 Le strade più brevi sono le **rette** di questo mondo. Sulla mappa sono archi di cerchio che arrivano al bordo ad angolo retto, oppure diametri.
 
@@ -71,6 +86,13 @@ Questo mondo è il **piano iperbolico**. Valgono i primi quattro postulati di Eu
 
 Qui la retta è quella per A e B, e il punto è P.
 
+### explain
+**Che cosa provare.** Porta C verso il basso, piano. Per un bel po’ non succede niente: la retta gira e non incontra l’altra. Poi, da un certo punto in avanti, compare X.
+
+Nel piano di Euclide non ci sarebbe questo spazio di manovra. La parallela per P è una sola, e appena la giri incontra l’altra retta, magari lontanissimo.
+
+**L’errore da evitare.** Pensare che le rette finiscano al bordo, e che per questo non facciano in tempo a incontrarsi. Vanno avanti senza fine: è la mappa che finisce.
+
 ### more
 Dove sta il confine fra le rette che la incontrano e quelle che non la incontrano? È la domanda della lezione [Due tipi di parallele](#/hyperbolic-parallels).
 
@@ -90,6 +112,13 @@ title: Chi l’ha scoperto
 
 Nell’Ottocento qualcuno ci credette. Nel 1829 Nikolaj Lobačevskij la pubblicò per primo; pochi anni dopo lo fece János Bolyai, per conto suo.
 
+### explain
+**Che cosa cercava Saccheri.** Supponi che una cosa sia falsa, e tira le conseguenze. Se arrivi a qualcosa di impossibile, allora era vera. È un modo di ragionare che Euclide usa spesso.
+
+Le conseguenze che trovava erano strane, ma non impossibili. Fra strano e impossibile c’è una bella differenza: una cosa strana non contraddice niente, solo le nostre abitudini.
+
+Per credere a quella geometria serviva cambiare domanda: non più «dov’è l’errore?», ma «e se fosse un altro mondo?».
+
 ### more
 Carl Friedrich Gauss c’era arrivato prima, ma ne parlò solo nelle lettere agli amici. Non voleva le polemiche.
 
@@ -99,6 +128,11 @@ Bolyai pubblicò il suo lavoro in appendice a un libro del padre, Farkas. Il pad
 title: Quattro mappe
 
 Anche della Terra esistono mappe diverse, e nessuna è la Terra. Del piano iperbolico qui ne trovi quattro, con lo stesso triangolo. Passare dall’una all’altra è come girare un oggetto fra le mani.
+
+### explain
+**Come guardarle.** Scegli una cosa sola e seguila: per esempio il lato AB. Su una mappa è un arco, su un’altra è dritto. La sua lunghezza, sotto la figura, è sempre quella.
+
+**L’errore da evitare.** Chiedersi quale sia la mappa giusta. Ognuna rende facile qualcosa e nasconde qualcos’altro. Quella di Klein, per esempio, tiene dritte le rette: che cosa perde in cambio lo vedi nella prossima sezione.
 
 ### more
 *Storia documentata.* I due dischi li trovò Eugenio Beltrami, nel 1868. Di solito però portano il nome di Poincaré e di Felix Klein, che li usarono dopo di lui.
@@ -138,6 +172,13 @@ title: Angoli veri
 
 La retta per P e quella per A e B si incontrano in Q ad angolo retto: lo dice la misura. Ma una mappa può disegnare un angolo diverso da quello vero.
 
+### explain
+**Come si guarda un angolo fra due curve.** Conta solo la direzione che hanno in Q, dove si incrociano. Se guardi più lontano le curve hanno già piegato, e l’occhio sbaglia.
+
+**Che cosa provare.** Sulla mappa di Klein porta l’incrocio vicino al centro: l’angolo sembra quasi giusto. Portalo verso il bordo: si deforma sempre di più. La misura sotto la figura resta 90°.
+
+Quando disegno e misura non vanno d’accordo, qui ha ragione la misura.
+
 ### more
 Una mappa con le rette dritte e anche gli angoli veri non può esistere. Su una mappa così ogni triangolo avrebbe i lati dritti, e gli angoli farebbero 180°. Nel piano iperbolico fanno sempre meno: lo vedrai in [Triangoli iperbolici](#/hyperbolic-triangles).
 
@@ -166,6 +207,13 @@ title: Perché «iperbolico»
 
 I punti del bordo non stanno nel piano: chi cammina non ci arriva mai. Si chiamano **punti all’infinito**.
 
+### explain
+**Che cosa guardare.** Cammina sulla retta da A verso B, e continua: ti avvicini a un punto del bordo. Torna indietro e prosegui dall’altra parte: ti avvicini all’altro.
+
+Sulla mappa I e J sembrano vicini, a portata di mano. Per chi cammina non c’è un ultimo passo. Per questo non sono punti del piano, ma un modo per dire «da quella parte, sempre dritto».
+
+Trascina A e B: ogni retta ha i suoi due.
+
 ### more
 Con la stessa idea Klein chiamò «ellittica» la geometria della sfera, dove le rette non arrivano all’infinito, e «parabolica» quella di Euclide, dove una retta ha un solo punto all’infinito.
 
@@ -185,6 +233,13 @@ Due, uno per parte: I e J. *Storia documentata.* Da qui viene il nome, che Felix
 title: Dove lo ritrovi
 
 Da uno stesso punto partono tanti orologi, ciascuno a velocità costante, tutti più lenti della luce. Disegna dove e quando ciascuno segna un’ora: la posizione in piano, il tempo in altezza. Per la relatività i segni formano la ciotola, e le distanze che misura lungo la ciotola sono quelle del piano iperbolico.
+
+### explain
+**Come si legge la figura.** In piano c’è il dove, in altezza c’è il quando. A non si è mosso: sta sopra il punto di partenza, all’altezza di un’ora. B e C si sono spostati di lato, e il loro segno arriva più tardi, quindi più in alto.
+
+**L’errore da evitare.** La ciotola non è un oggetto che sta da qualche parte. È l’insieme di tutti i segni possibili, uno per ogni velocità.
+
+**A non è speciale.** Chi viaggia insieme a B può dire che è B quello fermo. Per lui il punto più basso è B, e la ciotola è la stessa.
 
 ### more
 Alla velocità della luce non corrisponde nessun punto della ciotola: sta all’infinito, come il bordo del disco. Un orologio può avvicinarsi a quella velocità quanto vuole, senza raggiungerla.

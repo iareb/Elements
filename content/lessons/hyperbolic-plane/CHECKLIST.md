@@ -1,6 +1,6 @@
 # The hyperbolic plane · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 19, 2026, when the lesson was written in M5 step 5.3. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 19, 2026, when the lesson was written in M5 step 5.3, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes, marked as documented: Saccheri, Lobachevsky, Bolyai, Gauss (`history`), Beltrami's disks, Klein's name, Poincaré's world. The year of Bolyai's appendix is left out: the sources do not agree |
 | 9 | Return to reality | Yes: the clocks of relativity (`clocks`) |
 | 10 | Level | Yes: 1 for the steps, 2 for the shortest way and the history, 3 for the axiom and the maps, 4 for the name and the clocks |
-| 11 | Palette and layouts | Yes: one equality class, the steps. No name covered or cut at 1366 × 768, 375 × 812 and 433 × 814, in the three layouts |
+| 11 | Palette and layouts | Yes: one equality class, the steps. No name covered or cut at 1366 × 768, 375 × 812 and 433 × 814, in the three layouts. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points move and the bowl turns with the arrows. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |

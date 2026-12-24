@@ -1,6 +1,6 @@
 # Triangles of the hyperbolic plane · Checklist for a finished lesson
 
-The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 20, 2026, when the lesson was written in M5 step 5.4. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
+The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-a-finished-lesson), ticked on December 20, 2026, when the lesson was written in M5 step 5.4, and again on December 24, 2026, when it got its open explanations. Pass (a) of the three review passes; (b), the maintainer's reading, and (c), an outside review, are still to come.
 
 | # | Item | Outcome |
 |---|---|---|
@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes, marked as documented: Lambert on the area and the defect, Gauss on the largest triangle |
 | 9 | Return to reality | Yes: the paper model grows on, and its points are counted ring by ring (`paper`) |
 | 10 | Level | Yes: 1 for the paper, 2 for the sum and the defect, 3 for the proof, the largest triangle and the models, 4 for the circles |
-| 11 | Palette and layouts | Yes: one equality class, the steps of the radius. No name covered or cut at 1366 × 768, 375 × 812 and 433 × 814, in the three layouts |
+| 11 | Palette and layouts | Yes: one equality class, the steps of the radius. No name covered or cut at 1366 × 768, 375 × 812 and 433 × 814, in the three layouts. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
