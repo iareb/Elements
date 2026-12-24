@@ -47,7 +47,7 @@ title: Provalo
 Ritaglia dal cartoncino sette triangoli uguali, con i tre lati uguali. Uniscili con il nastro adesivo intorno a un punto, uno accanto all’altro. Con sei il foglio resta piatto. Ora apri il giro e aggiungi il settimo.
 
 ### explain
-**Cinque, sei, sette.** Con cinque triangoli resta un vuoto: per chiudere il giro il foglio deve alzarsi. Con sei il conto torna. Con sette c’è carta di troppo, e l’unico posto che trova è un po’ in su e un po’ in giù. Succede anche al bordo di una foglia di lattuga.
+**Cinque, sei, sette.** Con cinque triangoli resta un vuoto: per chiudere il giro il foglio deve alzarsi. Con sei il conto torna. Con sette c’è carta di troppo, e l’unico posto che trova è un po’ in su e un po’ in giù.
 
 **Che cosa cambia nella figura.** Lì nessuno ha increspato niente. I sette triangoli stanno distesi perché α è più piccolo di 60°. Nel piano, con tre lati uguali, non potrebbe.
 
