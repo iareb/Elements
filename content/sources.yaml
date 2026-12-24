@@ -147,3 +147,25 @@ poincare-1905:
   title: 'Science and Hypothesis (translated by W. J. Greenstreet)'
   year: 1905
   url: https://en.wikisource.org/wiki/Science_and_Hypothesis/Chapter_4
+
+# On the arXiv; the journal version is Astronomy & Astrophysics 641, A6. Page numbers are those of
+# the arXiv version.
+planck-2018:
+  author: Planck Collaboration
+  title: 'Planck 2018 results. VI. Cosmological parameters'
+  year: 2020
+  url: https://arxiv.org/abs/1807.06209
+
+# Pages of a NASA site, without page numbers.
+nasa-wmap:
+  author: NASA, Imagine the Universe
+  title: 'WMAP and the Shape of the Universe'
+  year: 2018
+  url: https://imagine.gsfc.nasa.gov/observatories/satellite/wmap/shape.html
+
+# Course notes on the web: cited for facts, nothing is copied.
+osu-surfaces:
+  author: T. Dray
+  title: 'Geometry of Differential Forms: Examples in Three Dimensions (Oregon State University)'
+  year: 2013
+  url: https://sites.science.oregonstate.edu/physics/coursewikis/GDF/book/gdf/surfaces3d.html

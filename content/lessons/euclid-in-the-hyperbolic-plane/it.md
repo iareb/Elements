@@ -58,6 +58,8 @@ Un postulato è una richiesta: «concedimi che si possa fare questo». Per contr
 
 Che i primi quattro reggano, e il quinto no, è il fatto più importante. Se il quinto si potesse ricavare dai primi quattro, qui dovrebbe valere. Non vale: quindi nessuno potrà mai ricavarlo.
 
+Come si traducono queste frasi in frasi su cerchi e rette del foglio: [Perché ci si può fidare](#/consistency/proof).
+
 ### more
 **1.** Fra due punti passa una retta, e una sola.
 
@@ -162,7 +164,7 @@ Quando ingrandisci una foto con due dita, tutto diventa più grande e gli angoli
 Nel piano iperbolico non si può. Se allunghi i lati, gli angoli si stringono: un triangolo grande e uno piccolo non hanno mai la stessa forma. Non è un difetto della macchina fotografica, è lo spazio. Quindi l’idea di Wallis non può venire dai primi quattro postulati, che lì valgono tutti.
 
 ### more
-Senza il quinto postulato non puoi fare una mappa in scala, un modellino, una fotografia ingrandita: le forme e le grandezze sono legate. Che nel nostro mondo si possa è un altro modo di dire il quinto postulato.
+Senza il quinto postulato non puoi fare una mappa in scala, un modellino, una fotografia ingrandita: le forme e le grandezze sono legate. Che nel nostro mondo si possa è un altro modo di dire il quinto postulato. Ce ne sono parecchi: [Il quinto travestito](#/fifth-postulate).
 
 ## section rope
 title: Dove lo ritrovi

@@ -49,30 +49,6 @@ title: Più avanti
 
 Approfondimenti previsti dopo la versione 1.0.
 
-## card consistency
-title: Perché ci si può fidare
-
-Se la geometria euclidea non contiene contraddizioni, non ne contiene nemmeno quella iperbolica. Lo mostra un modello: una mappa dello spazio iperbolico costruita dentro il piano euclideo.
-
-### how
-Un piccolo dizionario fra i due spazi: ogni frase sul piano iperbolico si traduce in una frase sul disco.
-
-## card curvature
-title: La curvatura
-
-Un solo numero dice quanto la somma degli angoli si allontana da 180°, in rapporto all’area del triangolo: è zero nel piano euclideo, negativo nel piano iperbolico, positivo sulla sfera.
-
-### how
-Lo stesso triangolo nei tre spazi, con area e somma degli angoli una accanto all’altra.
-
-## card hilbert
-title: Gli assiomi di Hilbert
-
-Nel 1899 Hilbert ricomincia da capo. Non dice che cosa sono un punto o una retta: dice come stanno fra loro, con cinque gruppi di assiomi. Così diventa esplicito anche ciò che Euclide leggeva dalla figura, per esempio che cosa vuol dire «fra».
-
-### how
-Un gruppo di assiomi alla volta, accanto ai postulati di Euclide: che cosa resta, che cosa si aggiunge, che cosa diventa un teorema.
-
 ## card parallel-transport
 title: Il trasporto parallelo
 

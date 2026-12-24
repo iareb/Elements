@@ -32,6 +32,7 @@ describe('what a lesson rests on', () => {
       'i47',
       'hyperbolic-parallels',
       'at-most-180',
+      'consistency',
     ])
     expect(usedBy(content, 'iii31')).toEqual([])
     for (const [id, ps] of parents) for (const p of ps) expect(usedBy(content, p)).toContain(id)
@@ -103,7 +104,7 @@ describe('the path', () => {
   it('numbers every lesson and card from 1, in the order of the catalogue', () => {
     expect(items.map((i) => i.number)).toEqual(items.map((_, i) => i + 1))
     expect(items[0]).toMatchObject({ id: 'figures', number: 1, written: true, after: [] })
-    expect(items.filter((i) => !i.written).map((i) => i.id)).toContain('hilbert')
+    expect(items.filter((i) => !i.written).map((i) => i.id)).toContain('tilings')
   })
 
   it('names only the nearest lessons a lesson comes after, all of them earlier', () => {

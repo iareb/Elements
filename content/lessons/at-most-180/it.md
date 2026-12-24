@@ -195,7 +195,7 @@ Senza il quinto postulato la somma degli angoli di un triangolo può essere ugua
 ### explain
 Se è uguale a 180°, la parallela per un punto è una sola: l’abbiamo dimostrato in [Il quinto travestito](#/fifth-postulate/proof). Se è minore, siamo nel piano iperbolico.
 
-Legendre sperava di escludere anche il «minore», e chiudere la questione. Lì però gli serviva [una frase di troppo](#/fifth-postulate/legendre). Non era un caso: quella strada non ha uscita, perché esiste un piano in cui la somma è davvero minore.
+Legendre sperava di escludere anche il «minore», e chiudere la questione. Lì però gli serviva [una frase di troppo](#/fifth-postulate/legendre). Non era un caso: quella strada non ha uscita, perché esiste un piano in cui la somma è davvero minore. E di quel piano [ci si può fidare](#/consistency).
 
 ### more
 Basta un solo triangolo per decidere. Se in uno la somma è 180°, lo è in tutti; se in uno è minore, lo è in tutti. Qui lo riportiamo dalle fonti, senza dimostrarlo.

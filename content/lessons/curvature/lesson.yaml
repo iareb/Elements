@@ -1,0 +1,207 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# One number for the three spaces: how far the angle sum is from 180° for each unit of area. A
+# sheet that rolls and stays flat, a sphere that grows, and the triangle that measures the
+# universe. Structure only: the text is in it.md.
+
+id: curvature
+order: 904
+
+entries:
+  - id: curvature
+    kind: definition
+    topic: spaces
+    target: definition
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 11, p. 90' }, register: F-117 }
+
+scenes:
+  # A sheet 8 wide and 5 high: at 100 its left and right edges touch
+  sheet:
+    space: euclidean
+    counts: { rolled: { at: 0, from: 0, to: 100 } }
+    roll: { by: rolled, sheet: [8, 5] }
+    points:
+      A: { at: [-1.5, -1.3], movable: true }
+      B: { at: [1.6, -0.9], movable: true }
+      C: { at: [0.2, 1.6], movable: true }
+    objects: &triangle
+      ABC: { polygon: [A, B, C] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CAB: { angle: [C, A, B] }
+      CBA: { angle: [C, B, A] }
+      ACB: { angle: [A, C, B] }
+    degenerate: &flat
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # I.1 with sides of length 1, on a sphere whose radius the reader changes; M stays in front
+  growing:
+    space: sphere
+    facing: [0, 0]
+    counts: { r: { at: 1, from: 1, to: 10 } }
+    radius: r
+    points:
+      M: { at: [0, 0] }
+      W: { at: [0, -90] }
+      E: { at: [0, 90] }
+    objects:
+      A: { along: { from: M, direction: [M, W], length: 0.5 } }
+      B: { along: { from: M, direction: [M, E], length: 0.5 } }
+      c1: { circle: { center: A, through: B } }
+      c2: { circle: { center: B, through: A } }
+      C: { intersection: [c1, c2], pick: { left-of: [A, B] } }
+      ABC: { polygon: [A, B, C] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      CAB: { angle: [C, A, B] }
+      CBA: { angle: [C, B, A] }
+      ACB: { angle: [A, C, B] }
+  plane:
+    space: euclidean
+    points:
+      A: { at: [0, 0], movable: true }
+      B: { at: [2, 0.2], movable: true }
+      C: { at: [0.8, 1.6], movable: true }
+    objects: *triangle
+    degenerate: *flat
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.45, -0.3], movable: true }
+      B: { at: [0.5, -0.2], movable: true }
+      C: { at: [0, 0.55], movable: true }
+    objects: *triangle
+    degenerate: *flat
+  sphere:
+    space: sphere
+    facing: [15, 10]
+    points:
+      A: { at: [-10, -20], movable: true }
+      B: { at: [0, 45], movable: true }
+      C: { at: [50, 5], movable: true }
+    objects: *triangle
+    degenerate: *flat
+  # From E two sides of length 1, and between their ends a side of length 1/2
+  sky-plane:
+    space: euclidean
+    grid: none
+    points:
+      E: { at: [0, 0] }
+      N: { at: [1, 0] }
+    objects: &sky
+      A: { along: { from: E, direction: [E, N], length: 1 } }
+      c1: { circle: { center: E, through: A } }
+      c2: { circle: { center: A, radius: 0.5 } }
+      B: { intersection: [c1, c2], pick: { left-of: [E, A] } }
+      EA: { segment: [E, A] }
+      EB: { segment: [E, B] }
+      AB: { segment: [A, B] }
+      AEB: { angle: [A, E, B] }
+  sky-disk:
+    space: poincare-disk
+    points:
+      E: { at: [0, 0] }
+      N: { at: [0.5, 0] }
+    objects: *sky
+  sky-sphere:
+    space: sphere
+    facing: [10, 25]
+    points:
+      E: { at: [0, 0] }
+      N: { at: [0, 90] }
+    objects: *sky
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: rolling
+    kind: activity
+    level: 2
+    scene: sheet
+    show: [ABC, AB, BC, AC, CAB, CBA, ACB, A, B, C]
+    measure:
+      - { sum: [CAB, CBA, ACB], equals: 180 }
+      - { values: [AB, BC, AC] }
+    questions:
+      - { id: rolled-sum, choose: [more, the-same, less], answer: the-same, reveal: figure }
+    sources:
+      - { source: osu-surfaces, at: { it: 'esempi del piano e del cilindro' }, register: F-118 }
+    register: [V-89]
+  - id: per-area
+    kind: exploration
+    level: 3
+    scenes: [sphere, disk, plane]
+    show: [ABC, AB, BC, AC, CAB, CBA, ACB, A, B, C]
+    measure:
+      - { scene: sphere, curvature: ABC }
+      - { scene: disk, curvature: ABC }
+      - { scene: plane, curvature: ABC }
+      - { scene: plane, sum: [CAB, CBA, ACB], equals: 180 }
+      - { scene: disk, sum: [CAB, CBA, ACB], less-than: 180 }
+      - { scene: sphere, sum: [CAB, CBA, ACB], greater-than: 180 }
+    questions:
+      - { id: ratio-moves, choose: [grows, same, shrinks], answer: same, reveal: figure }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 11, p. 90' }, register: F-117 }
+    register: [F-40, F-55, V-88]
+  - id: growing
+    kind: exploration
+    level: 3
+    scene: growing
+    show: [ABC, AB, BC, AC, CAB, CBA, ACB, A, B, C]
+    equal: [[AB, BC, AC], [CAB, CBA, ACB]]
+    measure:
+      - { equal: [AB, BC, AC] }
+      - { curvature: ABC }
+    questions:
+      - { id: larger-sphere, choose: [nearer, same, farther], answer: nearer, reveal: figure }
+    register: [V-88]
+  - id: definition
+    kind: statement
+    level: 4
+    scene: growing
+    show: [ABC, AB, BC, AC, A, B, C]
+    measure:
+      - { curvature: ABC }
+    questions:
+      - { id: ten-times, number: { answer: 100 } }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 11, p. 90' }, register: F-117 }
+    register: [F-55]
+  - id: one-for-each
+    kind: note
+    level: 4
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 11, pp. 89–90' }, register: F-117 }
+      - { source: osu-surfaces, at: { it: 'esempi del cilindro e della sfera' }, register: F-118 }
+    register: [F-119]
+  - id: sky-triangle
+    kind: exploration
+    level: 3
+    scenes: [sky-plane, sky-sphere, sky-disk]
+    show: [EA, EB, AB, AEB, E, A, B]
+    equal: [[EA, EB]]
+    measure:
+      - { scene: sky-plane, values: [EA, EB, AB] }
+      - { scene: sky-plane, values: [AEB] }
+      - { scene: sky-sphere, values: [AEB] }
+      - { scene: sky-disk, values: [AEB] }
+    questions:
+      - { id: widest-view, choose: [plane, sphere, disk], answer: sphere, reveal: figure }
+    sources:
+      - { source: nasa-wmap, at: { it: 'la pagina intera' }, register: F-120 }
+    register: [V-90]
+  - id: universe
+    kind: note
+    level: 4
+    sources:
+      - { source: nasa-wmap, at: { it: 'la pagina intera' }, register: F-120 }
+      - { source: planck-2018, at: { it: '§ 7.3, pp. 41–42' }, register: F-121 }
+  - id: wrapping
+    kind: return
+    level: 2
+    questions:
+      - { id: which-label, choose: [jar, ball, both], answer: jar }
+    sources:
+      - { source: osu-surfaces, at: { it: 'esempi del cilindro e della sfera' }, register: F-118 }

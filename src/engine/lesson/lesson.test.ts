@@ -75,6 +75,9 @@ describe('the content', () => {
       'euclid-in-the-hyperbolic-plane',
       'fifth-postulate',
       'at-most-180',
+      'consistency',
+      'curvature',
+      'hilbert',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -267,7 +270,11 @@ describe('lookup ("Consulta")', () => {
     expect(first('manhattan')).toBe('space/taxicab')
     expect(first('parallele')).toBe('foundations/parallels')
     expect(first('perpendicolare')).toBe('foundations/right-angle')
-    expect(first('assiomi')).toBe('foundations/common-notions')
+    // Euclid's common notions are called axioms too, and Hilbert's are called nothing else
+    expect(first('assiomi')).toBe('hilbert/groups')
+    expect(lookup(content, 'assiomi', 'it').map((r) => r.address)).toContain(
+      'foundations/common-notions',
+    )
     // The thing itself comes before what only mentions it
     expect(lookup(content, 'cerchio', 'it').map((r) => r.title)).toEqual([
       'Cerchio',
@@ -419,9 +426,9 @@ describe('the catalogue', () => {
     expect(messages('items: [space, foundations]', 'items: [space]')).toEqual([
       'lesson "foundations" is in no theme',
     ])
-    expect(messages('start: [foundations/in-the-disk]', 'start: [foundations/in-a-disk]')).toEqual([
-      'no lesson or section "foundations/in-a-disk"',
-    ])
+    expect(
+      messages('start: [foundations/in-the-disk, i32', 'start: [foundations/in-a-disk, i32'),
+    ).toEqual(['no lesson or section "foundations/in-a-disk"'])
     expect(messages('items: [i47, i48, iii31]', 'items: [i47, i48, iii32]')).toEqual([
       '"iii32" is neither a lesson nor a card',
       'lesson "iii31" is in no theme',
@@ -553,7 +560,8 @@ describe('readable problems in broken content', () => {
       f.references.text = edit(f.references.text, 'post.3:', 'post.9:')
       f.referenceTexts.it.text = edit(f.referenceTexts.it.text, '## ref post.3', '## ref post.9')
     })
-    expect(problems[0]).toMatchObject({
+    // The first lesson that cites it, in the order the files are read
+    expect(problems.find((p) => p.where?.includes('circle-a'))).toMatchObject({
       where: 'section proof › step circle-a › reference #1',
       message: 'post.3 is not in references.yaml: add it, with its source and its text',
     })

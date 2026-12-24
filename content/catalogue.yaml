@@ -27,26 +27,6 @@ themes:
   - { id: later, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:
-  consistency:
-    levels: [4]
-    start: [foundations/in-the-disk]
-    sources:
-      - { source: petrunin-2025, at: { it: 'Teorema 11.17, p. 89, e p. 94' }, register: F-54 }
-
-  curvature:
-    levels: [4]
-    start: [i32/other-spaces]
-    sources:
-      - { source: petrunin-2025, at: { it: 'capitolo 11, p. 90, e p. 177' }, register: F-55 }
-
-  hilbert:
-    levels: [4]
-    start: [foundations/postulate-4, foundations/common-notions, i4/critical-note]
-    sources:
-      - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
-      - { source: hilbert-1902, at: { it: 'capitolo II, pp. 17–21' }, register: F-61 }
-    register: [F-58]
-
   parallel-transport:
     levels: [4]
     start: [foundations/on-the-sphere]

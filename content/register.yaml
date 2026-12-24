@@ -920,6 +920,99 @@ F-114:
   sources:
     - { source: heath-1908-1, at: 'Book I, Prop. 20, pp. 286–287; Prop. 24, pp. 296–297' }
 
+F-115:
+  claim: >-
+    Lobachevsky perhaps gave the first proof that the geometry without the fifth postulate is consistent if the Euclidean one is; Beltrami later gave a cleaner one, by modelling the hyperbolic plane in the Euclidean one. Lobachevsky had used the same idea the other way round, modelling the Euclidean plane inside the hyperbolic space.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 11, p. 89' }
+
+F-116:
+  claim: >-
+    In the conformal disk a circle of the hyperbolic plane is a Euclidean circle inside the edge, and the Euclidean centre is in general another point.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Lemma 12.10, p. 96' }
+
+F-117:
+  claim: >-
+    In a plane without the fifth postulate the defect of a triangle is proportional to its area: k · area + defect = 0, with the same k, the curvature, for every triangle. It is 0 for the Euclidean plane and −1 for the hyperbolic plane of the disk; two such planes are the same up to isometry exactly when they have the same curvature, and all those with k < 0 come from one by changing the scale. For a sphere of radius r it is 1/r².
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 11, “Curvature”, p. 90' }
+
+F-118:
+  claim: >-
+    A cylinder has Gaussian curvature 0 and can be made by rolling up a sheet of paper without stretching or tearing. A sphere of radius r has Gaussian curvature 1/r² and cannot be made so.
+  status: checked
+  sources:
+    - { source: osu-surfaces, at: 'examples of the cylinder and of the sphere' }
+
+F-119:
+  claim: >-
+    In a letter of 1824 Gauss writes that he has developed a geometry in which the angles of a triangle make less than 180°, and can solve every problem in it except for the value of a constant, which cannot be fixed beforehand; the greater it is, the nearer one comes to Euclidean geometry.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'chapter 11, pp. 89–90' }
+
+F-120:
+  claim: >-
+    WMAP measured a triangle in the sky. Its two equal sides are the way of the microwave background light to us, its third is how far sound waves had travelled in the first 400,000 years or so; the angle between the peaks tells a spherical, a flat and a hyperbolic universe apart.
+  status: checked
+  sources:
+    - { source: nasa-wmap, at: 'the whole page' }
+
+F-121:
+  claim: >-
+    Planck 2018, with the lensing of the background light and the galaxy surveys (BAO), finds the curvature parameter Ω_K = 0.0007 ± 0.0019 (68%): a flat universe, to 0.2%. The temperature and polarization data alone gave −0.044 (+0.018, −0.015), toward a closed universe; the authors note that this depends in part on how the polarization is treated.
+  status: checked
+  sources:
+    - { source: planck-2018, at: '§ 7.3, equations 46–47, pp. 41–42' }
+  note: >-
+    Ω_K has the sign opposite to that of the curvature: negative for a sphere-like universe.
+
+F-122:
+  claim: >-
+    Hilbert's axioms of order. If B is between A and C it is between C and A; between two points there is always one, and beyond them another; of three points of a line exactly one is between the other two; four can be put in order. A line in the plane of a triangle, through a point of one side and through no corner, passes through a point of one of the other two sides: this one is due to Pasch, who studied the axioms of order in 1882. From them it follows that a line divides the plane in two parts.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter I, §§ 3–4, pp. 3–5' }
+
+F-123:
+  claim: >-
+    Hilbert's axiom of parallels says that through a point outside a line passes one parallel and only one. That there is one follows from the axioms of connection, order and congruence; the essential part is that there is only one.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter I, § 5, pp. 7–8; chapter II, § 10, p. 19' }
+
+F-124:
+  claim: >-
+    Hilbert's axioms of congruence. A segment can be laid off on a given side of a point of a line in one way only, and an angle on a given side of a half-line in one way only; segments, and angles, equal to the same one are equal to each other; equal segments added to equal ones make equal segments; two sides and the angle between them give the other two angles. The circle is a definition: all the points at the same distance from one.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter I, § 6, pp. 8–10; § 7, p. 15' }
+
+F-125:
+  claim: >-
+    What Hilbert's axioms I–V allow to construct can be done with a straight-edge and an instrument that carries segments. Not everything the compass does can be done so: not a right triangle with hypotenuse 1 and a side √2 − 1.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter VII, §§ 36–37, pp. 74–78' }
+
+F-126:
+  claim: >-
+    Hilbert's fifth group is the axiom of Archimedes: equal steps along a line, repeated, pass any point of it. He adds, as a remark, an axiom of completeness: no points, lines or planes can be added while all the five groups hold; with it the points of a line correspond to the real numbers.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'chapter I, § 8, pp. 15–16' }
+
+F-127:
+  claim: >-
+    Dehn showed, in work Hilbert had proposed to him, that without the axiom of Archimedes it cannot be proved that the angle sum of a triangle is never more than two right angles.
+  status: checked
+  sources:
+    - { source: hilbert-1902, at: 'conclusion, pp. 83–84' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -1660,3 +1753,52 @@ V-85:
   status: checked
   how: >-
     6 × 60° = 360°; the last corner of the row falls on the first.
+
+V-86:
+  claim: >-
+    Eight triples of different numbers from 1 to 9 have the sum 15, and they are the three rows, the three columns and the two diagonals of the square 2 7 6 / 9 5 1 / 4 3 8.
+  status: checked
+  how: >-
+    All 84 triples listed by a program and compared with the eight lines of the square.
+
+V-87:
+  claim: >-
+    If R is on the ray from O through P, and OP · OR is the square of the radius of a circle about O, every circle through P and R crosses that circle at right angles, and every circle through P that crosses it at right angles passes through R.
+  status: checked
+  how: >-
+    With M the middle of PR, OK² − KP² = OM² − PM² = OP · OR, by I.47 twice; the angle is checked on 1,000 random figures by pnpm lessons.
+
+V-88:
+  claim: >-
+    An equilateral triangle of side 1 on a sphere of radius r: the angle sum passes 180° by 28.40° for r = 1, 6.40° for r = 2, 0.25° for r = 10. Divided by the area it is 57.30°/r². In the hyperbolic plane of the disk it is −57.30°.
+  status: checked
+  how: >-
+    The area computed by a numerical integral that does not use the angles; the engine's figures agree (scene.test.ts).
+
+V-89:
+  claim: >-
+    Rolling a sheet into a tube, as the figure draws it, changes no length on it.
+  status: checked
+  how: >-
+    Short steps in several directions measured in space, at several stages of the rolling (sheet.test.ts).
+
+V-90:
+  claim: >-
+    A triangle with sides 1, 1 and 1/2 has between the equal ones an angle of about 29.0° in the plane, 34.2° on a sphere of radius 1, 24.8° in the hyperbolic plane.
+  status: checked
+  how: >-
+    Computed with the law of cosines of each space, and read on the lesson's figures.
+
+V-91:
+  claim: >-
+    A line through a point of one side of a triangle, and through no corner, meets exactly one of the other two sides.
+  status: checked
+  how: >-
+    Computed for 100,000 random triangles and lines.
+
+V-92:
+  claim: >-
+    With M the middle of AB, MP = MA at right angles to AB, MS = AP along AB and MC = PS along MP, the triangle ABC is equilateral.
+  status: checked
+  how: >-
+    The squares on AP, PS and AC are 2, 3 and 4 times the square on MA, by I.47; checked on 1,000 random figures by pnpm lessons.

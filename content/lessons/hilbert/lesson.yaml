@@ -1,0 +1,187 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Hilbert's axioms beside Euclid's postulates: what "between" means, a line that enters a triangle,
+# the five groups, what becomes a theorem, and I.1 again without circles. Structure only: the text
+# is in it.md.
+
+id: hilbert
+order: 905
+
+entries:
+  - id: hilbert-axioms
+    kind: definition
+    topic: spaces
+    target: groups
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
+
+givens: [base]
+
+assumptions:
+  lay-segment:
+    sources:
+      - { source: hilbert-1902, at: { it: 'assioma IV, 1, p. 8' }, register: F-124 }
+  lay-angle:
+    sources:
+      - { source: hilbert-1902, at: { it: 'assioma IV, 4, p. 9' }, register: F-124 }
+
+scenes:
+  line:
+    space: euclidean
+    points:
+      A: { at: [-2.4, -0.6], movable: true }
+      C: { at: [2.4, 0.6], movable: true }
+      B: { at: [-0.4, -0.1], movable: true, on: a }
+    objects:
+      a: { line: [A, C] }
+    degenerate:
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+  # Three places on the equator
+  ring:
+    space: sphere
+    facing: [35, 0]
+    points:
+      A: { at: [0, -60] }
+      C: { at: [0, 60] }
+      B: { at: [0, -10], movable: true, on: a }
+    objects:
+      a: { line: [A, C] }
+  # D stays on AB; the line through D goes where G is
+  entering:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0], movable: true }
+      B: { at: [4, 0.4], movable: true }
+      C: { at: [1.4, 3], movable: true }
+      D: { at: [1.6, 0.16], movable: true, on: AB }
+      G: { at: [3.4, 3], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      ABC: { polygon: [A, B, C] }
+      d: { line: [D, G] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [D, G] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+  # I.1 by laying off segments and right angles only: MA = 1, AP = √2, PS = √3, AC = 2
+  no-circles:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0], movable: true }
+      B: { at: [4, 0], movable: true }
+    objects:
+      M: { along: { from: A, direction: [A, B], times: 0.5 } }
+      AB: { segment: [A, B] }
+      MA: { segment: [M, A] }
+      MB: { segment: [M, B] }
+      P: { turn: { point: B, around: M, by: 90 } }
+      MP: { segment: [M, P] }
+      AP: { segment: [A, P] }
+      S: { along: { from: M, direction: [M, B], length: AP } }
+      MS: { segment: [M, S] }
+      PS: { segment: [P, S] }
+      C: { along: { from: M, direction: [M, P], length: PS } }
+      MC: { segment: [M, C] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      AMP: { angle: [A, M, P], right: true }
+      PMS: { angle: [P, M, S], right: true }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: between
+    kind: exploration
+    level: 3
+    scenes: [line, ring]
+    show: [a, A, B, C]
+    questions:
+      - { id: on-the-equator, choose: ['yes', 'no'], answer: 'no', reveal: figure }
+    sources:
+      - { source: hilbert-1902, at: { it: 'assiomi II, 1–4, pp. 3–4' }, register: F-122 }
+    register: [F-59]
+  - id: entering
+    kind: exploration
+    level: 4
+    scene: entering
+    show: [ABC, AB, BC, AC, d, A, B, C, D, G]
+    highlight: [d]
+    questions:
+      - { id: way-out, choose: [always, may-stop, all-three], answer: always, reveal: figure }
+    sources:
+      - { source: hilbert-1902, at: { it: 'assioma II, 5, p. 4' }, register: F-122 }
+    register: [V-91]
+  - id: things
+    kind: note
+    level: 4
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo I, § 1, p. 2' }, register: F-59 }
+  - id: groups
+    kind: statement
+    level: 4
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo I, pp. 2–16' }, register: F-59 }
+    register: [F-122, F-123, F-124, F-126]
+  - id: now-theorems
+    kind: note
+    level: 4
+    questions:
+      - { id: right-angles, choose: [axiom, theorem, definition], answer: theorem }
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo I, § 7, pp. 11 e 13–14' }, register: F-58 }
+    register: [F-60, F-123, F-124]
+  - id: proof
+    kind: proof
+    level: 4
+    scene: no-circles
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo VII, §§ 36–37, pp. 74–78' }, register: F-125 }
+    register: [V-92]
+    steps:
+      - id: diagonal
+        show: [AB, MA, MP, AP, AMP, A, B, M, P]
+        equal: [[MA, MP]]
+        refs: [given.base, assume.lay-angle, assume.lay-segment, prop.I.47]
+        measure:
+          - { equal: [MA, MP] }
+      - id: longer
+        show: [AB, MP, AP, MS, PS, PMS, A, B, M, P, S]
+        equal: [[AP, MS]]
+        refs: [step.diagonal, assume.lay-segment, prop.I.47]
+        measure:
+          - { equal: [AP, MS] }
+      - id: tip
+        show: [AB, MP, MS, PS, MC, A, B, M, P, S, C]
+        equal: [[PS, MC]]
+        refs: [step.longer, assume.lay-segment]
+        measure:
+          - { equal: [PS, MC] }
+      - id: equilateral
+        show: [AB, MC, AC, BC, A, B, C, M]
+        equal: [[AB, AC, BC]]
+        refs: [step.diagonal, step.longer, step.tip, prop.I.47]
+        measure:
+          - { equal: [AB, AC, BC] }
+  - id: continuity
+    kind: note
+    level: 4
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo I, § 8, pp. 15–16' }, register: F-126 }
+      - { source: hilbert-1902, at: { it: 'conclusione, p. 84' }, register: F-127 }
+      - { source: hilbert-1902, at: { it: 'capitolo VII, § 37, pp. 77–78' }, register: F-125 }
+  - id: held-together
+    kind: note
+    level: 4
+    sources:
+      - { source: hilbert-1902, at: { it: 'capitolo II, §§ 9–11, pp. 17–21' }, register: F-61 }
+    register: [F-59, F-60]
+  - id: round-table
+    kind: return
+    level: 2
+    questions:
+      - { id: who-is-between, choose: [middle, nobody], answer: nobody }
+    register: [F-122]
