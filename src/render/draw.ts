@@ -8,7 +8,7 @@
 // the palette's custom properties (src/palette/palette.ts).
 
 import type { Point } from '../engine/plane.ts'
-import { segmentAt, type Figure } from '../engine/lesson/scene.ts'
+import { segmentAt, timesOf, type Figure } from '../engine/lesson/scene.ts'
 import { cycleAt, FAR } from '../engine/space/ideal.ts'
 import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
@@ -221,6 +221,12 @@ export function draw<P>(
       })!
     const start = space.along(center, ref, radius / space.distance(center, ref))
     return (theta: number) => space.apply(space.rotation(center, theta), start)
+  }
+  /** What to write, ratios included: they are read off this figure */
+  const texts: Record<string, string> = { ...state.labels }
+  for (const [name, other] of Object.entries(state.times ?? {})) {
+    const times = timesOf(figure, name, other)
+    if (times !== undefined) texts[name] = `× ${ratio.format(times)}`
   }
   const classOf = new Map<string, number>()
   state.classes.forEach((c, i) => c.members.forEach((m) => classOf.set(m, i)))
@@ -658,7 +664,7 @@ export function draw<P>(
     const at = { x: p.cx, y: p.cy }
     const away = Math.hypot(at.x - centroid.x, at.y - centroid.y)
     const wanted = away < 1 ? -0.93 : Math.atan2(at.y - centroid.y, at.x - centroid.x)
-    const written = state.labels[p.name]
+    const written = texts[p.name]
     const text = written ? `${p.name} ${written}` : p.name
     const half = spineOf(text)
     const offset = half > 0 ? SIZES.textOffset : SIZES.labelOffset
@@ -686,7 +692,7 @@ export function draw<P>(
   }
   // Inside an angle: past its arcs, along its middle, farther out the narrower the angle
   for (const name of state.visible) {
-    const text = state.labels[name]
+    const text = texts[name]
     const a = text ? angleOf(name) : undefined
     if (!text || !a) continue
     const u = unit(a.vertex, a.from)
@@ -718,7 +724,7 @@ export function draw<P>(
   }
   // Inside a polygon: at the middle of its corners, or near it, towards one of them
   for (const name of state.visible) {
-    const text = state.labels[name]
+    const text = texts[name]
     const v = figure.get(name)
     if (!text || v?.kind !== 'polygon') continue
     const corners = v.vertices.map(place)
@@ -737,7 +743,7 @@ export function draw<P>(
   }
   // Beside a segment: on the side away from the middle of the figure, at its middle or near it
   for (const name of state.visible) {
-    const text = state.labels[name]
+    const text = texts[name]
     const v = figure.get(name)
     if (!text || v?.kind !== 'segment') continue
     const a = place(v.from)
@@ -999,6 +1005,8 @@ export function clipped(
   return { d, cut }
 }
 
+/** A ratio beside a side: two decimals, as the measures under the figure */
+const ratio = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
 const number = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 6 })
 /** The same true minus as in the texts */
 const written = (n: number) => number.format(n).replace('-', '−')

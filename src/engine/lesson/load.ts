@@ -638,6 +638,7 @@ function checkSection(
       highlight?: string[]
       equal?: string[][]
       labels?: Record<string, string>
+      times?: Record<string, string>
       quiet?: string[]
       arrive?: Record<string, string>
       face?: string
@@ -689,6 +690,17 @@ function checkSection(
               : undefined
         if (message) report([...statePath, 'labels', n], message)
       }
+    for (const [n, other] of Object.entries(state.times ?? {})) {
+      const p = [...statePath, 'times', n]
+      const kind = checkName(p, n, scenes, report, ['segment', 'polygon'])
+      const than = checkName(p, other, scenes, report, ['segment', 'polygon'])
+      if (!kind || !than) continue
+      if (kind !== than)
+        report(p, `${n} is a ${kind} and ${other} a ${than}: a ratio is of two of one kind`)
+      if (state.labels?.[n]) report(p, `${n} has a label already: there is room for one text`)
+      if (scenes.some(([, scene]) => !namesShown(scene, state).has(n)))
+        report(p, `${n} is not shown: add it to show`)
+    }
     const seen = new Set<string>()
     const perKind = new Map<string, number>()
     state.equal?.forEach((cls, ci) => {

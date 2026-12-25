@@ -6,13 +6,16 @@ import { euclidean as E } from '../space/euclidean.ts'
 import type { Space } from '../space/space.ts'
 import { checkScene } from './check.ts'
 import {
-  defaultPositions,
   bending,
   countsOf,
+  defaultPositions,
   evaluate,
-  polygonArea,
-  spaceOf,
+  factorEnds,
   type Figure,
+  polygonArea,
+  sizeOf,
+  spaceOf,
+  timesOf,
   type Value,
   withCounts,
 } from './scene.ts'
@@ -931,5 +934,78 @@ describe('a plane with numbers', () => {
         objects: { w: { wave: { to: 360 } } },
       }),
     ).toEqual(['w: a wave needs an axis in degrees (axes: { degrees: 90 })'])
+  })
+})
+
+describe('a figure that grows from a point', () => {
+  /** ABC, and DEF from O, so many times as large, in any space */
+  const grown = (space: string, k = 20) =>
+    scene({
+      space,
+      counts: { k: { at: k, from: 5, to: 30, as: 'factor' } },
+      points: {
+        O: { at: [0, 0] },
+        A: { at: [0.1, 0.1], movable: true },
+        B: { at: [0.3, 0.1], movable: true },
+        C: { at: [0.1, 0.25], movable: true },
+      },
+      objects: {
+        D: { along: { from: 'O', direction: ['O', 'A'], times: 'k' } },
+        E: { along: { from: 'O', direction: ['O', 'B'], times: 'k' } },
+        F: { along: { from: 'O', direction: ['O', 'C'], times: 'k' } },
+        AB: { segment: ['A', 'B'] },
+        AC: { segment: ['A', 'C'] },
+        DE: { segment: ['D', 'E'] },
+        DF: { segment: ['D', 'F'] },
+        ABC: { polygon: ['A', 'B', 'C'] },
+        DEF: { polygon: ['D', 'E', 'F'] },
+        BAC: { angle: ['B', 'A', 'C'] },
+        EDF: { angle: ['E', 'D', 'F'] },
+      },
+    })
+  const made = (s: SceneDef) => {
+    const space = spaceOf(s.space)
+    const e = evaluate(space, s, defaultPositions(space, s))
+    if (!e.ok) throw new Error(e.reason)
+    return e.figure
+  }
+
+  it('multiplies the sides by the factor, in tenths, and the area by its square', () => {
+    for (const k of [5, 15, 20, 30]) {
+      const f = made(grown('euclidean', k))
+      expect(timesOf(f, 'DE', 'AB')).toBeCloseTo(k / 10, 9)
+      expect(timesOf(f, 'DF', 'AC')).toBeCloseTo(k / 10, 9)
+      expect(timesOf(f, 'DEF', 'ABC')).toBeCloseTo((k / 10) ** 2, 9)
+      expect(sizeOf(f, 'EDF')).toBeCloseTo(sizeOf(f, 'BAC')!, 9)
+    }
+  })
+
+  it('makes no model in the hyperbolic plane: sides grow more than the factor, and angles change', () => {
+    const f = made(grown('poincare-disk'))
+    // Twice as far from O, the ends of a side are more than twice as far from each other
+    expect(timesOf(f, 'DE', 'AB')!).toBeGreaterThan(2.02)
+    // One angle alone may grow or shrink: what matters is that it does not stay
+    expect(Math.abs(sizeOf(f, 'EDF')! - sizeOf(f, 'BAC')!)).toBeGreaterThan(1)
+  })
+
+  it('has no ratio to something with no size', () => {
+    const s = grown('euclidean')
+    const p = { O: at(0, 0), A: at(1, 1), B: at(1, 1), C: at(2, 1) }
+    expect(timesOf(figureOf(s, p), 'DE', 'AB')).toBeUndefined()
+  })
+
+  it('knows its smallest and its largest, whatever the slider says, and which slider it follows', () => {
+    const ends = factorEnds(grown('euclidean', 20))!
+    expect(ends.map((s) => timesOf(made(s), 'DE', 'AB')!.toFixed(3))).toEqual(['0.500', '3.000'])
+    expect(factorEnds(I1)).toBeUndefined()
+    expect(countsOf(grown('euclidean'), ['D'])).toEqual(['k'])
+  })
+
+  it('refuses a factor of nothing', () => {
+    const s = grown('euclidean')
+    const zero = { ...s, counts: { k: { at: 5, from: 0, to: 30, as: 'factor' as const } } }
+    expect(checkScene(zero).map((p) => p.message)).toEqual([
+      'k: a factor starts from 1, a tenth, or more',
+    ])
   })
 })

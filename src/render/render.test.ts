@@ -820,3 +820,42 @@ describe('an angle that goes past 180°', () => {
     expect(arc?.type === 'path' && arc.d).toMatch(/A22 22 0 1 0 /)
   })
 })
+
+describe('sides in proportion', () => {
+  const side = (x: number, y: number, length: number): Value<ReturnType<typeof point>> => ({
+    kind: 'segment',
+    from: point(x, y),
+    to: point(x + length, y),
+    length,
+  })
+  const textsOf = (long: number) => {
+    const figure: Figure<ReturnType<typeof point>> = new Map([
+      ['AB', side(0, 0, 2)],
+      ['DE', side(0, 3, long)],
+    ])
+    const state: VisualState = {
+      scene: 's',
+      visible: ['AB', 'DE'],
+      highlighted: [],
+      classes: [],
+      roles: {},
+      labels: {},
+      times: { DE: 'AB' },
+    }
+    return draw(figure, state, fit(boundsOf(figure), SIZE), SIZE)
+  }
+
+  it('says how many times the other one is, read off the figure, with a comma', () => {
+    const written = (long: number) =>
+      textsOf(long).flatMap((s) => (s.type === 'label' ? [[s.key, s.text]] : []))
+    expect(written(4)).toEqual([['DE-label', '× 2']])
+    expect(written(3)).toEqual([['DE-label', '× 1,5']])
+    expect(written(2.5001)).toEqual([['DE-label', '× 1,25']])
+  })
+
+  it('stays in ink: colour and ticks are for what is equal', () => {
+    const line = textsOf(4).find((s) => s.key === 'DE')!
+    expect(line.className).toContain('ink')
+    expect(line.className).not.toContain('equal')
+  })
+})

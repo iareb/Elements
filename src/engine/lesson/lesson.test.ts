@@ -505,6 +505,20 @@ describe('readable problems in broken content', () => {
     expect(unknown.map((p) => p.message)).toEqual(['HQ is not in scene "right-triangle"'])
   })
 
+  it('refuses a ratio of two kinds, or beside what is hidden or has a text already', () => {
+    const after = (times: string) =>
+      problemsAfter((f) => {
+        const l = f.lessons.find((x) => x.yaml.text.includes('\nid: space'))!
+        l.yaml.text = l.yaml.text.replace(
+          /(id: plane[\s\S]*?)(\n\s+)(show: )\[AH, HB, AB, AHB\]/,
+          `$1$2times: ${times}$2$3[AH, HB, AB, AHB]`,
+        )
+      }).map((p) => p.message)
+    expect(after('{ AB: AH }')).toEqual([])
+    expect(after('{ AB: AHB }')).toEqual([expect.stringContaining('AHB is a')])
+    expect(after('{ AH: AB }')).toEqual(['AH has a label already: there is room for one text'])
+  })
+
   it('asks for the text of every scene the reader can pick', () => {
     const problems = problemsAfter((f) => {
       const l = f.lessons.find((x) => x.yaml.text.includes('\nid: i32'))!

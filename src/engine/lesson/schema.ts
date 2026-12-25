@@ -266,9 +266,9 @@ export const sceneDef = z.strictObject({
         to: z.int().positive(),
         /**
          * What a slider moves: an angle, the period or the shift of a wave, in degrees; the
-         * height of a wave, in tenths
+         * height of a wave, or how many times larger a figure is, in tenths
          */
-        as: z.enum(['angle', 'height', 'period', 'shift']).optional(),
+        as: z.enum(['angle', 'height', 'period', 'shift', 'factor']).optional(),
         /** How far each step of the slider goes */
         by: z.int().positive().optional(),
       })
@@ -354,6 +354,12 @@ const visualState = {
    * Mathematical notation only, the same in every language: words belong to the text.
    */
   labels: z.record(objectName, z.string().min(1).max(16)).optional(),
+  /**
+   * How many times another a segment is, by length, or a polygon, by area: { DE: AB } writes
+   * "× 2" beside DE. Read off the figure, so it follows it, and written in ink: colour is for
+   * what is equal
+   */
+  times: z.record(objectName, objectName).optional(),
   /** Points left out of the drawing, names included: those that only hold up a figure */
   quiet: z.array(objectName).min(1).optional(),
   /**
@@ -455,6 +461,7 @@ export const sectionDef = z
     highlight: visualState.highlight,
     equal: visualState.equal,
     labels: visualState.labels,
+    times: visualState.times,
     quiet: visualState.quiet,
     arrive: visualState.arrive,
     face: visualState.face,

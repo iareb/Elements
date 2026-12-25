@@ -5,7 +5,16 @@ import { seededRandom } from '../random.ts'
 import { parseIdentity, type Formula } from './formula.ts'
 import type { Lesson } from './load.ts'
 import { rightTouch } from './question.ts'
-import { defaultPositions, evaluate, kindsOf, spaceOf, withCounts, type Figure } from './scene.ts'
+import {
+  amountOf,
+  defaultPositions,
+  evaluate,
+  kindsOf,
+  sizeOf,
+  spaceOf,
+  withCounts,
+  type Figure,
+} from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
 
 export interface MeasureReport {
@@ -38,7 +47,7 @@ export function valueIn(
     const v = figure.get(name)
     if (coordinate)
       return v?.kind === 'point' ? space.toScene(v.at)[coordinate === 'x' ? 0 : 1] : NaN
-    return valueOf(figure, name) ?? scene.counts?.[name]?.at ?? NaN
+    return sizeOf(figure, name) ?? amountOf(scene, name) ?? NaN
   })
   return Number.isFinite(value) ? value : undefined
 }
@@ -200,14 +209,6 @@ function checkOne(
   return report
 }
 
-function valueOf(figure: Figure<unknown>, name: string): number | undefined {
-  const v = figure.get(name)
-  if (v?.kind === 'segment' || v?.kind === 'road') return v.length
-  if (v?.kind === 'angle') return v.degrees
-  if (v?.kind === 'polygon') return v.area
-  return undefined
-}
-
 /** Every segment, angle and polygon a measure reads, once each, in the order it is written. */
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
@@ -248,7 +249,7 @@ function close(a: number, b: number): boolean {
 /** Why the claim fails on this figure, or undefined when it holds. */
 function test(m: Claim, scene: SceneDef, figure: Figure<unknown>): string | undefined {
   const read = (n: string) => {
-    const v = valueOf(figure, n)
+    const v = sizeOf(figure, n)
     if (v === undefined) throw new Error(`${n} has no measure in this figure`)
     return v
   }

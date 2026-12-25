@@ -191,6 +191,28 @@ measure:
 
 The jumps of a point are for the reader: the random figures ignore them, so a claim holds everywhere.
 
+## Larger and smaller
+
+A figure grows from a point with a count that is a factor, in tenths, under a slider: every point goes as many times as far from the centre. The view holds the figure at its smallest and at its largest, so it keeps still while the slider moves.
+
+```yaml
+counts:
+  k: { at: 20, from: 5, to: 30, as: factor } # from × 0,5 to × 3
+objects:
+  D: { along: { from: O, direction: [O, A], times: k } } # and so for the other points
+```
+
+`times`, next to `equal` in a section or a step, writes beside a segment how many times another it is, "× 2", or inside a polygon how many times the area. It is read off the figure, so it follows the reader's hand, and shows a different number on each side where there are no scale models. Sides in proportion are not equal: they stay in ink, and only the equal angles have a colour.
+
+```yaml
+times: { DE: AB, EF: BC, DF: AC }
+equal: [[BAC, EDF]]
+measure:
+  - { identity: 'DE / AB = EF / BC' } # two ratios are equal
+  - { identity: 'DEF / ABC = k ^ 2' } # in a formula a factor is itself, 2 and not 20
+  - { read: { 'DE : AB': 'DE / AB' } } # a ratio shown under the figure
+```
+
 ## The sphere
 
 A scene on the sphere is a globe that the reader turns with a finger or the arrows; what is behind shows through, dotted. Points are `[latitude, longitude]` in degrees. Next to its `space` the scene can say:

@@ -285,7 +285,8 @@
                     "angle",
                     "height",
                     "period",
-                    "shift"
+                    "shift",
+                    "factor"
                   ]
                 },
                 "by": {
@@ -1479,6 +1480,17 @@
               "maxLength": 16
             }
           },
+          "times": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            },
+            "additionalProperties": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+            }
+          },
           "quiet": {
             "minItems": 1,
             "type": "array",
@@ -1750,6 +1762,17 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 16
+                  }
+                },
+                "times": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z][A-Za-z0-9]*$"
                   }
                 },
                 "quiet": {

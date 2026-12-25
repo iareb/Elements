@@ -8,6 +8,7 @@ import {
   countsOf,
   defaultPositions,
   evaluate,
+  factorEnds,
   kindsOf,
   radiusOf,
   spaceOf,
@@ -150,6 +151,12 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const evaluation =
     scene && space && scenePositions ? evaluate(space, scene, scenePositions) : undefined
   const figure = evaluation?.ok ? evaluation.figure : undefined
+  /** While a slider makes the figure grow the view keeps still: it holds the smallest and the largest */
+  const ends = scene && scenePositions && factorEnds(scene)
+  const atEnds = ends?.flatMap((s) => {
+    const e = evaluate(space!, s, scenePositions!)
+    return e.ok ? [e.figure] : []
+  })
   const suspended = evaluation?.ok && evaluation.degenerate === 'suspend-measures'
 
   const onMove = (name: string, to: unknown) => {
@@ -357,6 +364,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               state={pointed ? pointingAt(state!, pointed) : state!}
               fitNames={fitNames}
               roaming={roaming}
+              ends={atEnds}
               movable={Object.entries(scene!.points)
                 .filter(([, p]) => p.movable)
                 .map(([n]) => n)}

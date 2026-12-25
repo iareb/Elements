@@ -74,6 +74,8 @@ export interface FigureViewProps<P> {
   roaming: ReadonlySet<string>
   /** Free points the reader may move */
   movable: readonly string[]
+  /** The figure at its smallest and at its largest, when a slider makes it grow: the view holds both, and keeps still */
+  ends?: readonly Figure<P>[]
   /** Asks to move a point; the caller recomputes the figure, or refuses and says why */
   onMove: (name: string, to: P) => void
   title: string
@@ -101,6 +103,8 @@ const ROOM = {
   bowl: { top: 14, bottom: 14, side: 14 },
   /** With axes: their numbers are below and at the left */
   axes: { top: 24, bottom: 24, side: 24 },
+  /** With a ratio beside its sides, or growing: the names, and "× 2,5" at the left */
+  ratios: { top: 24, bottom: 24, side: 44 },
 }
 /** Room above a figure for the names over its parts, in pixels */
 const FIT_CAPTION = 22
@@ -255,6 +259,19 @@ function cornersOf({ axes }: SceneDef): Point[] {
   ]
 }
 
+/** The corners of the room a figure takes while a slider makes it grow */
+function endsOf(ends: readonly Figure<unknown>[] | undefined, names: readonly string[]): Point[] {
+  return (ends ?? []).flatMap((figure) => {
+    const b = boundsOf(figure as Figure<Point>, names)
+    return b
+      ? [
+          { x: b.minX, y: b.minY },
+          { x: b.maxX, y: b.maxY },
+        ]
+      : []
+  })
+}
+
 /** Keyboard step for moving a point, in screen pixels; with Shift, a fine step */
 const KEY_STEP = 8
 const FINE_STEP = 1
@@ -308,6 +325,7 @@ export function FigureView<P>({
   fitNames,
   roaming,
   movable,
+  ends,
   onMove,
   title,
   description,
@@ -386,16 +404,26 @@ export function FigureView<P>({
   }, [])
 
   // Texts beside the figure need room at its sides; a letter, or what is inside an angle, does not
-  const written = Object.entries(state.labels).some(
-    ([name, text]) =>
-      text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
-  )
+  const written =
+    Object.entries(state.labels).some(
+      ([name, text]) =>
+        text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
+    ) || Object.keys(state.times ?? {}).some((name) => figure.get(name)?.kind === 'segment')
   const sheet = chart.kind === 'sheet'
-  /** Low, and with an outline or axes of its own: the buttons go beside it */
-  const low = (model || bowl || sheet || Boolean(scene.axes)) && size.height < LOW
+  const ratios = Boolean(ends || state.times)
+  /** Low, and with an outline, axes or ratios: the buttons go beside it */
+  const low = (model || bowl || sheet || Boolean(scene.axes) || ratios) && size.height < LOW
   // The names on a sheet are inside its edge, as those on the bowl
   const room =
-    bowl || (sheet && low) ? ROOM.bowl : low ? (scene.axes ? ROOM.axes : ROOM.round) : undefined
+    bowl || (sheet && low)
+      ? ROOM.bowl
+      : low
+        ? scene.axes
+          ? ROOM.axes
+          : ratios && !model
+            ? ROOM.ratios
+            : ROOM.round
+        : undefined
   const fitted = useMemo(
     () =>
       fit(
@@ -414,6 +442,7 @@ export function FigureView<P>({
                     : including(
                         boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
                         ...cornersOf(scene),
+                        ...endsOf(ends as readonly Figure<unknown>[] | undefined, fitNames),
                       ),
         size,
         // A disk or a globe is round: it leaves the corner with the buttons free by itself;
@@ -422,7 +451,8 @@ export function FigureView<P>({
           (captions && Object.keys(captions).length ? FIT_CAPTION : 0),
         room ? room.side : written ? FIT_SIDE_LABELS : FIT_MARGIN,
         room ? room.bottom : FIT_MARGIN,
-        low ? COLUMN : undefined,
+        // The name of a point at the right edge keeps off the buttons
+        low ? (room === ROOM.ratios ? COLUMN + 18 : COLUMN) : undefined,
       ),
     // A central map turns only toward what a step shows, and is fitted again on its way
     [
@@ -435,6 +465,7 @@ export function FigureView<P>({
       reach,
       chart,
       figure,
+      ends,
       fitNames,
       roaming,
       size,

@@ -70,8 +70,11 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       )
   }
 
-  for (const name of Object.keys(scene.counts ?? {}))
+  for (const [name, count] of Object.entries(scene.counts ?? {})) {
     if (kinds.has(name)) report(['counts', name], `the name ${name} is used twice in this scene`)
+    if (count.as === 'factor' && count.from < 1)
+      report(['counts', name], `${name}: a factor starts from 1, a tenth, or more`)
+  }
   const needCount = (path: Path, name: string): boolean => {
     if (name in (scene.counts ?? {})) return true
     report(path, `the count ${name} is not in this scene: list it under counts`)

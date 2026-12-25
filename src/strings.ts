@@ -181,6 +181,7 @@ export const strings = {
     height: { name: 'Altezza', value: (n: number) => upToTwo.format(n / 10) },
     period: { name: 'Periodo', value: (n: number) => `${n}°` },
     shift: { name: 'Spostamento', value: (n: number) => `${n}°` },
+    factor: { name: 'Ingrandimento', value: (n: number) => `× ${upToTwo.format(n / 10)}` },
   },
   /** A triangle, its area, how far its angles are from 180°, and the second for each unit of the first */
   excess: (value: number) => `somma − 180° = ${decimal.format(value).replace('-', '−')}°`,

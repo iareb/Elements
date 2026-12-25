@@ -32,6 +32,8 @@ export interface VisualState {
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
   /** What to write beside a segment, inside an angle or a polygon, or after the name of a point */
   labels: Record<string, string>
+  /** Beside what to write how many times another it is */
+  times?: Record<string, string>
   /** What moves into place when the state opens */
   arrival?: Arrival
   /** On the sphere: what the globe turns to show in front */
@@ -90,6 +92,7 @@ export function visualState(
     classes,
     roles,
     labels: source.labels ?? {},
+    ...(source.times && { times: source.times }),
     ...(source.arrive && { arrival: arrivalOf(scene, source.arrive) }),
     ...(source.face && { face: source.face }),
   }

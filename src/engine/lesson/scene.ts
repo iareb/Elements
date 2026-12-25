@@ -172,6 +172,38 @@ export function withCounts(scene: SceneDef, set: Readonly<Record<string, number>
   }
 }
 
+/** A count of the scene as its slider means it: heights and factors are in tenths */
+export function amountOf(scene: SceneDef, name: string): number | undefined {
+  const count = scene.counts?.[name]
+  if (!count) return undefined
+  return count.as === 'height' || count.as === 'factor' ? count.at / 10 : count.at
+}
+
+/** The scene with every factor at its least, and at its most: undefined when it has none */
+export function factorEnds(scene: SceneDef): [SceneDef, SceneDef] | undefined {
+  const factors = Object.entries(scene.counts ?? {}).filter(([, c]) => c.as === 'factor')
+  if (factors.length === 0) return undefined
+  const all = (end: 'from' | 'to') =>
+    withCounts(scene, Object.fromEntries(factors.map(([n, c]) => [n, c[end]])))
+  return [all('from'), all('to')]
+}
+
+/** The length of a segment, the degrees of an angle, the area of a polygon */
+export function sizeOf(figure: Figure<unknown>, name: string): number | undefined {
+  const v = figure.get(name)
+  if (v?.kind === 'segment' || v?.kind === 'road') return v.length
+  if (v?.kind === 'angle') return v.degrees
+  if (v?.kind === 'polygon') return v.area
+  return undefined
+}
+
+/** How many times another a segment or a polygon is: undefined when the other has no size */
+export function timesOf(figure: Figure<unknown>, name: string, other: string): number | undefined {
+  const [a, b] = [sizeOf(figure, name), sizeOf(figure, other)]
+  if (a === undefined || b === undefined || b < DEGENERATE_EPSILON) return undefined
+  return Number.isFinite(a / b) ? a / b : undefined
+}
+
 /** The counts some objects of a scene depend on */
 export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
   const whole = [scene.radius, scene.roll?.by].filter((n) => n !== undefined)
@@ -249,12 +281,9 @@ export function evaluate<P>(
       figure.set(name, { kind: 'point', at: onStep(space, at, scene.points[name]!.step) })
   }
 
-  /** A number, or a count of the scene as its slider means it: heights are in tenths */
-  const amount = (n: number | string | undefined, otherwise: number): number => {
-    const count = typeof n === 'string' ? scene.counts?.[n] : undefined
-    if (count) return count.as === 'height' ? count.at / 10 : count.at
-    return typeof n === 'number' ? n : otherwise
-  }
+  /** A number, or a count of the scene */
+  const amount = (n: number | string | undefined, otherwise: number): number =>
+    (typeof n === 'string' ? amountOf(scene, n) : n) ?? otherwise
 
   // Degenerate configurations are judged on the free points, before building on them
   const verdict: { degenerate?: Degenerate } = {}
@@ -422,7 +451,7 @@ export function evaluate<P>(
       const wanted = lengthOf(def.along.length ?? length)
       if (wanted === undefined) continue
       const many = def.along.times
-      const times = typeof many === 'string' ? scene.counts?.[many]?.at : (many ?? wanted / length)
+      const times = typeof many === 'string' ? amountOf(scene, many) : (many ?? wanted / length)
       if (times === undefined) continue
       const at = space.along(from, ahead, times)
       figure.set(name, { kind: 'point', at })
