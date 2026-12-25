@@ -110,6 +110,8 @@ Prova a fermarti a occhio su 45°, la metà di un angolo retto, e poi guarda la 
 ### more
 Un angolo acuto misura meno di 90°, un angolo ottuso più di 90° ma meno di 180°. Il giro intero, 360°, si chiama angolo **giro**.
 
+Per contare i gradi oltre i 180° basta guardare quanto si è girato, invece di quanto è aperto l’angolo: [Un punto che gira](#/unit-circle/turning).
+
 *Storia documentata.* Il cerchio diviso in 360 gradi, e ogni grado in 60 minuti, c'era già nelle tavole dell'astronomo greco Ipparco, nel II secolo a.C. Euclide invece non usava i gradi: misurava gli angoli con l'angolo retto.
 
 ## question two-o-clock
@@ -191,6 +193,8 @@ Di raggi e di diametri ce ne sono quanti ne vuoi, uno per ogni direzione. Sono t
 
 ### more
 Il bordo del cerchio si chiama circonferenza.
+
+Un cerchio si può descrivere anche con una regola fatta di numeri: [Una regola che disegna](#/coordinates/a-rule).
 
 ## question plate
 

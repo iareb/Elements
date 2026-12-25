@@ -58,7 +58,7 @@ Se non conosci ancora il teorema di Pitagora usa la striscia di carta: segna la 
 Contando lungo le righe hai fatto 7 quadretti. Quanti lati di quadretto misura, invece, il segmento dritto fra i due punti?
 
 ### answer
-Misura 5. I due spostamenti sono i lati corti di un triangolo rettangolo, e il segmento dritto è il lato lungo. Per il teorema di Pitagora il suo quadrato è 4 × 4 + 3 × 3 = 25, e 25 è 5 × 5. Puoi controllare con una striscia ritagliata dallo stesso foglio.
+Misura 5. I due spostamenti sono i lati corti di un triangolo rettangolo, e il segmento dritto è il lato lungo. Per il teorema di Pitagora il suo quadrato è 4 × 4 + 3 × 3 = 25, e 25 è 5 × 5. Puoi controllare con una striscia ritagliata dallo stesso foglio. Lo stesso conto, con due punti qualsiasi: [Quanto sono lontani](#/coordinates/distance).
 
 ## section distance
 title: La distanza

@@ -1,0 +1,286 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Sine and cosine as the two numbers of a point that goes round a circle of radius 1, with their
+# signs. Pythagoras, the values for 30°, 45° and 60°, and the symmetries. Structure only.
+
+id: unit-circle
+order: 402
+
+entries:
+  - id: sine-cosine
+    kind: definition
+    topic: angles
+    target: definition
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 5.2' }, register: F-130 }
+  - id: unit-circle
+    kind: definition
+    topic: circle
+    target: turning
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 5.2' }, register: F-130 }
+  - id: sine-squared
+    kind: proposition
+    target: pythagoras
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 5.2' }, register: F-130 }
+
+scenes:
+  # E is where the turn begins. P jumps by 5°, so that the round angles can be found
+  turning:
+    space: euclidean
+    axes: { shows: [-1.15, -1.1, 1.15, 1.1] }
+    points:
+      O: { at: [0, 0] }
+      E: { at: [1, 0] }
+      P: { at: [0.7660444431, 0.6427876097], movable: true, on: c, step: 5 }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      H: { corner: [O, P] }
+      OP: { segment: [O, P] }
+      OH: { segment: [O, H] }
+      HP: { segment: [H, P] }
+      EOP: { angle: [E, O, P], whole: true }
+  # 60°: with O and E, the triangle of I.1
+  sixty:
+    space: euclidean
+    axes: { shows: [-0.2, -0.2, 1.15, 1.05] }
+    points: { O: { at: [0, 0] }, E: { at: [1, 0] } }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      P: { turn: { point: E, around: O, by: 60 } }
+      H: { corner: [O, P] }
+      OP: { segment: [O, P] }
+      EP: { segment: [E, P] }
+      OH: { segment: [O, H] }
+      HE: { segment: [H, E] }
+      HP: { segment: [H, P] }
+      OE: { segment: [O, E] }
+      EOP: { angle: [E, O, P] }
+      OEP: { polygon: [O, E, P] }
+  forty-five:
+    space: euclidean
+    axes: { shows: [-0.2, -0.2, 1.15, 1.05] }
+    points: { O: { at: [0, 0] }, E: { at: [1, 0] } }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      P: { turn: { point: E, around: O, by: 45 } }
+      H: { corner: [O, P] }
+      K: { corner: [P, O] }
+      OP: { segment: [O, P] }
+      OH: { segment: [O, H] }
+      HP: { segment: [H, P] }
+      KP: { segment: [K, P] }
+      OK: { segment: [O, K] }
+      EOP: { angle: [E, O, P] }
+      OHPK: { polygon: [O, H, P, K] }
+  # The mirror images of P: in the vertical axis Q, in the horizontal one R
+  mirrors:
+    space: euclidean
+    axes: { shows: [-1.15, -1.1, 1.15, 1.1] }
+    points:
+      O: { at: [0, 0] }
+      E: { at: [1, 0] }
+      P: { at: [0.7660444431, 0.6427876097], movable: true, on: c, step: 5 }
+      N: { at: [0, 1] }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      H: { corner: [O, P] }
+      OP: { segment: [O, P] }
+      OH: { segment: [O, H] }
+      HP: { segment: [H, P] }
+      EOP: { angle: [E, O, P], whole: true }
+      Q: { mirror: { point: P, in: [O, N] } }
+      G: { corner: [O, Q] }
+      OQ: { segment: [O, Q] }
+      GQ: { segment: [G, Q] }
+      OG: { segment: [O, G] }
+      EOQ: { angle: [E, O, Q], whole: true }
+      R: { mirror: { point: P, in: [O, E] } }
+      OR: { segment: [O, R] }
+      HR: { segment: [H, R] }
+  # In the diagonal the two numbers change places
+  diagonal:
+    space: euclidean
+    axes: { shows: [-1.15, -1.1, 1.15, 1.1] }
+    points:
+      O: { at: [0, 0] }
+      E: { at: [1, 0] }
+      P: { at: [0.7660444431, 0.6427876097], movable: true, on: c, step: 5 }
+      D: { at: [1, 1] }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      H: { corner: [O, P] }
+      OP: { segment: [O, P] }
+      OH: { segment: [O, H] }
+      HP: { segment: [H, P] }
+      EOP: { angle: [E, O, P], whole: true }
+      r: { line: [O, D] }
+      Q: { mirror: { point: P, in: [O, D] } }
+      K: { corner: [Q, O] }
+      OQ: { segment: [O, Q] }
+      OK: { segment: [O, K] }
+      KQ: { segment: [K, Q] }
+
+sections:
+  - id: situation
+    kind: situation
+    level: 2
+  - id: turning
+    kind: activity
+    level: 2
+    scene: turning
+    show: [c, O, E, P, H, OP, HP, EOP]
+    labels: { EOP: α }
+    measure:
+      - { values: [EOP] }
+      - { coordinates: [P] }
+    questions:
+      - { id: half-way, choose: [less, half, more], answer: more, reveal: figure }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 5.2' }, register: F-130 }
+  - id: definition
+    kind: statement
+    level: 2
+    scene: turning
+    show: [c, O, E, P, H, OP, OH, HP, EOP]
+    labels: { EOP: α, P: '(cos α, sin α)' }
+    measure:
+      - { values: [EOP] }
+      - { read: { 'cos α': 'x.P', 'sin α': 'y.P' } }
+      - { identity: 'cos(EOP) = x.P' }
+      - { identity: 'sin(EOP) = y.P' }
+    questions:
+      - { id: quarter, number: { answer: 0 } }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 5.2' }, register: F-130 }
+  - id: signs
+    kind: exploration
+    level: 2
+    scene: turning
+    show: [c, O, E, P, H, OP, OH, HP, EOP]
+    labels: { EOP: α }
+    measure:
+      - { values: [EOP] }
+      - { read: { 'cos α': 'x.P', 'sin α': 'y.P' } }
+    questions:
+      - {
+          id: sign-200,
+          choose: [both-plus, sin-minus, cos-minus, both-minus],
+          answer: both-minus,
+          reveal: figure,
+        }
+    register: [F-130]
+  - id: pythagoras
+    kind: exploration
+    level: 3
+    scene: turning
+    show: [c, O, P, H, OP, OH, HP, EOP]
+    labels: { EOP: α, OP: '1' }
+    measure:
+      - { read: { 'cos² α': 'x.P^2', 'sin² α': 'y.P^2', 'cos² α + sin² α': 'x.P^2 + y.P^2' } }
+      - { identity: 'x.P^2 + y.P^2 = 1' }
+      - { identity: 'OH^2 + HP^2 = OP^2' }
+    questions:
+      - { id: from-cosine, number: { answer: 0.8, digits: 1 } }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 5.2' }, register: F-130 }
+  - id: sixty
+    kind: exploration
+    level: 3
+    scene: sixty
+    show: [c, O, E, P, H, OEP, OP, EP, OH, HE, HP, EOP]
+    equal: [[OP, EP, OE], [OH, HE]]
+    measure:
+      - { equal: [OP, EP, OE] }
+      - { equal: [OH, HE] }
+      - { identity: 'x.P = 1 / 2' }
+      - { identity: 'y.P = sqrt(3) / 2' }
+      - { values: [EOP] }
+      - { coordinates: [P] }
+    questions:
+      - { id: cos-60, number: { answer: 0.5, digits: 1 } }
+    register: [F-130]
+  - id: forty-five
+    kind: exploration
+    level: 3
+    scene: forty-five
+    show: [c, O, E, P, H, K, OHPK, OP, OH, HP, KP, OK, EOP]
+    equal: [[OH, HP, KP, OK]]
+    measure:
+      - { equal: [OH, HP, KP, OK] }
+      - { identity: 'x.P = sqrt(2) / 2' }
+      - { values: [EOP] }
+      - { coordinates: [P] }
+    register: [F-130]
+  - id: mirrors
+    kind: exploration
+    level: 3
+    scene: mirrors
+    show: [c, O, E, P, H, OP, HP, EOP, Q, G, OQ, GQ]
+    labels: { EOP: α }
+    equal: [[HP, GQ]]
+    measure:
+      - {
+          read:
+            { 'sin α': 'y.P', 'sin (180° − α)': 'y.Q', 'cos α': 'x.P', 'cos (180° − α)': 'x.Q' },
+        }
+      - { identity: 'y.Q = sin(180 - EOP)' }
+      - { identity: 'y.Q = y.P' }
+      - { identity: 'x.Q = cos(180 - EOP)' }
+      - { identity: 'x.Q = -x.P' }
+      - { equal: [HP, GQ] }
+    questions:
+      - { id: sine-150, number: { answer: 0.5, digits: 1 } }
+    register: [V-94]
+  - id: below
+    kind: exploration
+    level: 3
+    scene: mirrors
+    show: [c, O, E, P, H, OP, HP, EOP, R, OR, HR]
+    labels: { EOP: α }
+    equal: [[HP, HR]]
+    measure:
+      - { read: { 'sin α': 'y.P', 'sin (−α)': 'y.R', 'cos α': 'x.P', 'cos (−α)': 'x.R' } }
+      - { identity: 'y.R = sin(-EOP)' }
+      - { identity: 'x.R = cos(-EOP)' }
+      - { identity: 'y.R = -y.P' }
+      - { identity: 'x.R = x.P' }
+      - { equal: [HP, HR] }
+    register: [V-94]
+  - id: diagonal
+    kind: exploration
+    level: 3
+    scene: diagonal
+    show: [c, r, O, E, P, H, OP, OH, HP, EOP, Q, K, OQ, OK, KQ]
+    quiet: [D]
+    labels: { EOP: α }
+    equal: [[HP, KQ], [OH, OK]]
+    measure:
+      - { read: { 'cos α': 'x.P', 'sin (90° − α)': 'y.Q', 'sin α': 'y.P', 'cos (90° − α)': 'x.Q' } }
+      - { identity: 'y.Q = x.P' }
+      - { identity: 'x.Q = y.P' }
+      - { identity: 'y.Q = sin(90 - EOP)' }
+      - { equal: [HP, KQ] }
+      - { equal: [OH, OK] }
+    questions:
+      - { id: thirty, choose: [half, root-two, root-three], answer: root-three }
+    register: [V-94, F-130]
+  - id: why-one
+    kind: note
+    level: 3
+  - id: words
+    kind: note
+    level: 2
+    sources:
+      - {
+          source: mactutor-trigonometry,
+          at: { it: 'i paragrafi sul seno e sul coseno' },
+          register: F-131,
+        }
+    register: [F-132]
+  - id: wheel
+    kind: return
+    level: 2
+    questions:
+      - { id: cabin, number: { answer: 17 } }
+    register: [V-95]

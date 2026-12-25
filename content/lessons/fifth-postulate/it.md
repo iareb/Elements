@@ -82,7 +82,7 @@ Ce ne sono molte altre:
 ### explain
 **Che cosa vuol dire equivalenti.** Non che dicono la stessa cosa: una parla di rettangoli, l’altra di rette che non si incontrano. Vuol dire che, se accetti gli altri postulati, non puoi accettarne una e rifiutare l’altra. O tutte, o nessuna.
 
-**Perché è una trappola.** Il quinto postulato di Euclide è lungo e poco evidente, e molti hanno cercato di dimostrarlo partendo da cose più semplici. Ma chi scrive «disegniamo un rettangolo» ha già usato il quinto, travestito. La sua dimostrazione gira in tondo, e non se ne accorge.
+**Perché è una trappola.** Il quinto postulato di Euclide è lungo e poco evidente, e molti hanno cercato di dimostrarlo partendo da cose più semplici. Ma chi scrive «disegniamo un rettangolo» ha già usato il quinto, travestito. La sua dimostrazione gira in tondo, e non se ne accorge. Anche il foglio a quadretti è fatto di rettangoli: [che cosa c’è sotto le coordinate](#/coordinates/rectangles).
 
 **Come si smaschera.** Porta la frase nel piano iperbolico, dove gli altri postulati valgono e il quinto no. Se lì la frase è falsa, non può venire dagli altri postulati da soli.
 

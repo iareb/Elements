@@ -107,7 +107,7 @@ In un triangolo rettangolo il quadrato sul lato più lungo è grande quanto i qu
 Il lato più lungo sta di fronte all’angolo retto e si chiama **ipotenusa**. Gli altri due sono i **cateti**.
 
 ### explain
-Con i cateti di 3 e 4 si può contare: 9 quadretti e 16 quadretti fanno 25. Trascina B e C: vale sempre a² + b² = c². Se conosci due lati trovi il terzo.
+Con i cateti di 3 e 4 si può contare: 9 quadretti e 16 quadretti fanno 25. Trascina B e C: vale sempre a² + b² = c². Se conosci due lati trovi il terzo. Così si calcola anche [quanto sono lontani due punti](#/coordinates/distance), se ne conosci le coordinate.
 
 Tre errori sono facili.
 
@@ -260,7 +260,7 @@ Perché la dimostrazione qui si inceppa? Prova a ripeterla dal primo passo. Biso
 Il teorema non è falso: parla di un altro spazio. Se il triangolo è piccolo rispetto alla sfera, la differenza quasi non si vede. Per questo in giardino, su una Terra rotonda, il teorema funziona.
 
 ### more
-Al posto del teorema, sulla sfera c’è un’altra formula, con i coseni. Un’altra ancora vale [nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/changed).
+Al posto del teorema, sulla sfera c’è un’altra formula, con i coseni. Che cos’è un coseno: [Seno e coseno](#/unit-circle/definition). Un’altra ancora vale [nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/changed).
 
 Questo triangolo è un ottavo della sfera: [Un ottavo di Terra](#/spherical-triangles/octant).
 
@@ -283,7 +283,7 @@ Prima di fare il conto, chiediti sempre due cose. C’è un angolo retto? Qui s�
 
 Se invece mancasse un cateto, dovresti sottrarre. Con una scala di 10 metri e il piede a 6 metri dal muro, l’altezza si trova da 100 − 36 = 64: sono 8 metri.
 
-Allo stesso modo si trovano la diagonale di uno schermo, la lunghezza di una rampa, la strada più corta attraverso un campo.
+Allo stesso modo si trovano la diagonale di uno schermo, la lunghezza di una rampa, la strada più corta attraverso un campo. E un punto che gira ha sempre un triangolo rettangolo con sé: [Pitagora, di nuovo](#/unit-circle/pythagoras).
 
 ## question ladder
 

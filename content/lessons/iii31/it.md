@@ -65,6 +65,8 @@ Per capire che cosa succede all’angolo non guardare quanto sono lunghi i lati:
 ### more
 Il diametro divide il cerchio in due metà uguali: ognuna si chiama **semicerchio**. A può stare sull’una o sull’altra.
 
+Un altro punto che corre su un cerchio, seguito questa volta con i numeri: [Un punto che gira](#/unit-circle).
+
 ## question how-it-changes
 narrower: Si stringe
 never: Non cambia mai

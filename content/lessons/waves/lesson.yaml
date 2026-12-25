@@ -1,0 +1,168 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The height of a point that goes round, drawn along the angle: the wave of the sine. Then the
+# cosine, how fast the height changes, and the three things that make a wave its own: period,
+# height, shift. Angles in degrees. Structure only: the text is in it.md.
+
+id: waves
+order: 403
+
+entries:
+  - id: sine-wave
+    kind: definition
+    topic: lines
+    target: drawing
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 6.1' }, register: F-133 }
+  - id: wave-parts
+    kind: definition
+    topic: lines
+    target: rule
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 6.1' }, register: F-133 }
+
+scenes:
+  # On the left the circle, with P turned by t from B; on the right its height, at t on the axis.
+  # One unit across is 90°
+  drawing:
+    space: euclidean
+    axes: { degrees: 90, shows: [-2.4, -1.1, 4.2, 1.1] }
+    counts: { t: { at: 60, from: 0, to: 360, as: angle, by: 5 } }
+    points:
+      O: { at: [0, 0] }
+      C: { at: [-1.4, 0] }
+      B: { at: [-0.4, 0] }
+    objects: &drawing
+      c: { circle: { center: C, radius: 1 } }
+      CB: { segment: [C, B] }
+      P: { turn: { point: B, around: C, by: t } }
+      H: { corner: [C, P] }
+      CP: { segment: [C, P] }
+      HP: { segment: [H, P] }
+      BCP: { angle: [B, C, P], whole: true }
+      sine: { wave: { to: t } }
+      Q: { reached: { wave: sine, at: t } }
+      F: { corner: [O, Q] }
+      FQ: { segment: [F, Q] }
+      PQ: { segment: [P, Q], role: auxiliary }
+  # Equal turns, unequal climbs
+  steps:
+    space: euclidean
+    axes: { degrees: 90, shows: [-0.2, -0.2, 2.2, 1.1] }
+    points: { O: { at: [0, 0] } }
+    objects:
+      sine: { wave: { to: 180 } }
+      A: { reached: { wave: sine, at: 0 } }
+      B: { reached: { wave: sine, at: 30 } }
+      C: { reached: { wave: sine, at: 60 } }
+      D: { reached: { wave: sine, at: 90 } }
+      G: { corner: [A, B] }
+      AG: { segment: [A, G], role: auxiliary }
+      GB: { segment: [G, B] }
+      K: { corner: [C, D] }
+      CK: { segment: [C, K], role: auxiliary }
+      KD: { segment: [K, D] }
+  cosine:
+    space: euclidean
+    axes: { degrees: 90, shows: [-0.2, -1.1, 4.2, 1.1] }
+    counts: { t: { at: 60, from: 0, to: 360, as: angle, by: 5 } }
+    points: { O: { at: [0, 0] } }
+    objects:
+      sine: { wave: { to: 360 }, role: auxiliary }
+      cosine: { wave: { to: 360, shift: -90 } }
+      K: { reached: { wave: cosine, at: t } }
+      F: { corner: [O, K] }
+      FK: { segment: [F, K] }
+  parts:
+    space: euclidean
+    axes: { degrees: 90 }
+    counts:
+      h: { at: 10, from: 0, to: 20, as: height }
+      T: { at: 360, from: 90, to: 720, as: period, by: 30 }
+      s: { at: 0, from: 0, to: 360, as: shift, by: 15 }
+    points: { O: { at: [0, 0] } }
+    objects:
+      plain: { wave: { to: 720 }, role: auxiliary }
+      changed: { wave: { to: 720, height: h, period: T, shift: s } }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: drawing
+    kind: activity
+    level: 2
+    scene: drawing
+    show: [c, C, B, P, H, CB, CP, HP, BCP, sine, Q, F, FQ, PQ]
+    quiet: [O]
+    labels: { BCP: α }
+    equal: [[HP, FQ]]
+    measure:
+      - { equal: [HP, FQ] }
+      - { identity: 'y.Q = y.P' }
+      - { read: { 'sin α': 'y.Q' } }
+      - { identity: 'y.Q = sin(t)' }
+    questions:
+      - { id: what-shape, choose: [zigzag, stairs, smooth], answer: smooth, reveal: figure }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 6.1' }, register: F-133 }
+  - id: reading
+    kind: exploration
+    level: 2
+    scene: drawing
+    show: [c, C, B, P, H, CB, CP, HP, BCP, sine, Q, F, FQ, PQ]
+    labels: { BCP: α }
+    equal: [[HP, FQ]]
+    questions:
+      - { id: below, number: { answer: 270 } }
+  - id: steps
+    kind: exploration
+    level: 3
+    scene: steps
+    show: [sine, A, B, C, D, G, K, AG, GB, CK, KD]
+    measure:
+      - { identity: 'GB = 1 / 2' }
+      - { identity: 'KD = 1 - sqrt(3) / 2' }
+      - { greater: [GB, KD] }
+    questions:
+      - { id: which-climb, choose: [first, second, same], answer: first, reveal: figure }
+    register: [V-96]
+  - id: cosine
+    kind: exploration
+    level: 3
+    scene: cosine
+    show: [sine, cosine, K, F, FK]
+    measure:
+      - { read: { 'cos α': 'y.K' } }
+      - { identity: 'y.K = cos(t)' }
+      - { identity: 'y.K = sin(t + 90)' }
+    questions:
+      - { id: cosine-start, choose: [zero, top, bottom], answer: top, reveal: figure }
+    register: [F-133]
+  - id: parts
+    kind: exploration
+    level: 3
+    scene: parts
+    show: [plain, changed]
+    questions:
+      - {
+          id: longer-period,
+          choose: [taller, stretched, squeezed],
+          answer: stretched,
+          reveal: figure,
+        }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 6.1' }, register: F-133 }
+  - id: rule
+    kind: statement
+    level: 4
+    scene: parts
+    show: [plain, changed]
+    questions:
+      - { id: how-many, number: { answer: 4 } }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 6.1' }, register: F-133 }
+  - id: sound
+    kind: return
+    level: 2
+    questions:
+      - { id: louder, choose: [height, period, shift], answer: height }
+    sources:
+      - { source: openstax-physics, at: { it: '§§ 17.1, 17.2 e 17.3' }, register: F-134 }

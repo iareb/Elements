@@ -169,3 +169,34 @@ osu-surfaces:
   title: 'Geometry of Differential Forms: Examples in Three Dimensions (Oregon State University)'
   year: 2013
   url: https://sites.science.oregonstate.edu/physics/coursewikis/GDF/book/gdf/surfaces3d.html
+
+# Pages of two textbooks on the web, without page numbers: cited by chapter. Nothing is copied.
+openstax-algebra:
+  author: J. Abramson
+  title: 'Algebra and Trigonometry 2e (OpenStax)'
+  year: 2021
+  url: https://openstax.org/books/algebra-and-trigonometry-2e/pages/2-1-the-rectangular-coordinate-systems-and-graphs
+
+openstax-precalculus:
+  author: J. Abramson
+  title: 'Precalculus 2e (OpenStax)'
+  year: 2021
+  url: https://openstax.org/books/precalculus-2e/pages/5-2-unit-circle-sine-and-cosine-functions
+
+openstax-physics:
+  author: P. P. Urone, R. Hinrichs
+  title: 'College Physics 2e (OpenStax)'
+  year: 2022
+  url: https://openstax.org/books/college-physics-2e/pages/17-2-speed-of-sound-frequency-and-wavelength
+
+sep-descartes:
+  author: M. Domski
+  title: "Descartes' Mathematics (Stanford Encyclopedia of Philosophy)"
+  year: 2025
+  url: https://plato.stanford.edu/entries/descartes-mathematics/
+
+mactutor-trigonometry:
+  author: J. J. O'Connor, E. F. Robertson
+  title: 'The trigonometric functions (MacTutor, University of St Andrews)'
+  year: 1996
+  url: https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/

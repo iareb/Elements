@@ -253,6 +253,8 @@ Il ragionamento vale se le condizioni sono rispettate: le due travi devono esser
 
 La seconda misura può servire lo stesso, ma per un altro motivo: controllare che il tetto sia stato costruito bene.
 
+Con la I.5 si trova anche quanto è in alto un punto che ha girato di 60° su un cerchio: [60°, con il triangolo equilatero](#/unit-circle/sixty).
+
 ## question equilateral
 all-equal: Sono tutti e tre uguali
 two-equal: Due sono uguali, il terzo no

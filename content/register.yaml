@@ -1013,6 +1013,76 @@ F-127:
   sources:
     - { source: hilbert-1902, at: 'conclusion, pp. 83–84' }
 
+F-128:
+  claim: >-
+    In a plane with two perpendicular axes that cross at the origin, a point is an ordered pair (x, y); the axes make four quadrants, counted counterclockwise from the one where both numbers are positive; the distance of two points comes from Pythagoras' theorem.
+  status: checked
+  sources:
+    - { source: openstax-algebra, at: 'section 2.1' }
+
+F-129:
+  claim: >-
+    In La Géométrie (1637), working on the problem of Pappus with four lines, Descartes calls x and y two segments of the figure, AB and BC, which need not be perpendicular; every other line is expressed through them.
+  status: checked
+  sources:
+    - { source: sep-descartes, at: 'introduction and section 3.1' }
+
+F-130:
+  claim: >-
+    On the circle of radius 1 about the origin, the cosine of an angle is the x of the point where its second side meets the circle, the sine is the y; so cos² + sin² = 1, and the signs are those of x and y in each quadrant. For 30°, 45° and 60° the values are 1/2, √2/2, √3/2 (sine) and the same in the other order (cosine).
+  status: checked
+  sources:
+    - { source: openstax-precalculus, at: 'section 5.2' }
+
+F-131:
+  claim: >-
+    Aryabhata, about the year 500, gave tables of half chords and called the half chord jya. The Arabic writers kept the sound, jiba; later it was written jaib, a word that means a fold, and the Latin translators put sinus, with the same meaning. One source only: the reserve is that the page gives no references for it.
+  status: checked-with-reserve
+  sources:
+    - { source: mactutor-trigonometry, at: 'the paragraphs on the sine' }
+
+F-132:
+  claim: >-
+    Edmund Gunter proposed the word co-sinus in 1620. One source only.
+  status: checked-with-reserve
+  sources:
+    - { source: mactutor-trigonometry, at: 'the paragraph on the cosine' }
+
+F-133:
+  claim: >-
+    The height of a wave (amplitude) is its greatest distance from the middle line; the period is the length after which it begins again; the shift says how far it is moved sideways. Moving the wave of the sine gives that of the cosine.
+  status: checked
+  sources:
+    - {
+        source: openstax-precalculus,
+        at: 'section 6.1, with the exercise on moving sin x onto cos x',
+      }
+
+F-134:
+  claim: >-
+    Pitch is how the ear perceives the frequency of a sound. The intensity of a sound goes with the square of the amplitude of its pressure, and a larger intensity is heard as louder. The pressure of the air in the simplest sound wave is drawn as the curve of the sine.
+  status: checked
+  sources:
+    - { source: openstax-physics, at: 'sections 17.1 (figure 17.5), 17.2 and 17.3' }
+
+F-135:
+  claim: >-
+    cos(α − β) = cos α cos β + sin α sin β, proved with the distance of two points of the circle of radius 1, worked out before and after a turn; from it come the formulas for the cosine of a sum and for the sine of a sum and of a difference.
+  status: checked
+  sources:
+    - { source: openstax-precalculus, at: 'section 7.2' }
+
+F-136:
+  claim: >-
+    Ptolemy made a table of chords, on a circle divided in 360 degrees with a diameter of 120 parts, and knew the rule for a sum in terms of chords.
+  status: checked
+  sources:
+    - { source: mactutor-trigonometry, at: 'the opening paragraphs, on Hipparchus and Ptolemy' }
+    - {
+        source: openstax-precalculus,
+        at: 'section 7.2, introduction: the Greeks had the formulas in terms of chords',
+      }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -1802,3 +1872,38 @@ V-92:
   status: checked
   how: >-
     The squares on AP, PS and AC are 2, 3 and 4 times the square on MA, by I.47; checked on 1,000 random figures by pnpm lessons.
+
+V-93:
+  claim: >-
+    (3, 4) is on the circle of radius 5 about the origin, and (4, 4) and (5, 1) are not. Twelve points with whole coordinates are.
+  status: checked
+  how: >-
+    9 + 16 = 25, while 16 + 16 = 32 and 25 + 1 = 26. The twelve: 5 and 0, 3 and 4, with every sign and in both orders.
+
+V-94:
+  claim: >-
+    With α the angle of a point of the circle of radius 1: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin(−α) = −sin α, cos(−α) = cos α; sin(90° − α) = cos α.
+  status: checked
+  how: >-
+    The mirror images in the two axes and in the diagonal, on 1,000 random figures by pnpm lessons.
+
+V-95:
+  claim: >-
+    A wheel of radius 10 m with its centre 12 m from the ground: a cabin that has turned 30° from the side is 17 m high.
+  status: checked
+  how: >-
+    12 + 10 · sin 30° = 12 + 10 · 0.5.
+
+V-96:
+  claim: >-
+    From 0° to 30° the sine grows by 0.5, from 60° to 90° by 0.13: the same turn, but the height changes almost four times as much.
+  status: checked
+  how: >-
+    1/2 against 1 − √3/2 = 0.134; checked on the figure by pnpm lessons.
+
+V-97:
+  claim: >-
+    sin 30° + sin 45° = 1.21, more than the radius, while sin 75° = 0.97.
+  status: checked
+  how: >-
+    0.5 + 0.7071 = 1.2071; sin 30° cos 45° + cos 30° sin 45° = 0.3536 + 0.6124 = 0.9659.

@@ -29,6 +29,11 @@ title: Pitagora e il cerchio
 
 Il teorema di Pitagora, il suo inverso, e l'angolo nel semicerchio.
 
+## theme circle
+title: Il cerchio e le onde
+
+Un punto diventa due numeri. Poi comincia a girare, e i due numeri disegnano un’onda.
+
 ## theme sphere
 title: Sulla sfera
 

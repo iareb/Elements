@@ -12,6 +12,7 @@ themes:
   - { id: triangles, items: [i1, i4, i5, i15, i16] }
   - { id: parallels, items: [i27, i32] }
   - { id: pythagoras, items: [i47, i48, iii31] }
+  - { id: circle, items: [coordinates, unit-circle, waves, angle-sum] }
   - { id: sphere, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
   - {
       id: hyperbolic,

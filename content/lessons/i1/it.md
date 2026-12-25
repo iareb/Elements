@@ -176,6 +176,8 @@ In pratica non servono i cerchi interi. Bastano due archetti, uno per estremo, v
 
 Il metodo serve anche quando i lati non sono uguali: si danno ai due archi due raggi diversi, uno per ogni lato da montare. Se i lati sono troppo corti rispetto alla base, però, gli archi non si incontrano.
 
+Il triangolo equilatero torna utile anche per fare un conto: dà l’altezza di un punto che ha girato di [60°](#/unit-circle/sixty).
+
 ## section critical-note
 title: Nota critica
 

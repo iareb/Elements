@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# A point becomes two numbers, with their signs. The axes, the four quadrants, the difference
+# between two numbers and the distance; a circle becomes a rule. Structure only: text in it.md.
+
+id: coordinates
+order: 401
+
+entries:
+  - id: coordinates
+    kind: definition
+    topic: spaces
+    target: two-numbers
+    sources:
+      - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
+  - id: quadrants
+    kind: definition
+    topic: spaces
+    target: signs
+    sources:
+      - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
+
+scenes:
+  place:
+    space: euclidean
+    grid: unit
+    axes: { shows: [0, 0, 6, 5] }
+    points:
+      O: { at: [0, 0] }
+      P: { at: [4, 2], movable: true, step: 1 }
+    objects: &feet
+      H: { corner: [O, P] }
+      K: { corner: [P, O] }
+      HP: { segment: [H, P], role: auxiliary }
+      KP: { segment: [K, P], role: auxiliary }
+  order:
+    space: euclidean
+    grid: unit
+    axes: { shows: [0, 0, 6, 6] }
+    points:
+      A: { at: [2, 5] }
+      B: { at: [5, 2] }
+      C: { at: [5, 5] }
+      D: { at: [2, 2] }
+    objects: {}
+  signs:
+    space: euclidean
+    grid: unit
+    axes: { shows: [-5, -4, 5, 4] }
+    points:
+      O: { at: [0, 0] }
+      P: { at: [3, 2], movable: true, step: 1 }
+    objects: *feet
+  two:
+    space: euclidean
+    grid: unit
+    axes: { shows: [-5, -4, 5, 4] }
+    points:
+      A: { at: [-2, -1], movable: true, step: 1 }
+      B: { at: [2, 2], movable: true, step: 1 }
+    objects:
+      H: { corner: [A, B] }
+      AH: { segment: [A, H] }
+      HB: { segment: [H, B] }
+      AB: { segment: [A, B] }
+      AHB: { angle: [A, H, B], right: true }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+  rule:
+    space: euclidean
+    grid: unit
+    axes: { shows: [-6, -5, 6, 5] }
+    points:
+      O: { at: [0, 0] }
+      P: { at: [4, 1], movable: true, step: 1 }
+    objects:
+      c: { circle: { center: O, radius: 5 } }
+      OP: { segment: [O, P] }
+
+sections:
+  - id: situation
+    kind: situation
+    level: 1
+  - id: two-numbers
+    kind: activity
+    level: 1
+    scene: place
+    show: [P, H, K, O, HP, KP]
+    measure:
+      - { coordinates: [P] }
+    sources:
+      - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
+  - id: which-first
+    kind: activity
+    level: 1
+    scene: order
+    show: [A, B, C, D]
+    questions:
+      - { id: five-two, touch: [A, B, C, D], answer: B }
+  - id: signs
+    kind: exploration
+    level: 2
+    scene: signs
+    show: [P, H, K, O, HP, KP]
+    measure:
+      - { coordinates: [P] }
+    questions:
+      - { id: down-left, choose: [first, second, both, neither], answer: both, reveal: figure }
+    sources:
+      - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
+  - id: difference
+    kind: exploration
+    level: 2
+    scene: two
+    show: [A, B, H, AH, HB]
+    measure:
+      - { coordinates: [A, B] }
+      - { read: { 'x₂ − x₁': 'x.B - x.A', 'y₂ − y₁': 'y.B - y.A' } }
+    questions:
+      - { id: steps, number: { answer: 5 } }
+  - id: distance
+    kind: statement
+    level: 3
+    scene: two
+    show: [A, B, H, AH, HB, AB, AHB]
+    labels: { AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' }
+    measure:
+      - { coordinates: [A, B] }
+      - { identity: 'AB^2 = (x.B - x.A)^2 + (y.B - y.A)^2' }
+      - { values: [AH, HB, AB] }
+    questions:
+      - { id: five, number: { answer: 5 }, reveal: figure }
+    sources:
+      - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
+  - id: a-rule
+    kind: exploration
+    level: 3
+    scene: rule
+    show: [c, O, P, OP]
+    measure:
+      - { coordinates: [P] }
+      - { read: { 'x² + y²': 'x.P^2 + y.P^2' } }
+      - { identity: 'OP^2 = x.P^2 + y.P^2' }
+      - { values: [OP] }
+    questions:
+      - {
+          id: on-the-circle,
+          choose: [four-four, three-four, five-one],
+          answer: three-four,
+          reveal: figure,
+        }
+    register: [V-93]
+  - id: rectangles
+    kind: note
+    level: 4
+    register: [F-110, V-78]
+  - id: descartes
+    kind: note
+    level: 2
+    sources:
+      - { source: sep-descartes, at: { it: 'introduzione e § 3.1' }, register: F-129 }
+  - id: ticket
+    kind: return
+    level: 1
+    questions:
+      - { id: swapped, choose: [same, another], answer: another }

@@ -68,6 +68,8 @@ Un punto e il suo compagno stanno alla stessa distanza dalla piega. Il segmento 
 
 È quello che fa uno specchio: se ti avvicini, la tua immagine si avvicina anche lei.
 
+Più avanti lo specchio farà risparmiare dei conti: [Allo specchio](#/unit-circle/mirrors).
+
 ## question where-it-goes
 point-a: Su A
 point-c: Su C

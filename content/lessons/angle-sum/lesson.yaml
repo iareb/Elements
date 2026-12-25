@@ -1,0 +1,167 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Sine and cosine of a sum and of a difference. The distance of two points of the circle worked
+# out twice: from their coordinates, and after a turn that takes one of them on the axis.
+
+id: angle-sum
+order: 404
+
+entries:
+  - id: difference-cosine
+    kind: proposition
+    target: proof
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 7.2' }, register: F-135 }
+  - id: sum-formulas
+    kind: proposition
+    target: others
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 7.2' }, register: F-135 }
+
+givens: [two-turns]
+
+scenes:
+  # P has turned by α, Q by β; R is P after turning back by β
+  chord:
+    space: euclidean
+    axes: { shows: [-1.15, -1.1, 1.15, 1.1] }
+    points:
+      O: { at: [0, 0] }
+      E: { at: [1, 0] }
+      P: { at: [-0.1736481777, 0.9848077530], movable: true, on: c, step: 5 }
+      Q: { at: [0.8191520443, 0.5735764364], movable: true, on: c, step: 5 }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      OE: { segment: [O, E] }
+      OP: { segment: [O, P] }
+      OQ: { segment: [O, Q] }
+      EOP: { angle: [E, O, P], whole: true }
+      EOQ: { angle: [E, O, Q], whole: true }
+      QOP: { angle: [Q, O, P] }
+      PQ: { segment: [P, Q] }
+      K: { corner: [Q, P] }
+      QK: { segment: [Q, K] }
+      KP: { segment: [K, P] }
+      R: { turn: { point: P, around: O, by: EOQ, clockwise: true } }
+      OR: { segment: [O, R] }
+      ER: { segment: [E, R] }
+      EOR: { angle: [E, O, R] }
+      H: { corner: [E, R] }
+      EH: { segment: [E, H] }
+      HR: { segment: [H, R] }
+      POQ: { polygon: [P, O, Q] }
+      ROE: { polygon: [R, O, E] }
+    degenerate:
+      - { when: { coincident: [P, Q] }, response: keep-last-valid }
+  # S is P after turning on by β
+  sum:
+    space: euclidean
+    axes: { shows: [-1.15, -1.1, 1.15, 1.1] }
+    points:
+      O: { at: [0, 0] }
+      E: { at: [1, 0] }
+      P: { at: [0.8660254038, 0.5], movable: true, on: c, step: 5 }
+      Q: { at: [0.7071067812, 0.7071067812], movable: true, on: c, step: 5 }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      OE: { segment: [O, E] }
+      OP: { segment: [O, P] }
+      OQ: { segment: [O, Q] }
+      EOP: { angle: [E, O, P], whole: true }
+      EOQ: { angle: [E, O, Q], whole: true }
+      S: { turn: { point: P, around: O, by: EOQ } }
+      OS: { segment: [O, S] }
+      POS: { angle: [P, O, S], whole: true }
+      F: { corner: [O, S] }
+      FS: { segment: [F, S] }
+
+sections:
+  - id: situation
+    kind: situation
+    level: 3
+    questions:
+      - { id: just-add, choose: ['yes', 'no'], answer: 'no' }
+    register: [V-97]
+  - id: two-turns
+    kind: exploration
+    level: 3
+    scene: sum
+    show: [c, O, E, P, S, F, OE, OP, OS, EOP, POS, FS]
+    labels: { EOP: α, POS: β }
+    measure:
+      - { read: { 'sin α': 'y.P', 'sin β': 'y.Q', 'sin (α + β)': 'y.S' } }
+      - { identity: 'y.S = sin(EOP + EOQ)' }
+    register: [V-97]
+  - id: proof
+    kind: proof
+    level: 4
+    scene: chord
+    steps:
+      - id: two-points
+        show: [c, O, E, P, Q, OE, OP, OQ, EOP, EOQ]
+        labels: { EOP: α, EOQ: β }
+        refs: [given.two-turns]
+        measure:
+          - { identity: 'x.P = cos(EOP)' }
+          - { identity: 'y.P = sin(EOP)' }
+      - id: from-coordinates
+        show: [c, O, P, Q, K, OP, OQ, PQ, QK, KP]
+        highlight: [PQ]
+        refs: [prop.I.47, step.two-points]
+        measure:
+          - { identity: 'PQ^2 = (x.P - x.Q)^2 + (y.P - y.Q)^2' }
+      - id: open-squares
+        show: [c, O, P, Q, K, OP, OQ, PQ, QK, KP]
+        highlight: [PQ]
+        refs: [prop.I.47, step.from-coordinates]
+        measure:
+          - { identity: 'PQ^2 = 2 - 2 * (x.P * x.Q + y.P * y.Q)' }
+      - id: turn-back
+        show: [c, O, E, P, Q, R, OE, OP, OQ, OR, PQ, ER, POQ, ROE]
+        equal: [[PQ, ER]]
+        refs: [step.two-points, prop.I.4]
+        arrive: { ROE: POQ }
+        measure:
+          - { equal: [PQ, ER] }
+          - { equal: [QOP, EOR] }
+          - { identity: 'x.R = cos(EOP - EOQ)' }
+          - { identity: 'y.R = sin(EOP - EOQ)' }
+      - id: again
+        show: [c, O, E, R, H, OE, OR, ER, EOR, HR]
+        labels: { EOR: 'α − β' }
+        highlight: [ER]
+        refs: [prop.I.47, step.turn-back]
+        measure:
+          - { identity: 'ER^2 = (x.R - 1)^2 + y.R^2' }
+          - { identity: 'ER^2 = 2 - 2 * x.R' }
+      - id: compare
+        show: [c, O, E, P, Q, R, OE, OP, OQ, OR, PQ, ER]
+        equal: [[PQ, ER]]
+        refs: [step.open-squares, step.turn-back, step.again, cn.1, cn.3]
+        measure:
+          - { identity: 'cos(EOP - EOQ) = x.P * x.Q + y.P * y.Q' }
+  - id: others
+    kind: statement
+    level: 4
+    scene: sum
+    show: [c, O, E, P, S, F, OE, OP, OS, EOP, POS, FS]
+    labels: { EOP: α, POS: β }
+    measure:
+      - { read: { 'cos (α + β)': 'x.S', 'sin (α + β)': 'y.S' } }
+      - { identity: 'x.S = x.P * x.Q - y.P * y.Q' }
+      - { identity: 'y.S = y.P * x.Q + x.P * y.Q' }
+    questions:
+      - { id: check-ninety, number: { answer: 0 } }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 7.2' }, register: F-135 }
+    register: [V-94]
+  - id: ptolemy
+    kind: note
+    level: 3
+    sources:
+      - { source: mactutor-trigonometry, at: { it: 'i primi paragrafi' }, register: F-136 }
+  - id: two-clicks
+    kind: return
+    level: 3
+    questions:
+      - { id: seventy-five, number: { answer: 0.97, digits: 2, tolerance: 0.011 } }
+    register: [V-97]
