@@ -18,7 +18,7 @@ Every lesson follows [the principles](../docs/principles.md): it starts from an 
 
 ## Languages
 
-Everything the reader sees exists in every language of `LANGUAGES` (`src/engine/lesson/schema.ts`): Italian now, English from M7. Long texts have one file per language. The short ones in the data files, the label of a reference and where a source says something, are written per language in place:
+Everything the reader sees exists in every language of `LANGUAGES` (`src/engine/lesson/schema.ts`): Italian now, English from M10. Long texts have one file per language. The short ones in the data files, the label of a reference and where a source says something, are written per language in place:
 
 ```yaml
 post.3:

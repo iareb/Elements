@@ -28,8 +28,10 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
 | M6 — Fifth postulate and curvature | Steps 6.1–6.9 built (Dec 24, 2026): five lessons, a row of triangles, a sphere that grows, a sheet that rolls. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.5** |
-| Toward calculus | Planned (Dec 24, 2026), after M6: similar shapes, coordinates, the circle and waves; then trigonometry, radians and slopes | |
-| M7 — English, PWA, polish | | **1.0** |
+| M7 — The circle and waves | Step 7.1 of seven built (Dec 25, 2026): the list of topics on every page. Then coordinates, sine and cosine on a circle, waves, the sum of two angles | **0.6** |
+| M8 — Similar shapes and trigonometry | Planned (Dec 25, 2026): ratios and similar triangles, then the sine in a triangle and the triangles that are not right | **0.7** |
+| M9 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.8** |
+| M10 — English, PWA, polish | | **1.0** |
 
 The prototype already showed, in throwaway form, the lesson reader, the three layouts, "Consulta", I.1, I.32 and the plane-disk-sphere comparison. The milestones rebuild it with clean code, a lesson format, tests and checked content. No time estimates yet: they come after the M0.5 spikes.
 
@@ -145,7 +147,7 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 **For every lesson** the same rule as in M3: facts in the register before the text, numerical claims on 1,000 random figures, the card removed from the catalogue, the checklist, the maintainer's reading.
 
-**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M7, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
+**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M10, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
 
 **To check before writing**
 
@@ -242,56 +244,67 @@ This is the order of reading; what each proof rests on comes from its citations.
 
 ## Toward calculus
 
-Twelve lessons in two parts, from the diagonal of a square to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each part is complete by itself and has its own version.
+Thirteen lessons in three milestones, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
 
 **Why before calculus.** The slope of a curve is a tangent, sine and cosine are among the first functions to study, and calculus speaks of graphs, which the app does not have yet.
 
-**Similar triangles first.** The sine of an angle is a ratio of two sides. It depends on the angle alone because triangles with equal angles have their sides in proportion (VI.4). Without that, a sine is a key on a calculator.
+**The circle before the triangle** (decided by the maintainer on December 24, 2026). Sine and cosine are first the coordinates of a point that goes round, once and for every angle, signs included; the ratios of a right triangle come after, as the same triangle enlarged.
 
-**The circle before the triangle** (decided by the maintainer on December 24, 2026). Sine and cosine are first the coordinates of a point that goes round, once and for every angle, signs included; the ratios of a right triangle come after, as the same triangle enlarged. So the plane with numbers comes before the circle, since past 90° the sign is a coordinate, and similar triangles come before both.
+**Similar triangles between the two** (decided by the maintainer on December 25, 2026; the first plan put them at the start). The coordinates of the point rest on Pythagoras alone. Similar triangles are needed only to go from the circle to a triangle of any size: the sine of an angle is a ratio of two sides, and it depends on the angle alone because triangles with equal angles have their sides in proportion (VI.4). So in M7 the radius 1 is a convenient choice, and the lesson says so; M8 says why any circle would do.
 
 **Radians late.** Waves can be read in degrees; radians are needed only by calculus, so they stand next to it.
 
-**What only Elements can show.** In the hyperbolic plane there are no scale models, so the ratio of two sides depends on the size of the triangle too. With an angle of 30° the side opposite is half the hypotenuse in the plane of Euclid; in the hyperbolic plane it is about 0.56 of it when the hypotenuse is 1, and 0.68 when it is 2. The sine as a ratio belongs to Euclid's plane.
+**What only Elements can show.** A grid of squares needs rectangles, and rectangles need the fifth postulate. In the hyperbolic plane there are no scale models, so the ratio of two sides depends on the size of the triangle too. With an angle of 30° the side opposite is half the hypotenuse in the plane of Euclid; in the hyperbolic plane it is about 0.56 of it when the hypotenuse is 1, and 0.68 when it is 2. The sine as a ratio belongs to Euclid's plane.
 
 ```text
-I.47 → the diagonal of the square
-I.38, VI.1 → VI.2 → VI.4 ──────────────┐
-I.47 → coordinates → circle → waves    ├→ sine and cosine in a triangle → any triangle
-                       ├───────────────┘
-                       └→ radians → slopes and graphs → calculus
+M7  I.47 → coordinates → circle → waves
+                           └→ sum of two angles ─────────┐
+M8  I.47 → the diagonal of the square                    │
+    I.38, VI.1 → VI.2 → VI.4 ┬→ sine and cosine in a     │
+                    circle ──┘  triangle → any triangle ←┘
+M9  circle, VI.4 → radians → slopes and graphs → calculus
 ```
 
-**Part one: similar shapes and the circle**
-
-| Step | Content |
-| --- | --- |
-| A. Ratios in the engine | A measure that claims two ratios are equal, checked on the random figures as sums are now, and one that shows a ratio. A figure that grows from a point, with a factor the reader drags. Colours stay for equality: sides in proportion are not equal, and need a mark of their own, to be tried before any lesson |
-| B. Lesson: the diagonal of the square | `diagonal`, levels 1–3, short: which fraction of the side measures the diagonal? None, however small the unit. After `i47`; it opens the question of what a ratio is |
-| C. Lesson: larger and smaller | `similarity`, levels 1–2: a photo enlarged, a map, a scale model. Angles stay, sides are multiplied by one number, areas by its square (VI.19) |
-| D. Lesson: a line parallel to a side | `vi2`, levels 2–3: VI.2, with Euclid's proof by areas. It rests on I.38 and VI.1, triangles under the same height, short citations to add with no lesson of their own. Level 4: ratios with no common unit, and how Euclid deals with them in Book V |
-| E. Lesson: equal angles, sides in proportion | `vi4`, levels 2–4: the height of a tree from its shadow and a stick; VI.4 and its converse VI.5; the altitude of a right triangle (VI.8), and Pythagoras' theorem once more. In the other spaces: no models, and Wallis (F-108) |
-| F. Axes and signs in the engine | Axes with numbers, coordinates and differences that can be negative, a curve given by a rule, and a point that draws it while another moves |
-| G. Lesson: the plane with numbers | `coordinates`, levels 1–3: finding a place with two numbers, the four quadrants, the distance between two points by Pythagoras. History: Descartes, with what he did not have, the pair of axes of today |
-| H. Lesson: a point that goes round | `unit-circle`, levels 2–3: sine and cosine as the coordinates of the point, with their signs; sin² + cos² = 1 is Pythagoras |
-| I. Lesson: waves | `waves`, levels 2–4: the height of the point that goes round, drawn along time, in degrees; period, height, shift |
-| J. The version | The whole path opened in the three layouts, checklists, home page with its new stages, "Consulta", README, version number |
-
-**Part two: triangles and slopes**
-
-| Step | Content |
-| --- | --- |
-| K. Lesson: sine, cosine, tangent | `right-triangle`, levels 2–4: a height when only an angle can be measured. The triangle inside the circle, enlarged: three ratios that depend on the angle alone. In the other spaces the ratio changes with the size |
-| L. Lesson: Pythagoras corrected | `cosines`, levels 3–4: when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines. The three theorems of Pythagoras side by side (F-81) |
-| M. Lesson: a triangle and its circle | `sines`, levels 3–4: the circle through the three vertices, equal angles on one arc (III.20, III.21), the law of sines; Ptolemy's lemma and the sine of a sum. The first to leave out if the path grows too long |
-| N. An arc in the engine | An arc with its length, wound round the circle and laid straight |
-| O. Lesson: angles measured with the radius | `radians`, levels 2–4: the arc as long as the radius; why the ratio of arc and radius depends on the angle alone (VI.33). For very small angles the arc and the sine are nearly the same: the first door to calculus |
-| P. Lesson: slopes and graphs | `slopes`, levels 2–4: a line that tilts, its slope as a tangent, its equation; then graphs that are not lines, and the question that opens calculus: what is the slope of a curve at one point? |
-| Q. The version | As in J |
-
-Letters, and not numbers, until M6 is done and this path has its number. **For every lesson** the same rule as in M3–M5, with an explanation always open (`### explain`) from the start.
+**For every lesson** the same rule as in M3–M6, with an explanation always open (`### explain`) from the start.
 
 **Not here:** the inverse functions, but for finding an angle from its ratio; identities to learn by heart; vectors, complex numbers and conic sections, which rest on this path and can follow it.
+
+## M7 — The circle and waves (0.6)
+
+| Step | Content |
+| --- | --- |
+| 7.1 The list of topics **(built)** | Every lesson one press away from every page, before the path grows longer: the stages, to open and close, and a field that filters by title. Beside the home page on a wide screen, in a panel from the right elsewhere |
+| 7.2 Axes and signs in the engine | Axes with numbers, coordinates and differences that can be negative, a curve given by a rule, and a point that draws it while another moves |
+| 7.3 Lesson: the plane with numbers | `coordinates`, levels 1–4: finding a place with two numbers, the four quadrants, the distance between two points by Pythagoras. The grid needs rectangles, so the fifth postulate. History: Descartes, with what he did not have, the pair of axes of today |
+| 7.4 Lesson: a point that goes round | `unit-circle`, levels 2–3: sine and cosine as the coordinates of the point, with their signs; sin² + cos² = 1 is Pythagoras; 30°, 45° and 60° from the equilateral triangle and the square; sin(180° − α) = sin α and the like, as symmetries |
+| 7.5 Lesson: waves | `waves`, levels 2–4: the height of the point that goes round, drawn along time, in degrees; period, height, shift |
+| 7.6 Lesson: one turn after another | `angle-sum`, levels 3–4: sine and cosine of a sum and of a difference. The distance between two points of the circle, worked out twice: from their coordinates, and after turning the figure until one point is on the axis |
+| 7.7 Version 0.6 | The whole path opened in the three layouts, checklists, home page with its new stage, "Consulta", README, version number |
+
+## M8 — Similar shapes and trigonometry (0.7)
+
+| Step | Content |
+| --- | --- |
+| 8.1 Ratios in the engine | A measure that claims two ratios are equal, checked on the random figures as sums are now, and one that shows a ratio. A figure that grows from a point, with a factor the reader drags. Colours stay for equality: sides in proportion are not equal, and need a mark of their own, to be tried before any lesson |
+| 8.2 Lesson: the diagonal of the square | `diagonal`, levels 1–3, short: which fraction of the side measures the diagonal? None, however small the unit. After `i47`; it opens the question of what a ratio is |
+| 8.3 Lesson: larger and smaller | `similarity`, levels 1–2: a photo enlarged, a map, a scale model. Angles stay, sides are multiplied by one number, areas by its square (VI.19) |
+| 8.4 Lesson: a line parallel to a side | `vi2`, levels 2–4: VI.2, with Euclid's proof by areas. It rests on I.38 and VI.1, triangles under the same height, short citations to add with no lesson of their own. Level 4: ratios with no common unit, and how Euclid deals with them in Book V |
+| 8.5 Lesson: equal angles, sides in proportion | `vi4`, levels 2–4: the height of a tree from its shadow and a stick; VI.4 and its converse VI.5; the altitude of a right triangle (VI.8), and Pythagoras' theorem once more. In the other spaces: no models, and Wallis (F-108) |
+| 8.6 Lesson: sine, cosine, tangent | `right-triangle`, levels 2–4: a height when only an angle can be measured. The triangle inside the circle, enlarged: three ratios that depend on the angle alone. In the other spaces the ratio changes with the size |
+| 8.7 Lesson: Pythagoras corrected | `cosines`, levels 3–4: when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines. The three theorems of Pythagoras side by side (F-81) |
+| 8.8 Lesson: a triangle and its circle | `sines`, levels 3–4: the circle through the three vertices, equal angles on one arc (III.20, III.21), the law of sines. The first to leave out if the path grows too long |
+| 8.9 Version 0.7 | As in 7.7 |
+
+## M9 — Radians and slopes (0.8)
+
+| Step | Content |
+| --- | --- |
+| 9.1 An arc in the engine | An arc with its length, wound round the circle and laid straight |
+| 9.2 Lesson: angles measured with the radius | `radians`, levels 2–4: the arc as long as the radius; why the ratio of arc and radius depends on the angle alone (VI.33). For very small angles the arc and the sine are nearly the same: the first door to calculus |
+| 9.3 Lesson: slopes and graphs | `slopes`, levels 2–4: a line that tilts, its slope as a tangent, its equation; then graphs that are not lines, and the question that opens calculus: what is the slope of a curve at one point? |
+| 9.4 Version 0.8 | As in 7.7 |
+
+**For M7, M8 and M9**
 
 **Sources**
 
@@ -301,14 +314,14 @@ Letters, and not numbers, until M6 is done and this path has its number. **For e
 - *History of trigonometry:* MacTutor, *The trigonometric functions*: Hipparchus' chords, Ptolemy, the half chords of Aryabhata, how *jya* became *sinus*, tangents born from shadows. To be set beside a second source.
 - *The radian:* NIST, SP 811, already in use for the degree (F-95): it gives the radian as m/m; the definition by the arc is to be read there or in the SI Brochure.
 - *Coordinates:* the *Stanford Encyclopedia of Philosophy* on Descartes' mathematics, which speaks of oblique coordinates. A source on Fermat is still to be found.
-- *School:* the Italian guidelines of 2010 ask for Thales' theorem and similarity, then circular functions and the solving of triangles; the ministry's text of April 2026 starts from the ratios of a right triangle and extends them to a function that repeats. Here the circle comes first, by choice: K says how the two meet.
+- *School:* the Italian guidelines of 2010 ask for Thales' theorem and similarity, then circular functions and the solving of triangles; the ministry's text of April 2026 starts from the ratios of a right triangle and extends them to a function that repeats. Here the circle comes first, by choice: 8.6 says how the two meet.
 
 **To check before writing:** the ratios in the hyperbolic plane go into the register with the lesson; how a mark for proportion reads beside ticks and colours; whether a curve that is drawn while a point moves stays fluid on the maintainer's phone.
 
 ## Calculus
 
-After the path above, and not yet planned. A first lesson could be the area of the circle, by polygons with more and more sides; then the slope of a curve, and the area under it.
+After M9, and not yet planned. A first lesson could be the area of the circle, by polygons with more and more sides; then the slope of a curve, and the area under it.
 
-## M7 — English, PWA, polish (1.0)
+## M10 — English, PWA, polish (1.0)
 
 The whole app in English, interface and lessons, written once the Italian is stable and reviewed by a native speaker; a way to choose the language; installable and offline as a PWA; an accessibility review. Parallel transport as its own lesson, the general Gauss–Bonnet proof and interactive tessellations come after 1.0.

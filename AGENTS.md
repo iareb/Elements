@@ -12,7 +12,7 @@ It is for learners of every age, in Italian first, English by version 1.0. Not i
 
 | Layer | Technology |
 | --- | --- |
-| Platform | Static web app on GitHub Pages; a PWA at the end (M7) |
+| Platform | Static web app on GitHub Pages; a PWA at the end (M10) |
 | UI | React 19 + TypeScript, built with Vite |
 | 2D figures | SVG, through a thin layer of our own |
 | 3D figures | three.js with React Three Fiber, loaded only by lessons that need it: none yet; the hyperboloid is drawn in SVG (M5) |

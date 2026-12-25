@@ -298,6 +298,8 @@ sections:
 
 **One path, in stages (December 18, 2026).** The home page shows the lessons once, as one numbered way in short stages, the themes of the catalogue: first steps, foundations, three stages of Book I, the sphere, and those to come. Each lesson says after which numbers it comes, the nearest lessons its proofs rest on, and the next one not seen whole is marked. The map of what rests on what stays, folded under the path: shown first, it confused who opened the app for the first time (the maintainer, December 18, 2026). The catalogue must put every lesson after those it rests on, or `pnpm lessons` refuses it.
 
+**The list of topics (M7, step 7.1).** The home page had grown to almost eight screens, and a lesson had to be looked for by scrolling. "Argomenti" lists every lesson under its stage, with a field that filters by title, stage or proposition number, and a link that asks "Consulta" the same. The stage of the lesson open now is unfolded. On the home page, from 80rem of width, it stays on the right; elsewhere a button in the bar opens it from the right, over the text, because a column always there would take room from the figure. On a phone it fills the screen, and the theme button moves into it, since the bar has no room for both. Asked for by the maintainer on December 25, 2026.
+
 **Starting from zero (M3, step 3.11).** The first button of the home page opens the first lesson of the path. Who knows the basics enters the sample lesson at the level of their choice, just below.
 
 **One way on (M3, step 3.5).** A section ends with "Indietro" and "Avanti" only: the link that repeated the title of the next section said the same thing twice (the maintainer, December 16, 2026). The last section names the next lesson.
@@ -370,7 +372,7 @@ Notes:
 6. **Why they are consistent:** the models of Beltrami, Klein and Poincaré show that hyperbolic geometry is as consistent as Euclidean geometry.
 7. **Where they are used:** GPS, cosmology, relativity.
 
-**Toward calculus** (chosen by the maintainer on December 24, 2026): a second branch of the path, beside the spaces. Similar triangles, coordinates, the circle and waves, then trigonometry, slopes and graphs; after them calculus, told with figures. It keeps the question of the app, what holds in which space: the sine as a ratio of two sides belongs to the plane of Euclid alone. The lessons are in the [roadmap](roadmap.md#toward-calculus).
+**Toward calculus** (chosen by the maintainer on December 24, 2026): a second branch of the path, beside the spaces. Coordinates, the circle and waves; then similar triangles and trigonometry; then slopes and graphs; after them calculus, told with figures. It keeps the question of the app, what holds in which space: the sine as a ratio of two sides belongs to the plane of Euclid alone. The lessons are in the [roadmap](roadmap.md#toward-calculus).
 
 ### The thread that ties everything
 
@@ -477,7 +479,7 @@ Checked on the prototype: all sections and cards open in the three layouts at 13
 
 ### From the prototype to the real project
 
-The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 English, PWA and polish.
+The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 the circle and waves, M8 similar shapes and trigonometry, M9 radians and slopes, M10 English, PWA and polish.
 
 The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. In M2 the sphere is a fixed hemisphere drawn in SVG, as in the prototype, with the renderer of the plane and the disk (decided on December 14, 2026); in M4 the same renderer turns it (decided on December 16, 2026). (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
 
