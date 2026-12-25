@@ -9,11 +9,17 @@ import { useRoute, useScrollMemory } from './navigation.ts'
 import { hrefOf } from './route.ts'
 import { strings } from './strings.ts'
 import { ThemeButton } from './ThemeButton.tsx'
+import { TopicsButton } from './Topics.tsx'
 
 export function App() {
   const route = useRoute()
   useScrollMemory()
-  const tools = <ThemeButton />
+  const tools = (
+    <>
+      <ThemeButton />
+      <TopicsButton current={route.page === 'lesson' ? route.address.split('/')[0] : undefined} />
+    </>
+  )
   if (route.page === 'consulta') return <Consulta query={route.query} tools={tools} />
   if (route.page === 'lesson') {
     const found = resolveAddress(content, route.address)

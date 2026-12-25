@@ -29,6 +29,7 @@ For learners of every age: the path is organised by level of competence (looking
 - "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
 - The whole path as one numbered way in stages, each lesson saying which ones come before it, read off the citations of the proofs; every lesson says what it rests on and where it is used, and a map shows it all
 - The whole path, with the lessons to come
+- "Argomenti", every lesson by stage, to filter by name: beside the home page on a wide screen, one press away on every other page
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section
 - A row of triangles to make longer, a sphere that grows and a sheet that rolls into a tube, each under the reader's hand

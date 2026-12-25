@@ -121,7 +121,8 @@ select {
   padding: 0;
 }
 
-.theme-button svg {
+.theme-button svg,
+.topics-button svg {
   fill: none;
   stroke: currentColor;
   stroke-linecap: round;
@@ -214,6 +215,8 @@ select {
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
+  display: flex;
+  gap: 0.75rem;
 }
 
 .home {
@@ -607,6 +610,185 @@ select {
   text-align: center;
 }
 
+/* The list of topics: beside the home page where there is room, in a panel from the right elsewhere */
+.topics-button {
+  flex: none;
+  gap: 0.5rem;
+}
+
+.topics {
+  box-sizing: border-box;
+  background: var(--raised);
+  color: var(--ink);
+}
+
+.topics h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.topics input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--auxiliary);
+  border-radius: 1.5rem;
+  background: var(--background);
+}
+
+.topics-filter {
+  margin: 0.75rem 0;
+}
+
+.topics-filter .note {
+  margin: 0.4rem 0 0;
+  font-size: 0.9rem;
+}
+
+.topics-stage {
+  border-top: 1px solid var(--line);
+}
+
+.topics-stage summary {
+  padding: 0.6rem 0;
+  font-weight: 600;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+.topics-stage ol {
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.topics-stage a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.5rem;
+  border-radius: 0.4rem;
+  color: var(--ink);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.topics-stage a:hover {
+  background: var(--background);
+  text-decoration: underline;
+}
+
+.topics-stage a[aria-current] {
+  background: var(--background);
+  box-shadow: inset 3px 0 var(--link);
+  font-weight: 600;
+}
+
+.topics-stage .to-come {
+  color: var(--muted);
+}
+
+.topic-number {
+  flex: none;
+  width: 1.4rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  text-align: right;
+}
+
+.topic-note {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.topic-note.next {
+  color: var(--link);
+  font-weight: 600;
+}
+
+.topics-aside {
+  display: none;
+}
+
+@media (min-width: 80rem) {
+  .home-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 19rem;
+  }
+
+  .home-page .home {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .topics-aside {
+    position: sticky;
+    top: 0;
+    display: block;
+    height: 100dvh;
+    padding: 1rem 1.1rem;
+    border-left: 1px solid var(--line);
+    overflow-y: auto;
+  }
+
+  .home-page .home-tools {
+    right: 19.75rem;
+  }
+
+  .home-page .topics-button {
+    display: none;
+  }
+}
+
+.topics-panel {
+  width: min(24rem, 100vw);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  box-shadow: var(--shadow-up);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.topics-panel::backdrop {
+  background: rgb(0 0 0 / 35%);
+}
+
+.topics-body {
+  padding: 0.4rem 1rem 1.5rem;
+}
+
+/* Only where the bar has no room for it */
+.topics-top .theme-button {
+  display: none;
+  margin-left: auto;
+}
+
+@media (max-width: 480px) {
+  .topics-top .theme-button {
+    display: inline-flex;
+  }
+}
+
+/* The name and the way out stay in sight while the list scrolls */
+.topics-top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0;
+  background: var(--raised);
+}
+
 /* The card of a lesson to come */
 .card-top {
   display: flex;
@@ -808,6 +990,11 @@ select {
     visibility: hidden;
   }
 
+  /* Nor for the theme, which is at the top of the list of topics instead */
+  .bar > .theme-button {
+    display: none;
+  }
+
   .reader .brand svg {
     display: none;
   }
@@ -819,6 +1006,22 @@ select {
   .layout-choice select {
     max-width: 100%;
     padding-inline: 0.6rem 0.1rem;
+  }
+}
+
+/* In a bar with little room the list of topics is an icon, its name still read aloud */
+@media (max-width: 760px) {
+  .bar .topics-button {
+    width: 2.5rem;
+    padding: 0;
+  }
+
+  .bar .topics-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 

@@ -198,7 +198,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     const onKey = (e: KeyboardEvent) => {
       if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
       const target = e.target as Element
-      if (target.closest('input, textarea, select, [data-point]')) return
+      if (target.closest('input, textarea, select, [data-point], dialog')) return
       const to = e.key === 'ArrowRight' ? next : e.key === 'ArrowLeft' ? previous : undefined
       if (!to) return
       e.preventDefault()

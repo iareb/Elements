@@ -1,5 +1,5 @@
 // All interface text lives here, never inline in components.
-// Italian first; English arrives with M7 (see docs/roadmap.md).
+// Italian first; English arrives with M10 (see docs/roadmap.md).
 
 import type { Language } from './engine/lesson/schema.ts'
 
@@ -63,6 +63,14 @@ export const strings = {
   after: (numbers: number[]) =>
     `dopo ${numbers.length === 1 ? 'la' : 'le'} ${numbers.join(numbers.length === 2 ? ' e ' : ', ').replace(/, (\d+)$/, ' e $1')}`,
   nextOnPath: 'Prossima',
+
+  // The list of topics
+  topicsHeading: 'Argomenti',
+  topicsFilter: 'Cerca una lezione',
+  topicsFound: (n: number) =>
+    n === 0 ? 'Nessuna lezione con questo nome.' : n === 1 ? '1 lezione' : `${n} lezioni`,
+  searchInConsulta: (query: string) => `Cerca «${query}» in Consulta`,
+
   mapOpen: 'La mappa: che cosa viene prima di che cosa',
   mapExplain:
     'Ogni lezione sta sotto quelle che le servono: segui le linee verso l’alto per vedere da dove viene. Mancano le lezioni che non citano altre lezioni.',
