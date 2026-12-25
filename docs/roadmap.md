@@ -29,9 +29,10 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
 | M6 — Fifth postulate and curvature | Steps 6.1–6.9 built (Dec 24, 2026): five lessons, a row of triangles, a sphere that grows, a sheet that rolls. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.5** |
 | M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons; tagged `v0.6.0`. To close: the trial on the phone | **0.6** |
-| M8 — Similar shapes and trigonometry | In progress, planned in detail (Dec 25, 2026); the engine is ready and the mark waits for the maintainer's opinion: seven lessons in two halves, four on similar shapes and three on trigonometry, with a pause between them for the maintainer's reading | **0.7** |
-| M9 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.8** |
-| M10 — English, PWA, polish | | **1.0** |
+| M8 — Similar shapes and trigonometry | In progress, planned in detail (Dec 25, 2026); the engine is ready and the mark approved: seven lessons in two halves, four on similar shapes and three on trigonometry, with a pause between them for the maintainer's reading | **0.7** |
+| M9 — Projective geometry | Planned (Dec 25, 2026): five lessons, from a painter's window to the shadows of a circle, with figures in space that turn and constructions the reader makes | **0.8** |
+| M10 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.9** |
+| M11 — English, PWA, polish | | **1.0** |
 
 The prototype already showed, in throwaway form, the lesson reader, the three layouts, "Consulta", I.1, I.32 and the plane-disk-sphere comparison. The milestones rebuild it with clean code, a lesson format, tests and checked content. No time estimates yet: they come after the M0.5 spikes.
 
@@ -147,7 +148,7 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 **For every lesson** the same rule as in M3: facts in the register before the text, numerical claims on 1,000 random figures, the card removed from the catalogue, the checklist, the maintainer's reading.
 
-**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M10, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
+**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M11, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
 
 **To check before writing**
 
@@ -244,7 +245,7 @@ This is the order of reading; what each proof rests on comes from its citations.
 
 ## Toward calculus
 
-Thirteen lessons in three milestones, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
+Thirteen lessons in three milestones, M7, M8 and M10, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
 
 **Why before calculus.** The slope of a curve is a tangent, sine and cosine are among the first functions to study, and calculus speaks of graphs, which the app does not have yet.
 
@@ -262,12 +263,12 @@ M7  I.47 → coordinates → circle → waves
 M8  larger and smaller → the diagonal of the square      │
     I.38, VI.1 → VI.2 → VI.4 ┬→ sine and cosine in a     │
                     circle ──┘  triangle → any triangle ←┘
-M9  circle, VI.4 → radians → slopes and graphs → calculus
+M10 circle, VI.4 → radians → slopes and graphs → calculus
 ```
 
 **For every lesson** the same rule as in M3–M6, with an explanation always open (`### explain`) from the start.
 
-**Not here:** the inverse functions, but for finding an angle from its ratio; identities to learn by heart; vectors, complex numbers and conic sections, which rest on this path and can follow it.
+**Not here:** the inverse functions, but for finding an angle from its ratio; identities to learn by heart; vectors and complex numbers, which rest on this path and can follow it; conic sections, of which M9 takes the shadows of a circle.
 
 ## M7 — The circle and waves (0.6)
 
@@ -285,9 +286,10 @@ M9  circle, VI.4 → radians → slopes and graphs → calculus
 
 | Step | Content |
 | --- | --- |
-| 8.1 Ratios in the engine **(built)** | A figure that grows from a point, with a factor the reader drags. Two ratios claimed equal, checked on the random figures: the formulas of 7.2 should be enough. A mark for sides in proportion: colour stays for equality, so they stay in ink with the factor written beside them ("× 2"), and only the equal angles are coloured. The maintainer tries the mark before any lesson |
+| 8.1 Ratios in the engine **(built)** | A figure that grows from a point, with a factor the reader drags. Two ratios claimed equal, checked on the random figures: the formulas of 7.2 should be enough. A mark for sides in proportion: colour stays for equality, so they stay in ink with the factor written beside them ("× 2"), and only the equal angles are coloured. The maintainer tried the mark and approved it (December 25, 2026) |
 | 8.2 Lesson: larger and smaller | `similarity`, levels 1–2: a photo enlarged, a map, a scale model. Angles stay, sides are multiplied by one number, areas by its square (VI.19) |
 | 8.3 Lesson: the diagonal of the square | `diagonal`, levels 1–3, short: which fraction of the side measures the diagonal? None, however small the unit. Shown by folding the square: a smaller one comes out, with the same problem, without end. It opens the question of what a ratio is, which 8.4 needs |
+| 8.3a A step that unrolls | The first of the [three animations](design.md#the-lesson-format): a step of a proof in acts, which the reader runs with a finger, forward, back or stopped halfway. Tried first on Euclid's proof in I.47, on a branch, and on the maintainer's phone; 8.4 is the first new proof to use it. The proofs already written get it one at a time, where it shows something that the figure at rest does not |
 | 8.4 Lesson: a line parallel to a side | `vi2`, levels 2–4: VI.2, with Euclid's proof by areas. It rests on I.38 and VI.1, triangles under the same height, short citations to add with no lesson of their own. Level 4: ratios with no common unit, and how Euclid deals with them in Book V |
 | 8.5 Lesson: equal angles, sides in proportion | `vi4`, levels 2–4: the height of a tree from its shadow and a stick; VI.4 and its converse VI.5; the altitude of a right triangle (VI.8), and Pythagoras' theorem once more. In the other spaces: no models, and Wallis (F-108) |
 | Pause | The maintainer reads the four lessons on similar shapes before trigonometry begins. The version stays one |
@@ -298,16 +300,42 @@ M9  circle, VI.4 → radians → slopes and graphs → calculus
 
 **Order and pause** (decided by the maintainer on December 25, 2026). Larger and smaller comes before the diagonal, which the first plan put at the start: it is easier, and whether two lengths always have a common unit is a question that VI.2 raises. The last lesson, which the first plan would leave out first, stays.
 
-## M9 — Radians and slopes (0.8)
+## M9 — Projective geometry (0.8)
+
+What stays the same when a figure is seen from another place, or thrown as a shadow. Asked for by the maintainer on December 25, 2026, who follows the ideas but finds them hard to picture: every passage has to be seen, not only said.
+
+**After M8** (decided by the maintainer on December 25, 2026). The cross-ratio of 9.6 rests on proportions. Radians and calculus come after, and lose nothing by waiting: the two paths do not meet.
+
+**Space first, then the sheet.** Desargues' theorem is usually met as a flat drawing full of lines, where three points in a row look like a coincidence. In space the two triangles lie on two sheets joined like an open book, each pair of sides meets because it lies on one wall through the eye, and the three points fall on the spine: the only line the sheets share. The flat drawing is a picture of that scene. A sketch of it, outside the repo, convinced the maintainer. It is not yet the whole proof: two triangles already on one sheet must first be lifted off it, and that is a step of the lesson.
+
+**A little space, without three.js.** M6 had no 3D by choice, and that choice stands for M6. Here lines, sheets and walls in space are needed, drawn in SVG as the globe and the bowl are, and turned with a finger.
 
 | Step | Content |
 | --- | --- |
-| 9.1 An arc in the engine | An arc with its length, wound round the circle and laid straight |
-| 9.2 Lesson: angles measured with the radius | `radians`, levels 2–4: the arc as long as the radius; why the ratio of arc and radius depends on the angle alone (VI.33). For very small angles the arc and the sine are nearly the same: the first door to calculus |
-| 9.3 Lesson: slopes and graphs | `slopes`, levels 2–4: a line that tilts, its slope as a tangent, its equation; then graphs that are not lines, and the question that opens calculus: what is the slope of a curve at one point? |
-| 9.4 Version 0.8 | As in 7.7 |
+| 9.1 Figures in space | Points, lines and flat sheets in space, a projection from a point onto a sheet, a view that turns with the finger and the arrows, and that a step can turn by itself, as it does with the globe. Claims on the random figures: points in a row, lines through one point, equal cross-ratios. The meaning of colour in these scenes, and its mark without colour ([design](design.md#colour-as-meaning)). Measured on the maintainer's phone before any lesson. The sources are found and read here |
+| 9.2 Lesson: the painter's window | `perspective`, levels 1–2: a sheet of glass between the eye and a railway. Rails that meet on the horizon, a tiled floor; what changes, lengths, angles, parallels, and what stays, straight lines and points on them |
+| 9.3 Lesson: points at infinity | `points-at-infinity`, levels 2–3: one point more for every direction, where parallel lines meet, and all of them on one line, the horizon of the picture. Two lines then always meet. The bridge is what the app already has: the central map of the sphere, the Klein disk. Not to be confused with the points at infinity of the hyperbolic plane, and the lesson says how they differ |
+| 9.4 Lesson: Desargues | `desargues`, levels 2–4: the two sheets, then the triangles on one sheet, lifted. Parallel sides, whose meeting point is at infinity. Level 4: planes where the theorem fails, and why no plane inside a space is one of them; it opens from Hilbert's lesson |
+| Pause | The maintainer reads the three lessons before the others begin, as in M8 |
+| 9.5 A construction the reader makes | The last of the three animations: the reader picks the points and draws the line or the circle, and the app says what came out. Tried first on I.1, which everyone knows. With the straightedge alone it serves 9.6 |
+| 9.6 Lesson: four points in a row | `cross-ratio`, levels 3–4: a projection changes lengths and their ratios, but not a ratio of ratios. The fourth point found with the straightedge alone; how to measure on a photograph |
+| 9.7 Lesson: the shadows of a circle | `shadows`, levels 1–4: a torch against a wall, tilted: circle, ellipse, parabola, hyperbola, one curve seen from different places. Then Pascal's theorem on the six points. It takes the first of the lessons on conic sections assessed on December 16, 2026; the gardener's string, foci and orbits stay for later |
+| 9.8 Version 0.8 | As in 7.7 |
 
-**For M7, M8 and M9**
+**Sources, all still to be found and read** in 9.1, before any lesson: a modern textbook with Desargues' theorem in space and in the plane, the cross-ratio and Pascal's theorem, free to read; a source for planes where Desargues' theorem fails; one for the history, Desargues, Pascal and the painters of the Renaissance, whose names and dates are not written until checked. Of the books already in use, Petrunin's is the first to look into; Heath's volume I names Desargues only in passing. For the conics, Apollonius edited by Heath (1896).
+
+**Not here:** homogeneous coordinates and matrices; a general lesson on duality, which 9.4 can show in a box; conic sections by their foci.
+
+## M10 — Radians and slopes (0.9)
+
+| Step | Content |
+| --- | --- |
+| 10.1 An arc in the engine | An arc with its length, wound round the circle and laid straight |
+| 10.2 Lesson: angles measured with the radius | `radians`, levels 2–4: the arc as long as the radius; why the ratio of arc and radius depends on the angle alone (VI.33). For very small angles the arc and the sine are nearly the same: the first door to calculus |
+| 10.3 Lesson: slopes and graphs | `slopes`, levels 2–4: a line that tilts, its slope as a tangent, its equation; then graphs that are not lines, and the question that opens calculus: what is the slope of a curve at one point? |
+| 10.4 Version 0.9 | As in 7.7 |
+
+**For M7, M8 and M10**
 
 **Sources**
 
@@ -323,8 +351,8 @@ M9  circle, VI.4 → radians → slopes and graphs → calculus
 
 ## Calculus
 
-After M9, and not yet planned. A first lesson could be the area of the circle, by polygons with more and more sides; then the slope of a curve, and the area under it.
+After M10, and not yet planned. A first lesson could be the area of the circle, by polygons with more and more sides; then the slope of a curve, and the area under it.
 
-## M10 — English, PWA, polish (1.0)
+## M11 — English, PWA, polish (1.0)
 
 The whole app in English, interface and lessons, written once the Italian is stable and reviewed by a native speaker; a way to choose the language; installable and offline as a PWA; an accessibility review. Parallel transport as its own lesson, the general Gauss–Bonnet proof and interactive tessellations come after 1.0.

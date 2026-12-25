@@ -1,5 +1,5 @@
 // All interface text lives here, never inline in components.
-// Italian first; English arrives with M10 (see docs/roadmap.md).
+// Italian first; English arrives with M11 (see docs/roadmap.md).
 
 import type { Language } from './engine/lesson/schema.ts'
 
