@@ -28,8 +28,8 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
 | M6 — Fifth postulate and curvature | Steps 6.1–6.9 built (Dec 24, 2026): five lessons, a row of triangles, a sphere that grows, a sheet that rolls. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.5** |
-| M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons. To close: the trial on the phone, the tag | **0.6** |
-| M8 — Similar shapes and trigonometry | Planned (Dec 25, 2026): ratios and similar triangles, then the sine in a triangle and the triangles that are not right | **0.7** |
+| M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons; tagged `v0.6.0`. To close: the trial on the phone | **0.6** |
+| M8 — Similar shapes and trigonometry | Planned in detail (Dec 25, 2026): seven lessons in two halves, four on similar shapes and three on trigonometry, with a pause between them for the maintainer's reading | **0.7** |
 | M9 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.8** |
 | M10 — English, PWA, polish | | **1.0** |
 
@@ -259,7 +259,7 @@ Thirteen lessons in three milestones, from finding a place with two numbers to t
 ```text
 M7  I.47 → coordinates → circle → waves
                            └→ sum of two angles ─────────┐
-M8  I.47 → the diagonal of the square                    │
+M8  larger and smaller → the diagonal of the square      │
     I.38, VI.1 → VI.2 → VI.4 ┬→ sine and cosine in a     │
                     circle ──┘  triangle → any triangle ←┘
 M9  circle, VI.4 → radians → slopes and graphs → calculus
@@ -285,15 +285,18 @@ M9  circle, VI.4 → radians → slopes and graphs → calculus
 
 | Step | Content |
 | --- | --- |
-| 8.1 Ratios in the engine | A measure that claims two ratios are equal, checked on the random figures as sums are now, and one that shows a ratio. A figure that grows from a point, with a factor the reader drags. Colours stay for equality: sides in proportion are not equal, and need a mark of their own, to be tried before any lesson |
-| 8.2 Lesson: the diagonal of the square | `diagonal`, levels 1–3, short: which fraction of the side measures the diagonal? None, however small the unit. After `i47`; it opens the question of what a ratio is |
-| 8.3 Lesson: larger and smaller | `similarity`, levels 1–2: a photo enlarged, a map, a scale model. Angles stay, sides are multiplied by one number, areas by its square (VI.19) |
+| 8.1 Ratios in the engine | A figure that grows from a point, with a factor the reader drags. Two ratios claimed equal, checked on the random figures: the formulas of 7.2 should be enough. A mark for sides in proportion: colour stays for equality, so they stay in ink with the factor written beside them ("× 2"), and only the equal angles are coloured. The maintainer tries the mark before any lesson |
+| 8.2 Lesson: larger and smaller | `similarity`, levels 1–2: a photo enlarged, a map, a scale model. Angles stay, sides are multiplied by one number, areas by its square (VI.19) |
+| 8.3 Lesson: the diagonal of the square | `diagonal`, levels 1–3, short: which fraction of the side measures the diagonal? None, however small the unit. Shown by folding the square: a smaller one comes out, with the same problem, without end. It opens the question of what a ratio is, which 8.4 needs |
 | 8.4 Lesson: a line parallel to a side | `vi2`, levels 2–4: VI.2, with Euclid's proof by areas. It rests on I.38 and VI.1, triangles under the same height, short citations to add with no lesson of their own. Level 4: ratios with no common unit, and how Euclid deals with them in Book V |
 | 8.5 Lesson: equal angles, sides in proportion | `vi4`, levels 2–4: the height of a tree from its shadow and a stick; VI.4 and its converse VI.5; the altitude of a right triangle (VI.8), and Pythagoras' theorem once more. In the other spaces: no models, and Wallis (F-108) |
-| 8.6 Lesson: sine, cosine, tangent | `right-triangle`, levels 2–4: a height when only an angle can be measured. The triangle inside the circle, enlarged: three ratios that depend on the angle alone. In the other spaces the ratio changes with the size |
-| 8.7 Lesson: Pythagoras corrected | `cosines`, levels 3–4: when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines. The three theorems of Pythagoras side by side (F-81) |
-| 8.8 Lesson: a triangle and its circle | `sines`, levels 3–4: the circle through the three vertices, equal angles on one arc (III.20, III.21), the law of sines. The first to leave out if the path grows too long |
+| Pause | The maintainer reads the four lessons on similar shapes before trigonometry begins. The version stays one |
+| 8.6 Lesson: sine, cosine, tangent | `right-triangle`, levels 2–4: a height from an angle and a distance. The triangle inside the circle, enlarged: three ratios that depend on the angle alone. In the other spaces the ratio changes with the size |
+| 8.7 Lesson: Pythagoras corrected | `cosines`, levels 3–4: when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines, proved with the coordinates of M7. The three theorems of Pythagoras side by side (F-81) |
+| 8.8 Lesson: a triangle and its circle | `sines`, levels 3–4: the circle through the three vertices, equal angles on one arc (III.20, III.21), the law of sines: a side over the sine of the angle opposite is the diameter. It brings the sine back to the circle |
 | 8.9 Version 0.7 | As in 7.7 |
+
+**Order and pause** (decided by the maintainer on December 25, 2026). Larger and smaller comes before the diagonal, which the first plan put at the start: it is easier, and whether two lengths always have a common unit is a question that VI.2 raises. The last lesson, which the first plan would leave out first, stays.
 
 ## M9 — Radians and slopes (0.8)
 
