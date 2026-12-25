@@ -2,7 +2,7 @@
 
 Geometry lessons in steps, from everyday objects to Euclid's proofs and beyond. The name is a tribute to Euclid's *Elements*, where the path starts.
 
-> **Status:** version 0.5, in Italian: https://iareb.github.io/Elements/. Twenty-seven lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. Four take place in the hyperbolic plane: one figure on four maps, triangles whose missing degrees are their area, two kinds of parallels, and what is left of Euclid there. Five ask what holds the three spaces together: the sentences worth as much as the fifth postulate, what is left without it, why hyperbolic geometry can be trusted, curvature, and Hilbert's axioms. The other 3 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
+> **Status:** version 0.6, in Italian: https://iareb.github.io/Elements/. Thirty-one lessons. Three begin from zero, with figures, symmetries and measures; two lay the foundations, what a space is and Euclid's postulates; ten prove theorems, from the equilateral triangle (I.1) to Pythagoras (I.47) and the angle in a semicircle (III.31). Four put numbers on the plane and set a point going round: coordinates, sine and cosine, waves, and the sum of two angles. Three take place on a globe you turn: the shortest way from Rome to Tokyo, the area of a triangle from its angles, and what is left of Euclid there. Four take place in the hyperbolic plane: one figure on four maps, triangles whose missing degrees are their area, two kinds of parallels, and what is left of Euclid there. Five ask what holds the three spaces together: the sentences worth as much as the fifth postulate, what is left without it, why hyperbolic geometry can be trusted, curvature, and Hilbert's axioms. The other 3 planned lessons have a card that says what they will be. The [roadmap](docs/roadmap.md) says what comes next.
 
 ## Why
 
@@ -29,6 +29,8 @@ For learners of every age: the path is organised by level of competence (looking
 - "Consulta", the list of definitions, postulates, common notions and propositions, to filter as you type; a stable link to every step
 - The whole path as one numbered way in stages, each lesson saying which ones come before it, read off the citations of the proofs; every lesson says what it rests on and where it is used, and a map shows it all
 - The whole path, with the lessons to come
+- A plane with numbers: coordinates with their signs, a point that goes round, and the wave it draws while it turns
+- Every section of a lesson one press away, from a bar that stays one line however many they are
 - "Argomenti", every lesson by stage, to filter by name: beside the home page on a wide screen, one press away on every other page
 - Sections seen, bookmarks and answers, kept on your device only and saved to a file when you want; no account and no tracking
 - Light and dark themes, three layouts, sources and checks in every section

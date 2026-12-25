@@ -211,7 +211,7 @@ Decided on December 15, 2026, after the maintainer asked for a nicer app. The mo
 - **Grounds.** The page is paper (or ink-blue night), figures and cards are sheets lying on it. Tests check that every line of a figure keeps 3:1 and every text 4.5:1 on each ground, in both themes.
 - **Angles are shapes.** The slice of an angle is filled, faint, in the colour of its class; the arcs over it stay the clear mark.
 - **Drawings.** The home page opens on the Pythagorean proof of I.32: the three angles come together along a straight edge. Every lesson, written or to come, has a small drawing (`src/art/Glyph.tsx`). Colour keeps its meaning there too: in the drawing of I.47 the two parts of the large square have the colours of the squares they equal.
-- **Ornament never borrows the colours of equality.** Buttons, tabs and marks of level use ink; links and progress use the link colour.
+- **Ornament never borrows the colours of equality.** Buttons and marks of level use ink; links and progress use the link colour.
 
 ## Colour as meaning
 
@@ -299,6 +299,10 @@ sections:
 **One path, in stages (December 18, 2026).** The home page shows the lessons once, as one numbered way in short stages, the themes of the catalogue: first steps, foundations, three stages of Book I, the sphere, and those to come. Each lesson says after which numbers it comes, the nearest lessons its proofs rest on, and the next one not seen whole is marked. The map of what rests on what stays, folded under the path: shown first, it confused who opened the app for the first time (the maintainer, December 18, 2026). The catalogue must put every lesson after those it rests on, or `pnpm lessons` refuses it.
 
 **The list of topics (M7, step 7.1).** The home page had grown to almost eight screens, and a lesson had to be looked for by scrolling. "Argomenti" lists every lesson under its stage, with a field that filters by title, stage or proposition number, and a link that asks "Consulta" the same. The stage of the lesson open now is unfolded. On the home page, from 80rem of width, it stays on the right; elsewhere a button in the bar opens it from the right, over the text, because a column always there would take room from the figure. On a phone it fills the screen, and the theme button moves into it, since the bar has no room for both. Asked for by the maintainer on December 25, 2026.
+
+**Axes, signs and waves (M7, step 7.2).** A length is never negative, so what has a sign is a coordinate, a difference or the value of a formula, shown under the figure as such and not beside a segment. The numbers of the axes are written over the lines of the figure, and the labels of the points keep off them. An angle can be counted all the way round, to the left, instead of being the smaller of two. A wave is always the height of something that turns: the figure says it with a point on a circle beside the curve, joined to it, and the two equal heights in one colour. Points can jump, to whole numbers or by 5°, so that the values a text speaks of can be found by hand; the claims are checked without the jumps. Several sliders stand side by side, to leave the height to the figure.
+
+**The bar of the sections (M7, step 7.7).** The sections of a lesson were tabs in a row that scrolled sideways, and with thirteen or fifteen of them the row was hard to use. The bar is now one line that never scrolls: the section open now, with its place ("4 di 13"), an arrow to the one before and one to the one after, and a strip with a part for each section, those seen in the colour of progress. Its name unfolds the whole list, numbered, in two columns where they fit. Asked for by the maintainer on December 25, 2026.
 
 **Starting from zero (M3, step 3.11).** The first button of the home page opens the first lesson of the path. Who knows the basics enters the sample lesson at the level of their choice, just below.
 

@@ -28,7 +28,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M4 — Sphere | Steps 4.1–4.6 built (Dec 18, 2026): a globe that turns, in SVG, at 90 frames a second on the maintainer's phone; two maps, the coastlines; three lessons on the sphere; tagged. To close: the maintainer's trial with a finger and the reading of the lessons | **0.3** |
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
 | M6 — Fifth postulate and curvature | Steps 6.1–6.9 built (Dec 24, 2026): five lessons, a row of triangles, a sphere that grows, a sheet that rolls. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.5** |
-| M7 — The circle and waves | Step 7.1 of seven built (Dec 25, 2026): the list of topics on every page. Then coordinates, sine and cosine on a circle, waves, the sum of two angles | **0.6** |
+| M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons. To close: the trial on the phone, the tag | **0.6** |
 | M8 — Similar shapes and trigonometry | Planned (Dec 25, 2026): ratios and similar triangles, then the sine in a triangle and the triangles that are not right | **0.7** |
 | M9 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.8** |
 | M10 — English, PWA, polish | | **1.0** |
@@ -274,12 +274,12 @@ M9  circle, VI.4 → radians → slopes and graphs → calculus
 | Step | Content |
 | --- | --- |
 | 7.1 The list of topics **(built)** | Every lesson one press away from every page, before the path grows longer: the stages, to open and close, and a field that filters by title. Beside the home page on a wide screen, in a panel from the right elsewhere |
-| 7.2 Axes and signs in the engine | Axes with numbers, coordinates and differences that can be negative, a curve given by a rule, and a point that draws it while another moves |
-| 7.3 Lesson: the plane with numbers | `coordinates`, levels 1–4: finding a place with two numbers, the four quadrants, the distance between two points by Pythagoras. The grid needs rectangles, so the fifth postulate. History: Descartes, with what he did not have, the pair of axes of today |
-| 7.4 Lesson: a point that goes round | `unit-circle`, levels 2–3: sine and cosine as the coordinates of the point, with their signs; sin² + cos² = 1 is Pythagoras; 30°, 45° and 60° from the equilateral triangle and the square; sin(180° − α) = sin α and the like, as symmetries |
-| 7.5 Lesson: waves | `waves`, levels 2–4: the height of the point that goes round, drawn along time, in degrees; period, height, shift |
-| 7.6 Lesson: one turn after another | `angle-sum`, levels 3–4: sine and cosine of a sum and of a difference. The distance between two points of the circle, worked out twice: from their coordinates, and after turning the figure until one point is on the axis |
-| 7.7 Version 0.6 | The whole path opened in the three layouts, checklists, home page with its new stage, "Consulta", README, version number |
+| 7.2 Axes and signs in the engine **(built)** | Axes with numbers, coordinates and differences that can be negative, a curve given by a rule, and a point that draws it while another moves |
+| 7.3 Lesson: the plane with numbers **(built)** | `coordinates`, levels 1–4: finding a place with two numbers, the four quadrants, the distance between two points by Pythagoras. The grid needs rectangles, so the fifth postulate. History: Descartes, with what he did not have, the pair of axes of today |
+| 7.4 Lesson: a point that goes round **(built)** | `unit-circle`, levels 2–3: sine and cosine as the coordinates of the point, with their signs; sin² + cos² = 1 is Pythagoras; 30°, 45° and 60° from the equilateral triangle and the square; sin(180° − α) = sin α and the like, as symmetries |
+| 7.5 Lesson: waves **(built)** | `waves`, levels 2–4: the height of the point that goes round, drawn along time, in degrees; period, height, shift |
+| 7.6 Lesson: one turn after another **(built)** | `angle-sum`, levels 3–4: sine and cosine of a sum and of a difference. The distance between two points of the circle, worked out twice: from their coordinates, and after turning the figure until one point is on the axis |
+| 7.7 Version 0.6 **(built)** | The bar of the sections made one line, with the list unfolding from it, asked for by the maintainer. Eight earlier lessons open the new ones where they speak of the same things. The whole path opened in the three layouts, at 1366 × 768 and 375 × 812; README and version 0.6.0. Left to the maintainer: the trial on the phone, the tag `v0.6.0` |
 
 ## M8 — Similar shapes and trigonometry (0.7)
 
