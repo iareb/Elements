@@ -16,10 +16,14 @@ import { TopicsButton } from './Topics.tsx'
 export function App() {
   const route = useRoute()
   useScrollMemory()
+  const found = route.page === 'lesson' ? resolveAddress(content, route.address) : undefined
   const tools = (
     <>
       <ThemeButton />
-      <TopicsButton current={route.page === 'lesson' ? route.address.split('/')[0] : undefined} />
+      <TopicsButton
+        current={route.page === 'lesson' ? route.address.split('/')[0] : undefined}
+        reading={Boolean(found)}
+      />
     </>
   )
   if (route.page === 'consulta') return <Consulta query={route.query} tools={tools} />
@@ -30,7 +34,6 @@ export function App() {
       <NotFound address={`tappa/${route.theme}`} />
     )
   if (route.page === 'lesson') {
-    const found = resolveAddress(content, route.address)
     if (found)
       // A new lesson starts with its own figures; the same lesson keeps its points between sections
       return (

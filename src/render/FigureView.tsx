@@ -41,7 +41,9 @@ import {
   FIT_TOP,
   gridLines,
   including,
+  nearest,
   pan,
+  pinch,
   toScene,
   zoom,
   ZOOM_STEP,
@@ -272,6 +274,9 @@ function endsOf(ends: readonly Figure<unknown>[] | undefined, names: readonly st
   })
 }
 
+/** How far from a point a finger still takes it: a target of 44 px, more than the 24 of WCAG 2.5.8 */
+const TOUCH = 22
+
 /** Keyboard step for moving a point, in screen pixels; with Shift, a fine step */
 const KEY_STEP = 8
 const FINE_STEP = 1
@@ -304,6 +309,8 @@ type Drag =
   | { kind: 'pan'; id: number; x: number; y: number }
   /** The globe turning under the finger */
   | { kind: 'turn'; id: number; x: number; y: number }
+  /** Two fingers: where they began, and the view they began with */
+  | { kind: 'pinch'; ids: [number, number]; from: [Point, Point]; view: View }
   /** view: frozen while a point is dragged, so the point stays under the pointer */
   | {
       kind: 'point'
@@ -508,6 +515,8 @@ export function FigureView<P>({
     [drawn, state, view, size, geometry, captions, low, play.replay, axesDrawn],
   )
   const press = useRef<{ name: string; x: number; y: number } | undefined>(undefined)
+  /** The fingers on the figure now, and where each is */
+  const fingers = useRef(new Map<number, Point>())
   const behind = useMemo(
     () => backdrop(chart, view, size, coast, scene.grid === 'unit'),
     [chart, view, size, coast, scene.grid],
@@ -536,28 +545,58 @@ export function FigureView<P>({
   }
 
   const onPointerDown = (e: PointerEvent<SVGSVGElement>) => {
+    if (e.pointerType === 'touch') {
+      // The first finger of a gesture: any other left here was lifted unseen
+      if (e.isPrimary) fingers.current.clear()
+      fingers.current.set(e.pointerId, local(e))
+      const [a, b] = [...fingers.current]
+      if (a && b && drag?.kind !== 'pinch') {
+        // A second finger: whatever the first was doing, the two now hold the figure
+        stopTurning()
+        press.current = undefined
+        e.currentTarget.setPointerCapture(e.pointerId)
+        setDrag({ kind: 'pinch', ids: [a[0], b[0]], from: [a[1], b[1]], view })
+        return
+      }
+    }
     if (drag || e.button !== 0) return
     play.stop()
     stopTurning()
     const pick = (e.target as Element).closest('[data-target]')?.getAttribute('data-target')
     press.current = pick ? { name: pick, x: e.clientX, y: e.clientY } : undefined
-    const target = (e.target as Element).closest('[data-point]')
-    const name = target?.getAttribute('data-point')
     const at = local(e)
+    // Where the targets of two points overlap, the point meant is the nearer, not the one above
+    const name =
+      (e.target as Element).closest('[data-point]') &&
+      nearest(
+        shapes.flatMap((s) =>
+          s.type === 'point' && movableSet.has(s.name) ? [{ name: s.name, x: s.cx, y: s.cy }] : [],
+        ),
+        at,
+        // The target has a rim, and a finger can be on it
+        TOUCH + 1,
+      )?.name
     e.currentTarget.setPointerCapture(e.pointerId)
-    if (name && movableSet.has(name)) {
+    if (name) {
       const p = figure.get(name)
       if (p?.kind !== 'point') return
       const c = chart.toChart(p.at)
       const s = toScene(view, size, at)
       setDrag({ kind: 'point', id: e.pointerId, name, dx: c.x - s.x, dy: c.y - s.y, view, reach })
-      ;(target as SVGGElement).focus()
+      for (const el of e.currentTarget.querySelectorAll<SVGGElement>('[data-point]'))
+        if (el.dataset.point === name) el.focus()
     } else setDrag({ kind: turns ? 'turn' : 'pan', id: e.pointerId, ...at })
   }
 
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
-    if (!drag || drag.id !== e.pointerId) return
     const at = local(e)
+    if (fingers.current.has(e.pointerId)) fingers.current.set(e.pointerId, at)
+    if (drag?.kind === 'pinch') {
+      const [a, b] = drag.ids.map((id) => fingers.current.get(id))
+      if (a && b) change(pinch(drag.view, size, drag.from, [a, b]))
+      return
+    }
+    if (!drag || drag.id !== e.pointerId) return
     if (drag.kind === 'pan') {
       change(pan(view, at.x - drag.x, at.y - drag.y))
       setDrag({ ...drag, ...at })
@@ -579,6 +618,12 @@ export function FigureView<P>({
   }
 
   const endDrag = (e: PointerEvent<SVGSVGElement>) => {
+    fingers.current.delete(e.pointerId)
+    if (drag?.kind === 'pinch') {
+      // With one finger lifted the other holds nothing, or the figure would jump under it
+      if (drag.ids.includes(e.pointerId)) setDrag(undefined)
+      return
+    }
     if (drag?.id !== e.pointerId) return
     setDrag(undefined)
     // A touch, not a drag of the view that began there
@@ -634,7 +679,7 @@ export function FigureView<P>({
             onPointerMove={onPointerMove}
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
-            className={drag?.kind === 'pan' || drag?.kind === 'turn' ? 'panning' : undefined}
+            className={drag && drag.kind !== 'point' ? 'panning' : undefined}
           >
             <title id="figure-title">{title}</title>
             <desc id="figure-desc">{description}</desc>
@@ -697,8 +742,7 @@ export function FigureView<P>({
                     className="movable"
                     onKeyDown={onPointKey(s.name)}
                   >
-                    {/* A target of 44 px for fingers, larger than the 24 px of WCAG 2.5.8 */}
-                    <circle cx={s.cx} cy={s.cy} r={22} className="hit" />
+                    <circle cx={s.cx} cy={s.cy} r={TOUCH} className="hit" />
                     <circle cx={s.cx} cy={s.cy} r={s.r + 3} className="focus-ring" />
                     <circle cx={s.cx} cy={s.cy} r={s.r} className={s.className} />
                   </g>

@@ -17,7 +17,9 @@ import {
   gridLines,
   gridStep,
   including,
+  nearest,
   pan,
+  pinch,
   toScene,
   toScreen,
   zoom,
@@ -101,6 +103,39 @@ describe('the view', () => {
     const s = toScreen(view, SIZE, p)
     const moved = toScreen(pan(view, 30, -20), SIZE, p)
     expect(moved).toEqual({ x: s.x + 30, y: s.y - 20 })
+  })
+
+  it('keeps under two fingers what was under them, while they part and move', () => {
+    const view = { center: point(1, 0), scale: 50 }
+    const from = [
+      { x: 300, y: 300 },
+      { x: 400, y: 300 },
+    ] as const
+    const to = [
+      { x: 250, y: 200 },
+      { x: 450, y: 200 },
+    ] as const
+    const after = pinch(view, SIZE, from, to)
+    expect(after.scale).toBe(100)
+    from.forEach((f, i) => {
+      const now = toScreen(after, SIZE, toScene(view, SIZE, f))
+      expect(now.x).toBeCloseTo(to[i]!.x)
+      expect(now.y).toBeCloseTo(to[i]!.y)
+    })
+    // Two fingers that do not move change nothing, and two at one place do not break the view
+    expect(pinch(view, SIZE, from, from)).toEqual(view)
+    expect(pinch(view, SIZE, [from[0], from[0]], to).scale).toBeGreaterThan(0)
+  })
+
+  it('takes the nearest point under a finger, of two at one place the one drawn last', () => {
+    const places = [
+      { name: 'A', x: 10, y: 10 },
+      { name: 'B', x: 20, y: 10 },
+      { name: 'C', x: 20, y: 10 },
+    ]
+    expect(nearest(places, { x: 12, y: 10 }, 22)?.name).toBe('A')
+    expect(nearest(places, { x: 19, y: 10 }, 22)?.name).toBe('C')
+    expect(nearest(places, { x: 90, y: 10 }, 22)).toBeUndefined()
   })
 
   it('spaces the grid at 1, 2 or 5 times a power of ten, and covers the whole screen', () => {

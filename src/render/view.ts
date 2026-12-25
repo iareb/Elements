@@ -200,6 +200,37 @@ export function pan(view: View, dx: number, dy: number): View {
   }
 }
 
+/**
+ * The view after two fingers went from one pair of places to another: what was between them stays
+ * between them. Told from where they began, so nothing adds up along the way.
+ */
+export function pinch(
+  view: View,
+  size: Size,
+  from: readonly [Point, Point],
+  to: readonly [Point, Point],
+): View {
+  const apart = ([a, b]: readonly [Point, Point]) => Math.max(Math.hypot(a.x - b.x, a.y - b.y), 1)
+  const middle = ([a, b]: readonly [Point, Point]) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
+  const [start, end] = [middle(from), middle(to)]
+  return pan(zoom(view, size, apart(to) / apart(from), start), end.x - start.x, end.y - start.y)
+}
+
+/** The nearest of some places, no farther than `within`; of two at the same place, the last */
+export function nearest<T extends Point>(
+  places: readonly T[],
+  at: Point,
+  within: number,
+): T | undefined {
+  let found: T | undefined
+  let least = within
+  for (const p of places) {
+    const d = Math.hypot(p.x - at.x, p.y - at.y)
+    if (d <= least) [found, least] = [p, d]
+  }
+  return found
+}
+
 /** The gap between grid lines, in scene units: 1, 2 or 5 times a power of ten, at least `minPixels` apart. */
 export function gridStep(scale: number, minPixels = 28): number {
   const raw = minPixels / scale

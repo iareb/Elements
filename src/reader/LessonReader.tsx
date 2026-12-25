@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { Glyph } from '../art/Glyph.tsx'
 import { Brand } from '../Brand.tsx'
 import { content } from '../content.ts'
@@ -31,6 +31,8 @@ import { namesIn, pointingAt, sceneWith } from '../engine/lesson/names.ts'
 import { addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
+import { useLayout } from '../layout.ts'
+import { LayoutChoice } from '../LayoutChoice.tsx'
 import { Level } from '../Level.tsx'
 import { go } from '../navigation.ts'
 import { setAnswer, toggleBookmark, visit } from '../progress.ts'
@@ -44,14 +46,7 @@ import { FigureNamesContext, type FigureNames } from './figureNames.ts'
 import { Markdown } from './Markdown.tsx'
 import { Question } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
-
-export type Layout = keyof typeof strings.layouts
-const LAYOUT_KEY = 'elements.layout'
-
-function savedLayout(): Layout {
-  const saved = localStorage.getItem(LAYOUT_KEY)
-  return saved && saved in strings.layouts ? (saved as Layout) : 'side'
-}
+import { useSwipe } from './useSwipe.ts'
 
 /** What a name in the text points at, and the state of the figure it belongs to */
 interface Pointed {
@@ -72,7 +67,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const def = lesson.def
   const texts = lesson.texts[LANG]
   const block = (key: string) => texts.blocks.get(key)
-  const [layout, setLayout] = useState<Layout>(savedLayout)
+  const layout = useLayout()
   // Positions of the free points of every scene, kept while the reader moves between steps
   // (points of the plane, the disk or the sphere: each scene's space knows them)
   const [positions, setPositions] = useState(() =>
@@ -89,7 +84,6 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const progress = useProgress()
   const stepBar = useRef<HTMLOListElement>(null)
   const textPane = useRef<HTMLElement>(null)
-  const swipe = useRef<{ x: number; y: number } | undefined>(undefined)
 
   const sections = def.sections
   const sectionIndex = sections.indexOf(section)
@@ -219,24 +213,10 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   }, [next, previous])
 
   // A horizontal swipe on the text, with a finger, does the same
-  const onSwipeStart = (e: PointerEvent) => {
-    if (e.pointerType === 'touch') swipe.current = { x: e.clientX, y: e.clientY }
-  }
-  const onSwipeEnd = (e: PointerEvent) => {
-    const start = swipe.current
-    swipe.current = undefined
-    if (!start) return
-    const dx = e.clientX - start.x
-    const dy = e.clientY - start.y
-    if (Math.abs(dx) < 60 || Math.abs(dy) > Math.abs(dx) / 2) return
-    const to = dx < 0 ? next : previous
+  useSwipe(textPane, (way) => {
+    const to = way === 'next' ? next : previous
     if (to) go({ page: 'lesson', address: to, highlight: false })
-  }
-
-  const chooseLayout = (l: Layout) => {
-    setLayout(l)
-    localStorage.setItem(LAYOUT_KEY, l)
-  }
+  })
 
   // A measure to work out, or to compare by eye, is not written under the figure meanwhile
   const workingOut =
@@ -327,23 +307,16 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
       <header className="bar">
         <Brand />
         <span className="lesson-title">
-          <a href={hrefOf({ page: 'stage', theme: stage.theme })}>{stage.title}</a>
-          <span aria-hidden="true"> › </span>
+          <span className="lesson-stage">
+            <a href={hrefOf({ page: 'stage', theme: stage.theme })}>{stage.title}</a>
+            <span aria-hidden="true"> › </span>
+          </span>
           {texts.title}
         </span>
         <a className="bar-link" href={hrefOf({ page: 'consulta', query: '' })}>
           {strings.consulta}
         </a>
-        <label className="layout-choice">
-          <span className="visually-hidden">{strings.layout}</span>
-          <select value={layout} onChange={(e) => chooseLayout(e.target.value as Layout)}>
-            {Object.entries(strings.layouts).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
+        <LayoutChoice />
         {tools}
       </header>
 
@@ -408,13 +381,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         )}
 
         <FigureNamesContext value={figureNames}>
-          <article
-            className="text-pane"
-            ref={textPane}
-            onPointerDown={onSwipeStart}
-            onPointerUp={onSwipeEnd}
-            onPointerCancel={() => (swipe.current = undefined)}
-          >
+          <article className="text-pane" ref={textPane}>
             <div className="text-top">
               <p className="kicker">
                 <Level level={section.level} />

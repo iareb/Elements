@@ -10,7 +10,7 @@ export function Brand() {
         <circle cx="1" cy="0.6" r="2" />
         <path d="M-1 0.6L1 0.6L0 -1.132Z" />
       </svg>
-      {strings.appName}
+      <span className="brand-name">{strings.appName}</span>
     </a>
   )
 }

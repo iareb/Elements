@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { content } from './content.ts'
 import { filterTopics, nextOnPath, seenWhole, type Topic } from './engine/lesson/topics.ts'
+import { LayoutChoice } from './LayoutChoice.tsx'
 import { useProgress } from './progressStore.ts'
 import { hrefOf } from './route.ts'
 import { stages } from './stages.ts'
@@ -122,7 +123,7 @@ export function TopicsAside() {
 }
 
 /** The same list on every other page, in a panel that opens from the right */
-export function TopicsButton({ current }: { current?: string }) {
+export function TopicsButton({ current, reading }: { current?: string; reading?: boolean }) {
   const dialog = useRef<HTMLDialogElement>(null)
   // The list is made when the panel opens, so it starts from the lesson open now
   const [open, setOpen] = useState(false)
@@ -177,6 +178,8 @@ export function TopicsButton({ current }: { current?: string }) {
                 {strings.close}
               </button>
             </div>
+            {/* On a phone the bar leaves its room to the title of the lesson */}
+            {reading && <LayoutChoice narrow />}
             <TopicList current={current} />
           </div>
         </dialog>
