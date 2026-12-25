@@ -17,7 +17,7 @@ Partire da poche regole e arrivare, un passo alla volta, al teorema di Pitagora.
 ## area numbers
 title: Figure e numeri
 
-Un punto si può scrivere con i numeri, e i numeri si possono disegnare.
+Punti scritti con i numeri, onde da disegnare, e figure che crescono senza cambiare forma.
 
 ## area spaces
 title: Altri spazi
@@ -58,6 +58,11 @@ Il teorema di Pitagora, il suo inverso, e l’angolo nel semicerchio.
 title: Il cerchio e le onde
 
 Un punto diventa due numeri. Poi comincia a girare, e i due numeri disegnano un’onda.
+
+## theme similar
+title: Figure simili
+
+Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è.
 
 ## theme sphere
 title: Sulla sfera

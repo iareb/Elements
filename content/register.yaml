@@ -1083,6 +1083,23 @@ F-136:
         at: 'section 7.2, introduction: the Greeks had the formulas in terms of chords',
       }
 
+F-137:
+  claim: >-
+    Euclid calls two rectilineal figures similar when their angles are severally equal and the sides about the equal angles proportional. The definition was known before him: Aristotle says that for figures similarity consists, perhaps, in having the sides proportional and the angles equal. Euclid does not say that corresponding sides must follow in the same order.
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'Book VI, Definition 1 and its note, p. 188' }
+
+F-138:
+  claim: >-
+    Similar triangles are to one another in the duplicate ratio of the corresponding sides (VI.19), and so are similar polygons, which are divided into as many similar triangles (VI.20). The duplicate ratio is the ratio of the first to the third of three magnitudes in proportion: a ratio taken twice, not doubled.
+  status: checked
+  sources:
+    - {
+        source: heath-1908-2,
+        at: 'Book VI, Prop. 19, pp. 232–233, and Prop. 20, pp. 235–238; Book V, Definition 9, p. 114',
+      }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -1907,3 +1924,31 @@ V-97:
   status: checked
   how: >-
     0.5 + 0.7071 = 1.2071; sin 30° cos 45° + cos 30° sin 45° = 0.3536 + 0.6124 = 0.9659.
+
+V-98:
+  claim: >-
+    A photograph 3 by 2: 6 by 2 and 5 by 4 have another shape, 6 by 4 has the same. The mountain, 1 along and 1.5 up on its left side, becomes less steep in the first and steeper in the second.
+  status: checked
+  how: >-
+    Width over height is 1.5, then 3, 1.25 and 1.5. The left side rises by 1.5 for 1, then by 1.5 for 2, by 3 for 1.67 and by 3 for 2.
+
+V-99:
+  claim: >-
+    A table 4 cm wide becomes 10 cm wide; a door 6 cm high becomes 15 cm high.
+  status: checked
+  how: >-
+    10 : 4 = 2.5 and 6 × 2.5 = 15; adding 6 would give 12.
+
+V-100:
+  claim: >-
+    A triangle with sides twice as long is cut into 4 copies of the first, one with sides three times as long into 9.
+  status: checked
+  how: >-
+    The four areas are checked on 1,000 random triangles by pnpm lessons. With three rows the copies are 5 + 3 + 1 = 9.
+
+V-101:
+  claim: >-
+    At 1 : 25,000 a centimetre is 250 m, 4 cm are 1 km, and a square centimetre is 62,500 m². At 1 : 50 a room 4 m wide is 8 cm wide.
+  status: checked
+  how: >-
+    25,000 cm = 250 m; 4 × 250 = 1,000 m; 250 × 250 = 62,500; 400 cm : 50 = 8 cm.

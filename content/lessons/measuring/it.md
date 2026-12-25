@@ -254,4 +254,4 @@ Con due quadrati piccoli se ne può fare uno solo, grande quanto i due insieme? 
 Per un pavimento quadrato con il lato di 1 metro servono 25 piastrelle. Quante ne servono, delle stesse, se il lato è di 2 metri?
 
 ### answer
-Ne servono 100. Raddoppia la lunghezza e raddoppia anche la larghezza: nel pavimento grande quello piccolo ci sta 4 volte.
+Ne servono 100. Raddoppia la lunghezza e raddoppia anche la larghezza: nel pavimento grande quello piccolo ci sta 4 volte. Succede con ogni figura: [Più grande, più piccolo](#/similarity/area).

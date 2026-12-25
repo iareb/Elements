@@ -30,7 +30,7 @@ post.3:
 
 ## Order and places
 
-`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the circle and on waves from 401, those on the sphere from 701. Two lessons cannot share a place.
+`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the circle and on waves from 401, those on similar shapes from 501, those on the sphere from 701. Two lessons cannot share a place.
 
 A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
 

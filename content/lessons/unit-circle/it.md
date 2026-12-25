@@ -216,7 +216,7 @@ title: Perché proprio raggio 1
 Una ruota vera non ha raggio 1. Ma con raggio 1 i conti vengono puliti: le coordinate **sono** seno e coseno, senza dover dividere per niente.
 
 ### explain
-Su una ruota di raggio 10, ogni misura è dieci volte più grande. L’altezza a 30° non è 0,5 ma 5. L’angolo resta quello.
+Su una ruota di raggio 10, ogni misura è dieci volte più grande. L’altezza a 30° non è 0,5 ma 5. L’angolo resta quello: è una figura [ingrandita](#/similarity/sides).
 
 Quindi basta conoscere il cerchio di raggio 1. Per tutti gli altri si moltiplica per il raggio.
 

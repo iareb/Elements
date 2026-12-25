@@ -550,6 +550,26 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       )}
     </>
   ),
+  // One triangle grown from a point into another of the same shape
+  similarity: () => {
+    const from: P = [6, 46]
+    const small: P[] = [
+      [15, 45],
+      [23, 47.5],
+      [17, 35],
+    ]
+    const large = small.map(([x, y]): P => [6 + 2.4 * (x - 6), 46 + 2.4 * (y - 46)])
+    return (
+      <>
+        {large.map((p, i) => (
+          <path key={i} className="faint" d={path([from, p])} />
+        ))}
+        {line(path(large, true))}
+        {line(path(small, true), 'thin filled')}
+        {dot(from)}
+      </>
+    )
+  },
   coordinates: () => (
     <>
       {[16, 28, 40, 52].map((n) => (

@@ -70,6 +70,7 @@ describe('the content', () => {
       'unit-circle',
       'waves',
       'angle-sum',
+      'similarity',
       'great-circles',
       'spherical-triangles',
       'euclid-on-the-sphere',

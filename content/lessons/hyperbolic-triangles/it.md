@@ -189,7 +189,7 @@ Non supera un certo limite. Gli angoli non possono scendere sotto 0°, quindi il
 ## section no-models
 title: Niente modellini
 
-Un architetto fa un modellino in scala: i lati sono più corti, gli angoli uguali. Proviamo nel piano iperbolico, al contrario. Prendi il triangolo ABC e raddoppia i due lati che partono da A.
+Un architetto fa un modellino [in scala](#/similarity/similar): i lati sono più corti, gli angoli uguali. Proviamo nel piano iperbolico, al contrario. Prendi il triangolo ABC e raddoppia i due lati che partono da A.
 
 ### explain
 **Che cosa succederebbe nel piano.** AD è il doppio di AB, e AE il doppio di AC. Con Euclide DE sarebbe il doppio di BC, e gli angoli resterebbero uguali. Il triangolo grande sarebbe il modellino ingrandito di quello piccolo.

@@ -159,7 +159,7 @@ title: L’idea di Wallis
 Il ragionamento è giusto, ma l’idea di partenza vale quanto il postulato. Nel piano iperbolico i triangoli simili di grandezza diversa [non esistono](#/hyperbolic-triangles/no-models).
 
 ### explain
-Quando ingrandisci una foto con due dita, tutto diventa più grande e gli angoli restano gli stessi. Ci sembra ovvio, ed è la stessa cosa che chiedeva Wallis.
+Quando [ingrandisci una foto](#/similarity) con due dita, tutto diventa più grande e gli angoli restano gli stessi. Ci sembra ovvio, ed è la stessa cosa che chiedeva Wallis.
 
 Nel piano iperbolico non si può. Se allunghi i lati, gli angoli si stringono: un triangolo grande e uno piccolo non hanno mai la stessa forma. Non è un difetto della macchina fotografica, è lo spazio. Quindi l’idea di Wallis non può venire dai primi quattro postulati, che lì valgono tutti.
 

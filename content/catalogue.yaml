@@ -13,6 +13,7 @@ themes:
   - { id: parallels, area: euclid, items: [i27, i32] }
   - { id: pythagoras, area: euclid, items: [i47, i48, iii31] }
   - { id: circle, area: numbers, items: [coordinates, unit-circle, waves, angle-sum] }
+  - { id: similar, area: numbers, items: [similarity] }
   - { id: sphere, area: spaces, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
   - {
       id: hyperbolic,
