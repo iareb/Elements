@@ -839,3 +839,97 @@ describe('a sphere that grows', () => {
     ])
   })
 })
+
+describe('a plane with numbers', () => {
+  const turner = (step?: number) =>
+    scene({
+      space: 'euclidean',
+      points: {
+        O: { at: [0, 0] },
+        E: { at: [1, 0] },
+        P: { at: [0, 1], movable: true, on: 'c', ...(step && { step }) },
+      },
+      objects: {
+        c: { circle: { center: 'O', radius: 1 } },
+        EOP: { angle: ['E', 'O', 'P'], whole: true },
+      },
+    })
+  const degreesAt = (t: number, step?: number) => {
+    const r = (t * Math.PI) / 180
+    const f = figureOf(turner(step), {
+      O: at(0, 0),
+      E: at(1, 0),
+      P: at(2 * Math.cos(r), 2 * Math.sin(r)),
+    })
+    return get(f, 'EOP', 'angle').degrees
+  }
+
+  it('counts a whole angle to the left, past 180°', () => {
+    for (const t of [30, 90, 179, 181, 200, 270, 359]) expect(degreesAt(t)).toBeCloseTo(t, 9)
+  })
+
+  it('moves by jumps: whole multiples on the squares, degrees on a circle', () => {
+    expect(degreesAt(47, 5)).toBeCloseTo(45, 9)
+    expect(degreesAt(358, 5)).toBeCloseTo(0, 9)
+    const free = scene({
+      space: 'euclidean',
+      points: { P: { at: [0, 0], movable: true, step: 1 } },
+      objects: {},
+    })
+    expectAt(figureOf(free, { P: at(2.4, -1.6) }), 'P', 2, -2)
+  })
+
+  const wave = scene({
+    space: 'euclidean',
+    axes: { degrees: 90 },
+    counts: {
+      t: { at: 90, from: 0, to: 720, as: 'angle' },
+      h: { at: 15, from: 0, to: 20, as: 'height' },
+    },
+    points: { O: { at: [0, 0] }, E: { at: [1, 0] } },
+    objects: {
+      w: { wave: { to: 't', height: 'h' } },
+      half: { wave: { to: 360, period: 180, shift: 45 } },
+      Q: { reached: { wave: 'w', at: 't' } },
+      P: { turn: { point: 'E', around: 'O', by: 't' } },
+    },
+  })
+
+  it('draws a wave over degrees, as high, as long and as far aside as it is told', () => {
+    const f = figureOf(wave, defaultPositions(E, wave))
+    // 90° is one unit across, and heights are counted in tenths
+    expectAt(f, 'Q', 1, 1.5)
+    expectAt(f, 'P', 0, 1)
+    const half = get(f, 'half', 'graph')
+    expect(half.at(45).y).toBeCloseTo(0, 12)
+    expect(half.at(90).y).toBeCloseTo(1, 12)
+    expect(half.at(270).y).toBeCloseTo(1, 12)
+  })
+
+  it('keeps the room of a wave while its sliders move, and follows them', () => {
+    const now = figureOf(wave, defaultPositions(E, wave))
+    const later = withCounts(wave, { t: 270, h: 10 })
+    const f = figureOf(later, defaultPositions(E, later))
+    expectAt(f, 'Q', 3, -1)
+    for (const g of [now, f]) {
+      const [low, high] = get(g, 'w', 'graph').frame
+      expect([low.x, low.y, high.x, high.y]).toEqual([0, -2, 8, 2])
+    }
+    expect(countsOf(wave, ['w', 'P'])).toEqual(['t', 'h'])
+  })
+
+  it('refuses axes on a sphere, and a wave with no degrees under it', () => {
+    const messages = (s: unknown) => checkScene(scene(s)).map((p) => p.message)
+    expect(messages({ space: 'sphere', axes: true, points: {}, objects: {} })).toEqual([
+      'axes with their numbers: only in the plane',
+    ])
+    expect(
+      messages({
+        space: 'euclidean',
+        axes: true,
+        points: {},
+        objects: { w: { wave: { to: 360 } } },
+      }),
+    ).toEqual(['w: a wave needs an axis in degrees (axes: { degrees: 90 })'])
+  })
+})

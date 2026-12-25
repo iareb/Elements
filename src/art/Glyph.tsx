@@ -550,6 +550,57 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       )}
     </>
   ),
+  coordinates: () => (
+    <>
+      {[16, 28, 40, 52].map((n) => (
+        <path key={n} className="faint" d={`M${n} 8V56M8 ${n}H56`} />
+      ))}
+      {line('M16 6V58M6 52H58')}
+      {line('M40 52V28H16', 'thin')}
+      {dot([40, 28], 3)}
+    </>
+  ),
+  'unit-circle': () => {
+    const p = onCircle(O, R, 40)
+    return (
+      <>
+        {line('M2 32H62M32 2V62', 'faint')}
+        {round()}
+        {line(path([O, p]))}
+        {stroke(path([[p[0], 32], p]), 1)}
+        {stroke(path([O, [p[0], 32]]), 2)}
+        {dot(p, 3)}
+      </>
+    )
+  },
+  waves: () => {
+    const wave = Array.from({ length: 57 }, (_, i): P => [
+      4 + i,
+      32 - 17 * Math.sin((2 * Math.PI * i) / 56),
+    ])
+    return (
+      <>
+        {line('M2 32H62', 'faint')}
+        {line(path(wave))}
+        {stroke('M18 32V15', 1)}
+        {dot([18, 15], 3)}
+      </>
+    )
+  },
+  'angle-sum': () => {
+    const [e, p, q] = [0, 35, 80].map((d) => onCircle(O, R, d)) as [P, P, P]
+    return (
+      <>
+        {round()}
+        {fill(slice(O, e, p, 15), 1)}
+        {fill(slice(O, p, q, 15), 2)}
+        {line(path([e, O, p]))}
+        {line(path([O, q]))}
+        {dot(p)}
+        {dot(q)}
+      </>
+    )
+  },
   'gauss-bonnet': () => (
     <>
       {line('M8 40Q20 20 34 14Q50 22 58 36Q44 42 36 54Q20 50 8 40Z')}

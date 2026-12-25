@@ -103,6 +103,9 @@ export function boundsOf(
       case 'polygon':
         for (const p of v.vertices) add(p.x, p.y)
         break
+      case 'graph':
+        for (const p of v.frame) add(p.x, p.y)
+        break
       case 'row':
         for (const p of v.triangles.flat()) add(p.x, p.y)
         break
@@ -120,6 +123,23 @@ export function boundsOf(
     if (before && extent(b!) > FAR * extent(before)) b = before
   }
   return b
+}
+
+/** A box that holds at least the places given */
+export function including(b: Bounds | undefined, ...places: Point[]): Bounds | undefined {
+  const [xs, ys] = [places.map((p) => p.x), places.map((p) => p.y)]
+  if (b) {
+    xs.push(b.minX, b.maxX)
+    ys.push(b.minY, b.maxY)
+  }
+  return xs.length
+    ? {
+        minX: Math.min(...xs),
+        minY: Math.min(...ys),
+        maxX: Math.max(...xs),
+        maxY: Math.max(...ys),
+      }
+    : b
 }
 
 /**
@@ -210,4 +230,44 @@ export function gridLines(
   for (let y = Math.ceil(bottomRight.y / step) * step; y <= topLeft.y; y += step)
     ys.push(toScreen(view, size, { x: 0, y }).y)
   return { xs, ys, step }
+}
+
+/** The gap between the numbers of an axis, in pixels at least */
+const NUMBERS_APART = 46
+/** The gaps an axis in degrees can have */
+const DEGREE_STEPS = [15, 30, 45, 90, 180, 360, 720, 1440, 3600]
+
+export interface AxisTicks {
+  /** Where each number of the axis across is on the screen, and of the one that goes up */
+  across: { at: number; value: number }[]
+  up: { at: number; value: number }[]
+}
+
+/** The numbers of the two axes; `degrees` for each unit across, when that axis is in degrees */
+export function axisTicks(view: View, size: Size, degrees?: number, unit = false): AxisTicks {
+  // With squares of side 1 no number is a part of one
+  const step = Math.max(gridStep(view.scale, NUMBERS_APART), unit ? 1 : 0)
+  const topLeft = toScene(view, size, { x: 0, y: 0 })
+  const bottomRight = toScene(view, size, { x: size.width, y: size.height })
+  const each = degrees ?? 1
+  const gap = degrees
+    ? (DEGREE_STEPS.find((d) => (d / each) * view.scale >= NUMBERS_APART) ?? 7200)
+    : step
+  const along = (from: number, to: number, by: number, at: (value: number) => number) => {
+    const first = Math.ceil(from / by)
+    return Array.from({ length: Math.max(0, Math.floor(to / by) - first + 1) }, (_, i) => {
+      // Rounded: 3 × 0.1 is not 0.3 for a computer, nor is −0 a number to write
+      const value = Number(((first + i) * by).toFixed(9)) + 0
+      return { at: at(value), value }
+    })
+  }
+  return {
+    across: along(
+      topLeft.x * each,
+      bottomRight.x * each,
+      gap,
+      (v) => toScreen(view, size, { x: v / each, y: 0 }).x,
+    ),
+    up: along(bottomRight.y, topLeft.y, step, (v) => toScreen(view, size, { x: 0, y: v }).y),
+  }
 }

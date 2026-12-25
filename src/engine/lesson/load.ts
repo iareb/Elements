@@ -3,6 +3,7 @@
 // files' text, so the same code runs in tests, in the command line check and in the browser.
 
 import { checkScene } from './check.ts'
+import { parseFormula, parseIdentity, type Formula } from './formula.ts'
 import { namesIn } from './measure.ts'
 import { parentsOf, ringOf } from './graph.ts'
 import { measuredNames } from './question.ts'
@@ -681,7 +682,7 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : ['line', 'circle', 'cycle', 'row', 'road'].includes(kind)
+          : ['line', 'circle', 'cycle', 'row', 'road', 'graph'].includes(kind)
             ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
             : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
@@ -729,6 +730,29 @@ function checkSection(
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
       if ('curvature' in m)
         return void checkName([...p, 'curvature'], m.curvature, target, report, ['polygon'])
+      if ('coordinates' in m)
+        return m.coordinates.forEach((n, j) => {
+          const kind = checkName([...p, 'coordinates', j], n, target, report)
+          if (kind && kind !== 'point')
+            report([...p, 'coordinates', j], `${n} is a ${kind}: only points have coordinates`)
+        })
+      if ('read' in m || 'identity' in m) {
+        const at = [...p, 'read' in m ? 'read' : 'identity']
+        let formulas: Formula[] = []
+        try {
+          formulas =
+            'read' in m ? Object.values(m.read).map(parseFormula) : parseIdentity(m.identity)
+        } catch (e) {
+          report(at, (e as Error).message)
+        }
+        for (const { name, coordinate } of formulas.flatMap((f) => f.names)) {
+          if (!coordinate && target.every(([, scene]) => name in (scene.counts ?? {}))) continue
+          const kind = checkName(at, name, target, report, coordinate ? undefined : [...LONG])
+          if (coordinate && kind && kind !== 'point')
+            report(at, `${name} is a ${kind}: only points have coordinates`)
+        }
+        return
+      }
       const field = (['values', 'equal', 'greater'] as const).find((f) => f in m) ?? 'sum'
       const kinds = new Set(
         namesIn(m).map((n, j) => {

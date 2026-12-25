@@ -23,9 +23,21 @@ export interface YamlFile {
   describe(path: Path): string
 }
 
-export function readYaml(path: string, text: string, problems: Problem[]): YamlFile | undefined {
+/** The last text of each file, already parsed: a change to one lesson does not parse the others again */
+const last = new Map<string, { text: string; doc: Document; lineCounter: LineCounter }>()
+
+function parsed(path: string, text: string) {
+  const kept = last.get(path)
+  if (kept?.text === text) return kept
   const lineCounter = new LineCounter()
   const doc = parseDocument(text, { lineCounter, prettyErrors: false })
+  const read = { text, doc: doc as Document, lineCounter }
+  last.set(path, read)
+  return read
+}
+
+export function readYaml(path: string, text: string, problems: Problem[]): YamlFile | undefined {
+  const { doc, lineCounter } = parsed(path, text)
   if (doc.errors.length > 0) {
     for (const error of doc.errors) {
       problems.push({
@@ -36,6 +48,7 @@ export function readYaml(path: string, text: string, problems: Problem[]): YamlF
     }
     return undefined
   }
+  // New values at every reading: only the document, which nothing changes, is kept
   const data: unknown = doc.toJS()
   return {
     path,

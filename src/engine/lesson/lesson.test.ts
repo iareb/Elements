@@ -66,6 +66,10 @@ describe('the content', () => {
       'i47',
       'i48',
       'iii31',
+      'coordinates',
+      'unit-circle',
+      'waves',
+      'angle-sum',
       'great-circles',
       'spherical-triangles',
       'euclid-on-the-sphere',
@@ -278,6 +282,7 @@ describe('lookup ("Consulta")', () => {
     // The thing itself comes before what only mentions it
     expect(lookup(content, 'cerchio', 'it').map((r) => r.title)).toEqual([
       'Cerchio',
+      'Cerchio di raggio 1',
       'Cerchio massimo',
       'Centro del cerchio (Def. 16)',
       'Semicerchio (Def. 18)',
@@ -313,6 +318,7 @@ describe('"Consulta" with nothing typed', () => {
       'Angolo retto e perpendicolare',
       'Angolo ottuso (Def. 11)',
       'Angolo acuto (Def. 12)',
+      'Seno e coseno',
       'Angolo di parallelismo',
     ])
 
@@ -678,7 +684,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, carry, row, mirror, angle, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

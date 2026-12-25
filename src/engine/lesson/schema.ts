@@ -56,6 +56,11 @@ export const pointDef = z.strictObject({
   movable: z.boolean().optional(),
   /** Stays on a segment, a line or a circle of the scene, at the place nearest to where it is put */
   on: objectName.optional(),
+  /**
+   * In the plane: moves by jumps, to whole multiples of this. Bound to a circle the jumps are in
+   * degrees, from the point of the circle at the right of its centre
+   */
+  step: z.number().positive().optional(),
 })
 
 export const objectDef = z.union([
@@ -109,7 +114,7 @@ export const objectDef = z.union([
   }),
   /** In the plane: the point level with the first and straight above or below the second */
   z.strictObject({ corner: pair, role }),
-  /** A point turned around another: so many degrees, or as much as an angle above; to the left unless clockwise */
+  /** A point turned around another: so many degrees, or as much as an angle above or a count of the scene; to the left unless clockwise */
   z.strictObject({
     turn: z.strictObject({
       point: objectName,
@@ -148,6 +153,30 @@ export const objectDef = z.union([
     angle: z.tuple([objectName, objectName, objectName]),
     /** A right angle by construction: marked with a small square, and checked on the random figures */
     right: z.literal(true).optional(),
+    /**
+     * In the plane: how much the first side turns to the left to reach the second, from 0° up to
+     * 360°, and not the smaller of the two angles between them
+     */
+    whole: z.literal(true).optional(),
+    role,
+  }),
+  /**
+   * In a plane whose axis across is in degrees: a wave from 0 to so many degrees, the height
+   * times the sine of the degrees, which begins again after each period and starts at the shift.
+   * Each is a number, or a count
+   */
+  z.strictObject({
+    wave: z.strictObject({
+      to: z.union([z.number().positive(), objectName]),
+      height: z.union([z.number(), objectName]).optional(),
+      period: z.union([z.number().positive(), objectName]).optional(),
+      shift: z.union([z.number(), objectName]).optional(),
+    }),
+    role,
+  }),
+  /** The point of a wave at so many degrees, or at a count; also past the end of what is drawn */
+  z.strictObject({
+    reached: z.strictObject({ wave: objectName, at: z.union([z.number(), objectName]) }),
     role,
   }),
   z.strictObject({ polygon: z.array(objectName).min(3), role }),
@@ -197,6 +226,21 @@ export const sceneDef = z.strictObject({
    */
   grid: z.enum(['unit', 'none']).optional(),
   /**
+   * In the plane: the two axes through the origin, with their numbers. With `degrees`, the axis
+   * across is in degrees, so many for each unit of the drawing, and its numbers start from 0.
+   * `shows` is what the view holds at least, [left, bottom, right, top], so that it keeps still
+   * while points move
+   */
+  axes: z
+    .union([
+      z.literal(true),
+      z.strictObject({
+        degrees: z.number().positive().optional(),
+        shows: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
+      }),
+    ])
+    .optional(),
+  /**
    * On the sphere: the place in front at the start, [latitude, longitude] in degrees, north up.
    * On the hyperboloid: from how high and from which side it is seen, in degrees
    */
@@ -220,6 +264,13 @@ export const sceneDef = z.strictObject({
         at: z.int().nonnegative(),
         from: z.int().nonnegative(),
         to: z.int().positive(),
+        /**
+         * What a slider moves: an angle, the period or the shift of a wave, in degrees; the
+         * height of a wave, in tenths
+         */
+        as: z.enum(['angle', 'height', 'period', 'shift']).optional(),
+        /** How far each step of the slider goes */
+        by: z.int().positive().optional(),
       })
       .refine((c) => c.from <= c.at && c.at <= c.to, { message: 'at must be between from and to' }),
   ).optional(),
@@ -281,6 +332,15 @@ export const measureDef = z.union([
    * each unit of the first, which is the curvature of the space
    */
   z.strictObject({ scene: id.optional(), curvature: objectName }),
+  /** No claim: where some points are, by their two numbers */
+  z.strictObject({ scene: id.optional(), coordinates: z.array(objectName).min(1) }),
+  /**
+   * No claim: values of formulas, each with what to call it, in mathematical notation:
+   * { 'sin α': 'y.P' }
+   */
+  z.strictObject({ scene: id.optional(), read: z.record(z.string().min(1).max(24), z.string()) }),
+  /** Two formulas that are equal on every figure: 'x.P^2 + y.P^2 = 1' (formula.ts) */
+  z.strictObject({ scene: id.optional(), identity: z.string() }),
 ])
 
 const visualState = {

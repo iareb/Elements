@@ -30,7 +30,7 @@ post.3:
 
 ## Order and places
 
-`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the sphere from 701. Two lessons cannot share a place.
+`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the circle and on waves from 401, those on the sphere from 701. Two lessons cannot share a place.
 
 A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
 
@@ -153,6 +153,43 @@ arrive: { DEF: ABC } # a polygon brings its corners, in the order written
 ```
 
 Only the points marked `movable` change in the random figures; the others stay where they are written, as they do for the reader.
+
+## Axes, coordinates and waves
+
+A scene of the plane can have the two axes, with their numbers, through the origin:
+
+```yaml
+axes: true # or, to say more:
+axes: { shows: [-5, -4, 5, 4] } # left, bottom, right, top: the view holds at least this, and keeps still
+points:
+  P: { at: [3, 2], movable: true, step: 1 } # jumps to whole numbers
+  Q: { at: [1, 0], movable: true, on: c, step: 5 } # bound to a circle, jumps by 5°
+objects:
+  EOP: { angle: [E, O, P], whole: true } # how far E turns to the left to reach P, up to 360°
+```
+
+With `degrees` the axis across is in degrees, so many for each unit of the drawing, and it can hold waves: the height times the sine, with a period and a shift. Each number can be a count, moved with a slider when it says what it is (`as`):
+
+```yaml
+axes: { degrees: 90 }
+counts:
+  t: { at: 60, from: 0, to: 360, as: angle, by: 5 } # or as: period, shift, height (in tenths)
+objects:
+  P: { turn: { point: E, around: O, by: t } }
+  w: { wave: { to: t, height: 1, period: 360, shift: 0 } } # drawn from 0° to t; only `to` is needed
+  Q: { reached: { wave: w, at: t } } # the point of the wave at t
+```
+
+Measures can show coordinates and formulas, and claim that two formulas are equal. A formula reads `x.P` and `y.P`, the measures of segments, angles and areas by their name, and counts; it has `+ - * / ^`, `sqrt`, `abs`, and `sin` and `cos` of degrees (`src/engine/lesson/formula.ts`):
+
+```yaml
+measure:
+  - { coordinates: [P] } # P (3; 2)
+  - { read: { 'sin α': 'y.P' } } # what to call it, in mathematical notation, and how to work it out
+  - { identity: 'x.P^2 + y.P^2 = 1' } # checked on the random figures, and not shown
+```
+
+The jumps of a point are for the reader: the random figures ignore them, so a claim holds everywhere.
 
 ## The sphere
 

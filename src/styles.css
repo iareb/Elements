@@ -1025,39 +1025,161 @@ select {
   }
 }
 
-/* position: what is hidden for the eye only stays inside the bar, and does not widen the page */
-.tabs {
+/* Where the reader is: one row, whatever the number of sections; the whole list unfolds from it */
+.section-bar {
   position: relative;
   flex: none;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--line);
-  scrollbar-width: none;
 }
 
-.tabs ol {
+.section-row {
   display: flex;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0 0.5rem;
-  list-style: none;
-  white-space: nowrap;
+  align-items: stretch;
+  justify-content: center;
 }
 
-.tabs a {
-  display: inline-block;
-  padding: 0.6rem 0.75rem 0.5rem;
-  border-bottom: 3px solid transparent;
-  color: var(--muted);
+.section-beside {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  color: var(--ink);
+  font-size: 1.6rem;
+  line-height: 1;
   text-decoration: none;
 }
 
-.tabs a:hover {
+a.section-beside:hover {
+  background: var(--raised);
+}
+
+.section-now {
+  display: inline-flex;
+  flex: 0 1 26rem;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
   color: var(--ink);
 }
 
-.tabs a[aria-current='page'] {
-  border-bottom-color: var(--ink);
+.section-now:hover {
+  background: var(--raised);
+}
+
+.section-place {
+  flex: none;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.section-title {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section-now svg {
+  flex: none;
+  fill: none;
+  stroke: currentcolor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+
+@media (max-width: 480px) {
+  .section-now {
+    gap: 0.4rem;
+    padding: 0;
+    font-size: 0.95rem;
+  }
+
+  .section-place {
+    font-size: 0.8rem;
+  }
+}
+
+/* One part for each section: those seen in the colour of progress, the one open now in ink */
+.section-strip {
+  display: flex;
+  gap: 2px;
+}
+
+.section-strip span {
+  flex: 1;
+  height: 4px;
+  background: var(--line);
+}
+
+.section-strip .seen-part {
+  background: var(--link);
+}
+
+.section-strip .now {
+  background: var(--ink);
+}
+
+.section-list {
+  position: fixed;
+  inset: var(--top, 6rem) 0 auto;
+  box-sizing: border-box;
+  width: min(46rem, 100vw);
+  max-height: calc(100dvh - var(--top, 6rem));
+  margin: 0 auto;
+  padding: 0.5rem;
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 0.6rem 0.6rem;
+  background: var(--raised);
+  box-shadow: var(--shadow-up);
   color: var(--ink);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Two columns where they fit, read downwards */
+.section-list ol {
+  margin: 0;
+  padding: 0;
+  columns: 20rem;
+  column-gap: 0.5rem;
+  list-style: none;
+}
+
+.section-list li {
+  break-inside: avoid;
+}
+
+.section-list a {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.4rem;
+  color: var(--ink);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.section-list a:hover {
+  background: var(--background);
+  text-decoration: underline;
+}
+
+.section-list a[aria-current] {
+  background: var(--background);
+  box-shadow: inset 3px 0 var(--link);
   font-weight: 600;
 }
 
@@ -1552,6 +1674,34 @@ select {
   text-align: center;
 }
 
+/* More than one slider: side by side, each with its name above, to leave the height to the figure */
+.counts {
+  flex: none;
+}
+
+.counts:has(> :nth-child(2)) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+  gap: 0 0.75rem;
+  padding: 0 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.counts > .stepper:not(:only-child) {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 0.25rem;
+  padding: 0.35rem 0;
+  border: 0;
+}
+
+.counts > .stepper:not(:only-child) input {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2rem;
+}
+
 .measures {
   flex: none;
   padding: 0.35rem 1rem 0.5rem;
@@ -1590,6 +1740,36 @@ select {
   stroke: var(--line);
   stroke-opacity: 0.6;
   stroke-width: 1;
+}
+
+/* The axes of a plane, between the grid and the figure */
+.axis {
+  fill: none;
+  stroke: var(--muted);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.axis-number,
+.axis-name {
+  fill: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--raised);
+  stroke-width: 4px;
+}
+
+.axis-number.side {
+  text-anchor: end;
+}
+
+.axis-name {
+  font-family: var(--book);
+  font-size: 16px;
+  font-style: italic;
 }
 
 .stroke {

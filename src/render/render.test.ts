@@ -6,8 +6,9 @@ import type { VisualState } from '../engine/lesson/state.ts'
 import { evaluate, defaultPositions } from '../engine/lesson/scene.ts'
 import { sceneDef } from '../engine/lesson/schema.ts'
 import { diskChart, EDGE, geometryOf, hemisphereChart, planeChart } from './chart.ts'
-import { backdrop, draw, SIZES, trace } from './draw.ts'
+import { axes, backdrop, draw, SIZES, trace } from './draw.ts'
 import {
+  axisTicks,
   boundsOf,
   fit,
   FIT_MARGIN,
@@ -15,6 +16,7 @@ import {
   FIT_TOP,
   gridLines,
   gridStep,
+  including,
   pan,
   toScene,
   toScreen,
@@ -756,5 +758,65 @@ describe('names and the buttons', () => {
     expect(x().x).toBeGreaterThan(260)
     const moved = x({ left: 262, bottom: 140 })
     expect(moved.x < 262 || moved.y > 140).toBe(true)
+  })
+})
+
+describe('axes with numbers', () => {
+  const view = { center: point(0, 0), scale: 60 }
+  const numbers = (degrees?: number) =>
+    axes(view, SIZE, axisTicks(view, SIZE, degrees), degrees).flatMap((s) =>
+      s.type === 'label' && s.className.startsWith('axis-number') ? [s.text] : [],
+    )
+
+  it('writes them with a true minus, and none where the axes cross', () => {
+    const texts = numbers()
+    expect(texts).toContain('−3')
+    expect(texts).toContain('3')
+    expect(texts).not.toContain('0')
+    expect(texts.join()).not.toContain('-')
+  })
+
+  it('counts degrees from where the axis begins', () => {
+    const across = numbers(90).filter((t) => t.endsWith('°'))
+    expect(across).toEqual(['90°', '180°', '270°', '360°', '450°', '540°'])
+  })
+
+  it('leaves out no part of what the scene asks to see', () => {
+    expect(including(undefined, point(0, 0), point(4, -1))).toEqual({
+      minX: 0,
+      minY: -1,
+      maxX: 4,
+      maxY: 0,
+    })
+  })
+})
+
+describe('an angle that goes past 180°', () => {
+  it('is drawn the long way round, to the left', () => {
+    const figure = new Map<string, Value<ReturnType<typeof point>>>([
+      [
+        'a',
+        {
+          kind: 'angle',
+          vertex: point(0, 0),
+          from: point(1, 0),
+          to: point(0, -1),
+          degrees: 270,
+          whole: true,
+        },
+      ],
+    ])
+    const state = {
+      scene: 's',
+      visible: ['a'],
+      highlighted: [],
+      classes: [],
+      roles: {},
+      labels: {},
+    } as VisualState
+    const shapes = draw(figure, state, { center: point(0, 0), scale: 100 }, SIZE)
+    const arc = shapes.find((s) => s.key === 'a-arc1')
+    // Large, and against the clock on a screen where y goes down
+    expect(arc?.type === 'path' && arc.d).toMatch(/A22 22 0 1 0 /)
   })
 })

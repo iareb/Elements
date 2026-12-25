@@ -10,7 +10,7 @@ import {
 } from 'react'
 import type { Point } from '../engine/plane.ts'
 import { arriving } from '../engine/lesson/motion.ts'
-import { radiusOf, segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
+import { degreesOf, radiusOf, segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import { cycleAt } from '../engine/space/ideal.ts'
 import type { Mat3, Vec3 } from '../engine/space/vec3.ts'
@@ -30,15 +30,17 @@ import {
   type Geometry,
 } from './chart.ts'
 import { dragged, keyed, turning, wheeled } from './turn.ts'
-import { backdrop, draw, type Shape } from './draw.ts'
+import { axes, backdrop, draw, type Shape } from './draw.ts'
 import { useArrival } from './useArrival.ts'
 import {
+  axisTicks,
   boundsOf,
   fit,
   FIT_MARGIN,
   FIT_SIDE_LABELS,
   FIT_TOP,
   gridLines,
+  including,
   pan,
   toScene,
   zoom,
@@ -97,6 +99,8 @@ const BUTTON = 44
 const ROOM = {
   round: { top: 30, bottom: 18, side: 14 },
   bowl: { top: 14, bottom: 14, side: 14 },
+  /** With axes: their numbers are below and at the left */
+  axes: { top: 24, bottom: 24, side: 24 },
 }
 /** Room above a figure for the names over its parts, in pixels */
 const FIT_CAPTION = 22
@@ -240,6 +244,17 @@ function chartedBounds(chart: Chart<unknown>, figure: Figure<unknown>, names: re
   }
 }
 
+/** What the view holds at least, when the scene has axes: where they cross, and what they ask for */
+function cornersOf({ axes }: SceneDef): Point[] {
+  if (!axes) return []
+  const [left, bottom, right, top] = (axes !== true && axes.shows) || [0, 0, 0, 0]
+  return [
+    { x: 0, y: 0 },
+    { x: left, y: bottom },
+    { x: right, y: top },
+  ]
+}
+
 /** Keyboard step for moving a point, in screen pixels; with Shift, a fine step */
 const KEY_STEP = 8
 const FINE_STEP = 1
@@ -248,6 +263,24 @@ const ARROWS: Record<string, [number, number]> = {
   ArrowRight: [1, 0],
   ArrowUp: [0, -1],
   ArrowDown: [0, 1],
+}
+
+/** A point of a circle of the plane one jump further, the way that goes more in a direction */
+function jumped<P>(
+  circle: { center: P; radius: number },
+  at: P,
+  degrees: number,
+  [right, down]: [number, number],
+): P {
+  const [c, p] = [circle.center, at] as unknown as [Point, Point]
+  const now = Math.atan2(p.y - c.y, p.x - c.x)
+  // The way to the left goes toward (−sin, cos); straight out or in, either is as good
+  const left = -Math.sin(now) * right - Math.cos(now) * down > -1e-9
+  const t = now + ((left ? 1 : -1) * degrees * Math.PI) / 180
+  return {
+    x: c.x + circle.radius * Math.cos(t),
+    y: c.y + circle.radius * Math.sin(t),
+  } as unknown as P
 }
 
 type Drag =
@@ -358,10 +391,11 @@ export function FigureView<P>({
       text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
   )
   const sheet = chart.kind === 'sheet'
-  /** Low, and with an outline of its own: the buttons go beside it */
-  const low = (model || bowl || sheet) && size.height < LOW
+  /** Low, and with an outline or axes of its own: the buttons go beside it */
+  const low = (model || bowl || sheet || Boolean(scene.axes)) && size.height < LOW
   // The names on a sheet are inside its edge, as those on the bowl
-  const room = bowl || (sheet && low) ? ROOM.bowl : low ? ROOM.round : undefined
+  const room =
+    bowl || (sheet && low) ? ROOM.bowl : low ? (scene.axes ? ROOM.axes : ROOM.round) : undefined
   const fitted = useMemo(
     () =>
       fit(
@@ -377,7 +411,10 @@ export function FigureView<P>({
                   ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
                   : chart.kind === 'half-plane'
                     ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
-                    : boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
+                    : including(
+                        boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
+                        ...cornersOf(scene),
+                      ),
         size,
         // A disk or a globe is round: it leaves the corner with the buttons free by itself;
         // names above the figures need a line more
@@ -412,6 +449,19 @@ export function FigureView<P>({
     [geometry, scene, figure, state.arrival],
   )
   const drawn = play.t < 1 && onTheWay ? onTheWay(play.t) : figure
+  const ticks = useMemo(
+    () => (scene.axes ? axisTicks(view, size, degreesOf(scene), scene.grid === 'unit') : undefined),
+    [scene, view, size],
+  )
+  // The lines behind the figure, the numbers over it: a line through one would hide it
+  const axesDrawn = useMemo(() => {
+    const all = ticks ? axes(view, size, ticks, degreesOf(scene)) : []
+    return {
+      lines: all.filter((s) => s.type !== 'label'),
+      numbers: all.filter((s) => s.type === 'label'),
+      all,
+    }
+  }, [ticks, view, size, scene])
   const shapes = useMemo(
     () =>
       draw(
@@ -422,8 +472,9 @@ export function FigureView<P>({
         geometry,
         captions,
         low ? { left: size.width - COLUMN, bottom: 8 + BUTTON * (play.replay ? 4 : 3) } : undefined,
+        axesDrawn.all,
       ),
-    [drawn, state, view, size, geometry, captions, low, play.replay],
+    [drawn, state, view, size, geometry, captions, low, play.replay, axesDrawn],
   )
   const press = useRef<{ name: string; x: number; y: number } | undefined>(undefined)
   const behind = useMemo(
@@ -435,8 +486,11 @@ export function FigureView<P>({
     () =>
       chart.kind !== 'plane' || scene.grid === 'none'
         ? { xs: [], ys: [] }
-        : gridLines(view, size, scene.grid === 'unit' ? 1 : undefined),
-    [chart.kind, scene.grid, view, size],
+        : // With numbers on the axes, a line of the grid for each of them
+          ticks && scene.grid !== 'unit'
+          ? { xs: ticks.across.map((t) => t.at), ys: ticks.up.map((t) => t.at) }
+          : gridLines(view, size, scene.grid === 'unit' ? 1 : undefined),
+    [chart.kind, scene.grid, view, size, ticks],
   )
   const movableSet = useMemo(() => new Set(movable), [movable])
 
@@ -508,7 +562,10 @@ export function FigureView<P>({
     const p = figure.get(name)
     if (!dir || p?.kind !== 'point') return
     e.preventDefault()
-    const step = (e.shiftKey ? FINE_STEP : KEY_STEP) / view.scale
+    const jump = scene.points[name]?.step ?? 0
+    const circle = figure.get(scene.points[name]?.on ?? '')
+    if (jump && circle?.kind === 'circle') return onMove(name, jumped(circle, p.at, jump, dir))
+    const step = Math.max((e.shiftKey ? FINE_STEP : KEY_STEP) / view.scale, jump)
     const c = chart.toChart(p.at)
     onMove(name, chart.fromChart({ x: c.x + dir[0] * step, y: c.y - dir[1] * step }))
   }
@@ -560,7 +617,7 @@ export function FigureView<P>({
               ))}
             </g>
             <g aria-hidden="true">
-              {[...behind, ...shapes].map((s) => {
+              {[...behind, ...axesDrawn.lines, ...shapes, ...axesDrawn.numbers].map((s) => {
                 switch (s.type) {
                   case 'path':
                     return (
@@ -690,6 +747,7 @@ const DEPTH: Value<unknown>['kind'][] = [
   'polygon',
   'circle',
   'cycle',
+  'graph',
   'line',
   'segment',
   'angle',
@@ -719,7 +777,7 @@ function TargetLayer({
         const s = shapes.find((x) => x.key === (kind === 'angle' ? `${name}-sector` : name))
         if (!s || s.type === 'label') return null
         const label = strings.target(kind, name, targets.names.indexOf(name) + 1)
-        const open = kind === 'segment' || kind === 'circle'
+        const open = kind === 'segment' || kind === 'circle' || kind === 'graph'
         const className = [
           'target',
           open ? 'open' : '',
@@ -733,7 +791,8 @@ function TargetLayer({
           s.type === 'path' ? (
             <path d={s.d} {...props} />
           ) : (
-            <circle cx={s.cx} cy={s.cy} r={s.r} {...props} />
+            // Around a point there is room for a finger: 44 px, with the stroke of .reach
+            <circle cx={s.cx} cy={s.cy} r={s.type === 'point' ? 13 : s.r} {...props} />
           )
         return (
           <g

@@ -33,8 +33,13 @@ export type Value<P> =
   | { kind: 'ideal'; direction: Vec3; at: P }
   /** A horocycle or an equidistant of the hyperbolic plane */
   | { kind: 'cycle'; cycle: Cycle }
-  /** The angle from-vertex-to, in degrees, in [0, 180] */
-  | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true }
+  /** The angle from-vertex-to, in degrees, in [0, 180]; or, when whole, how far the first side turns to the left, in [0, 360) */
+  | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true; whole?: true }
+  /**
+   * A wave: its point at so many degrees, how many are drawn, and two corners of the room it
+   * takes at its longest and highest, so that the view keeps still while it grows
+   */
+  | { kind: 'graph'; at: (degrees: number) => P; to: number; frame: [P, P] }
   /** Triangles side by side, each by its corners */
   | { kind: 'row'; triangles: P[][] }
   /** Equal segments one after the other: the bases of a row, or from tip to tip */
@@ -134,12 +139,14 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
       'turn' in def ||
       'mirror' in def ||
       'carry' in def ||
-      'antipode' in def
+      'antipode' in def ||
+      'reached' in def
     )
       kinds.set(name, 'point')
     else if ('angle' in def) kinds.set(name, 'angle')
     else if ('row' in def) kinds.set(name, def.row.of === 'triangles' ? 'row' : 'road')
     else if ('lune' in def) kinds.set(name, 'polygon')
+    else if ('wave' in def) kinds.set(name, 'graph')
     else kinds.set(name, 'polygon')
   }
   return kinds
@@ -171,8 +178,19 @@ export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
   const used = names.flatMap((n) => {
     const def = scene.objects[n]
     if (!def) return []
-    if ('row' in def) return [def.row.count]
-    return 'along' in def && typeof def.along.times === 'string' ? [def.along.times] : []
+    const read =
+      'row' in def
+        ? [def.row.count]
+        : 'along' in def
+          ? [def.along.times]
+          : 'turn' in def
+            ? [def.turn.by]
+            : 'wave' in def
+              ? [def.wave.to, def.wave.height, def.wave.period, def.wave.shift]
+              : 'reached' in def
+                ? [def.reached.at]
+                : []
+    return read.filter((c) => typeof c === 'string' && c in (scene.counts ?? {})) as string[]
   })
   return [...new Set([...whole, ...used])]
 }
@@ -227,7 +245,15 @@ export function evaluate<P>(
     const at = positions[name]
     if (at === undefined) return { ok: false, reason: `no position for point ${name}` }
     // A point bound to a curve waits for it
-    if (scene.points[name]!.on === undefined) figure.set(name, { kind: 'point', at })
+    if (scene.points[name]!.on === undefined)
+      figure.set(name, { kind: 'point', at: onStep(space, at, scene.points[name]!.step) })
+  }
+
+  /** A number, or a count of the scene as its slider means it: heights are in tenths */
+  const amount = (n: number | string | undefined, otherwise: number): number => {
+    const count = typeof n === 'string' ? scene.counts?.[n] : undefined
+    if (count) return count.as === 'height' ? count.at / 10 : count.at
+    return typeof n === 'number' ? n : otherwise
   }
 
   // Degenerate configurations are judged on the free points, before building on them
@@ -273,7 +299,8 @@ export function evaluate<P>(
     for (const [name, p] of Object.entries(scene.points)) {
       const v = figure.get(track)
       if (p.on !== track || !v) continue
-      figure.set(name, { kind: 'point', at: nearest(space, v, positions[name]!) })
+      const at = nearest(space, v, positions[name]!)
+      figure.set(name, { kind: 'point', at: p.step ? onStepOf(space, v, at, p.step) : at })
     }
     judge()
   }
@@ -404,8 +431,9 @@ export function evaluate<P>(
       const by = def.turn.by
       const angle = typeof by === 'string' ? figure.get(by) : undefined
       if (p === undefined || o === undefined) continue
-      if (typeof by === 'string' && angle?.kind !== 'angle') continue
-      const degrees = typeof by === 'number' ? by : angle?.kind === 'angle' ? angle.degrees : 0
+      const counted = typeof by === 'number' || by in (scene.counts ?? {})
+      if (!counted && angle?.kind !== 'angle') continue
+      const degrees = angle?.kind === 'angle' ? angle.degrees : amount(by, 0)
       const theta = ((def.turn.clockwise ? -degrees : degrees) * Math.PI) / 180
       figure.set(name, { kind: 'point', at: space.apply(space.rotation(o, theta), p) })
     } else if ('carry' in def) {
@@ -442,7 +470,8 @@ export function evaluate<P>(
       if (v === undefined) continue
       const [a, b] = [wayOf(def.angle[0], v), wayOf(def.angle[2], v)]
       if (a === undefined || b === undefined) continue
-      const degrees = (space.angle(v, a, b) * 180) / Math.PI
+      const smaller = (space.angle(v, a, b) * 180) / Math.PI
+      const degrees = def.whole && space.side(v, a, b) < 0 ? 360 - smaller : smaller
       figure.set(name, {
         kind: 'angle',
         vertex: v,
@@ -450,7 +479,31 @@ export function evaluate<P>(
         to: b,
         degrees,
         ...(def.right && { right: true }),
+        ...(def.whole && { whole: true }),
       })
+    } else if ('wave' in def) {
+      const { to, height, period, shift } = def.wave
+      const each = degreesOf(scene) ?? 1
+      const [h, p, s] = [amount(height, 1), amount(period, 360), amount(shift, 0)]
+      /** The most a number can become under its slider */
+      const most = (n: number | string | undefined, now: number) => {
+        const count = typeof n === 'string' ? scene.counts?.[n] : undefined
+        return count ? (now * count.to) / (count.at || 1) : now
+      }
+      const [far, high] = [
+        typeof to === 'string' ? (scene.counts?.[to]?.to ?? 0) : to,
+        Math.abs(h === 0 ? 1 : most(height, h)),
+      ]
+      figure.set(name, {
+        kind: 'graph',
+        at: (d) => space.fromScene([d / each, h * Math.sin((2 * Math.PI * (d - s)) / p)]),
+        to: amount(to, 0),
+        frame: [space.fromScene([0, -high]), space.fromScene([far / each, high])],
+      })
+    } else if ('reached' in def) {
+      const wave = figure.get(def.reached.wave)
+      if (wave?.kind !== 'graph') continue
+      figure.set(name, { kind: 'point', at: wave.at(amount(def.reached.at, 0)) })
     } else if (def.polygon.some(idealOf)) {
       // A triangle with corners at infinity, where the angle is 0: its area is the defect
       const corners = def.polygon.map((n) => {
@@ -545,6 +598,28 @@ export function lune<P>(space: Space<P>, a: P, n: P, b: P): Extract<Value<P>, { 
     vertices: [n, ...half(a), opposite, ...half(b).reverse()],
     area: 2 * space.angle(n, a, b),
   }
+}
+
+/** How many degrees a unit of the axis across is, when it is in degrees */
+export const degreesOf = (scene: SceneDef): number | undefined =>
+  typeof scene.axes === 'object' ? scene.axes.degrees : undefined
+
+/** The nearest point whose two numbers are whole multiples of a step */
+function onStep<P>(space: Space<P>, p: P, step: number | undefined): P {
+  if (!step) return p
+  const [x, y] = space.toScene(p)
+  // Through the number of steps, and rounded: 3 × 0.1 is not 0.3 for a computer
+  const jump = (n: number) => Number((Math.round(n / step) * step).toFixed(9))
+  return space.fromScene([jump(x), jump(y)])
+}
+
+/** The nearest point of a circle whose place, in degrees from the right of the centre, is a multiple of a step */
+function onStepOf<P>(space: Space<P>, v: Value<P>, p: P, step: number): P {
+  if (v.kind !== 'circle') return p
+  const [[cx, cy], [x, y]] = [space.toScene(v.center), space.toScene(p)]
+  const degrees = Math.round((Math.atan2(y - cy, x - cx) * 180) / Math.PI / step) * step
+  const t = (degrees * Math.PI) / 180
+  return space.fromScene([cx + v.radius * Math.cos(t), cy + v.radius * Math.sin(t)])
 }
 
 /** The point of a segment, a line or a circle nearest to a given one */

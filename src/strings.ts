@@ -16,6 +16,10 @@ const decimal = new Intl.NumberFormat('it-IT', {
   minimumFractionDigits: 2,
 })
 
+const upToTwo = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
+/** With its true minus, and not −0 for what is 0 but for rounding */
+const signed = (n: number) => upToTwo.format(Math.abs(n) < 0.005 ? 0 : n).replace('-', '−')
+
 export const strings = {
   appName: 'Elements',
   tagline:
@@ -120,6 +124,9 @@ export const strings = {
 
   // Reader
   sections: 'Sezioni della lezione',
+  place: (n: number, total: number) => `${n} di ${total}`,
+  previousSection: (title: string) => `Sezione precedente: ${title}`,
+  nextSection: (title: string) => `Sezione successiva: ${title}`,
   level: (n: number) => `Livello ${n}`,
   layout: 'Disposizione',
   layouts: { side: 'Affiancata', top: 'Figura sopra', classic: 'Classica' },
@@ -166,15 +173,22 @@ export const strings = {
   triangles: 'Triangoli in fila',
   oneFewer: 'Un triangolo in meno',
   oneMore: 'Un triangolo in più',
-  /** The two sliders: how large the sphere is, how much of a tube the sheet makes */
+  /** The sliders: how large the sphere is, how much of a tube the sheet makes, and the parts of a wave */
   sliders: {
     radius: { name: 'Raggio della sfera', value: (n: number) => String(n) },
     roll: { name: 'Foglio arrotolato', value: (n: number) => `${n}%` },
+    angle: { name: 'Angolo girato', value: (n: number) => `${n}°` },
+    height: { name: 'Altezza', value: (n: number) => upToTwo.format(n / 10) },
+    period: { name: 'Periodo', value: (n: number) => `${n}°` },
+    shift: { name: 'Spostamento', value: (n: number) => `${n}°` },
   },
   /** A triangle, its area, how far its angles are from 180°, and the second for each unit of the first */
   excess: (value: number) => `somma − 180° = ${decimal.format(value).replace('-', '−')}°`,
   forEachUnit: (value: number) =>
     `(somma − 180°) : area = ${decimal.format(value).replace('-', '−')}°`,
+  /** Where a point is, by its two numbers: a semicolon, since the comma is in the numbers */
+  coordinates: (name: string, x: number, y: number) => `${name} (${signed(x)}; ${signed(y)})`,
+  read: (name: string, value: number) => `${name} = ${signed(value)}`,
   measuresNote: 'Misurate su questa figura: non sono una prova.',
   /** Which space to draw, in a section that compares several */
   chooseScene: 'Spazio',

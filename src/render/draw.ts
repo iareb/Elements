@@ -14,7 +14,7 @@ import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { MARKS } from '../palette/palette.ts'
 import { bowlOutline, fromCentre, PLANE, type Chart, type Charted, type Geometry } from './chart.ts'
-import { toScreen, type Size, type View } from './view.ts'
+import { toScreen, type AxisTicks, type Size, type View } from './view.ts'
 
 /** Line widths and mark sizes, in screen pixels */
 export const SIZES = {
@@ -190,6 +190,8 @@ export function draw<P>(
   captions: Readonly<Record<string, string>> = {},
   /** What stands in the corner at the top right, over the figure: names keep out of it */
   buttons?: { left: number; bottom: number },
+  /** Drawn behind, and names keep off it too: the axes and their numbers */
+  around: readonly Shape[] = [],
 ): Shape[] {
   const { space, chart } = geometry
   const flat = chart.kind === 'plane'
@@ -271,7 +273,8 @@ export function draw<P>(
       cls === undefined &&
       markedAngles.some((m) => space.distance(m.vertex, v.vertex) < 1e-9 && m.degrees < v.degrees)
     const inner = around ? SIZES.outerArc : SIZES.arc
-    return { vertex, from, to, count, inner, outer: inner + (count - 1) * SIZES.arcGap }
+    const outer = inner + (count - 1) * SIZES.arcGap
+    return { vertex, from, to, count, inner, outer, ...(v.whole && { turned: v.degrees }) }
   }
 
   const visiblePoints: Point[] = []
@@ -362,6 +365,16 @@ export function draw<P>(
         // Twice this far from where it begins: near the edge, or past the rim of the bowl
         const s = bowl ? (chart.reach ?? 2) + 1 : FAR / 2
         curve(cycleAt(v.cycle) as unknown as (t: number) => P, -s, s)
+        break
+      }
+      case 'graph': {
+        // A quarter of a turn at a time, so that no wave is missed between two points
+        const parts = Math.ceil(v.to / 90)
+        const runs = Array.from({ length: parts }, (_, i) =>
+          trace(v.at, (v.to * i) / parts, (v.to * (i + 1)) / parts, place),
+        )
+        const d = pathOf(runs.flat())
+        if (d) stroke(d)
         break
       }
       case 'segment': {
@@ -463,17 +476,21 @@ export function draw<P>(
         // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs. A right
         // angle is a square instead, the mark everybody knows
         const cls = classOf.get(name)
-        const mark = v.right ? corner : arc
         const slice = v.right ? corner(a.vertex, a.from, a.to, a.outer, true) : undefined
         fills.push({
           type: 'path',
           key: `${name}-sector`,
-          d: slice ?? sector(a.vertex, a.from, a.to, a.outer),
+          d: slice ?? sector(a.vertex, a.from, a.to, a.outer, a.turned),
           width: 0,
           className: cls === undefined ? 'fill' : `sector ${colourOf(cls)}`,
         })
-        for (let i = 0; i < a.count; i++)
-          stroke(mark(a.vertex, a.from, a.to, a.inner + i * SIZES.arcGap), `${name}-arc${i + 1}`)
+        for (let i = 0; i < a.count; i++) {
+          const r = a.inner + i * SIZES.arcGap
+          const d = v.right
+            ? corner(a.vertex, a.from, a.to, r)
+            : arc(a.vertex, a.from, a.to, r, a.turned)
+          stroke(d, `${name}-arc${i + 1}`)
+        }
         break
       }
       case 'polygon': {
@@ -574,8 +591,10 @@ export function draw<P>(
   // Labels last, once every line is known: away from the middle of the figure, off the lines,
   // off each other and inside the screen
   const pieces = piecesOf(lines)
-  const distance = distanceToLines(lines, pieces)
-  const taken: { at: Point; half: number }[] = []
+  const distance = distanceToLines(lines, [...pieces, ...piecesOf([...around])])
+  const taken: { at: Point; half: number }[] = around.flatMap((s) =>
+    s.type === 'label' ? [{ at: s, half: spineOf(s.text) / 2 }] : [],
+  )
   /**
    * Writes a text at the first of the places that is clear. When none is, a point keeps its name,
    * at the clearest; what would be beside a segment, or in an angle, is left out with less room
@@ -672,9 +691,14 @@ export function draw<P>(
     if (!text || !a) continue
     const u = unit(a.vertex, a.from)
     const w = unit(a.vertex, a.to)
-    const len = Math.hypot(u.x + w.x, u.y + w.y)
+    const len = a.turned === undefined ? Math.hypot(u.x + w.x, u.y + w.y) : 0
     // A straight angle has no middle between its sides: straight up from one of them
-    const m = len > 1e-3 ? { x: (u.x + w.x) / len, y: (u.y + w.y) / len } : { x: u.y, y: -u.x }
+    const m =
+      a.turned !== undefined
+        ? turnedBy(u, a.turned / 2)
+        : len > 1e-3
+          ? { x: (u.x + w.x) / len, y: (u.y + w.y) / len }
+          : { x: u.y, y: -u.x }
     const half = spineOf(text)
     const halfAngle = Math.acos(Math.max(-1, Math.min(1, m.x * u.x + m.y * u.y)))
     /** Places one after the other away from the vertex, turned from the middle by a part of the half angle */
@@ -750,7 +774,9 @@ export function draw<P>(
             ? [v.from, v.to]
             : v.kind === 'point'
               ? [v.at]
-              : []
+              : v.kind === 'graph'
+                ? [topOf(v)]
+                : []
     const seen = at.map(place).filter((p) => p.visible)
     if (seen.length === 0) continue
     const xs = seen.map((p) => p.x)
@@ -805,9 +831,14 @@ function piecesOf(lines: Shape[]): [Point, Point][] {
 }
 
 /** Whether a direction from the vertex of an angle points between its two sides */
-function within(a: { vertex: Point; from: Point; to: Point }, d: Point): boolean {
+function within(a: { vertex: Point; from: Point; to: Point; turned?: number }, d: Point): boolean {
   const u = unit(a.vertex, a.from)
   const w = unit(a.vertex, a.to)
+  if (a.turned !== undefined) {
+    // To the left on paper, where y goes down on the screen
+    const degrees = (Math.atan2(u.y * d.x - u.x * d.y, u.x * d.x + u.y * d.y) * 180) / Math.PI
+    return (degrees + 360) % 360 <= a.turned
+  }
   const opening = u.x * w.x + u.y * w.y
   return d.x * u.x + d.y * u.y >= opening && d.x * w.x + d.y * w.y >= opening
 }
@@ -866,14 +897,30 @@ function ticks(name: string, m: Point, ahead: Point, count: number): Shape[] {
   return out
 }
 
-/** The arc of radius r at the vertex, from the side toward `from` to the side toward `to`, the short way. */
-function arc(vertex: Point, from: Point, to: Point, r: number): string {
+/** A direction of the screen turned to the left, as it is seen */
+function turnedBy(u: Point, degrees: number): Point {
+  const [c, s] = [Math.cos(degrees * RADIANS), Math.sin(degrees * RADIANS)]
+  return { x: u.x * c + u.y * s, y: u.y * c - u.x * s }
+}
+
+/** The first highest point of what is drawn of a wave */
+function topOf<P>(v: { at: (degrees: number) => P; to: number }): P {
+  const heights = Array.from({ length: Math.floor(v.to) + 1 }, (_, d) => (v.at(d) as Point).y)
+  return v.at(heights.findIndex((h) => h > Math.max(...heights) - 1e-9))
+}
+
+/**
+ * The arc of radius r at the vertex, from the side toward `from` to the side toward `to`: the short
+ * way, or to the left by the degrees it has `turned`.
+ */
+function arc(vertex: Point, from: Point, to: Point, r: number, turned?: number): string {
   const u = unit(vertex, from)
   const w = unit(vertex, to)
-  const sweep = u.x * w.y - u.y * w.x > 0 ? 1 : 0
+  const sweep = turned === undefined && u.x * w.y - u.y * w.x > 0 ? 1 : 0
+  const large = turned !== undefined && turned > 180 ? 1 : 0
   const s = { x: vertex.x + u.x * r, y: vertex.y + u.y * r }
   const e = { x: vertex.x + w.x * r, y: vertex.y + w.y * r }
-  return `M${f(s.x)} ${f(s.y)}A${r} ${r} 0 0 ${sweep} ${f(e.x)} ${f(e.y)}`
+  return `M${f(s.x)} ${f(s.y)}A${r} ${r} 0 ${large} ${sweep} ${f(e.x)} ${f(e.y)}`
 }
 
 /** The square in a right angle, as high as an arc of radius r is far: its two outer sides, or all of it */
@@ -887,8 +934,8 @@ function corner(vertex: Point, from: Point, to: Point, r: number, whole = false)
 }
 
 /** The slice between the two sides of an angle, up to a radius */
-function sector(vertex: Point, from: Point, to: Point, r: number): string {
-  return `${arc(vertex, from, to, r)}L${f(vertex.x)} ${f(vertex.y)}Z`
+function sector(vertex: Point, from: Point, to: Point, r: number, turned?: number): string {
+  return `${arc(vertex, from, to, r, turned)}L${f(vertex.x)} ${f(vertex.y)}Z`
 }
 
 /** The direction from one screen point to another */
@@ -950,6 +997,67 @@ export function clipped(
       })
       .join('') + 'Z'
   return { d, cut }
+}
+
+const number = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 6 })
+/** The same true minus as in the texts */
+const written = (n: number) => number.format(n).replace('-', '−')
+/** From an axis to the middle of its numbers, and how near the side of the screen they can go */
+const NUMBER_BELOW = 14
+const NUMBER_ASIDE = 9
+const NUMBER_EDGE = 12
+const AXIS_TICK = 3
+const ARROW = 7
+
+/**
+ * The two axes of a plane, with an arrow where each goes on growing and their numbers, 0 left out
+ * where they cross. When an axis is out of the screen, its numbers stay along the side.
+ */
+export function axes(view: View, size: Size, ticks: AxisTicks, degrees?: number): Shape[] {
+  const o = toScreen(view, size, { x: 0, y: 0 })
+  const out: Shape[] = []
+  const line = (key: string, d: string) =>
+    out.push({ type: 'path', key, d, width: 1.25, className: 'axis' })
+  const text = (key: string, x: number, y: number, t: string, className: string) =>
+    out.push({ type: 'label', key, x: f(x), y: f(y), text: t, className })
+  const [left, right] = [degrees ? Math.max(0, o.x) : 0, size.width]
+  const seenAcross = o.y >= 0 && o.y <= size.height && left < right
+  const seenUp = o.x >= 0 && o.x <= size.width
+  if (seenAcross) {
+    line('axis-x', `M${f(left)} ${f(o.y)}L${f(right)} ${f(o.y)}`)
+    line(
+      'axis-x-arrow',
+      `M${f(right - ARROW)} ${f(o.y - ARROW / 2)}L${f(right - 1)} ${f(o.y)}L${f(right - ARROW)} ${f(o.y + ARROW / 2)}`,
+    )
+  }
+  if (seenUp) {
+    line('axis-y', `M${f(o.x)} 0L${f(o.x)} ${f(size.height)}`)
+    line(
+      'axis-y-arrow',
+      `M${f(o.x - ARROW / 2)} ${ARROW}L${f(o.x)} 1L${f(o.x + ARROW / 2)} ${ARROW}`,
+    )
+  }
+  const inside = (n: number, end: number) => Math.min(end - NUMBER_EDGE, Math.max(NUMBER_EDGE, n))
+  const below = inside(o.y + NUMBER_BELOW, size.height)
+  const aside = Math.min(size.width - 4, Math.max(26, o.x - NUMBER_ASIDE))
+  for (const { at, value } of ticks.across) {
+    if (value === 0 || (degrees && value < 0)) continue
+    if (seenAcross)
+      line(`axis-x${value}`, `M${f(at)} ${f(o.y - AXIS_TICK)}L${f(at)} ${f(o.y + AXIS_TICK)}`)
+    // Not under the arrow, nor under the numbers of the other axis when that is at the side
+    if (at < size.width - 18 && (at > 40 || seenUp))
+      text(`axis-x${value}-n`, at, below, `${written(value)}${degrees ? '°' : ''}`, 'axis-number')
+  }
+  for (const { at, value } of ticks.up) {
+    if (value === 0) continue
+    if (seenUp)
+      line(`axis-y${value}`, `M${f(o.x - AXIS_TICK)} ${f(at)}L${f(o.x + AXIS_TICK)} ${f(at)}`)
+    if (at > 16 && at < size.height - (seenAcross ? 8 : 24))
+      text(`axis-y${value}-n`, aside, at, written(value), 'axis-number side')
+  }
+  if (seenAcross && !degrees) text('axis-x-name', right - 10, o.y - 14, 'x', 'axis-name')
+  if (seenUp) text('axis-y-name', o.x + 14, 10, 'y', 'axis-name')
+  return out
 }
 
 /** Every 30°: parallels from −60° to 60°, and the meridians */

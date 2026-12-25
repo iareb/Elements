@@ -2,6 +2,7 @@
 // evidence against a content mistake, not a proof: the proof is the text of the steps.
 
 import { seededRandom } from '../random.ts'
+import { parseIdentity, type Formula } from './formula.ts'
 import type { Lesson } from './load.ts'
 import { rightTouch } from './question.ts'
 import { defaultPositions, evaluate, kindsOf, spaceOf, withCounts, type Figure } from './scene.ts'
@@ -22,6 +23,26 @@ export interface MeasureReport {
 
 const RELATIVE_TOLERANCE = 1e-9
 
+/** Whether a measure claims something, and does not only show values */
+export const claims = (m: MeasureDef): m is Exclude<Claim, { right: string }> =>
+  !('values' in m || 'curvature' in m || 'coordinates' in m || 'read' in m)
+
+/** The value of a formula on a figure: undefined when something it reads is missing */
+export function valueIn(
+  formula: Formula,
+  scene: SceneDef,
+  figure: Figure<unknown>,
+): number | undefined {
+  const space = spaceOf(scene.space)
+  const value = formula.value((name, coordinate) => {
+    const v = figure.get(name)
+    if (coordinate)
+      return v?.kind === 'point' ? space.toScene(v.at)[coordinate === 'x' ? 0 : 1] : NaN
+    return valueOf(figure, name) ?? scene.counts?.[name]?.at ?? NaN
+  })
+  return Number.isFinite(value) ? value : undefined
+}
+
 export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureReport[] {
   const reports: MeasureReport[] = []
   for (const section of lesson.def.sections) {
@@ -39,7 +60,7 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
       ),
     ]
     for (const { where, m } of all) {
-      if ('values' in m || 'curvature' in m) continue // shown to the reader, with no claim to check
+      if (!claims(m)) continue // shown to the reader, with no claim to check
       const sceneName = sceneOf(m)!
       const scene = lesson.def.scenes![sceneName]!
       // Points the reader cannot move stay where they are written: with none to move, one figure is all there is
@@ -78,11 +99,20 @@ export function checkMeasures(lesson: Lesson, runs = 1000, seed = 1): MeasureRep
   return reports
 }
 
-type Claim = Exclude<MeasureDef, { values: string[] } | { curvature: string }> | { right: string }
+type Claim =
+  | Exclude<
+      MeasureDef,
+      | { values: string[] }
+      | { curvature: string }
+      | { coordinates: string[] }
+      | { read: Record<string, string> }
+    >
+  | { right: string }
 
 /** `unit` follows a number the claim compares with: ° for angles */
 function describe(m: Claim, unit: string): string {
   if ('right' in m) return `${m.right} = 90°`
+  if ('identity' in m) return m.identity
   if ('equal' in m) return m.equal.join(' = ')
   if ('greater' in m) return `${m.greater[0]} > ${m.greater.slice(1).join(', ')}`
   const sum = m.sum.join(' + ')
@@ -113,6 +143,13 @@ function checkOne(
     skipped: 0,
   }
   const space = spaceOf(scene.space)
+  // A claim holds everywhere, not only where the reader's points can jump
+  const smooth: SceneDef = {
+    ...scene,
+    points: Object.fromEntries(
+      Object.entries(scene.points).map(([n, p]) => [n, { ...p, step: undefined }]),
+    ),
+  }
 
   const random = seededRandom(seed)
   const written = defaultPositions(space, scene)
@@ -138,13 +175,14 @@ function checkOne(
             c.from + Math.floor(random() * (c.to - c.from + 1)),
           ]),
     )
-    const evaluation = evaluate(space, withCounts(scene, counts), positions)
+    const counted = withCounts(run === 0 ? scene : smooth, counts)
+    const evaluation = evaluate(space, counted, positions)
     if (!evaluation.ok || evaluation.degenerate) {
       report.skipped++
       continue
     }
     report.figures++
-    const failure = test(m, evaluation.figure)
+    const failure = test(m, counted, evaluation.figure)
     if (failure) {
       const where = Object.entries(positions)
         .map(
@@ -174,6 +212,7 @@ function valueOf(figure: Figure<unknown>, name: string): number | undefined {
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
   if ('curvature' in m) return [m.curvature]
+  if ('coordinates' in m || 'read' in m || 'identity' in m) return []
   if ('equal' in m) return m.equal
   if ('greater' in m) return m.greater
   const others = [m.equals, m['at-least']].flat().filter((n) => typeof n === 'string')
@@ -188,6 +227,7 @@ export function readings(measures: readonly MeasureDef[]): string[][] {
   const all = measures.flatMap((m): string[][] => {
     const each = (names: string[]) => names.map((n) => [n])
     if ('curvature' in m) return [] // read as three numbers (bending in scene.ts)
+    if ('coordinates' in m || 'read' in m || 'identity' in m) return []
     if ('values' in m) return [...each(m.values), ...(m.total ? [m.values] : [])]
     if ('equal' in m) return each(m.equal)
     if ('greater' in m) return each(m.greater)
@@ -206,11 +246,15 @@ function close(a: number, b: number): boolean {
 }
 
 /** Why the claim fails on this figure, or undefined when it holds. */
-function test(m: Claim, figure: Figure<unknown>): string | undefined {
+function test(m: Claim, scene: SceneDef, figure: Figure<unknown>): string | undefined {
   const read = (n: string) => {
     const v = valueOf(figure, n)
     if (v === undefined) throw new Error(`${n} has no measure in this figure`)
     return v
+  }
+  if ('identity' in m) {
+    const [a, b] = parseIdentity(m.identity).map((f) => valueIn(f, scene, figure))
+    return a !== undefined && b !== undefined && close(a, b) ? undefined : `${a} and ${b}`
   }
   if ('right' in m) {
     const v = read(m.right)

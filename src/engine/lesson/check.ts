@@ -2,7 +2,7 @@
 // where it is used, and is of the right kind; points lie where their space allows.
 // The messages are for whoever writes the lesson, so they name the object and say what to do.
 
-import { kindsOf, type Value } from './scene.ts'
+import { degreesOf, kindsOf, type Value } from './scene.ts'
 import type { SceneDef } from './schema.ts'
 
 export type Path = (string | number)[]
@@ -40,6 +40,10 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
           : 'the sphere'
       }, and this scene is in another space`,
     )
+  const planeOnly = (path: Path, what: string) =>
+    scene.space !== 'euclidean' && report(path, `${what}: only in the plane`)
+  if (scene.axes) planeOnly(['axes'], 'axes with their numbers')
+  if (scene.axes && scene.roll) report(['axes'], 'a sheet that rolls has no axes')
   if (scene.earth !== undefined && !sphere) report(['earth'], 'earth is for a scene on the sphere')
   if (scene.facing && !sphere && scene.projection !== 'hyperboloid')
     report(['facing'], 'facing is for what turns: the sphere and the hyperboloid')
@@ -48,6 +52,11 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
 
   for (const [name, p] of Object.entries(scene.points)) {
     defined.add(name)
+    if (p.step !== undefined) {
+      planeOnly(['points', name, 'step'], `${name} moves by jumps`)
+      if (p.on !== undefined && kinds.get(p.on) !== 'circle')
+        report(['points', name, 'step'], `${name}: on a curve, only a circle has jumps, in degrees`)
+    }
     const [x, y] = p.at
     if (scene.space === 'poincare-disk' && Math.hypot(x, y) >= 1)
       report(
@@ -196,13 +205,25 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     } else if ('turn' in def) {
       need(p, def.turn.point, ['point'], 'the point')
       need(p, def.turn.around, ['point'], 'the centre')
-      if (typeof def.turn.by === 'string') need(p, def.turn.by, ['angle'], 'the angle')
+      if (typeof def.turn.by === 'string' && !(def.turn.by in (scene.counts ?? {})))
+        need(p, def.turn.by, ['angle'], 'the angle')
     } else if ('mirror' in def) {
       need(p, def.mirror.point, ['point'], 'the point')
       def.mirror.in.forEach((n) => need(p, n, ['point'], 'the point'))
-    } else if ('angle' in def)
+    } else if ('wave' in def) {
+      if (degreesOf(scene) === undefined)
+        report(p, `${name}: a wave needs an axis in degrees (axes: { degrees: 90 })`)
+      for (const n of Object.values(def.wave)) if (typeof n === 'string') needCount(p, n)
+      const period = typeof def.wave.period === 'string' && scene.counts?.[def.wave.period]
+      if (period && period.from < 1)
+        report(['counts', def.wave.period as string], 'a period starts from 1° or more')
+    } else if ('reached' in def) {
+      need(p, def.reached.wave, ['graph'], 'the wave')
+      if (typeof def.reached.at === 'string') needCount(p, def.reached.at)
+    } else if ('angle' in def) {
       def.angle.forEach((n, i) => need(p, n, i === 1 ? ['point'] : ['point', 'ideal'], 'the point'))
-    else {
+      if (def.whole) planeOnly(p, `${name}: an angle counted all the way round`)
+    } else {
       def.polygon.forEach((n) => need(p, n, ['point', 'ideal'], 'the vertex'))
       if (ideals(def.polygon) > 0 && def.polygon.length !== 3)
         report(p, `${name}: only a triangle can have a vertex at infinity`)

@@ -15,7 +15,8 @@ import {
   withCounts,
 } from '../engine/lesson/scene.ts'
 import { restsOn, usedBy } from '../engine/lesson/graph.ts'
-import { readings } from '../engine/lesson/measure.ts'
+import { parseFormula } from '../engine/lesson/formula.ts'
+import { claims, readings, valueIn } from '../engine/lesson/measure.ts'
 import type {
   MeasureDef,
   QuestionDef,
@@ -36,6 +37,7 @@ import { updateProgress, useProgress } from '../progressStore.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { Citations } from './Citations.tsx'
+import { SectionBar } from './SectionBar.tsx'
 import { FigureNamesContext, type FigureNames } from './figureNames.ts'
 import { Markdown } from './Markdown.tsx'
 import { Question } from './Question.tsx'
@@ -83,7 +85,6 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
   const progress = useProgress()
-  const tabs = useRef<HTMLElement>(null)
   const stepBar = useRef<HTMLOListElement>(null)
   const textPane = useRef<HTMLElement>(null)
   const swipe = useRef<{ x: number; y: number } | undefined>(undefined)
@@ -183,11 +184,11 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     document.title = `${title} · ${texts.title} · ${strings.appName}`
   }, [title, texts.title])
 
-  // The active tab and step stay in sight; a new section starts from its top
+  // The active step stays in sight; a new section starts from its top
   useEffect(() => {
-    const options = { block: 'nearest', inline: 'nearest' } as const
-    tabs.current?.querySelector('[aria-current="page"]')?.scrollIntoView(options)
-    stepBar.current?.querySelector('[aria-current="step"]')?.scrollIntoView(options)
+    stepBar.current
+      ?.querySelector('[aria-current="step"]')
+      ?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
   }, [section.id, step?.id])
   useEffect(() => {
     textPane.current?.scrollTo({ top: 0 })
@@ -333,21 +334,14 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         {tools}
       </header>
 
-      <nav className="tabs" aria-label={strings.sections} ref={tabs}>
-        <ol>
-          {sections.map((s) => (
-            <li key={s.id}>
-              <a
-                href={hrefOf({ page: 'lesson', address: at(s), highlight: false })}
-                aria-current={s === section ? 'page' : undefined}
-              >
-                {block(`section ${s.id}`)?.fields.title ?? s.id}
-                {s !== section && progress.visited.includes(at(s)) && <Seen />}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </nav>
+      <SectionBar
+        current={sectionIndex}
+        sections={sections.map((s) => ({
+          address: at(s),
+          title: block(`section ${s.id}`)?.fields.title ?? s.id,
+          seen: progress.visited.includes(at(s)),
+        }))}
+      />
 
       <div className={hasFigure ? 'stage' : 'stage no-figure'}>
         {hasFigure && (
@@ -374,17 +368,19 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}
             </p>
-            {countsOf(scene!, state!.visible).map((name) => {
-              const count = scene!.counts![name]!
-              const onChange = (n: number) => setCounts((c) => ({ ...c, [name]: n }))
-              const slider =
-                name === scene!.radius ? 'radius' : name === scene!.roll?.by ? 'roll' : undefined
-              return slider ? (
-                <Slider key={name} what={slider} count={count} onChange={onChange} />
-              ) : (
-                <Stepper key={name} count={count} onChange={onChange} />
-              )
-            })}
+            <div className="counts">
+              {countsOf(scene!, state!.visible).map((name) => {
+                const count = scene!.counts![name]!
+                const onChange = (n: number) => setCounts((c) => ({ ...c, [name]: n }))
+                const slider =
+                  name === scene!.radius ? 'radius' : name === scene!.roll?.by ? 'roll' : count.as
+                return slider ? (
+                  <Slider key={name} what={slider} count={count} onChange={onChange} />
+                ) : (
+                  <Stepper key={name} count={count} onChange={onChange} />
+                )
+              })}
+            </div>
             {measures && figure && (
               <Measures
                 measures={measures}
@@ -575,9 +571,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               {...sectionSources(content, lesson, section, LANG)}
               // Values only shown to the reader claim nothing
               measured={
-                [section, ...(steps ?? [])]
-                  .flatMap((s) => s.measure ?? [])
-                  .filter((m) => !('values' in m || 'curvature' in m)).length
+                [section, ...(steps ?? [])].flatMap((s) => s.measure ?? []).filter(claims).length
               }
             />
           </article>
@@ -614,17 +608,6 @@ function Around({
 }
 
 /** A section already opened: a tick, and the words for a screen reader */
-function Seen() {
-  return (
-    <>
-      <span className="seen" aria-hidden="true">
-        ✓
-      </span>
-      <span className="visually-hidden">, {strings.seen}</span>
-    </>
-  )
-}
-
 /** The points of a scene where two lines meet, which can be as far away as you like */
 function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
   if (!scene) return new Set()
@@ -636,14 +619,14 @@ function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
   )
 }
 
-/** How large the sphere is, or how much the sheet is rolled */
+/** How large the sphere is, how much the sheet is rolled, or an angle or a part of a wave */
 function Slider({
   what,
   count,
   onChange,
 }: {
   what: keyof typeof strings.sliders
-  count: { at: number; from: number; to: number }
+  count: { at: number; from: number; to: number; by?: number }
   onChange: (n: number) => void
 }) {
   const { name, value } = strings.sliders[what]
@@ -654,6 +637,7 @@ function Slider({
         type="range"
         min={count.from}
         max={count.to}
+        step={count.by}
         value={count.at}
         aria-valuetext={value(count.at)}
         onChange={(e) => onChange(Number(e.target.value))}
@@ -792,6 +776,19 @@ function Measures({
       strings.excess(clean(excess)),
       strings.forEachUnit(clean(excess / area)),
     )
+  }
+  for (const m of measures) {
+    if ('coordinates' in m)
+      for (const n of m.coordinates) {
+        const v = figure.get(n)
+        if (v?.kind === 'point')
+          values.push(strings.coordinates(n, ...spaceOf(scene.space).toScene(v.at)))
+      }
+    if ('read' in m)
+      for (const [name, formula] of Object.entries(m.read)) {
+        const value = valueIn(parseFormula(formula), scene, figure)
+        if (value !== undefined) values.push(strings.read(name, value))
+      }
   }
   if (values.length === 0) return null
   return (
