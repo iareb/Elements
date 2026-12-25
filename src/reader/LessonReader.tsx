@@ -36,6 +36,7 @@ import { go } from '../navigation.ts'
 import { setAnswer, toggleBookmark, visit } from '../progress.ts'
 import { updateProgress, useProgress } from '../progressStore.ts'
 import { hrefOf } from '../route.ts'
+import { stageWith } from '../stages.ts'
 import { LANG, strings } from '../strings.ts'
 import { Citations } from './Citations.tsx'
 import { SectionBar } from './SectionBar.tsx'
@@ -120,6 +121,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         : at(section)
       : previousSection && at(previousSection)
 
+  const stage = stageWith(def.id)!
   // After the last section, the lesson that follows in the path
   const lessons = [...content.lessons.values()]
   const nextLesson = lessons[lessons.indexOf(lesson) + 1]
@@ -324,7 +326,11 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     <div className={`reader layout-${layout}`}>
       <header className="bar">
         <Brand />
-        <span className="lesson-title">{texts.title}</span>
+        <span className="lesson-title">
+          <a href={hrefOf({ page: 'stage', theme: stage.theme })}>{stage.title}</a>
+          <span aria-hidden="true"> › </span>
+          {texts.title}
+        </span>
         <a className="bar-link" href={hrefOf({ page: 'consulta', query: '' })}>
           {strings.consulta}
         </a>
@@ -571,6 +577,13 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               <p className="next-section">
                 <a href={hrefOf({ page: 'lesson', address: nextLesson.def.id, highlight: false })}>
                   {strings.nextLesson(nextLesson.texts[LANG].title)}
+                </a>
+              </p>
+            )}
+            {!next && (
+              <p className="next-section">
+                <a href={hrefOf({ page: 'stage', theme: stage.theme })}>
+                  {strings.wholeStage(stage.title)}
                 </a>
               </p>
             )}

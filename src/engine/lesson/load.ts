@@ -66,7 +66,7 @@ export interface Content {
   referenceTexts: Record<Language, Map<string, TextBlock>>
   lessons: Map<string, Lesson>
   catalogue: CatalogueDef
-  /** Blocks by "theme id" and "card id" */
+  /** Blocks by "area id", "theme id" and "card id" */
   catalogueTexts: Record<Language, Map<string, TextBlock>>
 }
 
@@ -87,6 +87,7 @@ const TEXT_FIELDS: Record<
   question: { required: [], optional: [], parts: ['answer'], anyField: true },
   ref: { required: ['title'], optional: [], parts: [] },
   /** The catalogue: a theme, and a lesson to come, with how it will be made under "### how" */
+  area: { required: ['title'], optional: [], parts: [] },
   theme: { required: ['title'], optional: [], parts: [] },
   card: { required: ['title'], optional: [], parts: ['how'] },
 }
@@ -113,7 +114,7 @@ export function loadContent(files: ContentFiles): { content?: Content; problems:
   for (const lang of LANGUAGES) {
     const f = files.catalogueTexts[lang]
     const text = readTextFile(f.path, f.text, problems)
-    catalogueTexts[lang] = indexBlocks(text, ['theme', 'card'], problems)
+    catalogueTexts[lang] = indexBlocks(text, ['area', 'theme', 'card'], problems)
   }
 
   const lessons = new Map<string, Lesson>()
@@ -370,6 +371,10 @@ function checkCatalogue(
     if (expected.has(`theme ${theme.id}`))
       report(['themes', i, 'id'], `two themes are called "${theme.id}"`)
     expected.add(`theme ${theme.id}`)
+    // An area is one heading: its themes stand together
+    if (expected.has(`area ${theme.area}`) && catalogue.themes[i - 1]?.area !== theme.area)
+      report(['themes', i, 'area'], `the themes of the area "${theme.area}" are not side by side`)
+    expected.add(`area ${theme.area}`)
     theme.items.forEach((item, j) => {
       const path = ['themes', i, 'items', j]
       if (placed.has(item)) report(path, `"${item}" is listed twice`)

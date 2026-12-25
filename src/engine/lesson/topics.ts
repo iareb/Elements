@@ -13,14 +13,19 @@ export interface Topic extends PathItem {
 
 export interface TopicStage {
   theme: string
+  /** Its place among the stages, from 1 */
+  number: number
+  area: string
   title: string
   topics: Topic[]
 }
 
 export function topicsOf(content: Content, lang: Language): TopicStage[] {
   const texts = content.catalogueTexts[lang]
-  return pathOf(content).map(({ theme, items }) => ({
+  return pathOf(content).map(({ theme, items }, i) => ({
     theme,
+    number: i + 1,
+    area: content.catalogue.themes[i]!.area,
     title: texts.get(`theme ${theme}`)?.fields.title ?? '',
     topics: items.map((item) => {
       const lesson = content.lessons.get(item.id)
@@ -54,6 +59,30 @@ export function filterTopics(stages: TopicStage[], query: string): TopicStage[] 
     )
     .filter((stage) => stage.topics.length > 0)
 }
+
+/** The stages under their areas, in the order of the path */
+export function areasOf(content: Content, stages: readonly TopicStage[], lang: Language) {
+  const areas: { area: string; title: string; about: string; stages: TopicStage[] }[] = []
+  for (const stage of stages) {
+    const last = areas.at(-1)
+    if (last?.area === stage.area) last.stages.push(stage)
+    else {
+      const text = content.catalogueTexts[lang].get(`area ${stage.area}`)
+      areas.push({
+        area: stage.area,
+        title: text?.fields.title ?? '',
+        about: text?.body ?? '',
+        stages: [stage],
+      })
+    }
+  }
+  return areas
+}
+
+/** How much of a lesson was opened, from 0 to 1 */
+export const shareSeen = (lesson: Lesson, visited: readonly string[]) =>
+  lesson.def.sections.filter((s) => visited.includes(`${lesson.def.id}/${s.id}`)).length /
+  lesson.def.sections.length
 
 /** Whether every section of a lesson was opened */
 export const seenWhole = (lesson: Lesson, visited: readonly string[]) =>

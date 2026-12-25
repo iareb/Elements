@@ -1,12 +1,11 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import { content } from './content.ts'
-import { filterTopics, nextOnPath, seenWhole, topicsOf } from './engine/lesson/topics.ts'
+import { filterTopics, nextOnPath, seenWhole, type Topic } from './engine/lesson/topics.ts'
 import { useProgress } from './progressStore.ts'
 import { hrefOf } from './route.ts'
-import { LANG, strings } from './strings.ts'
+import { stages } from './stages.ts'
+import { strings } from './strings.ts'
 import { ThemeButton } from './ThemeButton.tsx'
-
-const stages = topicsOf(content, LANG)
 
 /**
  * Every lesson under its stage, with a field that filters them by name. The stage of the lesson
@@ -48,7 +47,8 @@ function TopicList({ current }: { current?: string }) {
           open={filtering || stage.topics.some((t) => t.id === here)}
         >
           <summary>
-            {strings.stage(stages.findIndex((s) => s.theme === stage.theme) + 1, stage.title)}
+            {strings.stage(stage.number, stage.title)}
+            <SeenCount topics={stage.topics} visited={visited} />
           </summary>
           <ol>
             {stage.topics.map((t) => {
@@ -93,6 +93,21 @@ function TopicList({ current }: { current?: string }) {
         </p>
       )}
     </>
+  )
+}
+
+/** How many lessons of a stage were seen whole, once there is one */
+function SeenCount({ topics, visited }: { topics: Topic[]; visited: string[] }) {
+  const written = topics.flatMap((t) => content.lessons.get(t.id) ?? [])
+  const whole = written.filter((l) => seenWhole(l, visited)).length
+  if (whole === 0) return null
+  return (
+    <span className="topics-count">
+      <span aria-hidden="true">
+        {whole}/{written.length}
+      </span>
+      <span className="visually-hidden">, {strings.lessonsSeen(whole, written.length)}</span>
+    </span>
   )
 }
 

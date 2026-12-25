@@ -33,8 +33,9 @@ export const strings = {
     'Un triangolo con i tre angoli colorati. Gli stessi tre angoli, affiancati al vertice in alto, formano mezzo giro.',
   beginFromZero: 'Parti da zero',
   beginNote:
-    'Si comincia da figure, simmetrie e misure; le dimostrazioni vengono dopo. Se le basi le conosci già, scegli un livello qui sotto.',
-  resume: 'Riprendi da dove eri',
+    'Si comincia da figure, simmetrie e misure; le dimostrazioni vengono dopo. Se le basi le conosci già, apri la tappa che ti interessa.',
+  resume: 'Riprendi',
+  resumeAt: (title: string) => `Eri arrivato a «${title}».`,
   bookmarks: 'Segnalibri',
   levelsHeading: 'Un argomento, quattro livelli',
   levelsIntro: (title: string) =>
@@ -62,7 +63,26 @@ export const strings = {
   },
   pathHeading: 'Il percorso',
   pathIntro:
-    'Tutte le lezioni in ordine, a tappe: puoi seguirle una dopo l’altra. Accanto a una lezione, «dopo» dice quali numeri vengono prima: le sue dimostrazioni usano quelle. Le lezioni in arrivo hanno una scheda che dice di che cosa parleranno.',
+    'Le lezioni sono raccolte in tappe. Puoi seguirle in ordine, oppure aprire quella che ti incuriosisce.',
+  stageNumber: (n: number) => `Tappa ${n}`,
+  stageOf: (n: number, total: number) => `Tappa ${n} di ${total}`,
+  /** On the card of a stage: the first lesson not seen whole is in it */
+  nextIsHere: 'Prossima lezione',
+  lessonsSeen: (seen: number, total: number) =>
+    seen === 0
+      ? total === 1
+        ? '1 lezione'
+        : `${total} lezioni`
+      : seen === total
+        ? 'Vista tutta'
+        : seen === 1
+          ? `Vista 1 lezione su ${total}`
+          : `Viste ${seen} lezioni su ${total}`,
+  lessonsToCome: (n: number) => (n === 1 ? '1 lezione in arrivo' : `${n} lezioni in arrivo`),
+  stagesBeside: 'Tappe vicine',
+  stageBefore: '← Tappa precedente',
+  stageAfter: 'Tappa successiva →',
+  wholeStage: (title: string) => `Tutte le lezioni della tappa «${title}»`,
   stage: (n: number, title: string) => `Tappa ${n} · ${title}`,
   after: (numbers: number[]) =>
     `dopo ${numbers.length === 1 ? 'la' : 'le'} ${numbers.join(numbers.length === 2 ? ' e ' : ', ').replace(/, (\d+)$/, ' e $1')}`,

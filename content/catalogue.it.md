@@ -1,8 +1,33 @@
 <!--
 Testo italiano del catalogo: i temi e le schede delle lezioni in arrivo. Ogni blocco comincia con
-"## theme <id>" o "## card <id>", come in catalogue.yaml. Una scheda dice di che cosa parlerà la
+"## area <id>", "## theme <id>" o "## card <id>", come in catalogue.yaml. Una scheda dice di che cosa parlerà la
 lezione e, sotto "### how", come sarà fatta.
 -->
+
+## area basics
+title: Le basi
+
+Per cominciare senza sapere niente di geometria.
+
+## area euclid
+title: Le dimostrazioni di Euclide
+
+Partire da poche regole e arrivare, un passo alla volta, al teorema di Pitagora.
+
+## area numbers
+title: Figure e numeri
+
+Un punto si può scrivere con i numeri, e i numeri si possono disegnare.
+
+## area spaces
+title: Altri spazi
+
+Che cosa resta vero, e che cosa cambia, quando lo spazio non è piatto.
+
+## area beyond
+title: Più avanti
+
+Dove porterà il percorso.
 
 ## theme foundations
 title: Le fondamenta
@@ -27,7 +52,7 @@ Quando due rette non si incontrano, e perché gli angoli di un triangolo fanno 1
 ## theme pythagoras
 title: Pitagora e il cerchio
 
-Il teorema di Pitagora, il suo inverso, e l'angolo nel semicerchio.
+Il teorema di Pitagora, il suo inverso, e l’angolo nel semicerchio.
 
 ## theme circle
 title: Il cerchio e le onde
@@ -50,9 +75,9 @@ title: Il quinto postulato e la curvatura
 Perché il quinto postulato ha fatto discutere tanto, e che cosa tiene insieme i tre spazi.
 
 ## theme later
-title: Più avanti
+title: Approfondimenti
 
-Approfondimenti previsti dopo la versione 1.0.
+Lezioni previste dopo la versione 1.0.
 
 ## card parallel-transport
 title: Il trasporto parallelo

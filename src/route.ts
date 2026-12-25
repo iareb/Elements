@@ -5,6 +5,8 @@
 export type Route =
   | { page: 'home' }
   | { page: 'consulta'; query: string }
+  /** A stage of the path, with its lessons: #/tappa/sphere */
+  | { page: 'stage'; theme: string }
   /** highlight: opened from "Consulta", with the essential text marked */
   | { page: 'lesson'; address: string; highlight: boolean }
 
@@ -14,6 +16,8 @@ export function parseRoute(hash: string): Route {
   const address = path.replace(/\/+$/, '')
   if (address === '') return { page: 'home' }
   if (address === 'consulta') return { page: 'consulta', query: params.get('q') ?? '' }
+  if (address.startsWith('tappa/'))
+    return { page: 'stage', theme: decodeURIComponent(address.slice('tappa/'.length)) }
   return {
     page: 'lesson',
     address: decodeURIComponent(address),
@@ -27,6 +31,8 @@ export function hrefOf(route: Route): string {
       return '#/'
     case 'consulta':
       return route.query ? `#/consulta?q=${encodeURIComponent(route.query)}` : '#/consulta'
+    case 'stage':
+      return `#/tappa/${route.theme}`
     case 'lesson':
       return `#/${route.address}${route.highlight ? '?evidenzia' : ''}`
   }

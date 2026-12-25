@@ -2,12 +2,14 @@ import { useEffect } from 'react'
 import { content } from './content.ts'
 import { resolveAddress } from './engine/lesson/state.ts'
 import { Home } from './home/Home.tsx'
+import { StagePage } from './home/StagePage.tsx'
 import { ComingSoon } from './reader/ComingSoon.tsx'
 import { Consulta } from './reader/Consulta.tsx'
 import { LessonReader } from './reader/LessonReader.tsx'
 import { useRoute, useScrollMemory } from './navigation.ts'
 import { hrefOf } from './route.ts'
 import { strings } from './strings.ts'
+import { stageOf } from './stages.ts'
 import { ThemeButton } from './ThemeButton.tsx'
 import { TopicsButton } from './Topics.tsx'
 
@@ -21,6 +23,12 @@ export function App() {
     </>
   )
   if (route.page === 'consulta') return <Consulta query={route.query} tools={tools} />
+  if (route.page === 'stage')
+    return stageOf(route.theme) ? (
+      <StagePage key={route.theme} theme={route.theme} tools={tools} />
+    ) : (
+      <NotFound address={`tappa/${route.theme}`} />
+    )
   if (route.page === 'lesson') {
     const found = resolveAddress(content, route.address)
     if (found)

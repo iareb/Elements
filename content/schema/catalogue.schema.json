@@ -16,6 +16,10 @@
             "type": "string",
             "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
           },
+          "area": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+          },
           "items": {
             "minItems": 1,
             "type": "array",
@@ -27,6 +31,7 @@
         },
         "required": [
           "id",
+          "area",
           "items"
         ],
         "additionalProperties": false

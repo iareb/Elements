@@ -586,7 +586,10 @@ export const cardDef = z.strictObject({
 export const catalogueDef = z.strictObject({
   /** The lesson that crosses the four levels, where the home page suggests to begin */
   sample: id,
-  themes: z.array(z.strictObject({ id, items: z.array(id).min(1) })).min(1),
+  themes: z
+    // The area is the heading a theme stands under on the home page, with its neighbours
+    .array(z.strictObject({ id, area: id, items: z.array(id).min(1) }))
+    .min(1),
   cards: z.record(id, cardDef),
 })
 

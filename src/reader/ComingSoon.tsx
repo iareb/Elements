@@ -4,6 +4,7 @@ import { content } from '../content.ts'
 import { Glyph } from '../art/Glyph.tsx'
 import { cardSources } from '../engine/lesson/state.ts'
 import { hrefOf } from '../route.ts'
+import { stageWith } from '../stages.ts'
 import { LANG, strings } from '../strings.ts'
 import { titleOf } from '../titles.ts'
 import { Markdown } from './Markdown.tsx'
@@ -14,6 +15,7 @@ export function ComingSoon({ id, tools }: { id: string; tools?: ReactNode }) {
   const card = content.catalogue.cards[id]!
   const text = content.catalogueTexts[LANG].get(`card ${id}`)
   const title = text?.fields.title ?? id
+  const stage = stageWith(id)!
 
   useEffect(() => {
     document.title = `${title} · ${strings.appName}`
@@ -23,7 +25,9 @@ export function ComingSoon({ id, tools }: { id: string; tools?: ReactNode }) {
     <div className="page">
       <header className="bar">
         <Brand />
-        <span className="lesson-title">{strings.comingSoon}</span>
+        <span className="lesson-title">
+          <a href={hrefOf({ page: 'stage', theme: stage.theme })}>{stage.title}</a>
+        </span>
         <a className="bar-link" href={hrefOf({ page: 'consulta', query: '' })}>
           {strings.consulta}
         </a>

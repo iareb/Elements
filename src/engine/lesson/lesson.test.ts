@@ -439,6 +439,11 @@ describe('the catalogue', () => {
       '"iii32" is neither a lesson nor a card',
       'lesson "iii31" is in no theme',
     ])
+    // An area is one heading on the home page: its stages stand together
+    expect(messages('id: parallels, area: euclid', 'id: parallels, area: basics')).toEqual([
+      'the themes of the area "basics" are not side by side',
+      'the themes of the area "euclid" are not side by side',
+    ])
     // The path is read in order: I.5 rests on I.4
     expect(messages('items: [i1, i4, i5, i15, i16]', 'items: [i1, i5, i4, i15, i16]')).toEqual([
       'lesson "i5" comes before "i4" in the path, but its proofs rest on it: move it after',

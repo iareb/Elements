@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readContentFiles } from '../../../scripts/content-files.ts'
 import { loadContent } from './load.ts'
-import { filterTopics, nextOnPath, topicsOf } from './topics.ts'
+import { areasOf, filterTopics, nextOnPath, shareSeen, topicsOf } from './topics.ts'
 
 const ROOT = join(import.meta.dirname, '../../../content')
 const content = loadContent(readContentFiles(ROOT, join(ROOT, '..'))).content!
@@ -49,5 +49,21 @@ describe('the list of topics', () => {
     const all = first.def.sections.map((s) => `${first.def.id}/${s.id}`)
     expect(nextOnPath(content, stages, all.slice(1))).toBe(first.def.id)
     expect(nextOnPath(content, stages, all)).toBe([...content.lessons.keys()][1])
+  })
+
+  it('puts every stage under one area with a name, in the order of the path', () => {
+    const areas = areasOf(content, stages, 'it')
+    expect(areas.flatMap((a) => a.stages)).toEqual(stages)
+    expect(new Set(areas.map((a) => a.area)).size).toBe(areas.length)
+    for (const a of areas) expect(a.title).not.toBe('')
+    expect(stages.map((s) => s.number)).toEqual(stages.map((_, i) => i + 1))
+  })
+
+  it('measures how much of a lesson was opened', () => {
+    const lesson = content.lessons.get('i47')!
+    const all = lesson.def.sections.map((s) => `i47/${s.id}`)
+    expect(shareSeen(lesson, ['i4/proof'])).toBe(0)
+    expect(shareSeen(lesson, all.slice(1))).toBeCloseTo(1 - 1 / all.length)
+    expect(shareSeen(lesson, all)).toBe(1)
   })
 })

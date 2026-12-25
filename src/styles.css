@@ -252,8 +252,9 @@ select {
 }
 
 @media (max-width: 760px) {
+  /* Under the buttons at the top, which would touch the name */
   .home {
-    padding-top: 2.5rem;
+    padding-top: 4rem;
   }
 
   .home-top {
@@ -261,7 +262,7 @@ select {
   }
 
   .home-top .emblem {
-    max-width: 21rem;
+    max-width: 13rem;
     margin: 0 auto;
   }
 
@@ -425,6 +426,223 @@ select {
   .path-node {
     padding: 0.35rem 0.25rem;
     font-size: 1rem;
+  }
+}
+
+/* The stages as cards, under the name of their area: as many as the area has, side by side */
+.path-area {
+  margin-top: 1.75rem;
+}
+
+.path-area > .note {
+  margin: 0.2rem 0 0;
+}
+
+.stage-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+  gap: 1rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage-card {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  height: 100%;
+  padding: 1rem 1.15rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.stage-card:hover {
+  border-color: var(--auxiliary);
+  box-shadow: var(--shadow-up);
+}
+
+.stage-card:hover .tile-title,
+.stage-pager a:hover .tile-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+}
+
+.stage-card.next {
+  border-color: var(--link);
+}
+
+.stage-card.to-come {
+  border-style: dashed;
+  background: none;
+  box-shadow: none;
+}
+
+.stage-glyphs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.stage-glyphs .glyph {
+  flex: 0 1 3rem;
+  width: auto;
+  min-width: 0;
+  height: 3rem;
+}
+
+.stage-kicker {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stage-card .tile-title {
+  font-size: 1.4rem;
+}
+
+.stage-about {
+  margin: 0.3rem 0 0.6rem;
+  line-height: 1.45;
+}
+
+/* At the foot of the card, level with those beside it */
+.stage-card > .tile-state {
+  margin-top: auto;
+}
+
+/* A part for each lesson, filled as far as it was seen */
+.stage-parts {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.stage-parts .bar-track {
+  flex: 1;
+}
+
+.stage-page h1 {
+  margin: 0;
+}
+
+.stage-pager {
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.stage-pager a {
+  padding: 0.4rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.stage-pager a:last-child:not(:first-child) {
+  text-align: right;
+}
+
+/* On a phone the numeral stands beside the text, and the cards of the stages are closer */
+@media (max-width: 480px) {
+  .home h2 {
+    margin-top: 2.5rem;
+  }
+
+  .levels > li {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 0.75rem;
+  }
+
+  .levels > li > * {
+    grid-column: 2;
+  }
+
+  .levels .numeral {
+    grid-row: 1 / span 3;
+    grid-column: 1;
+  }
+
+  .stage-cards {
+    gap: 0.7rem;
+  }
+
+  .stage-card {
+    padding: 0.8rem 1rem 0.9rem;
+  }
+
+  /* The number of the stage at the right of the drawings, instead of on a line of its own */
+  .stage-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0.75rem;
+  }
+
+  .stage-card > * {
+    grid-column: 1 / -1;
+  }
+
+  .stage-card .stage-glyphs {
+    grid-column: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stage-card .stage-kicker {
+    display: grid;
+    grid-row: 1;
+    grid-column: 2;
+    gap: 0;
+    align-content: start;
+    text-align: right;
+  }
+
+  /* The picture beside the name, so that the first stage is on the first screen */
+  .home-top {
+    position: relative;
+  }
+
+  .home-top .emblem {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 5.5rem;
+  }
+
+  .home-top .note {
+    margin-bottom: 0;
+  }
+
+  .levels .enter {
+    padding-top: 0.1rem;
+  }
+
+  /* As tall as a finger needs */
+  .path-details summary,
+  .home .links a {
+    padding-block: 0.6rem;
+  }
+
+  .home .links a {
+    display: inline-block;
+  }
+
+  .stage-glyphs .glyph {
+    flex-basis: 2.4rem;
+    height: 2.4rem;
+  }
+
+  .stage-card .stage-about {
+    margin: 0.15rem 0 0.35rem;
+    font-size: 0.95rem;
   }
 }
 
@@ -655,6 +873,14 @@ select {
   font-weight: 600;
   line-height: 1.35;
   cursor: pointer;
+}
+
+/* How many of its lessons were seen whole */
+.topics-count {
+  float: right;
+  color: var(--link);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .topics-stage ol {
@@ -969,6 +1195,11 @@ select {
   stroke: var(--equal-1);
   stroke-linejoin: round;
   stroke-width: 0.42;
+}
+
+/* The stage of the lesson: the way back to its neighbours */
+.lesson-title a {
+  color: inherit;
 }
 
 .lesson-title {

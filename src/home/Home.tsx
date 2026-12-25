@@ -1,23 +1,22 @@
 import { useEffect, type ReactNode } from 'react'
 import { Emblem } from '../art/Emblem.tsx'
-import { Glyph } from '../art/Glyph.tsx'
 import { content } from '../content.ts'
-import type { Lesson } from '../engine/lesson/load.ts'
-import { nextOnPath, seenWhole, topicsOf } from '../engine/lesson/topics.ts'
+import { nextOnPath } from '../engine/lesson/topics.ts'
 import { hrefOf } from '../route.ts'
 import { LANG, strings } from '../strings.ts'
 import { titleOf } from '../titles.ts'
 import { useProgress } from '../progressStore.ts'
 import { TopicsAside } from '../Topics.tsx'
+import { stages } from '../stages.ts'
+import { Areas } from './Areas.tsx'
 import { PathMap } from './PathMap.tsx'
 import { ProgressPanel } from './ProgressPanel.tsx'
 
 const REPO = 'https://github.com/iareb/Elements'
-const stages = topicsOf(content, LANG)
 const LEVELS = [1, 2, 3, 4] as const
 const open = (address: string) => hrefOf({ page: 'lesson', address, highlight: false })
 
-/** Where to begin or resume, one way into each level of the sample lesson, then the whole path in stages, written or to come, with the map of what rests on what folded under it. */
+/** Where to begin or resume, the stages of the path as cards under their areas, the map of what rests on what folded under them, then one way into each level of the sample lesson. */
 export function Home({ tools }: { tools?: ReactNode }) {
   const progress = useProgress()
   const sample = content.lessons.get(content.catalogue.sample)!
@@ -25,7 +24,6 @@ export function Home({ tools }: { tools?: ReactNode }) {
   const first = [...content.lessons.keys()][0]!
   const last = progress.last && titleOf(progress.last) ? progress.last : undefined
   const bookmarks = progress.bookmarks.filter((b) => titleOf(b)).reverse()
-  const done = (lesson: Lesson) => seenWhole(lesson, progress.visited)
   const next = nextOnPath(content, stages, progress.visited)
 
   useEffect(() => {
@@ -41,20 +39,19 @@ export function Home({ tools }: { tools?: ReactNode }) {
             <h1>{strings.appName}</h1>
             <p className="tagline">{strings.tagline}</p>
             <p className="home-actions">
-              <a className="button primary" href={open(first)}>
+              {last && (
+                <a className="button primary" href={open(last)}>
+                  {strings.resume}
+                </a>
+              )}
+              <a className={last ? 'button' : 'button primary'} href={open(first)}>
                 {strings.beginFromZero}
               </a>
               <a className="button" href={hrefOf({ page: 'consulta', query: '' })}>
                 {strings.consulta}
               </a>
             </p>
-            {last ? (
-              <p>
-                {strings.resume}: <a href={open(last)}>{titleOf(last)}</a>
-              </p>
-            ) : (
-              <p className="note">{strings.beginNote}</p>
-            )}
+            <p className="note">{last ? strings.resumeAt(titleOf(last)!) : strings.beginNote}</p>
           </div>
           <Emblem label={strings.emblem} />
         </header>
@@ -71,6 +68,17 @@ export function Home({ tools }: { tools?: ReactNode }) {
             </ul>
           </section>
         )}
+
+        <section aria-labelledby="home-path">
+          <h2 id="home-path">{strings.pathHeading}</h2>
+          <p>{strings.pathIntro}</p>
+          <Areas next={next} visited={progress.visited} />
+          <details className="path-details">
+            <summary>{strings.mapOpen}</summary>
+            <p>{strings.mapExplain}</p>
+            <PathMap />
+          </details>
+        </section>
 
         <section aria-labelledby="home-levels">
           <h2 id="home-levels">{strings.levelsHeading}</h2>
@@ -98,62 +106,6 @@ export function Home({ tools }: { tools?: ReactNode }) {
           </ol>
         </section>
 
-        <section aria-labelledby="home-path">
-          <h2 id="home-path">{strings.pathHeading}</h2>
-          <p>{strings.pathIntro}</p>
-          {stages.map((stage, s) => {
-            const text = content.catalogueTexts[LANG].get(`theme ${stage.theme}`)
-            return (
-              <section key={stage.theme} aria-labelledby={`theme-${stage.theme}`}>
-                <h3 id={`theme-${stage.theme}`}>{strings.stage(s + 1, stage.title)}</h3>
-                <p className="note">{text?.body}</p>
-                <ol className="route" start={stage.topics[0]?.number}>
-                  {stage.topics.map((item) => {
-                    const lesson = content.lessons.get(item.id)
-                    const isNext = item.id === next
-                    return (
-                      <li key={item.id} className={isNext ? 'next' : undefined}>
-                        <span
-                          className={lesson && done(lesson) ? 'route-number done' : 'route-number'}
-                          aria-hidden="true"
-                        >
-                          {item.number}
-                        </span>
-                        <a className={lesson ? 'tile' : 'tile to-come'} href={open(item.id)}>
-                          <Glyph id={item.id} />
-                          <span className="tile-text">
-                            {isNext && <span className="route-next">{strings.nextOnPath}</span>}
-                            <span className="tile-title">{item.title}</span>
-                            <span className="tile-state">
-                              {[
-                                item.euclid,
-                                strings.levelRange(levelsOf(item.id)),
-                                item.after.length > 0 ? strings.after(item.after) : '',
-                              ]
-                                .filter(Boolean)
-                                .join(' · ')}
-                            </span>
-                            {lesson ? (
-                              <Seen lesson={lesson} visited={progress.visited} />
-                            ) : (
-                              <span className="tile-state">{strings.comingSoon}</span>
-                            )}
-                          </span>
-                        </a>
-                      </li>
-                    )
-                  })}
-                </ol>
-              </section>
-            )
-          })}
-          <details className="path-details">
-            <summary>{strings.mapOpen}</summary>
-            <p>{strings.mapExplain}</p>
-            <PathMap />
-          </details>
-        </section>
-
         <ProgressPanel />
 
         <footer>
@@ -169,30 +121,5 @@ export function Home({ tools }: { tools?: ReactNode }) {
       </main>
       <TopicsAside />
     </div>
-  )
-}
-
-/** The levels a lesson touches, in order: its sections' own, or those its card promises */
-const levelsOf = (id: string) => {
-  const lesson = content.lessons.get(id)
-  const levels = lesson
-    ? lesson.def.sections.map((s) => s.level)
-    : (content.catalogue.cards[id]?.levels ?? [])
-  return LEVELS.filter((l) => levels.includes(l))
-}
-
-/** How much of a lesson was opened, in words and as a bar */
-function Seen({ lesson, visited }: { lesson: Lesson; visited: string[] }) {
-  const total = lesson.def.sections.length
-  const seen = lesson.def.sections.filter((s) =>
-    visited.includes(`${lesson.def.id}/${s.id}`),
-  ).length
-  return (
-    <span className="tile-state">
-      {strings.sectionsSeen(seen, total)}
-      <span className="bar-track" aria-hidden="true">
-        <span className="bar-fill" style={{ width: `${(100 * seen) / total}%` }} />
-      </span>
-    </span>
   )
 }

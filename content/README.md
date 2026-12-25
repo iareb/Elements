@@ -50,7 +50,7 @@ A text can lead to another place of the app: `[Triangoli sulla sfera](#/spherica
 
 ## The catalogue
 
-The home page shows the path in the order of `catalogue.yaml`, numbered, each theme a stage. No lesson may come before those its proofs rest on: `pnpm lessons` refuses that order.
+The home page shows the path in the order of `catalogue.yaml`, numbered, each theme a stage: a card on the home page, and a page of its own at `#/tappa/<theme>`. Neighbouring stages share an `area`, the heading they stand under. No lesson may come before those its proofs rest on: `pnpm lessons` refuses that order.
 
 Every lesson has its place in one theme of `catalogue.yaml`, also before it is written: then it has a card, which says what it will be about and, under `### how`, how it will be made, with its levels, the propositions it will treat (`euclid`) and where to `start` meanwhile. Its facts go through the register like a lesson's.
 

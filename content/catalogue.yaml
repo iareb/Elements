@@ -1,21 +1,22 @@
 # yaml-language-server: $schema=schema/catalogue.schema.json
 # The whole path as the home page shows it, in this order: the lessons written and those to come,
-# in stages (themes). No lesson may come before those its proofs rest on. A
+# in stages (themes), and the stages in areas, each with its neighbours. No lesson may come before those its proofs rest on. A
 # lesson to come has a card here, with the id, and so the address, its lesson will have: when the
 # lesson is written its card is removed, and the links to it keep working. Texts: catalogue.it.md.
 
 sample: i32
 
 themes:
-  - { id: first-steps, items: [figures, symmetries, measuring] }
-  - { id: foundations, items: [space, foundations] }
-  - { id: triangles, items: [i1, i4, i5, i15, i16] }
-  - { id: parallels, items: [i27, i32] }
-  - { id: pythagoras, items: [i47, i48, iii31] }
-  - { id: circle, items: [coordinates, unit-circle, waves, angle-sum] }
-  - { id: sphere, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
+  - { id: first-steps, area: basics, items: [figures, symmetries, measuring] }
+  - { id: foundations, area: basics, items: [space, foundations] }
+  - { id: triangles, area: euclid, items: [i1, i4, i5, i15, i16] }
+  - { id: parallels, area: euclid, items: [i27, i32] }
+  - { id: pythagoras, area: euclid, items: [i47, i48, iii31] }
+  - { id: circle, area: numbers, items: [coordinates, unit-circle, waves, angle-sum] }
+  - { id: sphere, area: spaces, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
   - {
       id: hyperbolic,
+      area: spaces,
       items:
         [
           hyperbolic-plane,
@@ -24,8 +25,12 @@ themes:
           euclid-in-the-hyperbolic-plane,
         ],
     }
-  - { id: curvature-theme, items: [fifth-postulate, at-most-180, consistency, curvature, hilbert] }
-  - { id: later, items: [parallel-transport, gauss-bonnet, tilings] }
+  - {
+      id: curvature-theme,
+      area: spaces,
+      items: [fifth-postulate, at-most-180, consistency, curvature, hilbert],
+    }
+  - { id: later, area: beyond, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:
   parallel-transport:
