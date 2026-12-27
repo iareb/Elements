@@ -30,7 +30,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M6 — Fifth postulate and curvature | Steps 6.1–6.9 built (Dec 24, 2026): five lessons, a row of triangles, a sphere that grows, a sheet that rolls. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.5** |
 | M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons; tagged `v0.6.0`. To close: the trial on the phone | **0.6** |
 | M8 — Similar shapes and trigonometry | Steps 8.1–8.9 built (Dec 27, 2026): a step that unrolls, four lessons on similar shapes and three on trigonometry; tagged `v0.7.0`, tried on the maintainer's phone. To close: the reading of the lessons | **0.7** |
-| M9 — Projective geometry | Planned (Dec 25, 2026): five lessons, from a painter's window to the shadows of a circle, with figures in space that turn and constructions the reader makes | **0.8** |
+| M9 — Projective geometry | Planned (Dec 25, 2026; in detail Dec 27): six lessons, from a painter's window to Pascal's six points, with figures in space that turn and constructions the reader makes | **0.8** |
 | M10 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.9** |
 | M11 — English, PWA, polish | | **1.0** |
 
@@ -305,7 +305,7 @@ M10 circle, VI.4 → radians → slopes and graphs → calculus
 
 What stays the same when a figure is seen from another place, or thrown as a shadow. Asked for by the maintainer on December 25, 2026, who follows the ideas but finds them hard to picture: every passage has to be seen, not only said.
 
-**After M8** (decided by the maintainer on December 25, 2026). The cross-ratio of 9.6 rests on proportions. Radians and calculus come after, and lose nothing by waiting: the two paths do not meet.
+**After M8** (decided by the maintainer on December 25, 2026). The cross-ratio of 9.7 rests on proportions. Radians and calculus come after, and lose nothing by waiting: the two paths do not meet.
 
 **Space first, then the sheet.** Desargues' theorem is usually met as a flat drawing full of lines, where three points in a row look like a coincidence. In space the two triangles lie on two sheets joined like an open book, each pair of sides meets because it lies on one wall through the eye, and the three points fall on the spine: the only line the sheets share. The flat drawing is a picture of that scene. A sketch of it, outside the repo, convinced the maintainer. It is not yet the whole proof: two triangles already on one sheet must first be lifted off it, and that is a step of the lesson.
 
@@ -313,19 +313,29 @@ What stays the same when a figure is seen from another place, or thrown as a sha
 
 | Step | Content |
 | --- | --- |
-| 9.1 Figures in space | Points, lines and flat sheets in space, a projection from a point onto a sheet, a view that turns with the finger and the arrows, and that a step can turn by itself, as it does with the globe. Claims on the random figures: points in a row, lines through one point, equal cross-ratios. The meaning of colour in these scenes, and its mark without colour ([design](design.md#colour-as-meaning)). Measured on the maintainer's phone before any lesson. The sources are found and read here |
+| 9.1 Figures in space | Points, lines and flat sheets in space, a projection from a point onto a sheet, a view that turns with the finger and the arrows. The view can also slide into the eye, as a step asks or by hand: the scene in space becomes the flat drawing, and one sees that they are the same thing. Claims on the random figures: points in a row, lines through one point, equal cross-ratios. Measured on the maintainer's phone before any lesson: a scene in space can be crowded on a small screen, and this is the least certain step |
 | 9.2 Lesson: the painter's window | `perspective`, levels 1–2: a sheet of glass between the eye and a railway. Rails that meet on the horizon, a tiled floor; what changes, lengths, angles, parallels, and what stays, straight lines and points on them |
 | 9.3 Lesson: points at infinity | `points-at-infinity`, levels 2–3: one point more for every direction, where parallel lines meet, and all of them on one line, the horizon of the picture. Two lines then always meet. The bridge is what the app already has: the central map of the sphere, the Klein disk. Not to be confused with the points at infinity of the hyperbolic plane, and the lesson says how they differ |
-| 9.4 Lesson: Desargues | `desargues`, levels 2–4: the two sheets, then the triangles on one sheet, lifted. Parallel sides, whose meeting point is at infinity. Level 4: planes where the theorem fails, and why no plane inside a space is one of them; it opens from Hilbert's lesson |
+| 9.4 Lesson: Desargues | `desargues`, levels 2–4: the two sheets, then the triangles on one sheet, lifted. In a box, the short way: a line is sent to infinity, and the similar triangles of M8 are enough. Parallel sides, whose meeting point is at infinity. Level 4: a plane where the theorem fails, and why no plane inside a space is one of them; it opens from Hilbert's lesson |
 | Pause | The maintainer reads the three lessons before the others begin, as in M8 |
-| 9.5 A construction the reader makes | The last of the three animations: the reader picks the points and draws the line or the circle, and the app says what came out. Tried first on I.1, which everyone knows. With the straightedge alone it serves 9.6 |
-| 9.6 Lesson: four points in a row | `cross-ratio`, levels 3–4: a projection changes lengths and their ratios, but not a ratio of ratios. The fourth point found with the straightedge alone; how to measure on a photograph |
-| 9.7 Lesson: the shadows of a circle | `shadows`, levels 1–4: a torch against a wall, tilted: circle, ellipse, parabola, hyperbola, one curve seen from different places. Then Pascal's theorem on the six points. It takes the first of the lessons on conic sections assessed on December 16, 2026; the gardener's string, foci and orbits stay for later |
-| 9.8 Version 0.8 | As in 7.7 |
+| 9.5 Lesson: the shadows of a circle | `shadows`, levels 1–3: a torch against a wall, tilted: circle, ellipse, parabola, hyperbola, one curve seen from different places. The line at infinity tells them apart: the ellipse does not meet it, the parabola touches it, the hyperbola cuts it twice. It takes the first of the lessons on conic sections assessed on December 16, 2026; the gardener's string, foci and orbits stay for later |
+| 9.6 A construction the reader makes | The last of the three animations: the reader picks the points and draws the line or the circle, and the app says what came out. Tried first on I.1, which everyone knows. With the straightedge alone it serves 9.7 |
+| 9.7 Lesson: four points in a row | `cross-ratio`, levels 3–4: a projection changes lengths and their ratios, but not a ratio of ratios. Proved with areas and sines, both met in M8. The fourth point found with the straightedge alone; how to measure on a photograph |
+| 9.8 Lesson: Pascal's six points | `pascal`, level 4: six points on a circle, and three crossings in a row. Proved on the circle, with the equal angles on one arc (III.21) and the four points of 9.7; then a projection carries it to the other curves |
+| 9.9 Version 0.8 | As in 7.7 |
 
-**Sources, all still to be found and read** in 9.1, before any lesson: a modern textbook with Desargues' theorem in space and in the plane, the cross-ratio and Pascal's theorem, free to read; a source for planes where Desargues' theorem fails; one for the history, Desargues, Pascal and the painters of the Renaissance, whose names and dates are not written until checked. Of the books already in use, Petrunin's is the first to look into; Heath's volume I names Desargues only in passing. For the conics, Apollonius edited by Heath (1896).
+**Changed on December 27, 2026,** with the maintainer. Pascal's theorem has a lesson of its own: the shadows are to be looked at, while his theorem is a proof of level 4 that needs the four points in a row. The shadows come before the constructions, because they follow from the points at infinity and need nothing else. Colour needs no exception: violet, gold and rose already mean the parts the text speaks of ([design](design.md#colour-as-meaning)).
 
-**Not here:** homogeneous coordinates and matrices; a general lesson on duality, which 9.4 can show in a box; conic sections by their foci.
+**Sources,** found on December 27, 2026. Each fact still enters the register, with its page, before the text that uses it.
+
+- *The projection, points at infinity, Desargues by the short way, straightedge alone:* Petrunin, chapter 15, pp. 122–130, already in use.
+- *Desargues in space and then lifted, the cross-ratio, Pascal, a plane where Desargues fails (Moulton's):* the notes of the University of California, Riverside, [Essential Concepts of Projective Geometry](https://math.ucr.edu/~res/progeom/pg-all.pdf) (2007), pp. 71–73, 94–96 and 169–170. Its proof of Pascal rests on a theorem of Steiner; the one on the circle is ours to write and check.
+- *Why the plane alone does not give Desargues:* Hilbert, §§ 22–23, pp. 48–51, already in use.
+- *The painters and Desargues:* [MacTutor on art and mathematics](https://mathshistory.st-andrews.ac.uk/HistTopics/Art/).
+- *Pascal:* the [Dictionary of Scientific Biography](https://mathshistory.st-andrews.ac.uk/DSB/Pascal.pdf). To respect in the text: the pamphlet of 1640 gives no proofs, and seems to state the theorem for the circle only.
+- *Conic sections:* Apollonius edited by Heath (1896), on [archive.org](https://archive.org/details/treatiseonconics00apolrich); to be read in 9.5.
+
+**Not here:** homogeneous coordinates and matrices; a general lesson on duality, which 9.4 can name in a box; conic sections by their foci.
 
 ## M10 — Radians and slopes (0.9)
 
