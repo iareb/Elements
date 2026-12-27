@@ -19,6 +19,8 @@ import { toScreen, type AxisTicks, type Size, type View } from './view.ts'
 /** Line widths and mark sizes, in screen pixels */
 export const SIZES = {
   line: 2,
+  /** A part told apart by its colour: thin lines hide a colour */
+  part: 2.75,
   auxiliary: 1.5,
   point: 4.5,
   tick: 6,
@@ -237,6 +239,12 @@ export function draw<P>(
   // Classes are numbered per kind, segments and angles apart: the first class of angles takes the
   // first colour with one arc, as the first class of segments does with one tick (docs/spikes/palette.md)
   const colourOf = (cls: number) => `equal-${state.classes[cls]!.mark.count}`
+  /** Of equal things, or of a part the step tells apart */
+  const hueOf = (name: string) => {
+    const cls = classOf.get(name)
+    const part = state.parts?.[name]
+    return cls !== undefined ? colourOf(cls) : part && `part-${part}`
+  }
   const highlighted = new Set(state.highlighted)
 
   const fills: Shape[] = []
@@ -248,17 +256,18 @@ export function draw<P>(
   const labels: Shape[] = []
 
   const style = (name: string) => {
-    const cls = classOf.get(name)
-    const auxiliary = state.roles[name] === 'auxiliary' && cls === undefined
+    const hue = hueOf(name)
+    const auxiliary = state.roles[name] === 'auxiliary' && hue === undefined
     const width = auxiliary ? SIZES.auxiliary : SIZES.line
+    const own = hue?.startsWith('part') ? SIZES.part : width
     const names = [
       'stroke',
-      auxiliary ? 'auxiliary' : cls !== undefined ? colourOf(cls) : 'ink',
+      auxiliary ? 'auxiliary' : (hue ?? 'ink'),
       highlighted.has(name) ? 'highlight' : '',
     ]
     return {
       className: names.filter(Boolean).join(' '),
-      width: highlighted.has(name) ? width * MARKS.highlightWidth : width,
+      width: highlighted.has(name) ? width * MARKS.highlightWidth : own,
       halo: highlighted.has(name) ? width * MARKS.haloWidth : 0,
     }
   }
@@ -485,14 +494,14 @@ export function draw<P>(
         if (!a) break
         // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs. A right
         // angle is a square instead, the mark everybody knows
-        const cls = classOf.get(name)
+        const hue = hueOf(name)
         const slice = v.right ? corner(a.vertex, a.from, a.to, a.outer, true) : undefined
         fills.push({
           type: 'path',
           key: `${name}-sector`,
           d: slice ?? sector(a.vertex, a.from, a.to, a.outer, a.turned),
           width: 0,
-          className: cls === undefined ? 'fill' : `sector ${colourOf(cls)}`,
+          className: hue === undefined ? 'fill' : `sector ${hue}`,
         })
         for (let i = 0; i < a.count; i++) {
           const r = a.inner + i * SIZES.arcGap
@@ -577,7 +586,7 @@ export function draw<P>(
           d,
           width: sided || cut ? 0 : s.width,
           className: [
-            cls === undefined ? 'fill' : `fill area ${colourOf(cls)}`,
+            hueOf(name) === undefined ? 'fill' : `fill area ${hueOf(name)}`,
             highlighted.has(name) ? 'highlight' : '',
             sided ? '' : 'outlined',
           ]
@@ -661,7 +670,10 @@ export function draw<P>(
     if (best.clear < least) return
     const { x, y } = best.place
     taken.push({ at: best.place, half })
-    labels.push({ type: 'label', key, x: f(x), y: f(y), text, className: 'label' })
+    // What is written on a part has its colour
+    const part = state.parts?.[key.replace(/-label$/, '')]
+    const className = part ? `label of-part-${part}` : 'label'
+    labels.push({ type: 'label', key, x: f(x), y: f(y), text, className })
   }
   for (const p of points) {
     if (p.type !== 'point') continue

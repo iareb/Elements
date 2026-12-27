@@ -1,7 +1,7 @@
 // The names of the figure inside a text: "ABD ha la base BD" names a triangle and a segment of the
 // scene. Each is found with the colour it has in the figure, so that the text can wear it and the
-// reader can ask where it is. Colour means equality (docs/design.md): a name takes the colour of
-// its class, and one that belongs to no class has none.
+// reader can ask where it is. A name takes the colour of its class of equal things, or of the part
+// the step tells apart (docs/design.md); any other has none.
 
 import { kindsOf } from './scene.ts'
 import type { SceneDef } from './schema.ts'
@@ -18,6 +18,8 @@ export interface NameInText {
   objects: string[]
   /** The class it belongs to in this state */
   colour?: 1 | 2 | 3
+  /** Or the part the state tells apart */
+  part?: 1 | 2 | 3
 }
 
 /**
@@ -142,7 +144,8 @@ export function namesIn(
     // The pieces of a segment may be equal to each other: not to the whole
     const whole = objects.length === 1 || !/^[A-Z]{2}$/.test(written)
     const colour = whole && objects.map((o) => colours.get(o)).find((c) => c !== undefined)
-    return [{ start, end, objects, ...(colour && { colour }) }]
+    const part = whole && objects.map((o) => state.parts?.[o]).find((c) => c !== undefined)
+    return [{ start, end, objects, ...(colour ? { colour } : part && { part }) }]
   })
 }
 

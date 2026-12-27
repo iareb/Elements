@@ -349,6 +349,12 @@ const visualState = {
   /** Classes of equal things, each of one kind; polygons are equal when their areas are */
   equal: z.array(z.array(objectName).min(1)).optional(),
   /**
+   * What the text speaks of, to be told apart: each group has a colour of its own, never one of
+   * the equal things, and no marks. A group may mix kinds, as a side and the angle in front of it.
+   * An empty group leaves its colour out, so that a part keeps its own from step to step.
+   */
+  parts: z.array(z.array(objectName)).min(1).max(3).optional(),
+  /**
    * What to write beside a segment, inside an angle or a polygon, or after the name of a point:
    * |x₂ − x₁|, α, c², (x₁, y₁).
    * Mathematical notation only, the same in every language: words belong to the text.
@@ -468,6 +474,7 @@ export const sectionDef = z
     show: visualState.show.optional(),
     highlight: visualState.highlight,
     equal: visualState.equal,
+    parts: visualState.parts,
     labels: visualState.labels,
     times: visualState.times,
     quiet: visualState.quiet,

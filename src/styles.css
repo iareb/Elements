@@ -179,6 +179,14 @@ select {
   stroke: var(--equal-1);
 }
 
+.coloured.part-1 {
+  stroke: var(--part-1);
+}
+
+.coloured.part-2 {
+  stroke: var(--part-2);
+}
+
 .thick {
   stroke-width: 4;
 }
@@ -1777,6 +1785,22 @@ a.section-beside:hover {
   text-decoration: underline 1.5px wavy var(--equal-3);
 }
 
+/* A part told apart, not equal to anything: a double line, as no class has */
+.name.in-part-1 {
+  color: var(--part-1-text);
+  text-decoration: underline 3px double var(--part-1);
+}
+
+.name.in-part-2 {
+  color: var(--part-2-text);
+  text-decoration: underline 3px double var(--part-2);
+}
+
+.name.in-part-3 {
+  color: var(--part-3-text);
+  text-decoration: underline 3px double var(--part-3);
+}
+
 .name:hover,
 .name[aria-pressed='true'] {
   background: var(--surface);
@@ -2188,6 +2212,18 @@ a.section-beside:hover {
   stroke: var(--equal-3);
 }
 
+.part-1 {
+  stroke: var(--part-1);
+}
+
+.part-2 {
+  stroke: var(--part-2);
+}
+
+.part-3 {
+  stroke: var(--part-3);
+}
+
 .halo {
   fill: none;
   stroke: var(--raised);
@@ -2309,6 +2345,21 @@ a.section-beside:hover {
   fill: var(--equal-3);
 }
 
+.area.part-1,
+.sector.part-1 {
+  fill: var(--part-1);
+}
+
+.area.part-2,
+.sector.part-2 {
+  fill: var(--part-2);
+}
+
+.area.part-3,
+.sector.part-3 {
+  fill: var(--part-3);
+}
+
 .fill.highlight {
   fill-opacity: 0.14;
 }
@@ -2330,6 +2381,18 @@ a.section-beside:hover {
   stroke-width: 4px;
   pointer-events: none;
   user-select: none;
+}
+
+.label.of-part-1 {
+  fill: var(--part-1-text);
+}
+
+.label.of-part-2 {
+  fill: var(--part-2-text);
+}
+
+.label.of-part-3 {
+  fill: var(--part-3-text);
 }
 
 /* The name of a whole figure, above it: a word, not notation */

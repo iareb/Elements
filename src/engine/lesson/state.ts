@@ -30,6 +30,8 @@ export interface VisualState {
   /** What the reader points at from the text: highlighted, and outlined if it is an area */
   pointed?: string[]
   classes: { members: string[]; mark: Mark }[]
+  /** What is told apart by a colour, without being equal: the object and its colour */
+  parts?: Record<string, 1 | 2 | 3>
   roles: Record<string, 'given' | 'constructed' | 'auxiliary' | 'conclusion'>
   /** What to write beside a segment, inside an angle or a polygon, or after the name of a point */
   labels: Record<string, string>
@@ -44,12 +46,13 @@ export interface VisualState {
 /** Every object a section or a step draws: what it shows, what its marks and highlights need, and their points. */
 export function namesShown(
   scene: SceneDef,
-  source: Pick<SectionDef, 'show' | 'highlight' | 'equal'>,
+  source: Pick<SectionDef, 'show' | 'highlight' | 'equal' | 'parts'>,
 ): Set<string> {
   const wanted = new Set<string>([
     ...(source.show ?? []),
     ...(source.highlight ?? []),
     ...(source.equal ?? []).flat(),
+    ...(source.parts ?? []).flat(),
   ])
   // A segment, an angle or a polygon brings its points with it
   for (const n of [...wanted]) for (const p of pointsOf(scene, n)) wanted.add(p)
@@ -114,6 +117,11 @@ function stateOf(
     classes,
     roles,
     labels: source.labels ?? {},
+    ...(source.parts && {
+      parts: Object.fromEntries(
+        source.parts.flatMap((g, i) => g.map((n) => [n, (i + 1) as 1 | 2 | 3])),
+      ),
+    }),
     ...(source.times && { times: source.times }),
     ...(source.arrive && { arrival: arrivalOf(scene, source.arrive) }),
     ...('face' in source && source.face && { face: source.face }),

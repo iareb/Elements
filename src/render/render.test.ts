@@ -205,6 +205,24 @@ describe('drawing a step', () => {
     expect(byKey('a-arc2')).toBeUndefined()
   })
 
+  it('gives a part its own colour, on what is written on it too, and never ticks', () => {
+    const told = {
+      ...state,
+      classes: [],
+      parts: { AB: 1, a: 1, h: 2 } as const,
+      labels: { AB: 'c' },
+    }
+    const out = draw(figure, told, fit(boundsOf(figure), SIZE), SIZE)
+    const of = (k: string) => out.find((s) => s.key === k)?.className
+    expect(of('AC')).toContain('ink')
+    expect(of('a-arc1')).toContain('part-1')
+    expect(of('a-sector')).toContain('part-1')
+    // A construction line the text speaks of is no longer in the background
+    expect(of('h')).toBe('stroke part-2')
+    expect(of('AB-label')).toBe('label of-part-1')
+    expect(out.some((s) => s.key.includes('-tick'))).toBe(false)
+  })
+
   it('draws construction lines dashed and thinner', () => {
     expect(byKey('h')?.className).toContain('auxiliary')
     expect(byKey('h')).toMatchObject({ width: SIZES.auxiliary })

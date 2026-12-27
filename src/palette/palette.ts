@@ -28,6 +28,8 @@ export interface Palette {
   link: string
   /** Equality classes, in the order a step declares them: vermillion, blue, bluish green */
   classes: readonly [string, string, string]
+  /** What a text speaks of, told apart and not equal: violet, gold, rose. Never with ticks */
+  parts: readonly [string, string, string]
 }
 
 export const PALETTE: Record<Theme, Palette> = {
@@ -41,6 +43,7 @@ export const PALETTE: Record<Theme, Palette> = {
     auxiliary: '#756d60',
     link: '#00639c',
     classes: ['#d55e00', '#0072b2', '#00986f'],
+    parts: ['#7b2cbf', '#8a6500', '#b0136b'],
   },
   dark: {
     background: '#15171d',
@@ -52,6 +55,7 @@ export const PALETTE: Record<Theme, Palette> = {
     auxiliary: '#8f8d86',
     link: '#6fbdf0',
     classes: ['#d55e00', '#1975b3', '#009e73'],
+    parts: ['#9d5cff', '#c2a315', '#ff8ac4'],
   },
 }
 
@@ -78,10 +82,14 @@ export const MARKS = {
  */
 export const TEXT_INK = 0.3
 
-export function textColour(p: Palette, cls: 0 | 1 | 2): string {
+export function textColour(
+  p: Palette,
+  cls: 0 | 1 | 2,
+  of: 'classes' | 'parts' = 'classes',
+): string {
   const part = (hex: string, i: number) => parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16)
   const mixed = [0, 1, 2].map((i) =>
-    Math.round(part(p.classes[cls], i) * (1 - TEXT_INK) + part(p.ink, i) * TEXT_INK),
+    Math.round(part(p[of][cls], i) * (1 - TEXT_INK) + part(p.ink, i) * TEXT_INK),
   )
   return `#${mixed.map((v) => v.toString(16).padStart(2, '0')).join('')}`
 }
@@ -101,6 +109,12 @@ const names = (p: Palette) => ({
   'equal-1-text': textColour(p, 0),
   'equal-2-text': textColour(p, 1),
   'equal-3-text': textColour(p, 2),
+  'part-1': p.parts[0],
+  'part-2': p.parts[1],
+  'part-3': p.parts[2],
+  'part-1-text': textColour(p, 0, 'parts'),
+  'part-2-text': textColour(p, 1, 'parts'),
+  'part-3-text': textColour(p, 2, 'parts'),
 })
 
 /** How much colour lies under the pattern of an area: little, so the pattern stays at 3:1 on it */

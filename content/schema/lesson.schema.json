@@ -1468,6 +1468,18 @@
               }
             }
           },
+          "parts": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+              }
+            }
+          },
           "labels": {
             "type": "object",
             "propertyNames": {
@@ -1752,6 +1764,18 @@
                     }
                   }
                 },
+                "parts": {
+                  "minItems": 1,
+                  "maxItems": 3,
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                    }
+                  }
+                },
                 "labels": {
                   "type": "object",
                   "propertyNames": {
@@ -1823,6 +1847,18 @@
                         "type": "array",
                         "items": {
                           "minItems": 1,
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9]*$"
+                          }
+                        }
+                      },
+                      "parts": {
+                        "minItems": 1,
+                        "maxItems": 3,
+                        "type": "array",
+                        "items": {
                           "type": "array",
                           "items": {
                             "type": "string",

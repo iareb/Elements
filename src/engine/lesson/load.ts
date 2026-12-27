@@ -658,6 +658,7 @@ function checkSection(
       show?: string[]
       highlight?: string[]
       equal?: string[][]
+      parts?: string[][]
       labels?: Record<string, string>
       times?: Record<string, string>
       quiet?: string[]
@@ -722,6 +723,18 @@ function checkSection(
       if (scenes.some(([, scene]) => !namesShown(scene, state).has(n)))
         report(p, `${n} is not shown: add it to show`)
     }
+    const told = new Set<string>()
+    state.parts?.forEach((group, gi) =>
+      group.forEach((n, i) => {
+        const p = [...statePath, 'parts', gi, i]
+        if (checkName(p, n, scenes, report) === 'point')
+          report(p, `${n} is a point: a part is a line, an angle or an area`)
+        if (told.has(n)) report(p, `${n} is in two parts`)
+        if (state.equal?.flat().includes(n))
+          report(p, `${n} is among the equal things: it has their colour already`)
+        told.add(n)
+      }),
+    )
     const seen = new Set<string>()
     const perKind = new Map<string, number>()
     state.equal?.forEach((cls, ci) => {

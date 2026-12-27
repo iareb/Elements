@@ -58,7 +58,7 @@ describe('colour science', () => {
 
 describe.each(THEMES)('the %s palette', (theme) => {
   const p = PALETTE[theme]
-  const figure = [p.ink, p.auxiliary, ...p.classes]
+  const figure = [p.ink, p.auxiliary, ...p.classes, ...p.parts]
 
   const grounds = [p.background, p.raised, p.surface]
 
@@ -81,7 +81,7 @@ describe.each(THEMES)('the %s palette', (theme) => {
       p.ink,
       p.muted,
       p.link,
-      ...([0, 1, 2] as const).map((c) => textColour(p, c)),
+      ...([0, 1, 2] as const).flatMap((c) => [textColour(p, c), textColour(p, c, 'parts')]),
     ])
       for (const ground of grounds)
         expect(contrast(fromHex(hex), fromHex(ground))).toBeGreaterThanOrEqual(4.5)
@@ -95,6 +95,23 @@ describe.each(THEMES)('the %s palette', (theme) => {
       for (let i = 0; i < 3; i++)
         for (let j = i + 1; j < 3; j++) expect(distance(c[i]!, c[j]!)).toBeGreaterThanOrEqual(7.4)
     }
+  })
+})
+
+describe.each(THEMES)('the colours of the parts, in the %s palette', (theme) => {
+  const p = PALETTE[theme]
+  it('are as far from one another as the classes are, in every vision but achromatopsia', () => {
+    for (const v of VISIONS.filter((x) => x !== 'achromatopsia')) {
+      const c = p.parts.map((h) => simulate(fromHex(h), v))
+      for (let i = 0; i < 3; i++)
+        for (let j = i + 1; j < 3; j++) expect(distance(c[i]!, c[j]!)).toBeGreaterThanOrEqual(7.4)
+    }
+  })
+
+  it('are not taken for a class by who sees every colour; for the others, a class has marks', () => {
+    for (const part of p.parts)
+      for (const cls of p.classes)
+        expect(distance(fromHex(part), fromHex(cls))).toBeGreaterThanOrEqual(12)
   })
 })
 

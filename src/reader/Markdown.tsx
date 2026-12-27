@@ -38,14 +38,14 @@ function named(text: string, before: string, names: FigureNames, met: Set<string
   if (found.length === 0) return text
   const out: ReactNode[] = []
   let last = 0
-  for (const { start, end, objects, colour } of found) {
+  for (const { start, end, objects, colour, part } of found) {
     const key = objects.join()
     out.push(text.slice(last, start))
     out.push(
       <button
         key={start}
         type="button"
-        className={colour ? `name in-class-${colour}` : 'name'}
+        className={colour ? `name in-class-${colour}` : part ? `name in-part-${part}` : 'name'}
         aria-pressed={pointed === key}
         tabIndex={met.has(key) ? -1 : 0}
         onClick={() => names.onPick(objects)}
