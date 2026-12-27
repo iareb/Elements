@@ -382,7 +382,7 @@ select {
 
 @media (max-width: 40rem) {
   .path-map {
-    min-width: 46rem;
+    min-width: 54rem;
   }
 }
 
@@ -400,6 +400,7 @@ select {
 }
 
 .path-map li {
+  container-type: inline-size;
   position: absolute;
   transform: translate(-50%, -50%);
 }
@@ -433,6 +434,7 @@ select {
   line-height: 1.15;
   text-align: center;
   text-decoration: none;
+  hyphens: auto;
   overflow-wrap: break-word;
 }
 
@@ -456,6 +458,14 @@ select {
   .path-node {
     padding: 0.35rem 0.25rem;
     font-size: 1rem;
+  }
+}
+
+/* In a full row the longest word still fits on a line */
+@container (max-width: 6.5rem) {
+  .path-node {
+    padding-inline: 0.15rem;
+    font-size: 0.9rem;
   }
 }
 

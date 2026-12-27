@@ -719,9 +719,10 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : ['line', 'circle', 'cycle', 'row', 'road', 'graph', 'net', 'conic'].includes(kind)
-            ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
-            : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
+          : ['circle', 'cycle', 'row', 'road', 'graph', 'net', 'conic'].includes(kind)
+            ? `${n} is a ${kind}: only segments, lines, angles, polygons and points take a label`
+            : !namesShown(scene, state).has(n) &&
+                (kind === 'segment' || kind === 'line' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
               : undefined
         if (message) report([...statePath, 'labels', n], message)

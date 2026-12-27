@@ -292,7 +292,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
         need(p, def.turn.by, ['angle'], 'the angle')
     } else if ('mirror' in def) {
       need(p, def.mirror.point, ['point'], 'the point')
-      def.mirror.in.forEach((n) => need(p, n, ['point'], 'the point'))
+      need(p, def.mirror.in[0], ['point'], 'the point')
+      need(p, def.mirror.in[1], ['point', 'ideal'], 'the point')
     } else if ('wave' in def) {
       if (degreesOf(scene) === undefined)
         report(p, `${name}: a wave needs an axis in degrees (axes: { degrees: 90 })`)

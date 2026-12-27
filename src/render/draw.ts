@@ -314,6 +314,17 @@ export function draw<P>(
     const v = classOf.has(n) ? figure.get(n) : undefined
     return v?.kind === 'angle' ? [v] : []
   })
+  /** The same for angles told apart: of two at one vertex, one inside the other, the wider goes around */
+  const toldAngles = state.visible.flatMap((n) => {
+    const v = state.parts?.[n] ? figure.get(n) : undefined
+    return v?.kind === 'angle' ? [v] : []
+  })
+  const isInside = (a: { vertex: P; from: P; to: P }, wide: typeof a & { degrees: number }) =>
+    [a.from, a.to].every(
+      (p) =>
+        space.angle(wide.vertex, wide.from, p) + space.angle(wide.vertex, p, wide.to) <
+        (wide.degrees * Math.PI) / 180 + 1e-6,
+    )
   /** The directions of the two sides of an angle on screen, and the radius of its first and last arc */
   const angleOf = (name: string) => {
     const v = figure.get(name)
@@ -325,9 +336,12 @@ export function draw<P>(
     const to = flat ? place(v.to) : toward(v.vertex, v.to)
     const cls = classOf.get(name)
     const count = cls !== undefined ? state.classes[cls]!.mark.count : 1
+    const at = (m: { vertex: P; degrees: number }) =>
+      space.distance(m.vertex, v.vertex) < 1e-9 && m.degrees < v.degrees - 1e-6
     const around =
       cls === undefined &&
-      markedAngles.some((m) => space.distance(m.vertex, v.vertex) < 1e-9 && m.degrees < v.degrees)
+      (markedAngles.some(at) ||
+        (state.parts?.[name] !== undefined && toldAngles.some((m) => at(m) && isInside(m, v))))
     const inner = around ? SIZES.outerArc : SIZES.arc
     const outer = inner + (count - 1) * SIZES.arcGap
     return { vertex, from, to, count, inner, outer, ...(v.whole && { turned: v.degrees }) }
@@ -712,6 +726,32 @@ export function draw<P>(
       }
     }
   }
+  /** Points of a line on the screen, the farthest from the middle of the figure first, and the way across it */
+  const alongLine = (a: P, b: P) => {
+    const N = 80
+    const d = space.distance(a, b)
+    const [p, q] = [place(a), place(b)]
+    const len = Math.hypot(q.x - p.x, q.y - p.y)
+    const reach = size.width + size.height
+    const span = space.curvature === 1 ? Math.PI / d : 2.4 / d
+    const spots = Array.from({ length: 2 * N + 1 }, (_, i) => {
+      const t = i / N - 1
+      if (!flat) return place(space.along(a, b, t * span))
+      const s = (t * reach) / len
+      return { x: p.x + s * (q.x - p.x), y: p.y + s * (q.y - p.y), visible: true }
+    })
+    return spots
+      .slice(1)
+      .flatMap((at, i) => {
+        const before = spots[i]!
+        const step = Math.hypot(at.x - before.x, at.y - before.y)
+        const on = at.x > 0 && at.x < size.width && at.y > 0 && at.y < size.height
+        if (!at.visible || !before.visible || !on || !(step > 0)) return []
+        return [{ at, nx: -(at.y - before.y) / step, ny: (at.x - before.x) / step }]
+      })
+      .sort((m, n) => fromMiddle(n.at) - fromMiddle(m.at))
+  }
+  const fromMiddle = (p: Point) => Math.hypot(p.x - centroid.x, p.y - centroid.y)
   // Labels last, once every line is known: away from the middle of the figure, off the lines,
   // off each other and inside the screen
   const pieces = piecesOf(lines)
@@ -887,6 +927,21 @@ export function draw<P>(
       spots.map((m) => beside(m, nx * side, ny * side, half, SIZES.labelOffset)),
     )
     write(`${name}-label`, text, candidates)
+  }
+  // Beside a line, which has no ends: as far as it can from the middle of the figure
+  for (const name of state.visible) {
+    const text = texts[name]
+    const v = figure.get(name)
+    if (!text || v?.kind !== 'line') continue
+    const half = spineOf(text)
+    write(
+      `${name}-label`,
+      text,
+      alongLine(v.a, v.b).flatMap(({ at, nx, ny }) => [
+        beside(at, nx, ny, half, SIZES.labelOffset),
+        beside(at, -nx, -ny, half, SIZES.labelOffset),
+      ]),
+    )
   }
   // A name goes above its figure, in the middle of it, clear of its highest point
   for (const [name, text] of Object.entries(captions)) {

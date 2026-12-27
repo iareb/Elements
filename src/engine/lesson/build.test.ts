@@ -7,6 +7,7 @@ import {
   foundLast,
   judge,
   namesDrawn,
+  pointsShown,
   repeats,
   type Move,
 } from './build.ts'
@@ -73,6 +74,12 @@ describe('a construction the reader makes', () => {
     expect(foundLast(draw([...circles, ['segment', 'C', 'D']]))).toEqual(['E'])
     // The line through A and B goes on to the far side of the circles
     expect(foundLast(draw([...circles, ['line', 'A', 'B']]))).toEqual(['E', 'F'])
+  })
+
+  it('starts from all the points shown, also those the scene has built', () => {
+    expect(pointsShown(euclidean, ground)).toEqual(['A', 'B'])
+    const more = { scene, shown: ['A', 'B', 'AB', 'roundA', 'top'] }
+    expect(pointsShown(euclidean, more)).toEqual(['A', 'B', 'top'])
   })
 
   it('cannot use a point that is not there', () => {

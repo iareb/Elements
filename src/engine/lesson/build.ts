@@ -82,6 +82,12 @@ const written = <P>(space: Space<P>, scene: SceneDef): Figure<P> | undefined => 
   return e.ok && !e.degenerate ? e.figure : undefined
 }
 
+/** The points the reader starts from: given ones, and ones the scene has built, like a middle */
+export function pointsShown<P>(space: Space<P>, { scene, shown }: Ground): string[] {
+  const base = written(space, scene)
+  return shown.filter((n) => base?.get(n)?.kind === 'point')
+}
+
 /**
  * The drawing the moves make, worked out where the scene is written, so that names do not depend on
  * where the reader has moved things. undefined: a move picks a point that is not there.

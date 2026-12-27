@@ -9,6 +9,7 @@ import {
   foundLast,
   judge,
   namesDrawn,
+  pointsShown,
   repeats,
   type Drawing,
   type Ground,
@@ -113,11 +114,11 @@ export function useBuilding(
   const kindOf = new Map(
     drawing.map((s) => ('draws' in s ? [s.draws, 'curve'] : [s.finds, 'point'])),
   )
-  const points = [
-    ...ground.shown.filter((n) => n in ground.scene.points),
-    ...names.filter((n) => kindOf.get(n) === 'point'),
-  ]
+  const points = [...pointsShown(space, ground), ...names.filter((n) => kindOf.get(n) === 'point')]
   const last = moves.at(-1)
+  // Once it has come out, the points no move used and no one looked for go away
+  const used = new Set([...moves.flatMap(([, a, b]) => [a, b]), ...(verdict?.names ?? [])])
+  const left = done ? names.filter((n) => kindOf.get(n) === 'curve' || used.has(n)) : names
 
   const line = done
     ? strings.build.done(closed && { name: closed.corners.join(''), equal: closed.equal.length })
@@ -168,7 +169,7 @@ export function useBuilding(
     on: (figure) => drawOn(space, figure, drawing),
     state: (state) => ({
       ...state,
-      visible: [...state.visible, ...names, ...(done ? (question.then ?? []) : [])],
+      visible: [...state.visible, ...left, ...(done ? (question.then ?? []) : [])],
       highlighted: hand.first && !done ? [...state.highlighted, hand.first] : state.highlighted,
       // Once it has come out, what only served to get there steps back
       roles: {

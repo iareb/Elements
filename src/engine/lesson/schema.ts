@@ -199,7 +199,7 @@ export const objectDef = z.union([
       }),
     role,
   }),
-  /** The mirror image of a point in the line through two others */
+  /** The mirror image of a point in the line through two others; the second can be at infinity */
   z.strictObject({ mirror: z.strictObject({ point: objectName, in: pair }), role }),
   z.strictObject({
     angle: z.tuple([objectName, objectName, objectName]),
@@ -322,10 +322,10 @@ export const sceneDef = z.strictObject({
         from: z.int().nonnegative(),
         to: z.int().positive(),
         /**
-         * What a slider moves: an angle, the period or the shift of a wave, in degrees; the
+         * What a slider moves: an angle turned, the angle between two mirrors, an angle called α, the period or the shift of a wave, in degrees; the
          * height of a wave, or how many times larger a figure is, in tenths
          */
-        as: z.enum(['angle', 'height', 'period', 'shift', 'factor']).optional(),
+        as: z.enum(['angle', 'mirrors', 'alpha', 'height', 'period', 'shift', 'factor']).optional(),
         /** How far each step of the slider goes */
         by: z.int().positive().optional(),
       })
@@ -416,7 +416,7 @@ const visualState = {
    */
   parts: z.array(z.array(objectName)).min(1).max(3).optional(),
   /**
-   * What to write beside a segment, inside an angle or a polygon, or after the name of a point:
+   * What to write beside a segment or a line, inside an angle or a polygon, or after the name of a point:
    * |x₂ − x₁|, α, c², (x₁, y₁).
    * Mathematical notation only, the same in every language: words belong to the text.
    */

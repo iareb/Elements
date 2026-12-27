@@ -302,6 +302,8 @@
                   "type": "string",
                   "enum": [
                     "angle",
+                    "mirrors",
+                    "alpha",
                     "height",
                     "period",
                     "shift",

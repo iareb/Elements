@@ -567,7 +567,8 @@ export function evaluate<P>(
       figure.set(name, row(space, [a, b, c], count, def.row.of))
     } else if ('mirror' in def) {
       const p = pointOf(def.mirror.point)
-      const [a, b] = def.mirror.in.map(pointOf)
+      const a = pointOf(def.mirror.in[0])
+      const b = a === undefined ? undefined : wayOf(def.mirror.in[1], a)
       if (p === undefined || a === undefined || b === undefined) continue
       if (space.distance(a, b) < DEGENERATE_EPSILON)
         return { ok: false, reason: `${name}: ${def.mirror.in.join(' and ')} coincide, so no line` }
