@@ -223,7 +223,7 @@ objects:
   D: { along: { from: O, direction: [O, A], times: k } } # and so for the other points
 ```
 
-`times`, next to `equal` in a section or a step, writes beside a segment how many times another it is, "× 2", or inside a polygon how many times the area. It is read off the figure, so it follows the reader's hand, and shows a different number on each side where there are no scale models. Sides in proportion are not equal: they stay in ink, and only the equal angles have a colour.
+`times`, next to `equal` in a section or a step, writes beside a segment how many times another it is, "× 2", or inside a polygon how many times the area. It is read off the figure, so it follows the reader's hand, and shows a different number on each side where there are no scale models. Sides in proportion are not equal: they never go in `equal`, but `parts` can give each pair a colour.
 
 ```yaml
 times: { DE: AB, EF: BC, DF: AC }
@@ -314,6 +314,20 @@ scenes: [plane, disk, sphere]
 measure:
   - { scene: disk, sum: [BAC, ABC, ACB], less-than: 180 }
 ```
+
+### Telling the parts apart
+
+`parts` gives a colour to what the text speaks of, when it is not equal to anything: violet, gold and rose, in this order, for three groups at most. What goes together shares a group, whatever its kind: a side and the angle in front of it, the two pieces of a road, a triangle and its base. A line also gets a little wider, a construction line comes out of the background, and the text wears the same colour under a double line.
+
+```yaml
+parts: [[BC, BAC], [CA, ABC], [AB, ACB]] # each side with the angle in front of it
+parts: [[], [AED], [DEB]] # an empty group: AED keeps the gold it had in the step before
+```
+
+- What is equal goes in `equal`, with its ticks, arcs or pattern: a part never has marks, and the same object cannot be in both.
+- Colour what the text compares, not everything: what stays in ink is what the others are seen against. With two or three classes of `equal` already there, leave the rest in ink.
+- A thing keeps its colour from step to step. In every lesson the sine is the first group, the cosine the second, the tangent the third; so are the vertical and the horizontal coordinate.
+- Not where the colour would answer the question of the section.
 
 ## How long a text is
 

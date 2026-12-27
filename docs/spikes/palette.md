@@ -89,6 +89,10 @@ Each colour was first fitted to each theme: mixed with black (light theme) or wh
 - **Grey:** only the marks work.
 - **Construction lines** come close to bluish green for deuteranopes (4.2 in the dark theme). They are told apart by the dashes.
 
+## A second set, for the parts (December 27, 2026)
+
+Three more colours tell apart what is not equal: violet, gold and rose, `#7b2cbf #8a6500 #b0136b` in the light theme and `#9d5cff #c2a315 #ff8ac4` in the dark one. Measured with the same code: at least 4.0:1 on every ground; at least 7.4 from one another in every vision but grey, the bound of the classes; at least 12 from every class in normal vision. With simulated protanopia and deuteranopia gold comes near vermillion, and violet near blue: six colours cannot all stay apart there. So the classes keep their marks, and the parts have none.
+
 ## One file for SVG, CSS and 3D
 
 `src/palette/palette.ts` holds both themes and the rules of the marks:
