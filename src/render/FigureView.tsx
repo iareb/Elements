@@ -97,9 +97,9 @@ const MODEL_BOUNDS = { minX: -1, minY: -1, maxX: 1, maxY: 1 }
 const boxOfRadius = (r: number) =>
   r === 1 ? MODEL_BOUNDS : { minX: -1 / r, minY: -1 / r, maxX: 1 / r, maxY: 1 / r }
 /**
- * Room around what is round, in pixels, where the figure is low, as on a phone: its height is all
- * there is to use, so the buttons stand in a column beside it. The bowl needs less: the names on
- * it are inside its rim; on a globe a pole has its name above it.
+ * Room around a figure, in pixels, where it is low, as on a phone: its height is all there is to
+ * use, so the buttons stand in a column beside it. The bowl needs less: the names on it are inside
+ * its rim; on a globe a pole has its name above it.
  */
 const LOW = 360
 const COLUMN = 86
@@ -112,6 +112,8 @@ const ROOM = {
   axes: { top: 24, bottom: 24, side: 24 },
   /** With a ratio beside its sides, or growing: the names, and "× 2,5" at the left */
   ratios: { top: 24, bottom: 24, side: 44 },
+  /** Any other: the names of the points stand outside it */
+  plain: { top: 30, bottom: 34, side: 36 },
 }
 /** Room above a figure for the names over its parts, in pixels */
 const FIT_CAPTION = 22
@@ -429,9 +431,47 @@ export function FigureView<P>({
   )
   const sheet = chart.kind === 'sheet'
   const ratios = Boolean(ends || states.some((st) => st.times))
-  /** Low, and with an outline, axes, ratios or the bar of its acts: the buttons go beside it */
-  const low =
-    (model || bowl || sheet || Boolean(scene.axes) || ratios || Boolean(acts)) && size.height < LOW
+  /** What the view has to hold */
+  const bounds = useMemo(
+    () =>
+      model
+        ? boxOfRadius(radiusOf(scene))
+        : scene.roll
+          ? sheetBounds(scene.roll.sheet)
+          : bowl
+            ? bowlBounds(turn, reach)
+            : chart.kind === 'flat'
+              ? MAP_BOUNDS
+              : chart.kind === 'central'
+                ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
+                : chart.kind === 'half-plane'
+                  ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
+                  : including(
+                      boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
+                      ...cornersOf(scene),
+                      ...endsOf(ends as readonly Figure<unknown>[] | undefined, fitNames),
+                    ),
+    // A central map turns only toward what a step shows, and is fitted again on its way
+    [model, scene, bowl, turn, reach, chart, figure, ends, fitNames, roaming],
+  )
+  const isLow = size.height < LOW
+  /** Nothing round, no axes and no ratios: the buttons go wherever they leave it larger */
+  const plain = !(model || bowl || sheet || scene.axes || ratios)
+  const plainKey = `${stateKey} ${size.width} ${size.height}`
+  // Chosen when the step opens, and kept: while a point is dragged the buttons must not jump
+  const [choice, setChoice] = useState({ key: '', column: false })
+  if (isLow && plain && choice.key !== plainKey) {
+    const { top, side, bottom } = ROOM.plain
+    const sides = written ? FIT_SIDE_LABELS : undefined
+    setChoice({
+      key: plainKey,
+      column:
+        fit(bounds, size, top, sides ?? side, bottom, COLUMN).scale >
+        fit(bounds, size, FIT_TOP, sides ?? FIT_MARGIN).scale,
+    })
+  }
+  /** Low: the buttons go beside it */
+  const low = isLow && (!plain || choice.column)
   // The names on a sheet are inside its edge, as those on the bowl
   const room =
     bowl || (sheet && low)
@@ -439,58 +479,31 @@ export function FigureView<P>({
       : low
         ? scene.axes
           ? ROOM.axes
-          : ratios && !model
-            ? ROOM.ratios
-            : ROOM.round
+          : model
+            ? ROOM.round
+            : ratios
+              ? ROOM.ratios
+              : ROOM.plain
         : undefined
   const fitted = useMemo(
     () =>
       fit(
-        model
-          ? boxOfRadius(radiusOf(scene))
-          : scene.roll
-            ? sheetBounds(scene.roll.sheet)
-            : bowl
-              ? bowlBounds(turn, reach)
-              : chart.kind === 'flat'
-                ? MAP_BOUNDS
-                : chart.kind === 'central'
-                  ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
-                  : chart.kind === 'half-plane'
-                    ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
-                    : including(
-                        boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
-                        ...cornersOf(scene),
-                        ...endsOf(ends as readonly Figure<unknown>[] | undefined, fitNames),
-                      ),
+        bounds,
         size,
         // A disk or a globe is round: it leaves the corner with the buttons free by itself;
         // names above the figures need a line more
         (room ? room.top : model ? FIT_MARGIN : FIT_TOP) +
           (captions && Object.keys(captions).length ? FIT_CAPTION : 0),
-        room ? room.side : written ? FIT_SIDE_LABELS : FIT_MARGIN,
+        room && !(written && room === ROOM.plain)
+          ? room.side
+          : written
+            ? FIT_SIDE_LABELS
+            : FIT_MARGIN,
         room ? room.bottom : FIT_MARGIN,
         // The name of a point at the right edge keeps off the buttons
         low ? (room === ROOM.ratios ? COLUMN + 18 : COLUMN) : undefined,
       ),
-    // A central map turns only toward what a step shows, and is fitted again on its way
-    [
-      model,
-      scene,
-      bowl,
-      low,
-      room,
-      turn,
-      reach,
-      chart,
-      figure,
-      ends,
-      fitNames,
-      roaming,
-      size,
-      written,
-      captions,
-    ],
+    [bounds, model, low, room, size, written, captions],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
   // With acts the bar under the figure moves it, not the clock of one arrival
