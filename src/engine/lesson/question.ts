@@ -2,6 +2,7 @@
 // on the figure the reader has in front of them ("find the missing angle"). Pure: the reader
 // keeps the answers, this module only judges them.
 
+import type { Move } from './build.ts'
 import type { Figure } from './scene.ts'
 import type { QuestionDef } from './schema.ts'
 
@@ -31,6 +32,8 @@ export type Answer =
       measures: Record<string, Measured>
     }
   | { kind: 'touch'; object: string; correct: boolean }
+  /** A construction that came out: the reader's own, or the one the app showed */
+  | { kind: 'build'; moves: readonly Move[]; correct: boolean }
 
 /** A saved answer, if it still fits the question: the lesson may have changed since */
 export function answerFor(q: QuestionDef, saved: Answer | undefined): Answer | undefined {
@@ -38,6 +41,8 @@ export function answerFor(q: QuestionDef, saved: Answer | undefined): Answer | u
     return 'choose' in q && q.choose.includes(saved.option) ? saved : undefined
   if (saved?.kind === 'touch')
     return 'touch' in q && q.touch.includes(saved.object) ? saved : undefined
+  if (saved?.kind === 'build')
+    return 'build' in q && saved.moves.every(([tool]) => q.build.includes(tool)) ? saved : undefined
   if (saved?.kind === 'number')
     return 'number' in q && measuredNames(q).every((n) => n in saved.measures) ? saved : undefined
   return undefined

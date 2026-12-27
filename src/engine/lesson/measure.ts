@@ -16,6 +16,7 @@ import {
   type Figure,
 } from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
+import { onRing } from '../space/conic.ts'
 import { add, solid } from '../space/solid.ts'
 import { line, type Space } from '../space/space.ts'
 import type { Vec3 } from '../space/vec3.ts'
@@ -276,14 +277,18 @@ function offLine(space: Space<unknown>, ps: readonly unknown[]): number {
   return Math.max(...ps.map((p) => (2 * space.area(a, b, p)) / longest ** 2))
 }
 
-/** Random places on the sheets of a scene in space, for the points bound to them */
+/** Random places on the sheets, the rings and the segments of a scene in space, for the points bound to them */
 function placesOn(scene: SceneDef, written: Record<string, unknown>) {
   const places = new Map<string, (random: () => number) => unknown>()
   if (scene.space !== 'solid') return places
   const e = evaluate(solid, scene, written as Record<string, Vec3>)
   if (e.ok)
     for (const [name, v] of e.figure)
-      if (v.kind === 'polygon')
+      if (v.kind === 'segment') places.set(name, (random) => solid.along(v.from, v.to, random()))
+      else if (v.kind === 'conic' && v.ring) {
+        const ring = v.ring
+        places.set(name, (random) => onRing(ring, 2 * Math.PI * random()))
+      } else if (v.kind === 'polygon')
         places.set(name, (random) => {
           // Weights of the corners: any place inside can come out
           const w = v.vertices.map(() => -Math.log(1 - random()))

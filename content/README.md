@@ -275,6 +275,9 @@ objects:
   V: { pierce: { line: OW, sheet: glass } } # where a line goes through a sheet, which has no end
   h: { crease: [floor, glass] } # the line two sheets share
   tiles: { tiles: { in: floor, by: [6, 9] } } # so many across, so many deep; bare: true for the lines only
+  c: { ring: { center: C, through: A, in: disc } } # a circle in the sheet of a polygon; a point can stay on it
+  c′: { shadow: { of: c, from: O, on: wall } } # its shadow lit from O, as far as the sheet is drawn; both: true for the rays drawn backwards too
+  rays: { rays: { of: c, from: O, on: wall, by: 12 } } # so many of the rays that make it
 ```
 
 Segments, lines, polygons, angles, `along`, `carry` and `intersection` work as in the plane; circles, turns and mirrors do not. A section or a step can say `facing: [height, side]`, or `from-eye: true` to be seen from the eye, where the scene becomes the flat drawing; a button goes in and out. Two measures serve here and in the plane:
@@ -383,9 +386,16 @@ questions:
   # Touch it in the figure. `is` (longest, shortest; widest, narrowest, right; largest, smallest) makes the answer
   # checkable, and judged on the figure as the reader moved it
   - { id: obtuse-one, touch: [AOB, CPD, EQF], answer: EQF, is: widest }
+  # A construction the reader makes: the tools they have, what has to come out, one way to it
+  - id: own-triangle
+    build: [segment, circle] # or line, the whole line through two points; [line] is the straightedge alone
+    goal: [[topA, topB], [lowA, lowB]] # one of these lists, all of it: objects of the scene, not shown
+    way: [[circle, A, B], [circle, B, A], [segment, A, C], [segment, B, C]]
 ```
 
 `reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that. Until it is answered, the measures under the figure are not shown; nor are they for a question to touch that compares sizes.
+
+A construction (`build`) starts from what the section shows, in one scene of the plane. The reader picks two points and draws; where the new line or circle meets the others, points appear, named with the first capital letters the scene does not use, from the top and then from the left. So the objects of the goal need names of their own (`top`, not `C`), while `way` uses the names the reader sees; for a circle the centre comes first. The names are given where the scene is written, and do not change when the given points move. The goal is judged there and with the given points in random places, so what is right only by the look of one figure is not right. The view leaves room for everything in the scene, shown or not. `pnpm lessons` follows `way`, and refuses it if it does not reach a goal; the reader can ask to see it. A section has one construction at most.
 
 In the language file each question has a block: one line per option, the question as its body, the explanation under `### answer`. `{name}` shows a measure of the question.
 

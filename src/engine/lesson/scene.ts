@@ -19,6 +19,7 @@ import {
   toIdeal,
   type Cycle,
 } from '../space/ideal.ts'
+import { litBy, nearestOnRing, raysOf, ringIn, type Ring } from '../space/conic.ts'
 import { crease, isFlat, minus, nearestIn, pierce, planeOf, solid } from '../space/solid.ts'
 import { dot, type Vec3 } from '../space/vec3.ts'
 import type { SceneDef, SpaceName } from './schema.ts'
@@ -47,8 +48,15 @@ export type Value<P> =
   | { kind: 'road'; stops: P[]; length: number }
   /** A floor of tiles, or its picture: its lines, and every other tile */
   | { kind: 'net'; lines: [P, P][]; tiles: P[][] }
+  /**
+   * A circle in space, or its shadow on a sheet: one curve, or the pieces the edges of the sheet
+   * leave of it, each point by point; `lit` is what is inside, on the sheet
+   */
+  | { kind: 'conic'; arcs: P[][]; lit: P[][]; ring?: Ring }
   /** `sides`: the way along each one, when a corner is at infinity */
   | { kind: 'polygon'; vertices: P[]; area: number; sides?: ((t: number) => P)[] }
+
+type Lit<P> = { arcs: P[][]; lit: P[][] }
 
 /** How a segment of the sphere goes: the long way round, or straight on a flat map */
 export type Way = 'long' | 'flat'
@@ -151,7 +159,8 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     else if ('angle' in def) kinds.set(name, 'angle')
     else if ('row' in def) kinds.set(name, def.row.of === 'triangles' ? 'row' : 'road')
     else if ('lune' in def) kinds.set(name, 'polygon')
-    else if ('tiles' in def) kinds.set(name, 'net')
+    else if ('ring' in def || 'shadow' in def) kinds.set(name, 'conic')
+    else if ('tiles' in def || 'rays' in def) kinds.set(name, 'net')
     else if ('cast' in def) kinds.set(name, kinds.get(def.cast.of) === 'net' ? 'net' : 'point')
     else if ('wave' in def) kinds.set(name, 'graph')
     else kinds.set(name, 'polygon')
@@ -432,6 +441,23 @@ export function evaluate<P>(
           tiles: of.tiles.flatMap((t) => [seen(t) ?? []].filter((x) => x.length > 0)),
         })
       }
+    } else if ('ring' in def) {
+      const [c, p] = [pointOf(def.ring.center), pointOf(def.ring.through)] as (Vec3 | undefined)[]
+      const sheet = figure.get(def.ring.in)
+      if (!c || !p || sheet?.kind !== 'polygon') continue
+      const s = planeOf(sheet.vertices as Vec3[])
+      const ring = s && ringIn(s, c, p)
+      if (!ring) return { ok: false, reason: `${name}: its centre and its point coincide` }
+      figure.set(name, { kind: 'conic', arcs: [ring.points as P[]], lit: [], ring })
+    } else if ('shadow' in def || 'rays' in def) {
+      const { of, from, on, both } = 'shadow' in def ? def.shadow : def.rays
+      const [v, eye, sheet] = [figure.get(of), pointOf(from) as Vec3 | undefined, figure.get(on)]
+      if (v?.kind !== 'conic' || !v.ring || !eye || sheet?.kind !== 'polygon') continue
+      const corners = sheet.vertices as Vec3[]
+      if ('rays' in def) {
+        const lines = raysOf(v.ring, eye, corners, def.rays.by, both) as [P, P][]
+        figure.set(name, { kind: 'net', lines, tiles: [] })
+      } else figure.set(name, { kind: 'conic', ...(litBy(v.ring, eye, corners, both) as Lit<P>) })
     } else if ('crease' in def) {
       const sheets = def.crease.map((n) => {
         const v = figure.get(n)
@@ -738,6 +764,7 @@ function tilesOf<P>(
 
 /** The point of a segment, a line, a circle or a sheet nearest to a given one */
 function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
+  if (v.kind === 'conic') return v.ring ? (nearestOnRing(v.ring, p as Vec3) as P) : p
   if (space.carry && (v.kind === 'segment' || v.kind === 'line' || v.kind === 'polygon'))
     return nearestIn(
       v as Extract<Value<Vec3>, { kind: 'segment' | 'line' | 'polygon' }>,

@@ -2,6 +2,7 @@
 // last place. Pure, with no browser in it: progressStore.ts keeps it in localStorage. Addresses
 // are kept as they are, even when the content has none like them: whoever shows them checks.
 
+import { toolName } from './engine/lesson/schema.ts'
 import type { Answer, Measured } from './engine/lesson/question.ts'
 
 export interface Progress {
@@ -34,6 +35,19 @@ function isAnswer(x: unknown): x is Answer {
   if (!isRecord(x)) return false
   if (x.kind === 'choice') return typeof x.option === 'string'
   if (x.kind === 'touch') return typeof x.object === 'string' && typeof x.correct === 'boolean'
+  if (x.kind === 'build')
+    return (
+      typeof x.correct === 'boolean' &&
+      Array.isArray(x.moves) &&
+      x.moves.every(
+        (m) =>
+          Array.isArray(m) &&
+          m.length === 3 &&
+          toolName.safeParse(m[0]).success &&
+          typeof m[1] === 'string' &&
+          typeof m[2] === 'string',
+      )
+    )
   return (
     x.kind === 'number' &&
     Number.isFinite(x.reply) &&

@@ -30,7 +30,7 @@ function parsed(path: string, text: string) {
   const kept = last.get(path)
   if (kept?.text === text) return kept
   const lineCounter = new LineCounter()
-  const doc = parseDocument(text, { lineCounter, prettyErrors: false })
+  const doc = parseDocument(text, { lineCounter, prettyErrors: false, merge: true })
   const read = { text, doc: doc as Document, lineCounter }
   last.set(path, read)
   return read

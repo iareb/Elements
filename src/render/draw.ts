@@ -492,6 +492,34 @@ export function draw<P>(
           })
         break
       }
+      case 'conic': {
+        // Point by point, its pieces joined again: dots begin once, where it goes behind
+        const runs = { seen: [] as Point[][], hidden: [] as Point[][] }
+        for (const arc of v.arcs)
+          arc.slice(1).forEach((b, i) => {
+            const pieces = straight(look!, screens, arc[i] as Vec3, b as Vec3)
+            for (const side of ['seen', 'hidden'] as const)
+              for (const [p, q] of pieces[side]) {
+                const [from, to] = [place(p as P), place(q as P)]
+                const last = runs[side].at(-1)
+                const end = last?.at(-1)
+                if (end && Math.hypot(end.x - from.x, end.y - from.y) < 0.01) last!.push(to)
+                else runs[side].push([from, to])
+              }
+          })
+        strokes(pathOf(runs.seen), pathOf(runs.hidden))
+        const d = v.lit.map(flatPiece).join('')
+        const hue = hueOf(name)
+        if (d)
+          fills.push({
+            type: 'path',
+            key: `${name}-fill`,
+            d,
+            width: 0,
+            className: hue === undefined ? 'fill' : `fill area ${hue}`,
+          })
+        break
+      }
       case 'line': {
         if (look) {
           const { seen, hidden } = straights([[v.a, v.b]], true)

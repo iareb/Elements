@@ -248,6 +248,49 @@ export const strings = {
   workItOut: 'Calcola',
   options: 'Risposte possibili',
   yourAnswer: 'La tua risposta',
+  drawIt: 'Costruisci',
+  drawHint:
+    'Scegli la riga o il compasso sotto la figura, poi tocca due punti. Con la tastiera: Tab per scegliere un punto, Invio per prenderlo.',
+  shownWay: 'Ecco un modo.',
+  build: {
+    tools: 'Strumenti',
+    tool: { segment: 'Riga', line: 'Riga', circle: 'Compasso' },
+    first: {
+      segment: 'Riga: tocca il primo dei due punti da unire.',
+      line: 'Riga: tocca il primo dei due punti per cui passa la retta.',
+      circle: 'Compasso: tocca il punto dove metti il centro.',
+    },
+    second: {
+      segment: (a: string) => `Parti da ${a}. Ora tocca il punto da unire.`,
+      line: (a: string) => `La retta passa per ${a}. Ora tocca il secondo punto.`,
+      circle: (a: string) => `Centro in ${a}. Ora tocca un punto per cui passa il cerchio.`,
+    },
+    drew: {
+      segment: (a: string, b: string) => `Segmento ${a}${b}.`,
+      line: (a: string, b: string) => `Retta per ${a} e ${b}.`,
+      circle: (a: string, b: string) => `Cerchio di centro ${a} che passa per ${b}.`,
+    },
+    found: (points: readonly string[]) =>
+      points.length === 0
+        ? ''
+        : points.length === 1
+          ? `Nasce il punto ${points[0]}.`
+          : `Nascono i punti ${points.slice(0, -1).join(', ')} e ${points.at(-1)}.`,
+    /** How many sides of a triangle just closed are equal */
+    closed: (name: string, equal: number) =>
+      equal === 3
+        ? `Il triangolo ${name} ha i tre lati uguali.`
+        : equal === 2
+          ? `Il triangolo ${name} ha due lati uguali, il terzo no.`
+          : `Il triangolo ${name} ha i lati disuguali.`,
+    done: (triangle?: { name: string; equal: number }) =>
+      `${triangle?.equal === 3 ? `Il triangolo ${triangle.name} ha i tre lati uguali.` : 'La costruzione è finita.'} Trascina i punti di partenza: la costruzione resta giusta.`,
+    again: 'Questo c’è già nella figura.',
+    undo: 'Togli l’ultima mossa',
+    restart: 'Ricomincia',
+    show: 'Mostrami',
+  },
+  pickable: (name: string) => `Punto ${name}`,
   touchIt: 'Tocca nella figura',
   touchHint:
     'Tocca la risposta nella figura. Con la tastiera: Tab per scegliere, Invio per rispondere.',

@@ -62,6 +62,21 @@ describe('progress', () => {
     })
   })
 
+  it('keeps a construction only when every move is one', () => {
+    const answers = (moves: unknown) =>
+      parseProgress(
+        JSON.stringify({
+          version: 1,
+          answers: { 'i1/q': { kind: 'build', moves, correct: true } },
+        }),
+      )?.answers
+    const moves = [['circle', 'A', 'B']]
+    expect(answers(moves)).toEqual({ 'i1/q': { kind: 'build', moves, correct: true } })
+    expect(answers([['ruler', 'A', 'B']])).toEqual({})
+    expect(answers([['circle', 'A']])).toEqual({})
+    expect(answers('circle')).toEqual({})
+  })
+
   it('adds imported progress without losing or replacing what is here', () => {
     const here = setAnswer(visit(EMPTY, 'i1/proof', 'i1/proof'), 'i1/q', {
       kind: 'choice',

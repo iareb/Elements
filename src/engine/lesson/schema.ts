@@ -58,7 +58,7 @@ export const pointDef = z.strictObject({
   /** In space three numbers, the third upward */
   at: z.union([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number(), z.number()])]),
   movable: z.boolean().optional(),
-  /** Stays on a segment, a line, a circle or, in space, a sheet of the scene, at the place nearest to where it is put */
+  /** Stays on a segment, a line, a circle or ring or, in space, a sheet of the scene, at the place nearest to where it is put */
   on: objectName.optional(),
   /**
    * In the plane: moves by jumps, to whole multiples of this. Bound to a circle the jumps are in
@@ -133,6 +133,35 @@ export const objectDef = z.union([
   /** In space: where a point falls on a sheet seen from another point, or the picture of a floor of tiles */
   z.strictObject({
     cast: z.strictObject({ of: objectName, from: objectName, on: objectName }),
+    role,
+  }),
+  /** In space: the circle of a sheet, given its centre and one of its points */
+  z.strictObject({
+    ring: z.strictObject({ center: objectName, through: objectName, in: objectName }),
+    role,
+  }),
+  /**
+   * In space: the shadow of a ring on a sheet, as far as the sheet is drawn, lit from a point. With
+   * both, also what the rays drawn backwards make on the other side of the light
+   */
+  z.strictObject({
+    shadow: z.strictObject({
+      of: objectName,
+      from: objectName,
+      on: objectName,
+      both: z.literal(true).optional(),
+    }),
+    role,
+  }),
+  /** In space: so many of the rays that make a shadow, each as far as the sheet it falls on */
+  z.strictObject({
+    rays: z.strictObject({
+      of: objectName,
+      from: objectName,
+      on: objectName,
+      by: z.number().int().min(3).max(48),
+      both: z.literal(true).optional(),
+    }),
     role,
   }),
   /** In the plane: the point level with the first and straight above or below the second */
@@ -430,6 +459,10 @@ export const stepDef = z.strictObject({
   measure: z.array(measureDef).optional(),
 })
 
+/** Euclid's straightedge, which joins two points or draws the whole line through them, and his compass */
+export const toolName = z.enum(['segment', 'line', 'circle'])
+export type ToolName = z.infer<typeof toolName>
+
 /**
  * A question in a section, answered before the explanation is shown. Its text, its options
  * and its explanation are in the language file, under "## question <id>".
@@ -473,6 +506,18 @@ export const questionDef = z.union([
       path: ['answer'],
       message: 'the answer must be one of the objects to touch',
     }),
+  /**
+   * A construction the reader makes in the section's scene: the tools they have, what has to come
+   * out (one of several goals, each a list of objects of the scene, not shown) and one way to it.
+   */
+  z.strictObject({
+    id,
+    build: z.array(toolName).min(1),
+    goal: z.array(z.array(objectName).min(1)).min(1),
+    /** Each move: the tool, then its two points; for a circle the centre comes first */
+    way: z.array(z.tuple([toolName, objectName, objectName])).min(1),
+    reveal: z.undefined().optional(),
+  }),
   /**
    * A number to work out. The answer is a number, or an angle, a segment or the area of a
    * polygon of the section's scene, measured on the figure the reader has in front of them, as are the given values

@@ -92,6 +92,7 @@ describe('the content', () => {
       'perspective',
       'points-at-infinity',
       'desargues',
+      'shadows',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -597,6 +598,26 @@ describe('readable problems in broken content', () => {
     )
   })
 
+  it('refuses a construction that cannot be made', () => {
+    const after = (from: string, to: string) =>
+      problemsAfter((f) => {
+        const l = i1(f)
+        l.yaml.text = edit(l.yaml.text, from, to)
+      }).map((p) => p.message)
+    const goal = 'goal: [[topA, topB], [lowA, lowB]]'
+    expect(after('[segment, B, C]]', '[segment, B, D]]')).toEqual([
+      'these moves do not draw any of the goals',
+    ])
+    expect(after('[segment, B, C]]', '[segment, B, E]]')).toEqual([
+      'a move uses a point that is not in the figure yet',
+    ])
+    expect(after('build: [segment, circle]', 'build: [segment]')).toContain(
+      'the reader does not have this tool: add circle to build',
+    )
+    expect(after(goal, 'goal: [[AB]]')).toContain('AB is shown: the reader has it from the start')
+    expect(after(goal, 'goal: [[topA, side]]')).toEqual(['side is not in scene "own"'])
+  })
+
   it('refuses two lessons at the same place in the list', () => {
     const problems = problemsAfter((f) => {
       const l = i1(f)
@@ -741,7 +762,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, ring, shadow, rays, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

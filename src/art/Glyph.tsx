@@ -723,6 +723,14 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       {dot([32, 4])}
     </>
   ),
+  shadows: () => (
+    <>
+      {line('M32 4L10 58M32 4L54 58', 'faint')}
+      <ellipse className="coloured part-1" cx={32} cy={24} rx={8.2} ry={3} />
+      <ellipse className="coloured part-1" cx={32} cy={48} rx={18} ry={7.5} />
+      {dot([32, 4])}
+    </>
+  ),
   'gauss-bonnet': () => (
     <>
       {line('M8 40Q20 20 34 14Q50 22 58 36Q44 42 36 54Q20 50 8 40Z')}

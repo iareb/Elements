@@ -107,7 +107,9 @@ export function charted(chart: SolidChart, figure: Figure<Vec3>, names: readonly
             ? v.vertices
             : v?.kind === 'net'
               ? v.lines.flat()
-              : []
+              : v?.kind === 'conic'
+                ? v.arcs.flat()
+                : []
     const seen = ps.map(chart.toChart).filter((c) => !c.gone)
     if (v?.kind === 'point' && seen[0]) out.set(n, { kind: 'point', at: seen[0] })
     else if (seen.length > 0) out.set(n, { kind: 'polygon', vertices: seen, area: 0 })

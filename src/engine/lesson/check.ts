@@ -29,6 +29,9 @@ const IN_SPACE = [
   'crease',
   'tiles',
   'cast',
+  'ring',
+  'shadow',
+  'rays',
 ]
 const HYPERBOLIC_MAPS = ['klein', 'half-plane', 'hyperboloid'] as const
 
@@ -164,7 +167,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       kind !== 'line' &&
       kind !== 'circle' &&
       kind !== 'cycle' &&
-      !(inSpace && kind === 'polygon')
+      !(inSpace && kind === 'polygon') &&
+      !('ring' in scene.objects[p.on]!)
     )
       report(
         ['points', name, 'on'],
@@ -224,6 +228,16 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       need(p, def.cast.of, ['point', 'net'], 'the point')
       need(p, def.cast.from, ['point'], 'the eye')
       need(p, def.cast.on, ['polygon'], 'the sheet')
+    } else if ('ring' in def) {
+      need(p, def.ring.center, ['point'], 'the centre')
+      need(p, def.ring.through, ['point'], 'the point')
+      need(p, def.ring.in, ['polygon'], 'the sheet')
+    } else if ('shadow' in def || 'rays' in def) {
+      const { of, from, on } = 'shadow' in def ? def.shadow : def.rays
+      if (!defined.has(of) || !('ring' in (scene.objects[of] ?? {})))
+        report(p, `${name}: ${of} should be a ring defined above`)
+      need(p, from, ['point'], 'the light')
+      need(p, on, ['polygon'], 'the sheet')
     } else if ('crease' in def) {
       def.crease.forEach((n) => need(p, n, ['polygon'], 'the sheet'))
       if (!inSpace) report(p, `${name}: only in space do two sheets share a line`)

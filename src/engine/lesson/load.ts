@@ -6,8 +6,9 @@ import { checkScene } from './check.ts'
 import { parseFormula, parseIdentity, type Formula } from './formula.ts'
 import { namesIn, sayings } from './measure.ts'
 import { parentsOf, ringOf } from './graph.ts'
+import { drawingOf, judge } from './build.ts'
 import { measuredNames } from './question.ts'
-import { kindsOf } from './scene.ts'
+import { kindsOf, spaceOf } from './scene.ts'
 import { namesShown, pointsOf, resolveAddress } from './state.ts'
 import { readYaml, validate, type Path, type Problem, type YamlFile } from './problems.ts'
 import {
@@ -716,7 +717,7 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : ['line', 'circle', 'cycle', 'row', 'road', 'graph', 'net'].includes(kind)
+          : ['line', 'circle', 'cycle', 'row', 'road', 'graph', 'net', 'conic'].includes(kind)
             ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
             : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
@@ -850,7 +851,7 @@ function checkSection(
         const p = [...qp, 'touch', j]
         const kind = checkName(p, n, scenes, report)
         if (!kind) return
-        if (['line', 'cycle', 'ideal', 'net'].includes(kind))
+        if (['line', 'cycle', 'ideal', 'net', 'conic'].includes(kind))
           report(p, `${n} is a ${kind}: it has no place to touch`)
         else if (!shown.has(n)) report(p, `${n} is not shown: add it to show`)
         const measured =
@@ -863,6 +864,40 @@ function checkSection(
         if (q.is && kind !== measured)
           report(p, `${n} is a ${kind}: "${q.is}" compares ${measured}s`)
       })
+      return
+    }
+    if ('build' in q) {
+      const bp: Path = [...qp, 'build']
+      if (!oneFigure || !section.show)
+        return report(bp, 'a construction needs the section to show one scene to start from')
+      if (section.questions!.filter((o) => 'build' in o).length > 1)
+        report(bp, 'a section has one construction to make')
+      const scene = scenes[0]![1]
+      if (scene.space !== 'euclidean')
+        return report(bp, 'a construction to make is in the plane, for now')
+      const shown = namesShown(scene, section)
+      let known = true
+      q.goal.forEach((goal, j) =>
+        goal.forEach((n, k) => {
+          const p = [...qp, 'goal', j, k]
+          const kind = checkName(p, n, scenes, report)
+          if (!kind) known = false
+          else if (!['point', 'segment', 'line', 'circle'].includes(kind))
+            report(p, `${n} is a ${kind}: straightedge and compass do not draw one`)
+          else if (shown.has(n)) report(p, `${n} is shown: the reader has it from the start`)
+        }),
+      )
+      q.way.forEach(([tool], j) => {
+        if (!q.build.includes(tool))
+          report([...qp, 'way', j], `the reader does not have this tool: add ${tool} to build`)
+      })
+      if (!known) return
+      const space = spaceOf(scene.space)
+      const ground = { scene, shown: [...shown] }
+      const drawing = drawingOf(space, ground, q.way)
+      if (!drawing) report([...qp, 'way'], 'a move uses a point that is not in the figure yet')
+      else if (!judge(space, ground, drawing, q.goal).done)
+        report([...qp, 'way'], 'these moves do not draw any of the goals')
       return
     }
     if (!('number' in q)) return

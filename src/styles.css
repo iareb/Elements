@@ -1617,7 +1617,7 @@ a.section-beside:hover {
 }
 
 /* The bar of a step that unrolls takes its room from the text, not from the figure */
-.layout-top .figure-pane:has(.acts) {
+.layout-top .figure-pane:has(.acts, .building) {
   flex-basis: 60%;
 }
 
@@ -1639,16 +1639,16 @@ a.section-beside:hover {
     border-bottom: 1px solid var(--line);
   }
 
-  .layout-side .figure-pane:has(.acts),
-  .layout-top .figure-pane:has(.acts) {
+  .layout-side .figure-pane:has(.acts, .building),
+  .layout-top .figure-pane:has(.acts, .building) {
     flex-basis: 62%;
   }
 
-  .layout-classic .figure-pane:has(.acts) {
+  .layout-classic .figure-pane:has(.acts, .building) {
     flex: 0 0 62%;
   }
 
-  .figure-pane:has(.acts) .measures .note {
+  .figure-pane:has(.acts, .building) .measures .note {
     display: none;
   }
 
@@ -2038,6 +2038,61 @@ a.section-beside:hover {
 
 .act-stops .passed {
   background: var(--ink);
+}
+
+/* A construction to make: what came out, with room for two lines, and the tools */
+.building {
+  flex: none;
+  padding: 0.35rem 1rem 0.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.build-line {
+  min-height: 2.7em;
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+.build-tools {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.build-gap {
+  flex: 1;
+}
+
+.build-tools .option {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.8rem;
+}
+
+/* On a phone the names of the tools are enough: four buttons in a row */
+@media (max-width: 460px) {
+  .build-tools {
+    gap: 0.35rem;
+  }
+
+  .build-tools .option {
+    padding: 0 0.7rem;
+  }
+
+  .build-tools .option[aria-pressed] svg {
+    display: none;
+  }
+}
+
+.build-tools svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
 }
 
 .figure-message {
@@ -2467,6 +2522,15 @@ a.section-beside:hover {
   fill: none;
   stroke: var(--muted);
   stroke-width: 1.5;
+}
+
+/* A point to pick that stays where it is: the ring says "this moves", so it has none */
+.pickable {
+  cursor: pointer;
+}
+
+.pickable .focus-ring {
+  stroke: none;
 }
 
 .movable:focus-visible .focus-ring {

@@ -83,7 +83,9 @@ export function Question({ question, text, figure, suspended, answer, onAnswer, 
           ? strings.predict
           : 'touch' in question
             ? strings.touchIt
-            : strings.workItOut}
+            : 'build' in question
+              ? strings.drawIt
+              : strings.workItOut}
       </h2>
       <Markdown text={fill(text.body, format)} />
 
@@ -112,6 +114,8 @@ export function Question({ question, text, figure, suspended, answer, onAnswer, 
       )}
 
       {'touch' in question && !answer && <p className="note">{strings.touchHint}</p>}
+
+      {'build' in question && !answer && <p className="note">{strings.drawHint}</p>}
 
       {'number' in question &&
         !answer &&
@@ -144,7 +148,13 @@ export function Question({ question, text, figure, suspended, answer, onAnswer, 
         {answer && (
           <div className="answer">
             <p>
-              <strong>{correct ? strings.right : strings.notQuite}</strong>{' '}
+              <strong>
+                {correct
+                  ? strings.right
+                  : answer.kind === 'build'
+                    ? strings.shownWay
+                    : strings.notQuite}
+              </strong>{' '}
               {answer.kind === 'number' &&
                 !correct &&
                 strings.replyAndAnswer(

@@ -14,6 +14,7 @@ import { arriving } from '../engine/lesson/motion.ts'
 import { degreesOf, radiusOf, segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import { cycleAt } from '../engine/space/ideal.ts'
+import { sightedOnRing } from '../engine/space/conic.ts'
 import { sighted } from '../engine/space/solid.ts'
 import type { Mat3, Vec3 } from '../engine/space/vec3.ts'
 import type { SceneDef } from '../engine/lesson/schema.ts'
@@ -64,6 +65,12 @@ export interface Targets {
   onPick: (name: string) => void
 }
 
+/** Points the reader picks to draw with */
+export interface Picks {
+  names: readonly string[]
+  onPick: (name: string) => void
+}
+
 export interface FigureViewProps<P> {
   figure: Figure<P>
   /** The scene the figure comes from: a movement recomputes part of it */
@@ -71,6 +78,7 @@ export interface FigureViewProps<P> {
   /** Names the section or step shown: a new one plays its movement */
   stateKey: string
   targets?: Targets
+  picks?: Picks
   /** The space of the figure; the scene says where it is drawn: the plane, the disk, the globe, a map */
   geometry: Geometry<P>
   state: VisualState
@@ -122,6 +130,8 @@ const FIT_CAPTION = 22
 /** A flat map of the whole sphere: longitude and latitude in radians */
 const MAP_BOUNDS = { minX: -Math.PI, minY: -Math.PI / 2, maxX: Math.PI, maxY: Math.PI / 2 }
 
+/** A touch that goes less far than this is a touch, not a drag, in pixels */
+const TAP = 8
 /** Each press of an arrow on the globe, in degrees; with Shift, a fine step */
 const KEY_TURN = 10
 const FINE_TURN = 2
@@ -365,6 +375,7 @@ export function FigureView<P>({
   scene,
   stateKey,
   targets,
+  picks,
   geometry: given,
   state,
   acts,
@@ -677,8 +688,20 @@ export function FigureView<P>({
     play.stop()
     stopTurning()
     const pick = (e.target as Element).closest('[data-target]')?.getAttribute('data-target')
-    press.current = pick ? { name: pick, x: e.clientX, y: e.clientY } : undefined
     const at = local(e)
+    const meant =
+      pick ??
+      (picks &&
+        nearest(
+          shapes.flatMap((s) =>
+            s.type === 'point' && picks.names.includes(s.name)
+              ? [{ name: s.name, x: s.cx, y: s.cy }]
+              : [],
+          ),
+          at,
+          TOUCH + 1,
+        )?.name)
+    press.current = meant ? { name: meant, x: e.clientX, y: e.clientY } : undefined
     // Where the targets of two points overlap, the point meant is the nearer, not the one above
     const name =
       (e.target as Element).closest('[data-point]') &&
@@ -706,8 +729,13 @@ export function FigureView<P>({
   const moveTo = (name: string, c: Point) => {
     if (!solid) return onMove(name, chart.fromChart(c))
     const on = (figure as Figure<unknown> as Figure<Vec3>).get(scene.points[name]?.on ?? '')
-    if (on?.kind !== 'polygon' && on?.kind !== 'segment' && on?.kind !== 'line') return
-    const to = sighted(on, (chart as unknown as SolidChart).ray(c))
+    const ray = (chart as unknown as SolidChart).ray(c)
+    const to =
+      on?.kind === 'conic'
+        ? on.ring && sightedOnRing(on.ring, ray)
+        : on?.kind === 'polygon' || on?.kind === 'segment' || on?.kind === 'line'
+          ? sighted(on, ray)
+          : undefined
     if (to) onMove(name, to as P)
   }
 
@@ -720,6 +748,11 @@ export function FigureView<P>({
       return
     }
     if (!drag || drag.id !== e.pointerId) return
+    // A finger that picks a point trembles: until it goes away from it, nothing moves
+    if (picks && press.current) {
+      if (Math.hypot(e.clientX - press.current.x, e.clientY - press.current.y) < TAP) return
+      press.current = undefined
+    }
     if (drag.kind === 'pan') {
       change(pan(view, at.x - drag.x, at.y - drag.y))
       setDrag({ ...drag, ...at })
@@ -762,11 +795,17 @@ export function FigureView<P>({
     // A touch, not a drag of the view that began there
     const p = press.current
     press.current = undefined
-    if (e.type === 'pointerup' && p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 8)
-      targets?.onPick(p.name)
+    if (e.type === 'pointerup' && p && Math.hypot(e.clientX - p.x, e.clientY - p.y) < TAP) {
+      if (picks) picks.onPick(p.name)
+      else targets?.onPick(p.name)
+    }
   }
 
   const onPointKey = (name: string) => (e: KeyboardEvent) => {
+    if (picks?.names.includes(name) && (e.key === 'Enter' || e.key === ' ')) {
+      e.preventDefault()
+      return picks.onPick(name)
+    }
     const dir = ARROWS[e.key]
     const p = figure.get(name)
     if (!dir || p?.kind !== 'point') return
@@ -884,6 +923,19 @@ export function FigureView<P>({
                     aria-label={strings.movablePoint(s.name)}
                     className="movable"
                     opacity={s.opacity}
+                    onKeyDown={onPointKey(s.name)}
+                  >
+                    <circle cx={s.cx} cy={s.cy} r={TOUCH} className="hit" />
+                    <circle cx={s.cx} cy={s.cy} r={s.r + 3} className="focus-ring" />
+                    <circle cx={s.cx} cy={s.cy} r={s.r} className={s.className} />
+                  </g>
+                ) : picks?.names.includes(s.name) ? (
+                  <g
+                    key={s.key}
+                    tabIndex={0}
+                    role="button"
+                    aria-label={strings.pickable(s.name)}
+                    className="movable pickable"
                     onKeyDown={onPointKey(s.name)}
                   >
                     <circle cx={s.cx} cy={s.cy} r={TOUCH} className="hit" />

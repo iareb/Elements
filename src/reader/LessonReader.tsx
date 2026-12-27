@@ -38,6 +38,7 @@ import {
 import {
   actsOf,
   addressOf,
+  namesShown,
   pointsOf,
   sectionSources,
   visualState,
@@ -55,6 +56,7 @@ import { hrefOf } from '../route.ts'
 import { stageWith } from '../stages.ts'
 import { LANG, strings } from '../strings.ts'
 import { ActsBar } from './ActsBar.tsx'
+import { BuildBar } from './BuildBar.tsx'
 import { Citations } from './Citations.tsx'
 import { SectionBar } from './SectionBar.tsx'
 import { FigureNamesContext, tintClass, type FigureNames } from './figureNames.ts'
@@ -62,6 +64,7 @@ import { Markdown } from './Markdown.tsx'
 import { Question } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
 import { useSwipe } from './useSwipe.ts'
+import { useBuilding, type BuildQuestion } from './useBuilding.ts'
 import { useUnrolling } from './useUnrolling.ts'
 
 /** What a name in the text points at, and the state of the figure it belongs to */
@@ -146,8 +149,25 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const space = geometry?.space
   const shown = step ?? (steps ? steps[steps.length - 1] : undefined)
   const state = visualState(lesson, section, shown, sceneName)
+  // A construction the reader makes on this figure
+  const toBuild = step
+    ? undefined
+    : section.questions?.find((q): q is BuildQuestion => 'build' in q)
+  const ground = useMemo(
+    () => (toBuild && scene ? { scene, shown: [...namesShown(scene, section)] } : undefined),
+    [toBuild, scene, section],
+  )
+  const building = useBuilding(
+    `${def.id}/${section.id}`,
+    toBuild,
+    ground,
+    toBuild && answerTo(toBuild),
+    (a) => updateProgress((p) => setAnswer(p, `${def.id}/${toBuild!.id}`, a)),
+  )
   const fitNames = useMemo(
     () => [
+      // Room for what will be drawn: the scene has it, not shown
+      ...(ground ? [...kindsOf(ground.scene).keys()] : []),
       ...new Set(
         (steps ?? [undefined]).flatMap((s) =>
           [
@@ -157,7 +177,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
         ),
       ),
     ],
-    [lesson, section, steps, sceneName],
+    [lesson, section, steps, sceneName, ground],
   )
   // A step that unrolls: it opens complete, and the bar under the figure runs through its acts
   const acts = useMemo(
@@ -187,6 +207,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     if (!result.ok) return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     if (result.degenerate === 'keep-last-valid')
       return setMessage({ scene: sceneName, text: strings.degenerateKept })
+    if (building && !building.on(result.figure))
+      return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     setPositions((p) => ({ ...p, [kept]: moved }))
     setMessage(
       result.degenerate === 'suspend-measures'
@@ -285,7 +307,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     pointedScene !== scene && space && scenePositions
       ? evaluate(space, pointedScene!, scenePositions)
       : undefined
-  const pointedFigure = made?.ok ? made.figure : figure
+  const bare = made?.ok ? made.figure : figure
+  const pointedFigure = (bare && building?.on(bare)) ?? bare
+  const stateNow = state && building ? building.state(state) : state
   // An explanation that a question holds back comes after its answer, where the reader is
   const explainAfter =
     Boolean(sectionBlock?.parts.explain) && section.questions?.some((q) => q.reveal === 'figure')
@@ -365,7 +389,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               stateKey={stateKey}
               targets={targets}
               geometry={geometry!}
-              state={pointed ? pointingAt(state!, pointed) : state!}
+              state={pointed ? pointingAt(stateNow!, pointed) : stateNow!}
+              picks={building && { names: building.points, onPick: building.pick }}
               acts={pointed ? acts?.map((a) => pointingAt(a, pointed)) : acts}
               at={unrolling.at}
               fitNames={fitNames}
@@ -382,6 +407,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}
             </p>
+            {building && <BuildBar building={building} />}
             {acts && (
               <ActsBar unrolling={unrolling} last={acts.length} lines={actLinesOf(stepBlock)} />
             )}

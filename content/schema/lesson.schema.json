@@ -895,6 +895,143 @@
                 {
                   "type": "object",
                   "properties": {
+                    "ring": {
+                      "type": "object",
+                      "properties": {
+                        "center": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "through": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "in": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        }
+                      },
+                      "required": [
+                        "center",
+                        "through",
+                        "in"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "ring"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "shadow": {
+                      "type": "object",
+                      "properties": {
+                        "of": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "from": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "on": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "both": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "of",
+                        "from",
+                        "on"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "shadow"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "rays": {
+                      "type": "object",
+                      "properties": {
+                        "of": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "from": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "on": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "by": {
+                          "type": "integer",
+                          "minimum": 3,
+                          "maximum": 48
+                        },
+                        "both": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "of",
+                        "from",
+                        "on",
+                        "by"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "rays"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
                     "corner": {
                       "type": "array",
                       "prefixItems": [
@@ -2532,6 +2669,75 @@
                     "id",
                     "touch",
                     "answer"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
+                    "build": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "segment",
+                          "line",
+                          "circle"
+                        ]
+                      }
+                    },
+                    "goal": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "minItems": 1,
+                        "type": "array",
+                        "items": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        }
+                      }
+                    },
+                    "way": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "string",
+                            "enum": [
+                              "segment",
+                              "line",
+                              "circle"
+                            ]
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    },
+                    "reveal": {}
+                  },
+                  "required": [
+                    "id",
+                    "build",
+                    "goal",
+                    "way"
                   ],
                   "additionalProperties": false
                 },
