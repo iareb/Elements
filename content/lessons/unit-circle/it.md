@@ -63,7 +63,9 @@ title: Seno e coseno
 I due numeri di P hanno un nome. La x si chiama **coseno** di α e si scrive cos α. La y si chiama **seno** di α e si scrive sin α.
 
 ### explain
-Tutto qui: seno e coseno sono **le coordinate di un punto che gira**. Dai l’angolo, ottieni due numeri. Il seno dice quanto P è in alto, il coseno quanto è di lato.
+Tutto qui: seno e coseno sono **le coordinate di un punto che gira**. Dai l’angolo, ottieni due numeri. Il seno, in viola, dice quanto P è in alto: è la sua ordinata. Il coseno, in oro, dice quanto è di lato: è la sua ascissa.
+
+Più avanti li ritroverai come [rapporti fra i lati di un triangolo](#/right-triangle/same-numbers). Sono gli stessi due numeri.
 
 Prova con gli angoli facili. A 0° il punto è in E, quindi cos 0° = 1 e sin 0° = 0. A 180° è dalla parte opposta: cos 180° = −1, e il seno è di nuovo 0.
 

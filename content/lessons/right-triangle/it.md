@@ -84,23 +84,55 @@ Un triangolo rettangolo ha i cateti di 3 e 4 metri, e l’ipotenusa di 5. Quanto
 
 Un triangolo di 30, 40 e 50 centimetri darebbe gli stessi tre numeri.
 
+## section why-ratios
+title: Perché proprio un rapporto
+
+Un lato, da solo, non dice niente sull’angolo: BC può essere lungo perché α è grande, oppure perché è grande tutto il triangolo. Dividendo per AB la grandezza sparisce, e resta soltanto l’angolo.
+
+### explain
+**Come si legge.** sin α = 0,5 vuol dire che BC è lungo metà di AB: mezzo metro per ogni metro. cos α dice la stessa cosa di AC. tan α dice quanto sali, lungo BC, per ogni metro che fai in piano, lungo AC.
+
+**A che cosa servono.** A passare dagli angoli alle lunghezze. Se conosci α e un lato solo, trovi gli altri due senza misurarli:
+
+- conosci AB: BC = AB × sin α, e AC = AB × cos α
+- conosci AC: BC = AC × tan α, e AB = AC : cos α
+
+È quello che si fa quando un lato non si può raggiungere, come l’altezza di un campanile. Funziona anche al contrario: da due lati ricavi il rapporto, e dal rapporto l’angolo.
+
+**Perché tre.** Ogni rapporto lascia fuori un lato, e si sceglie quello che lascia fuori il lato che non interessa. Con tre lati se ne possono scrivere altri tre, ma sono questi capovolti, come AB : BC.
+
+## question half-of-six
+
+Una rampa è lunga 6 metri. Il seno dell’angolo che fa con il terreno è 0,5. Di quanti metri sale?
+
+### answer
+3 metri: 6 × 0,5. La rampa è l’ipotenusa, la salita è il lato di fronte all’angolo.
+
 ## section same-numbers
 title: Sono gli stessi del cerchio
 
-Seno e coseno li avevamo già: erano [le coordinate di un punto che gira](#/unit-circle/definition). Adesso li chiamiamo rapporti. Perché sono gli stessi numeri?
+Seno e coseno li avevamo già: erano [le coordinate di un punto che gira](#/unit-circle/definition), il coseno l’ascissa e il seno l’ordinata. Adesso li chiamiamo rapporti. Perché sono gli stessi numeri?
 
 ### explain
-Il cerchio di raggio 1 contiene un triangolo rettangolo. Basta mostrare che ogni altro triangolo con lo stesso angolo è una sua copia, ingrandita o rimpicciolita.
+Le due definizioni guardano lo stesso triangolo. Il lato vicino ad α è lo spostamento **di lato**, cioè l’ascissa. Il lato di fronte è lo spostamento **in alto**, cioè l’ordinata. Sul cerchio l’ipotenusa è il raggio, e il raggio è 1.
+
+Per questo i colori sono gli stessi nelle due lezioni: viola il seno, oro il coseno.
+
+Resta da mostrare che ogni altro triangolo con lo stesso angolo è una copia di quello nel cerchio, ingrandita o rimpicciolita.
 
 Trascina B: cambiano insieme l’angolo e il triangolo grande.
 
 ## step small-one
 title: Il triangolo dentro il cerchio
 
-P sta sul cerchio di raggio 1. OH è lungo cos α, HP è lungo sin α, e OP è il raggio: 1.
+P sta sul cerchio di raggio 1. La sua ascissa è OH, lunga cos α. La sua ordinata è HP, lunga sin α. E OP è il raggio: 1.
 
 ### explain
-In questo triangolo l’ipotenusa è 1. Dividere per 1 non cambia niente: quindi HP : OP è proprio sin α, e OH : OP è proprio cos α. La regola dei rapporti qui funziona già.
+Adesso leggi la stessa figura come un triangolo rettangolo. HP è il lato di fronte ad α, OH è il lato vicino, OP è l’ipotenusa.
+
+Il rapporto del seno è HP : OP. Ma OP è 1, e dividere per 1 non cambia niente: il rapporto è HP, cioè l’ordinata di P. Allo stesso modo OH : OP è OH, cioè l’ascissa.
+
+Il raggio 1 serve proprio a questo: fa sparire la divisione. Le coordinate **sono** già i rapporti.
 
 ### acts
 - P è sul cerchio, a distanza 1 da O.
@@ -125,7 +157,9 @@ title: Quindi gli stessi rapporti
 Per la VI.4 i lati sono in proporzione: BC sta a OB come HP sta a OP. Ma HP : OP è sin α. Quindi BC : OB = sin α. Allo stesso modo OC : OB = cos α, e BC : OC è il seno diviso il coseno: tan α.
 
 ### explain
-Il triangolo grande è quello piccolo moltiplicato per OB. Quindi si può anche leggere al contrario: BC = OB × sin α e OC = OB × cos α. È la forma più utile. Se conosci un angolo e l’ipotenusa, hai gli altri due lati.
+Il triangolo grande è quello piccolo moltiplicato per OB. Quindi si può anche leggere al contrario: BC = OB × sin α e OC = OB × cos α.
+
+Vale anche per le coordinate. B ha ascissa OC e ordinata BC, ma non sta sul cerchio: è a distanza OB da O. Dividi le sue coordinate per quella distanza, e trovi quelle di P. **Dividere per l’ipotenusa vuol dire riportare il punto sul cerchio di raggio 1.** Ecco perché il rapporto e la coordinata sono lo stesso numero.
 
 ### more
 **Cerchio o triangolo?** Il cerchio dice di più. In un triangolo rettangolo α sta fra 0° e 90°, mentre sul cerchio un punto può girare quanto vuole, e seno e coseno esistono sempre. Il triangolo è più comodo per misurare, il cerchio per tutto il resto.

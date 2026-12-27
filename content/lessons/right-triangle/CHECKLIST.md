@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: shadows and tangents, marked as documented; one source only, and the lesson says so |
 | 9 | Return to reality | Yes: the bell tower (`bell-tower`) |
 | 10 | Level | Yes: level 2 for the triangle, the ratios and the end, level 3 for the proof and the tangent, level 4 for the other spaces |
-| 11 | Palette and layouts | Yes: colour only for equal angles; sides in proportion stay in ink. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
+| 11 | Palette and layouts | Yes: equal angles have marks; the sine is violet, the cosine gold, the tangent rose, as in the lesson on the circle. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the bar of the steps that unroll goes from scene to scene with them, equal parts have ticks or arcs. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |

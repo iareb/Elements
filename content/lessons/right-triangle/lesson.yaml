@@ -163,6 +163,7 @@ sections:
     level: 2
     scene: grow
     show: [AB, AC, BC, AD, AE, DE, BAC, ACB, AED]
+    parts: [[BC, DE]]
     labels: { BAC: α }
     measure:
       - { values: [BC, AB, DE, AD] }
@@ -176,6 +177,7 @@ sections:
     level: 2
     scene: grow
     show: [AB, AC, BC, BAC, ACB]
+    parts: [[BC], [AC]]
     labels: { BAC: α }
     measure:
       - { values: [BAC] }
@@ -186,19 +188,40 @@ sections:
     questions:
       - { id: three-four-five, number: { answer: 0.6, digits: 1 } }
     register: [F-151]
+  - id: why-ratios
+    kind: exploration
+    level: 2
+    scene: grow
+    show: [AB, AC, BC, BAC, ACB]
+    parts: [[BC], [AC]]
+    labels: { BAC: α }
+    measure:
+      - { values: [AB, BC, AC] }
+      - { read: { 'AB × sin α': 'AB * sin(BAC)', 'AB × cos α': 'AB * cos(BAC)' } }
+      - { identity: 'BC = AB * sin(BAC)' }
+      - { identity: 'AC = AB * cos(BAC)' }
+      - { identity: 'BC = AC * sin(BAC) / cos(BAC)' }
+      - { identity: 'AB = AC / cos(BAC)' }
+    questions:
+      - { id: half-of-six, number: { answer: 3 } }
+    register: [F-148, F-151, V-116]
   - id: same-numbers
     kind: proof
     level: 3
     scene: inside
-    register: [F-130, F-151]
+    register: [F-130, F-151, V-116]
     steps:
       - id: small-one
         acts:
           - { show: [c, O, P, OP] }
         show: [c, O, P, H, OP, OH, HP, COB, OHP]
+        parts: [[HP], [OH]]
         labels: { COB: α, OP: '1', OH: 'cos α', HP: 'sin α' }
         refs: [given.circle-of-one]
         measure:
+          - { read: { 'ascissa di P': 'x.P', 'ordinata di P': 'y.P' } }
+          - { identity: 'HP / OP = y.P' }
+          - { identity: 'OH / OP = x.P' }
           - { identity: 'HP = sin(COB)' }
           - { identity: 'OH = cos(COB)' }
       - id: same-angles
@@ -213,12 +236,15 @@ sections:
           - { equal: [OPH, OBC] }
       - id: same-ratios
         show: [c, O, P, H, B, C, OB, OC, BC, HP, COB, OHP, OCB]
+        parts: [[HP, BC], [OC]]
         labels: { COB: α }
         times: { BC: HP }
         refs: [step.same-angles, step.small-one, prop.VI.4]
         measure:
           - { read: { 'BC : OB': 'BC / OB', 'HP : OP': 'HP / OP' } }
           - { identity: 'BC / OB = HP / OP' }
+          - { identity: 'y.B / OB = y.P' }
+          - { identity: 'x.B / OB = x.P' }
           - { identity: 'OC / OB = OH / OP' }
           - { identity: 'BC / OC = HP / OH' }
   - id: tangent
@@ -226,6 +252,7 @@ sections:
     level: 3
     scene: touching
     show: [c, r, O, E, P, H, T, OT, HP, ET, OE, EOT]
+    parts: [[HP], [OH], [ET]]
     quiet: [T2]
     labels: { EOT: α, ET: 'tan α' }
     measure:
@@ -243,6 +270,7 @@ sections:
     level: 4
     scenes: [plane, sphere, disk]
     show: [ray, AB, AC, BC, BAC, ACB]
+    parts: [[BC]]
     quiet: [X, Y, R1, B0]
     measure:
       - { scene: plane, read: { 'BC : AB': 'BC / AB' } }
