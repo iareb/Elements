@@ -2523,3 +2523,152 @@ V-138:
   status: checked
   how: >-
     From a lamp off the sheet of the circle, a line has a line as shadow and a crossing the crossing of the shadows, so the shadows of X, Y and Z are in a row. Six points of the shadow are the shadows of six points of the circle.
+
+F-182:
+  claim: >-
+    Two reflections one after the other make a translation when the two lines are parallel, and a rotation about their common point when they cross. The translation is twice as long as the lines are apart, and the rotation twice as wide as their angle.
+  status: checked
+  sources:
+    - { source: hitchman-2018, at: 'Theorem 3.1.17 and its proof, pp. 36–37' }
+
+V-139:
+  claim: >-
+    One reflection turns left into right, so no rotation or translation of the plane does the same; two reflections give left back to left.
+  status: checked
+  how: >-
+    The side of the line AB on which C lies changes at every reflection, and never while a figure slides or turns. Seen in space, two vertical mirrors at a right angle make half a turn about the line where they meet: the image faces who looks and raises the hand of the same name.
+
+V-140:
+  claim: >-
+    Two mirrors that cross in O turn every point about O by twice their angle, from the first to the second.
+  status: checked
+  how: >-
+    By I.4 on the two halves of an isosceles triangle, twice. No parallels: the proof holds in the three spaces. Checked with matrices on random figures in each (motion.test.ts), and in the lesson for all the angles of the slider.
+
+V-141:
+  claim: >-
+    Two parallel mirrors at a distance d slide every point by 2d, at right angles to them, from the first to the second; in the other order, the other way.
+  status: checked
+  how: >-
+    On the line through P at right angles, with the mirrors at 0 and d, x goes to −x and then to 2d + x. Between two facing mirrors 2 m apart the nearest image that is not reversed is 4 m away.
+
+V-142:
+  claim: >-
+    Two mirrors at 60° make six copies of a figure, itself included, three of them reversed; at 45° they make eight.
+  status: checked
+  how: >-
+    Two mirrors turn by 120°, or by 90°: three turns, or four, come back to the start; each has a reversed one beside it.
+
+V-143:
+  claim: >-
+    Two mirrors at right angles to a line in H and K carry H by 2·HK along the line, in the three spaces. A point off the line goes as far in the plane, farther in the hyperbolic plane, less far on the sphere, where the movement is a rotation about the pole of the line.
+  status: checked
+  how: >-
+    Quadrilaterals with two right angles and equal sides: the top is as long as the base, longer or shorter. On 1,000 random figures in each space; on the sphere with HK up to 80°.
+
+V-144:
+  claim: >-
+    Two mirrors of the hyperbolic plane that share a point at infinity leave no point where it is, and keep each point on its horocycle about that point.
+  status: checked
+  how: >-
+    A point left where it is by both, one after the other, has one image in the two mirrors: either it lies on both, and they do not meet, or they are the line half-way to the image, and are the same. Each reflection keeps the horocycles whose centre is on its line. Checked on random figures in motion.test.ts.
+
+F-183:
+  claim: >-
+    A movement is a one-to-one correspondence of the plane with itself that keeps distances. Each one is made of three reflections at most, and is direct or indirect; the composition of two reflections is direct. All of it comes before the axiom of parallels, so it holds in the hyperbolic plane too.
+  status: checked
+  sources:
+    - {
+        source: petrunin-2025,
+        at: 'Corollary 5.10, Exercise 5.11 and Proposition 5.12, pp. 40–41; chapter 11, p. 87, for the plane without the axiom',
+      }
+    - { source: hitchman-2018, at: 'Theorem 3.1.20, p. 37, stated there without a proof' }
+
+F-184:
+  claim: >-
+    The points as far from P as from Q are those of the line at right angles to PQ in its middle.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Theorem 5.2 and its proof, pp. 37–38' }
+
+F-185:
+  claim: >-
+    Klein (1849–1925) starts from a space and a group of allowed transformations, and geometry is the study of what they leave unchanged. It is called the Erlangen Program, after the university where he worked.
+  status: checked
+  sources:
+    - { source: hitchman-2018, at: '§ 1.2, p. 6' }
+
+V-145:
+  claim: >-
+    The distances of a point from three points not in a row say where it is.
+  status: checked
+  how: >-
+    If two points had the same three distances, the three would be on the line half-way between the two (F-184), and so in a row. No parallels: it holds in the three spaces.
+
+V-146:
+  claim: >-
+    A triangle and an equal one, in any place and turned over or not: the mirror between A and A′, the one between the image of B and B′, and the line A′B′ take the one to the other, and with it every point. A mirror that is not needed is left out.
+  status: checked
+  how: >-
+    Each mirror keeps what is already in place, since it is as far from the two points as F-184 asks; the rest is V-145. Checked with matrices on 200 random movements in each space (motion.test.ts), and in the lesson on 1,000 figures. On the sphere, when A′ is opposite to A, any great circle half-way between them will do.
+
+V-147:
+  claim: >-
+    A copy that is not turned over is reached by two mirrors, or none. In the plane they cross in a point that stays, unless the copy has only slid; the mirrors between A and A′ and between B and B′ both go through that point.
+  status: checked
+  how: >-
+    Each mirror turns left into right (V-139), so an even number leaves a figure as it was and an odd one turns it over: three or fewer and even is two or none. A point that stays is as far from A as from A′ and from B as from B′. With no turn the two mirrors are parallel.
+
+F-186:
+  claim: >-
+    A line is cut in extreme and mean ratio when the whole is to the greater part as the greater is to the less (VI, Def. 3); VI.30 makes the cut. Heath calls it the golden section.
+  status: checked
+  sources:
+    - {
+        source: heath-1908-2,
+        at: 'Book VI, Def. 3, p. 188; Prop. 30, pp. 267–268; note to IV.10, p. 99',
+      }
+
+F-187:
+  claim: The diagonal of a regular pentagon is (1 + √5)/2 times its side.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'Exercise 19.9, p. 171' }
+
+F-188:
+  claim: >-
+    Euclid inscribes a regular pentagon in a circle (IV.11) with an isosceles triangle whose angles at the base are double of the third (IV.10). A scholium gives Book IV to the Pythagoreans, and Heath has no doubt that the construction is theirs; Lucian and a scholiast to Aristophanes say that the pentagram was a sign by which they recognised one another, and that they called it Health.
+  status: checked
+  sources:
+    - {
+        source: heath-1908-2,
+        at: 'Book IV, Prop. 10 with its note, pp. 97–99; Prop. 11, pp. 100–102',
+      }
+
+V-148:
+  claim: >-
+    In a regular pentagon each angle is 108°, and a side and two diagonals make angles of 36° and 72°. Where AC and EB cross, in P, PC is as long as the side and AC : PC = PC : AP.
+  status: checked
+  how: >-
+    Two diagonals from a corner cut it into three triangles: 540° in all. The triangle ABC has two equal sides and 36° at the base (I.5, I.32). CBP is 108° − 36° = 72°, and so is BPC. The triangles ABP and ACB have two angles of 36° (VI.4). On 1,000 random figures.
+
+V-149:
+  claim: >-
+    With side 1 the diagonal d has d = 1/(d − 1), so d² = d + 1 and d = (1 + √5)/2, about 1.618. A side of 10 has a diagonal of 16 to the nearest whole, and a side of 3 one of 4.85. Equal sides and equal diagonals make a pentagon regular.
+  status: checked
+  how: >-
+    (d − 1/2)² = 5/4. Five equal sides and five equal diagonals give five triangles with equal sides (I.8), so equal angles.
+
+V-150:
+  claim: >-
+    The side and the diagonal of a regular pentagon have no common measure.
+  status: checked
+  how: >-
+    What measures the side s and the diagonal d measures AP = d − s, and PQ = s − AP. PQ is the side of the pentagon inside; its diagonal is AP, since the triangles APT and RPT have the side PT in common and angles of 72° on it. In any regular pentagon the diagonal is greater than the side, so AP > PQ and PQ is less than half of s. The pentagons go on without end, and their sides become less than any unit.
+
+V-151:
+  claim: >-
+    In a circle of centre O and radius OA, with OK at right angles and M in the middle of the opposite radius: the circle of centre M through K cuts OA in N, and the line half-way between O and N cuts the circle in two corners of the regular pentagon that has a corner in A.
+  status: checked
+  how: >-
+    With radius 1, MN = MK = √(5/4), so ON = MN − 1/2 has ON(ON + 1) = 1: radius and ON are as diagonal and side. The triangle ONB has two sides of 1 and one of ON, the shape of the triangle ACD of the pentagon (VI.5), so 72° in O. The compass carries AB twice more, and 360° − 4 · 72° = 72° is left. Built by the engine too, in the lesson's test of the construction.

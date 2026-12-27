@@ -1,0 +1,307 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The regular pentagon: its diagonals cut one another in extreme and mean ratio, they have no
+# common measure with the sides, and with them it is built by straightedge and compass. The corners
+# go round to the left from A, at the top; P, Q, R, S and T are the corners of the one inside.
+
+id: pentagon
+order: 505
+
+entries:
+  - id: extreme-and-mean
+    kind: definition
+    topic: figures
+    target: statement
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro VI, Def. 3, p. 188' }, register: F-186 }
+  - id: diagonals-of-the-pentagon
+    kind: proposition
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Esercizio 19.9, p. 171' }, register: F-187 }
+
+givens: [regular, common-unit, radius-one]
+
+scenes:
+  star:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      A: { at: [0, 2.4], movable: true }
+    objects:
+      B: { turn: { point: A, around: O, by: 72 } }
+      C: { turn: { point: B, around: O, by: 72 } }
+      D: { turn: { point: C, around: O, by: 72 } }
+      E: { turn: { point: D, around: O, by: 72 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      EA: { segment: [E, A] }
+      AC: { segment: [A, C] }
+      BD: { segment: [B, D] }
+      CE: { segment: [C, E] }
+      DA: { segment: [D, A] }
+      EB: { segment: [E, B] }
+      P: { intersection: [AC, EB] }
+      Q: { intersection: [AC, BD] }
+      R: { intersection: [BD, CE] }
+      S: { intersection: [CE, DA] }
+      T: { intersection: [DA, EB] }
+      AP: { segment: [A, P] }
+      PC: { segment: [P, C] }
+      BP: { segment: [B, P] }
+      AQ: { segment: [A, Q] }
+      PQ: { segment: [P, Q] }
+      PT: { segment: [P, T] }
+      AT: { segment: [A, T] }
+      RP: { segment: [R, P] }
+      RT: { segment: [R, T] }
+      QC: { segment: [Q, C] }
+      PR: { segment: [P, R] }
+      ABC: { angle: [A, B, C] }
+      BAC: { angle: [B, A, C] }
+      ACB: { angle: [A, C, B] }
+      ABP: { angle: [A, B, P] }
+      BAP: { angle: [B, A, P] }
+      BPC: { angle: [B, P, C] }
+      CBP: { angle: [C, B, P] }
+      APT: { angle: [A, P, T] }
+      ATP: { angle: [A, T, P] }
+      RPT: { angle: [R, P, T] }
+      RTP: { angle: [R, T, P] }
+      CAD: { angle: [C, A, D] }
+      ABP1: { polygon: [A, B, P] }
+      ABC1: { polygon: [A, B, C] }
+      pentagon: { polygon: [A, B, C, D, E] }
+      small: { polygon: [P, Q, R, S, T] }
+      tip: { polygon: [A, P, T] }
+      folded: { polygon: [R, P, T] }
+    degenerate:
+      - { when: { coincident: [O, A] }, response: keep-last-valid }
+
+  # A circle, the top A, a radius OK across, and M halfway down: with them the pentagon is built
+  circle: &circle
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      A: { at: [0, 2.4], movable: true }
+    objects:
+      U: { turn: { point: A, around: O, by: 180 } }
+      K: { turn: { point: A, around: O, by: -90 } }
+      c: { circle: { center: O, through: A } }
+      AU: { segment: [A, U] }
+      OK: { segment: [O, K] }
+      M: { along: { from: O, direction: [O, U], times: 0.5 } }
+      m: { circle: { center: M, through: K }, role: auxiliary }
+      MK: { segment: [M, K] }
+      OM: { segment: [O, M] }
+      OA: { segment: [O, A] }
+      N: { along: { from: M, direction: [M, A], length: MK } }
+      MN: { segment: [M, N] }
+      ON: { segment: [O, N] }
+      f: { circle: { center: O, through: N }, role: auxiliary }
+      g: { circle: { center: N, through: O }, role: auxiliary }
+      F: { intersection: [f, g], pick: { left-of: [O, A] } }
+      G: { intersection: [f, g], pick: { right-of: [O, A] } }
+      h: { line: [F, G], role: auxiliary }
+      B: { intersection: [h, c], pick: { left-of: [O, A] } }
+      E: { intersection: [h, c], pick: { right-of: [O, A] } }
+      C: { turn: { point: B, around: O, by: 72 } }
+      D: { turn: { point: C, around: O, by: 72 } }
+      b: { circle: { center: B, through: A }, role: auxiliary }
+      e: { circle: { center: E, through: A }, role: auxiliary }
+      OB: { segment: [O, B] }
+      NB: { segment: [N, B] }
+      OE: { segment: [O, E] }
+      OC: { segment: [O, C] }
+      OD: { segment: [O, D] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      EA: { segment: [E, A] }
+      NOB: { angle: [N, O, B] }
+      AOB: { angle: [A, O, B] }
+      AOE: { angle: [A, O, E] }
+      BOC: { angle: [B, O, C] }
+      DOE: { angle: [D, O, E] }
+      COD: { angle: [C, O, D] }
+      OKM: { angle: [K, O, M], right: true }
+      half: { polygon: [O, N, B] }
+      pentagon: { polygon: [A, B, C, D, E] }
+    degenerate:
+      - { when: { coincident: [O, A] }, response: keep-last-valid }
+  given: *circle
+
+sections:
+  - { id: situation, kind: situation, level: 3 }
+  - id: star
+    kind: activity
+    level: 3
+    scene: star
+    show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, small]
+    quiet: [O, P, Q, R, S, T]
+    parts: [[small]]
+    questions:
+      - { id: corner, number: { answer: 108 } }
+    register: [V-148]
+  - id: statement
+    kind: statement
+    level: 3
+    scene: star
+    show: [AB, BC, CD, DE, EA, AP, PC, EB]
+    quiet: [O]
+    parts: [[PC], [AP]]
+    measure:
+      - { identity: AC / PC = PC / AP }
+    register: [F-186, F-187]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: star
+    register: [V-148]
+    steps:
+      - id: angles
+        show: [AB, BC, CD, DE, EA, AC, EB, P]
+        quiet: [O]
+        equal: [[AB, BC], [BAC, ACB, ABP]]
+        labels: { BAC: 36°, ACB: 36°, ABP: 36° }
+        refs: [given.regular, prop.I.32, prop.I.5, prop.I.4]
+        measure:
+          - { equal: [BAC, ACB, ABP] }
+      - id: as-long-as-the-side
+        show: [AB, BC, CD, DE, EA, AC, EB]
+        quiet: [O]
+        equal: [[BC, PC], [CBP, BPC]]
+        labels: { CBP: 72°, BPC: 72° }
+        refs: [step.angles, prop.I.32, prop.I.6]
+        measure:
+          - { equal: [BC, PC] }
+          - { equal: [CBP, BPC] }
+      - id: same-shape
+        show: [AB, BC, CD, DE, EA, AC, EB, ABC1, ABP1]
+        quiet: [O]
+        parts: [[ABC1], [ABP1]]
+        refs: [step.angles, prop.VI.4]
+        measure:
+          - { identity: AC / AB = AB / AP }
+      - id: ratio
+        show: [AB, BC, CD, DE, EA, AP, PC, EB]
+        quiet: [O]
+        parts: [[PC], [AP]]
+        refs: [step.as-long-as-the-side, step.same-shape]
+        measure:
+          - { identity: AC / PC = PC / AP }
+  - id: number
+    kind: exploration
+    level: 3
+    scene: star
+    show: [AB, BC, CD, DE, EA, AC, AP, PC, EB]
+    quiet: [O]
+    parts: [[PC, AB], [AP]]
+    measure:
+      - { read: { 'AC : AB': AC / AB, 'AB : AP': AB / AP } }
+    questions:
+      - { id: ten, number: { answer: 16 } }
+    register: [F-187, V-149]
+  - id: no-measure
+    kind: proof
+    level: 4
+    scene: star
+    register: [V-150]
+    steps:
+      - id: suppose
+        show: [AB, BC, CD, DE, EA, AC]
+        quiet: [O]
+        parts: [[AB], [AC]]
+        refs: [given.common-unit]
+      - id: small-side
+        show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, AP, PQ, QC, small]
+        quiet: [O, R, S, T]
+        parts: [[PQ], [AP, QC]]
+        refs: [step.suppose, thm.golden-diagonal]
+        measure:
+          - { equal: [AQ, PC, AB] }
+          - { sum: [AP, PQ, QC], equals: AC }
+      - id: folded-tip
+        show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, tip, folded, RP]
+        quiet: [O, Q, S]
+        equal: [[AP, RP]]
+        arrive: { folded: tip }
+        refs: [thm.golden-diagonal, prop.VI.4]
+        measure:
+          - { equal: [AP, RP] }
+      - id: less-than-half
+        show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, AP, PQ, small]
+        quiet: [O, R, S, T]
+        parts: [[PQ], [AP]]
+        refs: [step.small-side, step.folded-tip]
+        measure:
+          - { greater: [AP, PQ] }
+          - { sum: [AP, PQ], equals: AB }
+      - id: impossible
+        show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, pentagon, small]
+        quiet: [O, P, Q, R, S, T]
+        refs: [step.small-side, step.folded-tip, step.less-than-half]
+  - id: build-it
+    kind: activity
+    level: 4
+    scene: given
+    show: [c, AU, OK, O, A, M, K]
+    quiet: [U]
+    questions:
+      - id: five-corners
+        build: [line, circle]
+        goal: [[B, C, D, E]]
+        way:
+          - [circle, M, K]
+          - [circle, O, N]
+          - [circle, N, O]
+          - [line, F, G]
+          - [circle, B, A]
+          - [circle, E, A]
+        then: [AB, BC, CD, DE, EA]
+    register: [V-151]
+  - id: why-it-works
+    kind: proof
+    level: 4
+    scene: circle
+    register: [V-151]
+    steps:
+      - id: golden-cut
+        show: [c, AU, OK, m, MK, ON, OKM]
+        quiet: [U]
+        parts: [[ON], [MK]]
+        refs: [given.radius-one, def.15, prop.I.47]
+        measure:
+          - { equal: [MK, MN] }
+          - { identity: ON * (ON + OA) = OA^2 }
+      - id: triangle
+        show: [c, h, O, A, ON, OB, NB, half, NOB]
+        quiet: [F, G]
+        equal: [[OB, NB]]
+        labels: { NOB: 72° }
+        refs: [step.golden-cut, prop.I.10, prop.I.4, thm.golden-diagonal, prop.VI.5]
+        measure:
+          - { equal: [OB, NB] }
+          - { identity: NOB = 72 }
+      - id: all-five
+        show: [c, b, e, OA, OB, OC, OD, OE, AB, BC, CD, DE, EA]
+        equal: [[AB, BC, CD, DE, EA], [AOB, BOC, COD, DOE, AOE]]
+        refs: [step.triangle, prop.I.8, prop.I.4]
+        measure:
+          - { equal: [AB, BC, CD, DE, EA] }
+          - { equal: [AOB, BOC, COD, DOE, AOE] }
+  - id: history
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro IV, Prop. 10–11, pp. 97–102' }, register: F-188 }
+  - id: flowerbed
+    kind: return
+    level: 3
+    questions:
+      - { id: string, number: { answer: 4.85, digits: 2, tolerance: 0.02 } }
+    register: [V-149]

@@ -74,6 +74,7 @@ describe('the content', () => {
       'diagonal',
       'vi2',
       'vi4',
+      'pentagon',
       'right-triangle',
       'cosines',
       'sines',
@@ -95,6 +96,8 @@ describe('the content', () => {
       'shadows',
       'cross-ratio',
       'pascal',
+      'two-mirrors',
+      'three-mirrors',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {

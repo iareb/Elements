@@ -1,0 +1,416 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Two mirrors one after the other: if they cross they turn a figure, by twice their angle; if they
+# are parallel they slide it, by twice their distance. Then the same on the sphere and in the
+# hyperbolic plane. The two mirrors are violet and gold throughout. Text in it.md.
+
+id: two-mirrors
+order: 971
+
+entries:
+  - id: rotation
+    kind: definition
+    topic: symmetry
+    target: crossing
+    sources:
+      - { source: hitchman-2018, at: { it: 'Teorema 3.1.17, p. 36' }, register: F-182 }
+  - id: translation
+    kind: definition
+    topic: symmetry
+    target: parallel
+    sources:
+      - { source: hitchman-2018, at: { it: 'Teorema 3.1.17, p. 36' }, register: F-182 }
+
+givens: [two-images]
+
+scenes:
+  one:
+    space: euclidean
+    grid: none
+    points:
+      R1: { at: [0, -1.8], movable: true }
+      R2: { at: [0, 1.8], movable: true }
+      P: { at: [-2, -0.7] }
+      L2: { at: [-0.9, -0.7] }
+      L3: { at: [-0.9, -0.3] }
+      L4: { at: [-1.55, -0.3] }
+      L5: { at: [-1.55, 0.8] }
+      L6: { at: [-2, 0.8] }
+    objects:
+      r: { line: [R1, R2] }
+      L: { polygon: [P, L2, L3, L4, L5, L6] }
+      P′: { mirror: { point: P, in: [R1, R2] } }
+      M2: { mirror: { point: L2, in: [R1, R2] } }
+      M3: { mirror: { point: L3, in: [R1, R2] } }
+      M4: { mirror: { point: L4, in: [R1, R2] } }
+      M5: { mirror: { point: L5, in: [R1, R2] } }
+      M6: { mirror: { point: L6, in: [R1, R2] } }
+      L′: { polygon: [P′, M2, M3, M4, M5, M6] }
+    degenerate:
+      - { when: { coincident: [R1, R2] }, response: keep-last-valid }
+
+  # The mirrors cross in O, as far apart as the slider says; R turns both together
+  cross:
+    space: euclidean
+    grid: none
+    counts:
+      angle: { at: 60, from: 10, to: 90, as: mirrors, by: 5 }
+    points:
+      O: { at: [0, 0] }
+      R: { at: [1.5, 2.598076], movable: true, on: c }
+      P: { at: [1.5, 0.4] }
+      L2: { at: [2.6, 0.4] }
+      L3: { at: [2.6, 0.8] }
+      L4: { at: [1.95, 0.8] }
+      L5: { at: [1.95, 1.9] }
+      L6: { at: [1.5, 1.9] }
+    objects:
+      c: { circle: { center: O, radius: 3 } }
+      S: { turn: { point: R, around: O, by: angle } }
+      r: { line: [O, R] }
+      s: { line: [O, S] }
+      L: { polygon: [P, L2, L3, L4, L5, L6] }
+      P′: { mirror: { point: P, in: [O, R] } }
+      M2: { mirror: { point: L2, in: [O, R] } }
+      M3: { mirror: { point: L3, in: [O, R] } }
+      M4: { mirror: { point: L4, in: [O, R] } }
+      M5: { mirror: { point: L5, in: [O, R] } }
+      M6: { mirror: { point: L6, in: [O, R] } }
+      L′: { polygon: [P′, M2, M3, M4, M5, M6] }
+      P′′: { mirror: { point: P′, in: [O, S] } }
+      N2: { mirror: { point: M2, in: [O, S] } }
+      N3: { mirror: { point: M3, in: [O, S] } }
+      N4: { mirror: { point: M4, in: [O, S] } }
+      N5: { mirror: { point: M5, in: [O, S] } }
+      N6: { mirror: { point: M6, in: [O, S] } }
+      L′′: { polygon: [P′′, N2, N3, N4, N5, N6] }
+      OP: { segment: [O, P], role: auxiliary }
+      OP′′: { segment: [O, P′′], role: auxiliary }
+      ROS: { angle: [R, O, S] }
+      POP′′: { angle: [P, O, P′′] }
+
+  # P is before the first mirror, and its first image falls between the two
+  why:
+    space: euclidean
+    grid: none
+    counts:
+      mirrors: { at: 60, from: 45, to: 80, as: mirrors, by: 5 }
+      point: { at: 25, from: 10, to: 35, as: alpha, by: 5 }
+    points:
+      O: { at: [0, 0] }
+      R: { at: [2.121320, 2.121320] }
+    objects:
+      S: { turn: { point: R, around: O, by: mirrors } }
+      r: { line: [O, R] }
+      s: { line: [O, S] }
+      P: { turn: { point: R, around: O, by: point, clockwise: true } }
+      P′: { mirror: { point: P, in: [O, R] } }
+      P′′: { mirror: { point: P′, in: [O, S] } }
+      H: { along: { from: P, direction: [P, P′], times: 0.5 } }
+      K: { along: { from: P′, direction: [P′, P′′], times: 0.5 } }
+      OP: { segment: [O, P] }
+      OP′: { segment: [O, P′] }
+      OP′′: { segment: [O, P′′] }
+      PH: { segment: [P, H], role: auxiliary }
+      HP′: { segment: [H, P′], role: auxiliary }
+      P′K: { segment: [P′, K], role: auxiliary }
+      KP′′: { segment: [K, P′′], role: auxiliary }
+      OHP: { angle: [O, H, P], right: true }
+      OKP′: { angle: [O, K, P′], right: true }
+      POH: { angle: [P, O, H] }
+      HOP′: { angle: [H, O, P′] }
+      P′OK: { angle: [P′, O, K] }
+      KOP′′: { angle: [K, O, P′′] }
+      HOK: { angle: [H, O, K] }
+      POP′′: { angle: [P, O, P′′] }
+
+  # Parallel mirrors through H and K, at right angles to the line P moves on
+  slide:
+    space: euclidean
+    grid: none
+    points:
+      H: { at: [-2.5, -0.7] }
+      K: { at: [0, -0.7], movable: true, on: track }
+      K1: { at: [-1.6, -0.7] }
+      K3: { at: [1.4, -0.7] }
+      P: { at: [-4, -0.7] }
+      L2: { at: [-2.9, -0.7] }
+      L3: { at: [-2.9, -0.3] }
+      L4: { at: [-3.55, -0.3] }
+      L5: { at: [-3.55, 0.8] }
+      L6: { at: [-4, 0.8] }
+    objects:
+      track: { segment: [K1, K3] }
+      H2: { turn: { point: K, around: H, by: 90 } }
+      K2: { turn: { point: H, around: K, by: 90 } }
+      r: { line: [H, H2] }
+      s: { line: [K, K2] }
+      L: { polygon: [P, L2, L3, L4, L5, L6] }
+      P′: { mirror: { point: P, in: [H, H2] } }
+      M2: { mirror: { point: L2, in: [H, H2] } }
+      M3: { mirror: { point: L3, in: [H, H2] } }
+      M4: { mirror: { point: L4, in: [H, H2] } }
+      M5: { mirror: { point: L5, in: [H, H2] } }
+      M6: { mirror: { point: L6, in: [H, H2] } }
+      L′: { polygon: [P′, M2, M3, M4, M5, M6] }
+      P′′: { mirror: { point: P′, in: [K, K2] } }
+      N2: { mirror: { point: M2, in: [K, K2] } }
+      N3: { mirror: { point: M3, in: [K, K2] } }
+      N4: { mirror: { point: M4, in: [K, K2] } }
+      N5: { mirror: { point: M5, in: [K, K2] } }
+      N6: { mirror: { point: M6, in: [K, K2] } }
+      L′′: { polygon: [P′′, N2, N3, N4, N5, N6] }
+      HK: { segment: [H, K] }
+      PP′′: { segment: [P, P′′], role: auxiliary }
+
+  # Two mirrors at 60°, and all the images they make of one triangle
+  six:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      R: { at: [3, 0] }
+      S: { at: [1.5, 2.598076] }
+      A: { at: [0.9, 0.35], movable: true }
+      B: { at: [2.3, 0.5], movable: true }
+      C: { at: [1.35, 1.6], movable: true }
+    objects:
+      r: { line: [O, R] }
+      s: { line: [O, S] }
+      T: { polygon: [A, B, C] }
+      A1: { mirror: { point: A, in: [O, R] } }
+      B1: { mirror: { point: B, in: [O, R] } }
+      C1: { mirror: { point: C, in: [O, R] } }
+      T1: { polygon: [A1, B1, C1] }
+      A2: { mirror: { point: A, in: [O, S] } }
+      B2: { mirror: { point: B, in: [O, S] } }
+      C2: { mirror: { point: C, in: [O, S] } }
+      T2: { polygon: [A2, B2, C2] }
+      A3: { mirror: { point: A1, in: [O, S] } }
+      B3: { mirror: { point: B1, in: [O, S] } }
+      C3: { mirror: { point: C1, in: [O, S] } }
+      T3: { polygon: [A3, B3, C3] }
+      A4: { mirror: { point: A2, in: [O, R] } }
+      B4: { mirror: { point: B2, in: [O, R] } }
+      C4: { mirror: { point: C2, in: [O, R] } }
+      T4: { polygon: [A4, B4, C4] }
+      A5: { mirror: { point: A3, in: [O, R] } }
+      B5: { mirror: { point: B3, in: [O, R] } }
+      C5: { mirror: { point: C3, in: [O, R] } }
+      T5: { polygon: [A5, B5, C5] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # In the three spaces, two mirrors at right angles to one line, in H and K
+  plane:
+    space: euclidean
+    grid: none
+    points:
+      H: { at: [-1.6, 0] }
+      K0: { at: [2, 0] }
+      K1: { at: [-1, 0] }
+      K: { at: [0.6, 0], movable: true, on: track }
+      A: { at: [-3.4, 0.7], movable: true }
+      B: { at: [-2.2, 0.7] }
+      C: { at: [-3.4, 1.9] }
+    objects: &three
+      track: { segment: [K1, K0] }
+      H2: { turn: { point: K, around: H, by: 90 } }
+      K2: { turn: { point: H, around: K, by: 90 } }
+      axis: { line: [H, K0], role: auxiliary }
+      r: { line: [H, H2] }
+      s: { line: [K, K2] }
+      T: { polygon: [A, B, C] }
+      A′: { mirror: { point: A, in: [H, H2] } }
+      B′: { mirror: { point: B, in: [H, H2] } }
+      C′: { mirror: { point: C, in: [H, H2] } }
+      T′: { polygon: [A′, B′, C′] }
+      A′′: { mirror: { point: A′, in: [K, K2] } }
+      B′′: { mirror: { point: B′, in: [K, K2] } }
+      C′′: { mirror: { point: C′, in: [K, K2] } }
+      T′′: { polygon: [A′′, B′′, C′′] }
+      H′′: { mirror: { point: H, in: [K, K2] } }
+      HK: { segment: [H, K] }
+      HH′′: { segment: [H, H′′] }
+      AA′′: { segment: [A, A′′] }
+    degenerate: &apart
+      - { when: { coincident: [H, K] }, response: keep-last-valid }
+
+  disk:
+    space: poincare-disk
+    points:
+      H: { at: [-0.3, 0] }
+      K0: { at: [0.35, 0] }
+      K1: { at: [-0.15, 0] }
+      K: { at: [0.17, 0], movable: true, on: track }
+      A: { at: [-0.66, 0.2], movable: true }
+      B: { at: [-0.45, 0.2] }
+      C: { at: [-0.62, 0.45] }
+    objects: *three
+    degenerate: *apart
+
+  sphere:
+    space: sphere
+    facing: [30, -10]
+    points:
+      H: { at: [0, -35] }
+      K0: { at: [0, 45] }
+      K1: { at: [0, -20] }
+      K: { at: [0, 10], movable: true, on: track }
+      A: { at: [25, -70], movable: true }
+      B: { at: [25, -50] }
+      C: { at: [45, -70] }
+    objects: *three
+    degenerate: *apart
+
+  # Two mirrors that meet at infinity, in I; the images stay on one horocycle
+  infinity:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      Y: { at: [0, 0.5] }
+      R: { at: [-0.22, 0], movable: true }
+      S: { at: [0.1, 0], movable: true }
+      A: { at: [-0.62, -0.2], movable: true }
+      B: { at: [-0.42, -0.15] }
+      C: { at: [-0.6, 0.1] }
+    objects:
+      I: { ideal: [O, Y] }
+      r: { line: [R, I] }
+      s: { line: [S, I] }
+      h: { horocycle: { center: I, through: A }, role: auxiliary }
+      T: { polygon: [A, B, C] }
+      A′: { mirror: { point: A, in: [R, I] } }
+      B′: { mirror: { point: B, in: [R, I] } }
+      C′: { mirror: { point: C, in: [R, I] } }
+      T′: { polygon: [A′, B′, C′] }
+      A′′: { mirror: { point: A′, in: [S, I] } }
+      B′′: { mirror: { point: B′, in: [S, I] } }
+      C′′: { mirror: { point: C′, in: [S, I] } }
+      T′′: { polygon: [A′′, B′′, C′′] }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: one-mirror
+    kind: activity
+    level: 1
+    scene: one
+    show: [r, L, L′]
+    labels: { r: r }
+    quiet: [L2, L3, L4, L5, L6, M2, M3, M4, M5, M6]
+    arrive: { L′: L }
+    questions:
+      - { id: slide-it-back, choose: [can, cannot], answer: cannot }
+    register: [V-139]
+  - id: crossing
+    kind: exploration
+    level: 1
+    scene: cross
+    show: [r, S, s, L, L′, L′′, O]
+    labels: { r: r, s: s }
+    quiet: [L2, L3, L4, L5, L6, M2, M3, M4, M5, M6, N2, N3, N4, N5, N6]
+    parts: [[L, L′′], [L′]]
+    arrive: { O: O, L′′: L }
+    questions:
+      - { id: what-happens, choose: [flipped, turned, slid], answer: turned, reveal: figure }
+    register: [F-182, V-139]
+  - id: how-much
+    kind: exploration
+    level: 2
+    scene: cross
+    show: [r, S, s, L, L′′, O, OP, OP′′, ROS, POP′′]
+    labels: { r: r, s: s }
+    quiet: [L2, L3, L4, L5, L6, N2, N3, N4, N5, N6]
+    parts: [[POP′′], [ROS]]
+    measure:
+      - { identity: POP′′ = 2 * ROS }
+    questions:
+      - { id: quarter-turn, number: { answer: 45 } }
+    register: [V-140]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: why
+    register: [V-140]
+    steps:
+      - id: first-mirror
+        show: [r, S, O, OP, OP′, PH, HP′, OHP]
+        quiet: [S]
+        equal: [[OP, OP′], [POH, HOP′]]
+        labels: { r: r, POH: α, HOP′: α }
+        refs: [given.two-images, prop.I.4]
+        measure:
+          - { equal: [OP, OP′] }
+          - { equal: [POH, HOP′] }
+      - id: second-mirror
+        show: [r, S, s, O, OP′, OP′′, P′K, KP′′, OKP′]
+        quiet: [H]
+        equal: [[OP′, OP′′], [P′OK, KOP′′]]
+        labels: { r: r, s: s, P′OK: β, KOP′′: β }
+        refs: [given.two-images, prop.I.4]
+        measure:
+          - { equal: [OP′, OP′′] }
+          - { equal: [P′OK, KOP′′] }
+      - id: twice
+        show: [r, S, s, O, OP, OP′, OP′′]
+        quiet: [H, K]
+        equal: [[OP, OP′, OP′′], [POH, HOP′], [P′OK, KOP′′]]
+        labels: { r: r, s: s, POH: α, HOP′: α, P′OK: β, KOP′′: β }
+        refs: [step.first-mirror, step.second-mirror]
+        measure:
+          - { identity: POP′′ = 2 * HOK }
+  - id: parallel
+    kind: exploration
+    level: 2
+    scene: slide
+    show: [r, s, L, L′, L′′, HK, PP′′]
+    quiet: [L2, L3, L4, L5, L6, M2, M3, M4, M5, M6, N2, N3, N4, N5, N6, H2, K2]
+    parts: [[L, L′′, PP′′], [L′]]
+    labels: { r: r, s: s, HK: d }
+    arrive: { L′′: L }
+    measure:
+      - { identity: PP′′ = 2 * HK }
+    questions:
+      - { id: other-order, choose: [same, back, flipped], answer: back }
+    register: [F-182, V-141]
+  - id: kaleidoscope
+    kind: activity
+    level: 2
+    scene: six
+    show: [r, s, T, T1, T2, T3, T4, T5]
+    labels: { r: r, s: s }
+    quiet: [O, R, S, A1, B1, C1, A2, B2, C2, A3, B3, C3, A4, B4, C4, A5, B5, C5]
+    parts: [[T, T3, T4], [T1, T2, T5]]
+    questions:
+      - { id: at-45, number: { answer: 8 } }
+    register: [V-142]
+  - id: three-spaces
+    kind: exploration
+    level: 3
+    scenes: [plane, disk, sphere]
+    show: [axis, r, s, T, T′, T′′, HH′′, AA′′]
+    labels: { r: r, s: s }
+    quiet: [B, C, B′, C′, B′′, C′′, H2, K2, K0, K1]
+    parts: [[T, T′′, AA′′], [T′], [HH′′]]
+    arrive: { H′′: H, T′′: T }
+    measure:
+      - { scene: plane, equal: [AA′′, HH′′] }
+      - { scene: disk, greater: [AA′′, HH′′] }
+      - { scene: sphere, greater: [HH′′, AA′′] }
+    register: [V-143]
+  - id: at-infinity
+    kind: exploration
+    level: 3
+    scene: infinity
+    show: [r, s, T, T′, T′′, h]
+    labels: { r: r, s: s }
+    quiet: [B, C, B′, C′, B′′, C′′]
+    parts: [[T, T′′], [T′]]
+    questions:
+      - { id: which-stays, choose: [centre, line, none], answer: none }
+    register: [V-144]
+  - id: lift
+    kind: return
+    level: 1
+    questions:
+      - { id: next-one, number: { answer: 4 } }
+    register: [V-141]

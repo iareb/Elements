@@ -764,6 +764,55 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       </>
     )
   },
+  // An L, its image in the first mirror, and the image of that in the second
+  'two-mirrors': () => {
+    const at = (r: number, d: number): P => onCircle([32, 54], r, d)
+    const shape = (sign: 1 | -1, from: number): P[] => [
+      at(20, from),
+      at(40, from),
+      at(40, from + sign * 9),
+      at(28, from + sign * 11),
+      at(28, from + sign * 26),
+      at(20, from + sign * 32),
+    ]
+    return (
+      <>
+        {line(path([at(0, 0), at(48, 58)]), 'dashed')}
+        {line(path([at(0, 0), at(48, 118)]), 'dashed')}
+        {part(path(shape(1, 12), true), 1)}
+        {part(path(shape(-1, 104), true), 2)}
+        {part(path(shape(1, 132), true), 1)}
+      </>
+    )
+  },
+  // A triangle, the copy it has to cover, and three mirrors
+  'three-mirrors': () => (
+    <>
+      {line('M27 6L35 58', 'dashed')}
+      {line('M6 34L58 22', 'dashed')}
+      {line('M42 58L58 36', 'dashed')}
+      {part('M7 28L23 26L11 11Z', 1)}
+      {part('M41 53L52 38L57 57Z', 2)}
+    </>
+  ),
+  // The five diagonals, and the pentagon they leave in the middle
+  pentagon: () => {
+    const corners = regular([32, 34], 27, 5, 90)
+    const inner = regular([32, 34], 27 / ((3 + Math.sqrt(5)) / 2), 5, 270)
+    return (
+      <>
+        {line(path(corners, true))}
+        {line(
+          path(
+            [0, 2, 4, 1, 3].map((i) => corners[i]!),
+            true,
+          ),
+          'faint',
+        )}
+        {part(path(inner, true), 1)}
+      </>
+    )
+  },
   'gauss-bonnet': () => (
     <>
       {line('M8 40Q20 20 34 14Q50 22 58 36Q44 42 36 54Q20 50 8 40Z')}

@@ -1,0 +1,304 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Every movement that keeps distances is made of three mirrors at most: one for each corner of a
+# triangle. The proof uses no parallels, so it holds in the three spaces. Violet: the triangle and
+# where it has come to; gold: the copy it has to cover. Text in it.md.
+
+id: three-mirrors
+order: 972
+
+entries:
+  - id: isometry
+    kind: definition
+    topic: symmetry
+    target: movement
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'Movimenti diretti e indiretti, p. 41' },
+          register: F-183,
+        }
+  - id: three-mirrors
+    kind: proposition
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Esercizio 5.11, p. 41' }, register: F-183 }
+      - { source: hitchman-2018, at: { it: 'Teorema 3.1.20, p. 37' }, register: F-183 }
+
+givens: [equal-distances, two-places, a-movement]
+
+scenes:
+  copies:
+    space: euclidean
+    grid: none
+    counts:
+      turned: { at: 130, from: 0, to: 350, as: angle, by: 10 }
+    points:
+      A: { at: [-3.4, -1.2] }
+      B: { at: [-1.5, -1.5] }
+      C: { at: [-2.9, 0.3] }
+      A′: { at: [1.6, -0.2], movable: true }
+    objects:
+      &opposite # The copy, which comes first here: the triangle turned over, slid to A′ and turned
+      C0: { mirror: { point: C, in: [A, B] } }
+      B4: { carry: { point: B, from: A, to: A′ } }
+      C4: { carry: { point: C0, from: A, to: A′ } }
+      B′: { turn: { point: B4, around: A′, by: turned } }
+      C′: { turn: { point: C4, around: A′, by: turned } }
+      T: { polygon: [A, B, C] }
+      T′: { polygon: [A′, B′, C′] }
+      # The first mirror takes A to A′
+      M1: { along: { from: A, direction: [A, A′], times: 0.5 } }
+      N1: { turn: { point: A′, around: M1, by: 90 } }
+      r: { line: [M1, N1] }
+      B1: { mirror: { point: B, in: [M1, N1] } }
+      C1: { mirror: { point: C, in: [M1, N1] } }
+      T1: { polygon: [A′, B1, C1] }
+      # The second leaves A′ where it is, and takes B1 to B′
+      M2: { along: { from: B1, direction: [B1, B′], times: 0.5 } }
+      N2: { turn: { point: B′, around: M2, by: 90 } }
+      s: { line: [M2, N2] }
+      C2: { mirror: { point: C1, in: [M2, N2] } }
+      T2: { polygon: [A′, B′, C2] }
+      # The third leaves both where they are, and takes C2 to C′
+      t: { line: [A′, B′] }
+      C3: { mirror: { point: C2, in: [A′, B′] } }
+      AA′: { segment: [A, A′], role: auxiliary }
+      B1B′: { segment: [B1, B′], role: auxiliary }
+      C2C′: { segment: [C2, C′], role: auxiliary }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      A′B1: { segment: [A′, B1] }
+      A′B′: { segment: [A′, B′] }
+      B′C′: { segment: [B′, C′] }
+      C′A′: { segment: [C′, A′] }
+      A′C2: { segment: [A′, C2] }
+      B′C2: { segment: [B′, C2] }
+      A′C3: { segment: [A′, C3] }
+      B′C3: { segment: [B′, C3] }
+    degenerate: &apart
+      - { when: { coincident: [A, A′] }, response: keep-last-valid }
+
+  # A point as far from P as from Q, and the mirror between them
+  between:
+    space: euclidean
+    grid: none
+    points:
+      P: { at: [-1.6, 0], movable: true }
+      Q: { at: [1.6, 0], movable: true }
+      X: { at: [0, 1.9], movable: true, on: m }
+    objects:
+      M: { along: { from: P, direction: [P, Q], times: 0.5 } }
+      N: { turn: { point: Q, around: M, by: 90 } }
+      m: { line: [M, N] }
+      PM: { segment: [P, M] }
+      MQ: { segment: [M, Q] }
+      XP: { segment: [X, P] }
+      XQ: { segment: [X, Q] }
+      XM: { segment: [X, M], role: auxiliary }
+      PMX: { angle: [P, M, X] }
+      XMQ: { angle: [X, M, Q] }
+    degenerate:
+      - { when: { coincident: [P, Q] }, response: keep-last-valid }
+      - { when: { collinear: [P, Q, X] }, response: suspend-measures }
+
+  # The distances of P from three corners, and the three circles that say where it is
+  fixed:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [-1.7, -0.9], movable: true }
+      B: { at: [1.6, -0.8], movable: true }
+      C: { at: [-0.3, 1.7], movable: true }
+      P: { at: [0.3, 0.2], movable: true }
+    objects:
+      a: { circle: { center: A, through: P }, role: auxiliary }
+      b: { circle: { center: B, through: P }, role: auxiliary }
+      c: { circle: { center: C, through: P }, role: auxiliary }
+      T: { polygon: [A, B, C] }
+      PA: { segment: [P, A] }
+      PB: { segment: [P, B] }
+      PC: { segment: [P, C] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # A copy that is not turned over: the two mirrors cross in the point that stays
+  same-side:
+    space: euclidean
+    grid: none
+    counts:
+      turned: { at: 80, from: 10, to: 180, as: angle, by: 10 }
+    points:
+      A: { at: [-2.4, -1] }
+      B: { at: [-0.6, -1.3] }
+      C: { at: [-1.9, 0.4] }
+      A′: { at: [2.2, -0.6], movable: true }
+    objects:
+      B4: { carry: { point: B, from: A, to: A′ } }
+      C4: { carry: { point: C, from: A, to: A′ } }
+      B′: { turn: { point: B4, around: A′, by: turned } }
+      C′: { turn: { point: C4, around: A′, by: turned } }
+      T: { polygon: [A, B, C] }
+      T′: { polygon: [A′, B′, C′] }
+      M1: { along: { from: A, direction: [A, A′], times: 0.5 } }
+      N1: { turn: { point: A′, around: M1, by: 90 } }
+      r: { line: [M1, N1] }
+      M2: { along: { from: B, direction: [B, B′], times: 0.5 } }
+      N2: { turn: { point: B′, around: M2, by: 90 } }
+      s: { line: [M2, N2] }
+      O: { intersection: [r, s], optional: true }
+      OA: { segment: [O, A], role: auxiliary }
+      OA′: { segment: [O, A′], role: auxiliary }
+      OB: { segment: [O, B], role: auxiliary }
+      OB′: { segment: [O, B′], role: auxiliary }
+      OC: { segment: [O, C] }
+      OC′: { segment: [O, C′] }
+    degenerate:
+      - { when: { coincident: [A, A′] }, response: keep-last-valid }
+
+  disk:
+    space: poincare-disk
+    counts:
+      turned: { at: 130, from: 0, to: 350, as: angle, by: 10 }
+    points:
+      A: { at: [-0.6, -0.25] }
+      B: { at: [-0.25, -0.3] }
+      C: { at: [-0.5, 0.1] }
+      A′: { at: [0.38, -0.1], movable: true }
+    objects: *opposite
+    degenerate: *apart
+
+  sphere:
+    space: sphere
+    facing: [15, 0]
+    counts:
+      turned: { at: 130, from: 0, to: 350, as: angle, by: 10 }
+    points:
+      A: { at: [-10, -50] }
+      B: { at: [-12, -20] }
+      C: { at: [20, -45] }
+      A′: { at: [0, 30], movable: true }
+    objects: *opposite
+    degenerate: *apart
+
+sections:
+  - { id: situation, kind: situation, level: 3 }
+  - id: movement
+    kind: activity
+    level: 3
+    scene: copies
+    show: [T, T′, B′]
+    parts: [[T], [T′]]
+    quiet: [C0, B4, C4]
+    questions:
+      - { id: how-many, choose: [one, three, depends], answer: three }
+    register: [F-183]
+  - id: between
+    kind: proof
+    level: 3
+    scene: between
+    register: [F-184]
+    steps:
+      - id: middle
+        show: [P, Q, M, PM, MQ, XP, XQ, XM]
+        equal: [[XP, XQ], [PM, MQ]]
+        refs: [given.equal-distances, prop.I.10]
+        measure:
+          - { equal: [XP, XQ] }
+      - id: on-the-mirror
+        show: [m, P, Q, M, PM, MQ, XP, XQ, PMX, XMQ]
+        quiet: [N]
+        equal: [[XP, XQ], [PM, MQ], [PMX, XMQ]]
+        labels: { m: m }
+        refs: [step.middle, prop.I.8, def.10]
+        measure:
+          - { equal: [PMX, XMQ] }
+  - id: three-distances
+    kind: exploration
+    level: 3
+    scene: fixed
+    show: [T, P, a, b, c, PA, PB, PC]
+    parts: [[PA], [PB], [PC]]
+    register: [V-145]
+  - id: statement
+    kind: statement
+    level: 3
+    scene: copies
+    show: [T, T′, r, s, t]
+    quiet: [M1, N1, M2, N2]
+    parts: [[T], [T′]]
+    labels: { r: r, s: s, t: t }
+  - id: proof
+    kind: proof
+    level: 4
+    scene: copies
+    register: [V-146]
+    steps:
+      - id: first
+        show: [T, T′, T1, r, AA′]
+        quiet: [M1, N1]
+        parts: [[T1], [T′]]
+        labels: { r: r }
+        arrive: { T1: T }
+        refs: [given.two-places, prop.I.10, prop.I.11]
+      - id: second
+        show: [T1, T′, T2, s, B1B′]
+        quiet: [M2, N2]
+        parts: [[T2], [T′]]
+        labels: { s: s }
+        arrive: { T2: T1 }
+        refs: [given.two-places, step.first, thm.mirror-between]
+        measure:
+          - { equal: [A′B1, A′B′] }
+      - id: third
+        show: [T2, T′, t, C2C′]
+        parts: [[T2], [T′]]
+        labels: { t: t }
+        refs: [given.two-places, step.second, thm.mirror-between]
+        measure:
+          - { equal: [A′C2, C′A′] }
+          - { equal: [B′C2, B′C′] }
+      - id: all-the-rest
+        show: [T, T′, r, s, t]
+        quiet: [M1, N1, M2, N2]
+        parts: [[T], [T′]]
+        labels: { r: r, s: s, t: t }
+        refs: [given.a-movement, step.third, thm.mirror-between]
+  - id: even-odd
+    kind: exploration
+    level: 3
+    scene: same-side
+    show: [T, T′, r, s, O, OA, OA′, OB, OB′]
+    quiet: [M1, N1, M2, N2]
+    parts: [[T], [T′]]
+    labels: { r: r, s: s }
+    arrive: { O: O, T′: T }
+    measure:
+      - { equal: [OC, OC′] }
+    questions:
+      - { id: no-turn, choose: [middle, away, stays], answer: away }
+    register: [V-147]
+  - id: three-spaces
+    kind: exploration
+    level: 4
+    scenes: [copies, disk, sphere]
+    show: [T, T1, T2, T′, r, s, t]
+    quiet: [M1, N1, M2, N2, B1, C1, C2]
+    parts: [[T], [T′]]
+    labels: { r: r, s: s, t: t }
+    measure:
+      - { scene: copies, equal: [CA, C′A′] }
+      - { scene: disk, equal: [CA, C′A′] }
+      - { scene: sphere, equal: [CA, C′A′] }
+    register: [F-183, V-146]
+  - id: what-is-geometry
+    kind: note
+    level: 4
+    sources:
+      - { source: hitchman-2018, at: { it: '§ 1.2, p. 6' }, register: F-185 }
+  - id: puzzle
+    kind: return
+    level: 3
+    questions:
+      - { id: puzzle-piece, choose: [one, two, three], answer: two }
+    register: [V-147]

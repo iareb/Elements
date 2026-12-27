@@ -559,3 +559,18 @@ thm.one-point:
   section: one-point
   sources:
     [{ source: riverside-2007, at: { it: 'Teoremi V.10 e V.14, pp. 93–95' }, register: F-177 }]
+
+thm.mirror-between:
+  kind: proposition
+  label: { it: Retta di mezzo }
+  lesson: three-mirrors
+  section: between
+  uses: [prop.I.8, prop.I.10]
+  sources: [{ source: petrunin-2025, at: { it: 'Teorema 5.2, pp. 37–38' }, register: F-184 }]
+
+thm.golden-diagonal:
+  kind: proposition
+  label: { it: Diagonali del pentagono }
+  lesson: pentagon
+  uses: [prop.I.32, prop.VI.4]
+  sources: [{ source: petrunin-2025, at: { it: 'Esercizio 19.9, p. 171' }, register: F-187 }]

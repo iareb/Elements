@@ -13,7 +13,7 @@ themes:
   - { id: parallels, area: euclid, items: [i27, i32] }
   - { id: pythagoras, area: euclid, items: [i47, i48, iii31] }
   - { id: circle, area: numbers, items: [coordinates, unit-circle, waves, angle-sum] }
-  - { id: similar, area: numbers, items: [similarity, diagonal, vi2, vi4] }
+  - { id: similar, area: numbers, items: [similarity, diagonal, vi2, vi4, pentagon] }
   - { id: trigonometry, area: numbers, items: [right-triangle, cosines, sines] }
   - { id: sphere, area: spaces, items: [great-circles, spherical-triangles, euclid-on-the-sphere] }
   - {
@@ -37,6 +37,7 @@ themes:
       area: spaces,
       items: [perspective, points-at-infinity, desargues, shadows, cross-ratio, pascal],
     }
+  - { id: transformations, area: movements, items: [two-mirrors, three-mirrors] }
   - { id: later, area: beyond, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:

@@ -406,3 +406,13 @@ Quattro punti in fila e le loro immagini, viste da un punto, hanno lo stesso bir
 title: Un punto solo per ogni birapporto
 
 Se tre punti su quattro sono fissati, il birapporto e la parte in cui cade il quarto dicono dov’è: c’è un punto solo.
+
+## ref thm.mirror-between
+title: La retta di mezzo
+
+I punti lontani uguale da P e da Q sono quelli della retta perpendicolare a PQ nel suo punto di mezzo. È lo specchio che porta P in Q.
+
+## ref thm.golden-diagonal
+title: Le diagonali del pentagono
+
+In un pentagono regolare due diagonali che si incrociano si tagliano in due parti. La maggiore è lunga quanto il lato, e la diagonale sta alla maggiore come la maggiore sta alla minore.

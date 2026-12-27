@@ -24,6 +24,11 @@ title: Geometrie non euclidee
 
 Che cosa resta vero, e che cosa cambia, quando lo spazio non è piatto.
 
+## area movements
+title: Movimenti e solidi
+
+Muovere una figura senza deformarla: specchi, giri e scorrimenti.
+
 ## area beyond
 title: Più avanti
 
@@ -62,7 +67,7 @@ Misurare gli angoli con un punto che gira su un cerchio: coordinate, seno, cosen
 ## theme similar
 title: Similitudine
 
-Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è. Una diagonale che nessun righello misura, una parallela che divide due lati allo stesso modo, e l’altezza di un albero dalla sua ombra.
+Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è. Una diagonale che nessun righello misura, una parallela che divide due lati allo stesso modo, l’altezza di un albero dalla sua ombra, e la stella nascosta in un pentagono.
 
 ## theme trigonometry
 title: Trigonometria
@@ -88,6 +93,11 @@ Perché il quinto postulato ha fatto discutere tanto, e che cosa tiene insieme i
 title: Geometria proiettiva
 
 Che cosa resta di una figura quando la guardi da un altro posto. Binari che si incontrano, un punto in più per ogni direzione, due triangoli in prospettiva, le ombre di un cerchio, e un numero che nessuna fotografia può cambiare.
+
+## theme transformations
+title: Trasformazioni
+
+Che cosa succede con due specchi uno dopo l’altro, e perché tre bastano sempre. Nel piano, sulla sfera e nel piano iperbolico.
 
 ## theme later
 title: Approfondimenti
