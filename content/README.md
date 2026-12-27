@@ -70,7 +70,7 @@ objects:
   X: { intersection: [r, s] } # two lines meet once: pick is needed with a circle or on the sphere
   F: { along: { from: D, direction: [D, E], length: AB } } # as long as AB; a circle's radius can be a segment too
   D: { turn: { point: B, around: A, by: 60 } } # to the left, in degrees or by an angle above; clockwise: true for the right
-  E: { mirror: { point: C, in: [A, B] } } # the mirror image of C in the line AB
+  E: { mirror: { point: C, in: [A, B] } } # the mirror image of C in the line AB; B can be a point at infinity
   D: { carry: { point: B, from: A, to: C } } # B carried by the slide that takes A to C
   ABC: { angle: [A, B, C], right: true } # marked with a square, and checked on the random figures
 ```
@@ -115,7 +115,7 @@ measure:
 
 The reader sees the parts of a sum and the sum; two sums compared with each other are shown as sums only.
 
-A section or a step can write beside a segment, inside an angle or a polygon, or after the name of a point, with `labels`. An angle or a polygon with a label is called by it in the measures too, unless two share the label or it is a sum, like α + β; a label can then go on something measured and not shown. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
+A section or a step can write beside a segment, inside an angle or a polygon, or after the name of a point, or at the end of a line, with `labels`. A line with a label has to be shown. An angle or a polygon with a label is called by it in the measures too, unless two share the label or it is a sum, like α + β; a label can then go on something measured and not shown. Mathematical notation only, the same in every language: words belong to the language file. A length is never negative, so a difference of coordinates that the reader can turn over by dragging takes its bars.
 
 ```yaml
 show: [AH, HB, AB]
@@ -194,7 +194,7 @@ With `degrees` the axis across is in degrees, so many for each unit of the drawi
 ```yaml
 axes: { degrees: 90 }
 counts:
-  t: { at: 60, from: 0, to: 360, as: angle, by: 5 } # or as: period, shift, height (in tenths)
+  t: { at: 60, from: 0, to: 360, as: angle, by: 5 } # or as: alpha, mirrors (angles too), period, shift, height (in tenths)
 objects:
   P: { turn: { point: E, around: O, by: t } }
   w: { wave: { to: t, height: 1, period: 360, shift: 0 } } # drawn from 0° to t; only `to` is needed
