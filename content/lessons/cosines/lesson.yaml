@@ -1,0 +1,383 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Pythagoras' theorem when the angle is not right (II.12, II.13), as squares cut by the altitudes,
+# in the manner of I.47; the law of cosines, with coordinates; the theorem in three spaces.
+
+id: cosines
+order: 602
+
+entries:
+  - id: not-right
+    kind: proposition
+    target: acute
+    sources:
+      - { source: heath-1908-1, at: { it: 'II.12 e II.13, pp. 403–408' }, register: F-153 }
+  - id: law-of-cosines
+    kind: proposition
+    target: statement
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 8.2' }, register: F-154 }
+
+givens: [acute-triangle, any-triangle]
+
+scenes:
+  # C goes round A, as on a hinge
+  hinge:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0] }
+      B: { at: [4, 0] }
+      C: { at: [1.2, 2.75], movable: true, on: c }
+    objects:
+      c: { circle: { center: A, radius: 3 } }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # The squares on the three sides, each cut by the altitude: Heath's letters. A keeps to where
+  # the three angles are acute
+  acute:
+    space: euclidean
+    grid: none
+    points:
+      B: { at: [0, 0] }
+      C: { at: [5, 0] }
+      A1: { at: [1.6, 3.2] }
+      A2: { at: [3.4, 3.2] }
+      A: { at: [2, 3.2], movable: true, on: track }
+    objects:
+      track: { segment: [A1, A2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      D: { turn: { point: C, around: B, by: 90, clockwise: true } }
+      E: { turn: { point: B, around: C, by: 90 } }
+      F: { turn: { point: A, around: B, by: 90 } }
+      G: { turn: { point: B, around: A, by: 90, clockwise: true } }
+      H: { turn: { point: C, around: A, by: 90 } }
+      K: { turn: { point: A, around: C, by: 90, clockwise: true } }
+      BD: { segment: [B, D] }
+      DE: { segment: [D, E] }
+      CE: { segment: [C, E] }
+      BF: { segment: [B, F] }
+      FG: { segment: [F, G] }
+      GA: { segment: [G, A] }
+      AH: { segment: [A, H] }
+      HK: { segment: [H, K] }
+      CK: { segment: [C, K] }
+      V1: { along: { from: A, direction: [B, D] } }
+      V2: { along: { from: B, direction: [A, H] } }
+      V3: { along: { from: C, direction: [A, G] } }
+      down: { line: [A, V1] }
+      across: { line: [B, V2] }
+      over: { line: [C, V3] }
+      L: { intersection: [down, BC] }
+      P: { intersection: [down, DE] }
+      M: { intersection: [across, AC] }
+      Q: { intersection: [across, HK] }
+      N: { intersection: [over, AB] }
+      R: { intersection: [over, FG] }
+      AP: { segment: [A, P], role: auxiliary }
+      BQ: { segment: [B, Q], role: auxiliary }
+      CR: { segment: [C, R], role: auxiliary }
+      onAB: { polygon: [A, B, F, G] }
+      onAC: { polygon: [A, C, K, H] }
+      onBC: { polygon: [B, C, E, D] }
+      BP: { polygon: [B, L, P, D] }
+      CP: { polygon: [L, C, E, P] }
+      BR: { polygon: [B, N, R, F] }
+      AR: { polygon: [N, A, G, R] }
+      CQ: { polygon: [C, M, Q, K] }
+      AQ: { polygon: [A, M, Q, H] }
+      ABD: { polygon: [A, B, D] }
+      FBC: { polygon: [F, B, C] }
+      # ABD after a quarter of a turn about B, with corners of its own
+      X: { turn: { point: A, around: B, by: 90 } }
+      Y: { along: { from: B, direction: [B, C], times: 0 } }
+      Z: { turn: { point: D, around: B, by: 90 } }
+      turned: { polygon: [X, Y, Z] }
+
+  # Euclid's figure for II.12: M is the foot of the perpendicular from B on CA produced. The square
+  # on CM is cut in four, as in II.4
+  obtuse:
+    space: euclidean
+    grid: none
+    points:
+      C: { at: [0, 0] }
+      A: { at: [3, 0] }
+      B1: { at: [3.4, 2.4] }
+      B2: { at: [5, 2.4] }
+      B: { at: [4.4, 2.4], movable: true, on: track }
+    objects:
+      track: { segment: [B1, B2] }
+      M: { corner: [C, B] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      AM: { segment: [A, M] }
+      BM: { segment: [B, M] }
+      BAC: { angle: [B, A, C] }
+      BMC: { angle: [B, M, C], right: true }
+      # The corners of the square below the line: across, then down by AC and by CM
+      P1: { turn: { point: A, around: C, by: 90, clockwise: true } }
+      P2: { turn: { point: M, around: C, by: 90, clockwise: true } }
+      Q1: { along: { from: P1, direction: [C, A], length: AC } }
+      Q2: { along: { from: P2, direction: [C, A], length: AC } }
+      R1: { along: { from: M, direction: [C, P1], length: AC } }
+      R2: { along: { from: Q2, direction: [C, A], length: AM } }
+      onAC: { polygon: [C, A, Q1, P1] }
+      onAM: { polygon: [Q1, R1, R2, Q2] }
+      beside: { polygon: [A, M, R1, Q1] }
+      under: { polygon: [P1, Q1, Q2, P2] }
+
+  # A in the origin, B on the axis, C anywhere
+  axes:
+    space: euclidean
+    axes: { shows: [-3, -1, 6.5, 4.5] }
+    points:
+      A: { at: [0, 0] }
+      B1: { at: [2, 0] }
+      B2: { at: [6, 0] }
+      B: { at: [5, 0], movable: true, on: track }
+      C: { at: [2, 3], movable: true }
+    objects:
+      track: { segment: [B1, B2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BAC: { angle: [B, A, C] }
+      S: { corner: [A, C] }
+      CS: { segment: [C, S], role: auxiliary }
+      AS: { segment: [A, S] }
+      SB: { segment: [S, B] }
+      CSB: { angle: [C, S, B], right: true }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # A right angle in C, and the other two corners on its sides
+  plane:
+    space: euclidean
+    grid: none
+    points:
+      C: { at: [0, 0] }
+      A1: { at: [0.5, 0] }
+      A2: { at: [4, 0] }
+      B1: { at: [0, 0.5] }
+      B2: { at: [0, 4] }
+      A: { at: [3, 0], movable: true, on: right }
+      B: { at: [0, 2.2], movable: true, on: up }
+    objects:
+      right: { segment: [A1, A2] }
+      up: { segment: [B1, B2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      ACB: { angle: [A, C, B], right: true }
+  sphere:
+    space: sphere
+    facing: [20, 30]
+    points:
+      C: { at: [0, 0] }
+      A1: { at: [0, 8] }
+      A2: { at: [0, 85] }
+      B1: { at: [8, 0] }
+      B2: { at: [80, 0] }
+      A: { at: [0, 60], movable: true, on: right }
+      B: { at: [50, 0], movable: true, on: up }
+    objects:
+      right: { segment: [A1, A2] }
+      up: { segment: [B1, B2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      ACB: { angle: [A, C, B], right: true }
+  disk:
+    space: poincare-disk
+    points:
+      C: { at: [-0.3, -0.3] }
+      X: { at: [0.8, -0.3] }
+      A: { at: [0.4, -0.3], movable: true, on: right }
+      B: { at: [-0.3, 0.3], movable: true, on: up }
+    objects:
+      A1: { along: { from: C, direction: [C, X], times: 0.1 } }
+      right: { segment: [A1, X] }
+      Y: { turn: { point: X, around: C, by: 90 } }
+      B1: { along: { from: C, direction: [C, Y], times: 0.1 } }
+      up: { segment: [B1, Y] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      ACB: { angle: [A, C, B], right: true }
+
+sections:
+  - { id: situation, kind: situation, level: 3 }
+  - id: hinge
+    kind: activity
+    level: 3
+    scene: hinge
+    show: [AB, AC, BC, BAC]
+    measure:
+      - { values: [BAC] }
+      - { read: { 'AB² + AC²': 'AB^2 + AC^2', 'BC²': 'BC^2' } }
+    questions:
+      - { id: opened, choose: [less, equal, more], answer: more, reveal: figure }
+    register: [F-85]
+  - id: acute
+    kind: proof
+    level: 3
+    scene: acute
+    register: [F-153]
+    steps:
+      - id: squares
+        acts:
+          - { show: [AB, BC, AC] }
+          - { show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK] }
+        show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
+        refs: [given.acute-triangle, prop.I.46, prop.I.12]
+      - id: first-pair
+        acts:
+          - show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AP, CR, ABD]
+            highlight: [ABD]
+          - show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AP, CR, turned]
+            quiet: [X, Y, Z]
+            highlight: [turned]
+            arrive: { turned: ABD }
+        show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, CR]
+        equal: [[BP, BR]]
+        refs: [step.squares, prop.I.4, prop.I.41]
+        measure:
+          - { equal: [BP, BR] }
+          - { identity: 'ABD = FBC' }
+          - { identity: 'ABD = BP / 2' }
+      - id: other-pairs
+        acts:
+          - show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
+            equal: [[BP, BR]]
+          - show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
+            equal: [[BP, BR], [CP, CQ]]
+        show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
+        equal: [[BP, BR], [CP, CQ], [AR, AQ]]
+        refs: [step.first-pair, prop.I.4, prop.I.41]
+        measure:
+          - { equal: [CP, CQ] }
+          - { equal: [AR, AQ] }
+      - id: what-is-left
+        show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
+        equal: [[BP, BR], [CP, CQ], [AR, AQ]]
+        quiet: [D, E, F, G, H, K, L, M, N, P, Q, R]
+        refs: [step.first-pair, step.other-pairs, cn.2, cn.3]
+        measure:
+          - { read: { 'BC²': 'onBC', 'AB² + AC²': 'onAB + onAC', 'i due rettangoli': '2 * AR' } }
+          - { identity: 'onBC = onAB + onAC - 2 * AR' }
+  - id: obtuse
+    kind: exploration
+    level: 3
+    scene: obtuse
+    show: [AB, BC, AC, AM, BM, BMC, BAC, onAC, onAM, beside, under]
+    quiet: [P1, P2, Q1, Q2, R1, R2]
+    equal: [[beside, under]]
+    measure:
+      - { identity: 'beside = under' }
+      - { read: { 'BC²': 'BC^2', 'AB² + AC²': 'AB^2 + AC^2', 'i due rettangoli': '2 * beside' } }
+      - { identity: 'BC^2 = AB^2 + AC^2 + 2 * beside' }
+    questions:
+      - { id: add-or-take, choose: [add, take], answer: add }
+    register: [F-153]
+  - id: statement
+    kind: statement
+    level: 3
+    scene: axes
+    show: [AB, AC, BC, BAC]
+    labels: { BAC: α }
+    measure:
+      - { values: [BAC] }
+      - { read: { 'BC²': 'BC^2', 'con la correzione': 'AB^2 + AC^2 - 2 * AB * AC * cos(BAC)' } }
+      - { identity: 'BC^2 = AB^2 + AC^2 - 2 * AB * AC * cos(BAC)' }
+    questions:
+      - { id: at-ninety, number: { answer: 0 } }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 8.2' }, register: F-154 }
+  - id: with-numbers
+    kind: proof
+    level: 4
+    scene: axes
+    register: [F-154]
+    steps:
+      - id: place
+        show: [A, B, C, S, AB, AC, BC, CS, BAC]
+        labels: { BAC: α }
+        refs: [given.any-triangle]
+        measure:
+          - { coordinates: [C] }
+          - { identity: 'x.C = AC * cos(BAC)' }
+          - { identity: 'y.C^2 = (AC * sin(BAC))^2' }
+      - id: distance
+        show: [A, B, C, S, AB, AC, BC, CS, SB, CSB]
+        highlight: [BC]
+        refs: [step.place, prop.I.47]
+        measure:
+          - { identity: 'BC^2 = (AC * cos(BAC) - AB)^2 + (AC * sin(BAC))^2' }
+      - id: open-squares
+        show: [A, B, C, AB, AC, BC, BAC]
+        labels: { BAC: α }
+        highlight: [BC]
+        refs: [step.distance, prop.I.47]
+        measure:
+          - { identity: 'BC^2 = AB^2 + AC^2 - 2 * AB * AC * cos(BAC)' }
+  - id: three-sides
+    kind: exploration
+    level: 4
+    questions:
+      - { id: which-angle, choose: [acute, right, obtuse], answer: obtuse }
+    register: [V-112]
+  - id: three-spaces
+    kind: exploration
+    level: 4
+    scenes: [plane, sphere, disk]
+    show: [AB, AC, BC, ACB]
+    measure:
+      - { scene: plane, read: { 'AB²': 'AB^2', 'AC² + BC²': 'AC^2 + BC^2' } }
+      - {
+          scene: sphere,
+          read:
+            {
+              'cos AB': 'cos(AB)',
+              'cos AC · cos BC': 'cos(AC) * cos(BC)',
+              'AB²': 'AB^2',
+              'AC² + BC²': 'AC^2 + BC^2',
+            },
+        }
+      - {
+          scene: disk,
+          read:
+            {
+              'cosh AB': 'cosh(AB)',
+              'cosh AC · cosh BC': 'cosh(AC) * cosh(BC)',
+              'AB²': 'AB^2',
+              'AC² + BC²': 'AC^2 + BC^2',
+            },
+        }
+      - { scene: plane, identity: 'AB^2 = AC^2 + BC^2' }
+      - { scene: sphere, identity: 'cos(AB) = cos(AC) * cos(BC)' }
+      - { scene: disk, identity: 'cosh(AB) = cosh(AC) * cosh(BC)' }
+    sources:
+      - {
+          source: petrunin-2025,
+          at: { it: 'Teorema 13.16, pp. 112–113; Teorema 16.12, p. 137' },
+          register: F-81,
+        }
+  - id: without-cosine
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'II.12 e II.13, pp. 403–408' }, register: F-153 }
+  - id: two-roads
+    kind: return
+    level: 3
+    questions:
+      - { id: how-far, number: { answer: 7 } }
+    register: [V-113]

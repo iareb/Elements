@@ -36,18 +36,25 @@ const RELATIVE_TOLERANCE = 1e-9
 export const claims = (m: MeasureDef): m is Exclude<Claim, { right: string }> =>
   !('values' in m || 'curvature' in m || 'coordinates' in m || 'read' in m)
 
-/** The value of a formula on a figure: undefined when something it reads is missing */
+/**
+ * The value of a formula on a figure: undefined when something it reads is missing. On the sphere a
+ * length is the angle at the centre, in degrees, as the reader shows it: it has a sine of its own
+ */
 export function valueIn(
   formula: Formula,
   scene: SceneDef,
   figure: Figure<unknown>,
 ): number | undefined {
   const space = spaceOf(scene.space)
+  const inDegrees = scene.space === 'sphere' && !scene.earth && scene.radius === undefined
   const value = formula.value((name, coordinate) => {
     const v = figure.get(name)
     if (coordinate)
       return v?.kind === 'point' ? space.toScene(v.at)[coordinate === 'x' ? 0 : 1] : NaN
-    return sizeOf(figure, name) ?? amountOf(scene, name) ?? NaN
+    const size = sizeOf(figure, name)
+    if (inDegrees && size !== undefined && (v?.kind === 'segment' || v?.kind === 'road'))
+      return (size * 180) / Math.PI
+    return size ?? amountOf(scene, name) ?? NaN
   })
   return Number.isFinite(value) ? value : undefined
 }

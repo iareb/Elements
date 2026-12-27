@@ -195,6 +195,11 @@ title: Proposizione I.11
 
 Da un punto dato su una retta si può tracciare una retta ad angolo retto con quella.
 
+## ref prop.I.12
+title: Proposizione I.12 · La perpendicolare da un punto fuori
+
+Da un punto che non sta su una retta si può tracciare la perpendicolare a quella retta.
+
 ## ref prop.I.13
 title: Proposizione I.13
 
@@ -307,10 +312,40 @@ title: Proposizione I.48 · Inverso del teorema di Pitagora
 
 Se in un triangolo il quadrato su uno dei lati è uguale ai quadrati sugli altri due lati, presi insieme, l’angolo compreso fra questi due lati è retto.
 
+## ref prop.II.12
+title: Proposizione II.12 · Di fronte a un angolo ottuso
+
+In un triangolo con un angolo ottuso, il quadrato sul lato di fronte è più grande della somma degli altri due quadrati, di due rettangoli uguali.
+
+## ref prop.II.13
+title: Proposizione II.13 · Di fronte a un angolo acuto
+
+Il quadrato sul lato di fronte a un angolo acuto è più piccolo della somma degli altri due quadrati, di due rettangoli uguali.
+
+## ref prop.III.20
+title: Proposizione III.20 · L’angolo al centro
+
+In un cerchio, se un arco è visto dal centro e da un punto della circonferenza, l’angolo al centro è il doppio dell’altro.
+
+## ref prop.III.21
+title: Proposizione III.21 · Angoli sullo stesso arco
+
+In un cerchio, gli angoli che vedono la stessa corda da punti dello stesso arco sono uguali.
+
+## ref prop.III.22
+title: Proposizione III.22 · Quattro punti su un cerchio
+
+Se un quadrilatero ha i vertici su un cerchio, due angoli opposti fanno insieme due angoli retti.
+
 ## ref prop.III.31
 title: Proposizione III.31 · L’angolo nel semicerchio
 
 In un cerchio l’angolo nel semicerchio è retto: se unisci un punto della circonferenza ai due estremi di un diametro, i due segmenti formano un angolo retto.
+
+## ref prop.IV.5
+title: Proposizione IV.5 · Il cerchio per tre vertici
+
+Attorno a ogni triangolo si può descrivere un cerchio che passa per i tre vertici.
 
 ## ref prop.V.7
 title: Proposizione V.7

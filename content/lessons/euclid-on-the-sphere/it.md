@@ -134,7 +134,7 @@ La somma degli angoli di un triangolo, la I.32, supera sempre 180°. Il teorema 
 ### explain
 **Cadere e cambiare non sono la stessa cosa.** Una proposizione cade quando non c’è niente da salvare. Cambia quando al suo posto ce n’è un’altra, che le somiglia.
 
-Al posto di «180°» si dice «più di 180°», e quello che avanza misura l’area. Al posto di Pitagora c’è la formula con i coseni.
+Al posto di «180°» si dice «più di 180°», e quello che avanza misura l’area. Al posto di Pitagora c’è la [formula con i coseni](#/cosines/three-spaces).
 
 **Perché Pitagora non può valere.** Se i tre lati sono uguali, i tre quadrati sono uguali. Nessuno dei tre può essere la somma degli altri due.
 

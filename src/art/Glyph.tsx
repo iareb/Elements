@@ -609,6 +609,34 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       {line('M4 50H24.2V21.3Z', 'thin filled')}
     </>
   ),
+  'right-triangle': () => (
+    <>
+      {line('M6 52H58V14Z')}
+      {line('M6 52H32V33Z', 'thin filled')}
+    </>
+  ),
+  // The three squares, and what is left over beside the angle that is not right
+  cosines: () => (
+    <>
+      {line('M18 38H46L29 20Z')}
+      {line('M18 38V62H46V38')}
+      {fill('M29 20L18 38L11 33.7L22 15.7Z', 1)}
+      {fill('M29 20L46 38L52 32.3L35 14.3Z', 1)}
+    </>
+  ),
+  sines: () => {
+    const [a, b, c, d] = [115, 205, 330, 25].map((n) => onCircle(O, R, n)) as [P, P, P, P]
+    return (
+      <>
+        {round()}
+        {line(path([a, b, c], true))}
+        {line(path([b, d, c]), 'dashed')}
+        {stroke(path([b, c]), 1)}
+        {dot(a)}
+        {dot(d)}
+      </>
+    )
+  },
   coordinates: () => (
     <>
       {[16, 28, 40, 52].map((n) => (

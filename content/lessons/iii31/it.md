@@ -92,6 +92,8 @@ Non importa invece *dove* sta A, né quanto è grande il cerchio. Trascina A: i 
 ### more
 Euclide aggiunge che cosa succede se BC non è un diametro. Se A sta sull’arco più lungo l’angolo è acuto, se sta su quello più corto è ottuso.
 
+Però anche allora, finché A resta sullo stesso arco, l’angolo [non cambia](#/sines/running).
+
 ## section why
 title: Due triangoli isosceli
 

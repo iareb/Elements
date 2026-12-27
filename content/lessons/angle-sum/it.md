@@ -162,6 +162,8 @@ Per riempire una tabella così serve un modo di passare da due angoli alla loro 
 
 È lo stesso lavoro che fai tu quando da 30° e 45° ricavi 75°: pochi valori sicuri, e una regola per ottenere gli altri.
 
+Che legame c’è fra una corda e un seno: [Il seno torna a casa](#/sines/back-to-chords).
+
 ## section two-clicks
 title: I due scatti
 

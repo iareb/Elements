@@ -184,6 +184,8 @@ Le due proposizioni servono in momenti diversi. Se *sai* che l’angolo è retto
 
 Non è un giro vizioso usare l’andata per dimostrare il ritorno. L’andata è già dimostrata, e la usiamo su un altro triangolo.
 
+E se l’angolo non è retto? C’è una correzione da fare, e si sa quanto vale: è il [teorema del coseno](#/cosines/statement).
+
 ## section whose
 title: Il triangolo 3, 4, 5
 

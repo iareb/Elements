@@ -1,6 +1,6 @@
 // Formulas in the lesson files: "x.P^2 + y.P^2", with the coordinates of points, the measures of
 // segments, angles and areas, and the counts of the scene. Read here and never run as code. Sines
-// and cosines take degrees, as every angle of the lessons does.
+// and cosines take degrees, as every angle of the lessons does; the hyperbolic ones take lengths.
 
 export interface Formula {
   /** Every name used: P for x.P and y.P, or an object, or a count */
@@ -14,6 +14,9 @@ const DEGREE = Math.PI / 180
 const FUNCTIONS: Record<string, (x: number) => number> = {
   sin: (x) => Math.sin(x * DEGREE),
   cos: (x) => Math.cos(x * DEGREE),
+  // Of a length of the hyperbolic plane, which is not an angle
+  sinh: Math.sinh,
+  cosh: Math.cosh,
   sqrt: Math.sqrt,
   abs: Math.abs,
 }

@@ -1,6 +1,6 @@
 # Spike: lesson-format
 
-December 13, 2026. Branch `spike/lesson-format` (not merged, not pushed: it holds lesson text before the licence of the lessons is decided).
+December 13, 2026. Branch `spike/lesson-format` (never merged nor pushed: it held lesson text before the licence of the lessons was decided; deleted on December 27, 2026).
 
 **Question.** Can one data format describe both I.1 and I.32 as their [lesson sheets](../lesson-sheets.md) do: several search entries, sections with levels, scenes in different spaces, the full visual state of every step, distinct kinds of reference, optional measurements? Does a missing reference give an error a non-programmer understands?
 

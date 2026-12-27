@@ -1,6 +1,6 @@
 # Spike: sphere-r3f
 
-December 14, 2026. Branch `spike/sphere-r3f`.
+December 14, 2026. Branch `spike/sphere-r3f` (never merged, deleted on December 27, 2026).
 
 > **Note of December 16, 2026.** M4 draws the globe in SVG instead ([globe-svg](globe-svg.md)). This report stays valid for the figures that will need three.js.
 

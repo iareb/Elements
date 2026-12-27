@@ -208,6 +208,18 @@ sep-descartes:
   year: 2025
   url: https://plato.stanford.edu/entries/descartes-mathematics/
 
+mathworld-sines:
+  author: E. W. Weisstein
+  title: 'Law of Sines, in MathWorld (Wolfram Research)'
+  year: 2026
+  url: https://mathworld.wolfram.com/LawofSines.html
+
+mathworld-hyperbolic-sines:
+  author: E. W. Weisstein
+  title: 'Hyperbolic Law of Sines, in MathWorld (Wolfram Research)'
+  year: 2026
+  url: https://mathworld.wolfram.com/HyperbolicLawofSines.html
+
 mactutor-trigonometry:
   author: J. J. O'Connor, E. F. Robertson
   title: 'The trigonometric functions (MacTutor, University of St Andrews)'

@@ -118,6 +118,8 @@ Se A e B stanno sulla stessa riga o sulla stessa colonna, il triangolo si schiac
 ### more
 In «Che cos’è uno spazio» questa regola è la [definizione del piano euclideo](#/space/plane): lì si parte dalle coppie di numeri. Qui siamo partiti dalla figura, e la regola l’ha data Pitagora.
 
+Con questa regola si corregge anche Pitagora, quando l’angolo non è retto: [Tutti i casi insieme](#/cosines/with-numbers).
+
 ## question five
 A è in (−1, −1) e B in (3, 2). Quanto è lungo AB?
 

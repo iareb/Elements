@@ -297,6 +297,13 @@ select {
   padding: 0.2rem 0;
 }
 
+/* A list inside a text of a lesson */
+.essential ul,
+.explain ul {
+  margin: 0.5rem 0;
+  padding-left: 1.2rem;
+}
+
 /* The four levels, side by side where there is room, each with its large numeral */
 .levels {
   display: grid;
@@ -352,8 +359,19 @@ select {
 /* What rests on what: the lessons in rows, each under those its proofs use, and the lines between */
 .path-map {
   position: relative;
-  max-width: 50rem;
+  max-width: 62rem;
   margin: 1rem auto 2rem;
+}
+
+/* On a phone the map keeps a width its words fit in, and moves sideways in its own frame */
+.path-scroll {
+  overflow-x: auto;
+}
+
+@media (max-width: 40rem) {
+  .path-map {
+    min-width: 46rem;
+  }
 }
 
 .path-map svg {

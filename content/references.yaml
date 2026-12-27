@@ -284,6 +284,12 @@ prop.I.11:
   label: { it: I.11 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 11, pp. 269–270' }, register: F-78 }]
 
+prop.I.12:
+  kind: proposition
+  label: { it: I.12 }
+  uses: [prop.I.10, prop.I.8]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 12, pp. 270–271' }, register: F-160 }]
+
 prop.I.13:
   kind: proposition
   label: { it: I.13 }
@@ -418,12 +424,61 @@ prop.I.48:
   uses: [prop.I.47, prop.I.8]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 48, pp. 368–369' }, register: F-52 }]
 
+prop.II.12:
+  kind: proposition
+  label: { it: II.12 }
+  lesson: cosines
+  section: obtuse
+  uses: [prop.I.47]
+  sources:
+    [{ source: heath-1908-1, at: { it: 'Libro II, Prop. 12, pp. 403–404' }, register: F-153 }]
+
+prop.II.13:
+  kind: proposition
+  label: { it: II.13 }
+  lesson: cosines
+  section: acute
+  uses: [prop.I.47]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro II, Prop. 13, p. 406' }, register: F-153 }]
+
+prop.III.20:
+  kind: proposition
+  label: { it: III.20 }
+  lesson: sines
+  section: centre
+  uses: [prop.I.5, prop.I.32]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro III, Prop. 20, pp. 46–47' }, register: F-156 }]
+
+prop.III.21:
+  kind: proposition
+  label: { it: III.21 }
+  lesson: sines
+  section: running
+  uses: [prop.III.20]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro III, Prop. 21, pp. 49–50' }, register: F-156 }]
+
+prop.III.22:
+  kind: proposition
+  label: { it: III.22 }
+  lesson: sines
+  section: other-side
+  uses: [prop.I.32, prop.III.21]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro III, Prop. 22, pp. 51–52' }, register: F-156 }]
+
 prop.III.31:
   kind: proposition
   label: { it: III.31 }
   lesson: iii31
   uses: [def.15, prop.I.5, prop.I.32]
   sources: [{ source: heath-1908-2, at: { it: 'Libro III, Prop. 31, pp. 61–63' }, register: F-52 }]
+
+prop.IV.5:
+  kind: proposition
+  label: { it: IV.5 }
+  lesson: sines
+  section: three-corners
+  uses: [prop.I.10, prop.I.4]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro IV, Prop. 5, pp. 88–90' }, register: F-157 }]
 
 prop.V.7:
   kind: proposition

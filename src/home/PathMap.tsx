@@ -18,64 +18,66 @@ export function PathMap() {
   const on = (shown: boolean) => (lit === undefined ? '' : shown ? ' on' : ' off')
 
   return (
-    <div className="path-map" style={{ height: `${map.rows * ROW}rem` }}>
-      <svg
-        viewBox={`0 0 100 ${map.rows * 100}`}
-        preserveAspectRatio="none"
-        aria-hidden="true"
-        focusable="false"
-      >
-        {map.edges.map((e) => (
-          <path
-            key={`${e.from} ${e.to}`}
-            className={`path-line${on(Boolean(lit?.has(e.to)))}`}
-            d={lineOf(e)}
-          />
-        ))}
-      </svg>
-      <ul>
-        {map.nodes.map((n) => {
-          const lesson = content.lessons.get(n.id)!
-          const label = lesson.def.euclid && content.references[lesson.def.euclid]?.label[LANG]
-          const needs = parents.get(n.id)!
-          const done = lesson.def.sections.every((s) => visited.includes(`${n.id}/${s.id}`))
-          return (
-            <li
-              key={n.id}
-              style={{
-                left: `${n.x * 100}%`,
-                top: `${((n.row + 0.5) / map.rows) * 100}%`,
-                width: `min(${n.width * 100}%, 13.5rem)`,
-              }}
-            >
-              <a
-                className={`path-node${on(Boolean(lit?.has(n.id)))}`}
-                href={hrefOf({ page: 'lesson', address: n.id, highlight: false })}
-                onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(n.id)}
-                onPointerLeave={() => setActive(undefined)}
-                onFocus={() => setActive(n.id)}
-                onBlur={() => setActive(undefined)}
+    <div className="path-scroll">
+      <div className="path-map" style={{ height: `${map.rows * ROW}rem` }}>
+        <svg
+          viewBox={`0 0 100 ${map.rows * 100}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          focusable="false"
+        >
+          {map.edges.map((e) => (
+            <path
+              key={`${e.from} ${e.to}`}
+              className={`path-line${on(Boolean(lit?.has(e.to)))}`}
+              d={lineOf(e)}
+            />
+          ))}
+        </svg>
+        <ul>
+          {map.nodes.map((n) => {
+            const lesson = content.lessons.get(n.id)!
+            const label = lesson.def.euclid && content.references[lesson.def.euclid]?.label[LANG]
+            const needs = parents.get(n.id)!
+            const done = lesson.def.sections.every((s) => visited.includes(`${n.id}/${s.id}`))
+            return (
+              <li
+                key={n.id}
+                style={{
+                  left: `${n.x * 100}%`,
+                  top: `${((n.row + 0.5) / map.rows) * 100}%`,
+                  width: `min(${n.width * 100}%, 13.5rem)`,
+                }}
               >
-                {label && <span className="path-number">{label}</span>}
-                <span className="path-title">{titleOf(n.id)}</span>
-                {done && (
-                  <>
-                    <span className="seen" aria-hidden="true">
-                      ✓
+                <a
+                  className={`path-node${on(Boolean(lit?.has(n.id)))}`}
+                  href={hrefOf({ page: 'lesson', address: n.id, highlight: false })}
+                  onPointerEnter={(e) => e.pointerType === 'mouse' && setActive(n.id)}
+                  onPointerLeave={() => setActive(undefined)}
+                  onFocus={() => setActive(n.id)}
+                  onBlur={() => setActive(undefined)}
+                >
+                  {label && <span className="path-number">{label}</span>}
+                  <span className="path-title">{titleOf(n.id)}</span>
+                  {done && (
+                    <>
+                      <span className="seen" aria-hidden="true">
+                        ✓
+                      </span>
+                      <span className="visually-hidden">, {strings.lessonSeen}</span>
+                    </>
+                  )}
+                  {needs.length > 0 && (
+                    <span className="visually-hidden">
+                      . {strings.restsOnLessons}: {needs.map(titleOf).join(', ')}
                     </span>
-                    <span className="visually-hidden">, {strings.lessonSeen}</span>
-                  </>
-                )}
-                {needs.length > 0 && (
-                  <span className="visually-hidden">
-                    . {strings.restsOnLessons}: {needs.map(titleOf).join(', ')}
-                  </span>
-                )}
-              </a>
-            </li>
-          )
-        })}
-      </ul>
+                  )}
+                </a>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
     </div>
   )
 }

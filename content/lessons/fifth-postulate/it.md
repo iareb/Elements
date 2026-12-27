@@ -107,6 +107,8 @@ Nel disco fai la stessa cosa. A un certo punto O sparisce, e il cerchio con lui:
 
 La parola nascosta era «si incontrano». Che due rette si incontrino, prima o poi, è proprio quello che promette il quinto postulato.
 
+Quel cerchio serve anche a misurare: [Il triangolo dice il diametro](#/sines/statement).
+
 ## scene circle-plane
 title: Piano
 

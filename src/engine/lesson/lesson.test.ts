@@ -74,6 +74,9 @@ describe('the content', () => {
       'diagonal',
       'vi2',
       'vi4',
+      'right-triangle',
+      'cosines',
+      'sines',
       'great-circles',
       'spherical-triangles',
       'euclid-on-the-sphere',
@@ -291,7 +294,11 @@ describe('lookup ("Consulta")', () => {
       'Centro del cerchio (Def. 16)',
       'Semicerchio (Def. 18)',
       'Postulato 3 · Il cerchio',
+      'Cerchio circoscritto',
+      'Teorema dei seni',
+      'Proposizione III.22 · Quattro punti su un cerchio',
       'L’angolo nel semicerchio (III.31)',
+      'Angolo al centro, angolo sul cerchio',
     ])
   })
 })
@@ -323,6 +330,7 @@ describe('"Consulta" with nothing typed', () => {
       'Angolo ottuso (Def. 11)',
       'Angolo acuto (Def. 12)',
       'Seno e coseno',
+      'Tangente di un angolo',
       'Angolo di parallelismo',
     ])
 
@@ -399,6 +407,7 @@ describe('"Consulta" with nothing typed', () => {
       'Proposizione I.8 · Tre lati',
       'Proposizione I.10',
       'Proposizione I.11',
+      'Proposizione I.12 · La perpendicolare da un punto fuori',
       'Proposizione I.13',
       'Proposizione I.14',
       'Proposizione I.20 · Due lati insieme',

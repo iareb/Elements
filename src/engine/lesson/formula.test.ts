@@ -27,6 +27,11 @@ describe('a formula', () => {
     expect(of('sqrt(9) - abs(-3)')).toBe(0)
   })
 
+  it('takes lengths in the hyperbolic sine and cosine', () => {
+    expect(of('cosh(AB)^2 - sinh(AB)^2')).toBeCloseTo(1, 9)
+    expect(of('sinh(1)')).toBeCloseTo(1.1752, 4)
+  })
+
   it('says what is wrong in one it cannot read', () => {
     expect(() => parseFormula('1 +')).toThrow('ends too early')
     expect(() => parseFormula('(1 + 2')).toThrow('")" is missing')

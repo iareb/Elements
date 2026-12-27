@@ -134,7 +134,7 @@ E la III.31? Nel piano di Euclide l’angolo nel semicerchio, con il vertice C s
 ### explain
 Cambiare non vuol dire diventare falso a caso: ogni proposizione cambia in un modo preciso, sempre dalla stessa parte. Gli angoli di un triangolo fanno *meno* di 180°, l’angolo nel semicerchio è *meno* di un retto.
 
-Con Pitagora l’ipotenusa è *più lunga* del previsto. Con i cateti di 3 e 4, nel piano l’ipotenusa è 5; qui è circa 6,3. Con cateti dieci volte più corti, 0,3 e 0,4, è circa 0,505 invece di 0,5: quasi giusta.
+Con Pitagora l’ipotenusa è *più lunga* del previsto. Con i cateti di 3 e 4, nel piano l’ipotenusa è 5; qui è circa 6,3. Con cateti dieci volte più corti, 0,3 e 0,4, è circa 0,505 invece di 0,5: quasi giusta. La regola che vale qui è in [Pitagora in tre spazi](#/cosines/three-spaces).
 
 Il motivo è uno solo. La I.29 serve per la somma degli angoli, e la somma degli angoli serve per quasi tutto il resto: se cambia lei, cambia tutto quello che le sta sopra.
 

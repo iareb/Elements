@@ -33,11 +33,13 @@ describe('what a lesson rests on', () => {
       'angle-sum',
       'diagonal',
       'vi4',
+      'cosines',
       'hyperbolic-parallels',
       'at-most-180',
       'consistency',
     ])
-    expect(usedBy(content, 'iii31')).toEqual([])
+    expect(usedBy(content, 'iii31')).toEqual(['sines'])
+    expect(usedBy(content, 'sines')).toEqual([])
     for (const [id, ps] of parents) for (const p of ps) expect(usedBy(content, p)).toContain(id)
   })
 

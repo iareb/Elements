@@ -1,6 +1,6 @@
 # Spike: space-contract
 
-December 14, 2026. Branch `spike/space-contract`.
+December 14, 2026. Branch `spike/space-contract` (never merged, deleted on December 27, 2026).
 
 **Question.** Can one `Space` contract serve the plane, the Poincaré disk and the sphere (distance, geodesics, angles, circles, intersections, isometries, projection)? Does the disk stay precise near the boundary with points kept on the hyperboloid? Tests: hyperbolic area = π − angle sum, Girard's formula on the sphere.
 

@@ -280,7 +280,7 @@ Perché la dimostrazione qui si inceppa? Prova a ripeterla dal primo passo. Biso
 Il teorema non è falso: parla di un altro spazio. Se il triangolo è piccolo rispetto alla sfera, la differenza quasi non si vede. Per questo in giardino, su una Terra rotonda, il teorema funziona.
 
 ### more
-Al posto del teorema, sulla sfera c’è un’altra formula, con i coseni. Che cos’è un coseno: [Seno e coseno](#/unit-circle/definition). Un’altra ancora vale [nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/changed).
+Al posto del teorema, sulla sfera c’è un’altra formula, con i coseni: la trovi in [Pitagora in tre spazi](#/cosines/three-spaces). Un’altra ancora vale [nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/changed).
 
 Questo triangolo è un ottavo della sfera: [Un ottavo di Terra](#/spherical-triangles/octant).
 

@@ -1,6 +1,6 @@
 # Spike: palette
 
-December 14, 2026. Branch `spike/palette`.
+December 14, 2026. Branch `spike/palette` (never merged, deleted on December 27, 2026).
 
 **Question.** Does the Okabe–Ito palette, with ticks and arcs, keep equality classes distinct in light and dark themes and under simulated colour blindness? One palette file for SVG and 3D.
 

@@ -220,7 +220,7 @@ Su una ruota di raggio 10, ogni misura è dieci volte più grande. L’altezza a
 
 Quindi basta conoscere il cerchio di raggio 1. Per tutti gli altri si moltiplica per il raggio.
 
-Che ingrandendo una figura tutte le lunghezze crescano insieme e gli angoli non cambino è vero nel piano di Euclide. Qui lo usiamo soltanto. La dimostrazione passa per i triangoli simili, che hanno la stessa forma e grandezza diversa: arriverà con quelli.
+Che ingrandendo una figura tutte le lunghezze crescano insieme e gli angoli non cambino è vero nel piano di Euclide. Qui lo usiamo soltanto. La dimostrazione passa per i triangoli simili, che hanno la stessa forma e grandezza diversa: è in [Sono gli stessi del cerchio](#/right-triangle/same-numbers).
 
 ## section words
 title: Da dove viene «seno»

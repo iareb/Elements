@@ -64,6 +64,11 @@ title: Similitudine
 
 Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è. Una diagonale che nessun righello misura, una parallela che divide due lati allo stesso modo, e l’altezza di un albero dalla sua ombra.
 
+## theme trigonometry
+title: Trigonometria
+
+Dagli angoli alle distanze: l’altezza di un campanile, la strada fra due paesi, un albero oltre il fiume. Seno e coseno dentro i triangoli, prima rettangoli e poi qualunque.
+
 ## theme sphere
 title: Geometria sferica
 

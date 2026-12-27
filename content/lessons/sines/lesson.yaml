@@ -1,0 +1,350 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# A triangle and the circle through its corners: IV.5, equal angles on one arc (III.20–III.22), and
+# the law of sines, whose common ratio is the diameter. Text in it.md.
+
+id: sines
+order: 603
+
+entries:
+  - id: circumscribed-circle
+    kind: proposition
+    target: three-corners
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro IV, Prop. 5, pp. 88–90' }, register: F-157 }
+  - id: angle-at-the-centre
+    kind: proposition
+    target: centre
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro III, Prop. 20, pp. 46–49' }, register: F-156 }
+  - id: same-arc
+    kind: proposition
+    target: running
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro III, Prop. 21, pp. 49–50' }, register: F-156 }
+  - id: law-of-sines
+    kind: proposition
+    target: statement
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 8.1' }, register: F-158 }
+      - { source: mathworld-sines, at: { it: 'formula 1' }, register: F-158 }
+
+givens: [on-the-circle, inscribed-triangle]
+
+scenes:
+  corners:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [1.2, 3.2], movable: true }
+      B: { at: [0, 0], movable: true }
+      C: { at: [4.4, 0.3], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      M: { along: { from: B, direction: [B, C], times: 0.5 } }
+      N: { along: { from: A, direction: [A, B], times: 0.5 } }
+      M1: { turn: { point: C, around: M, by: 90 } }
+      N1: { turn: { point: B, around: N, by: 90 } }
+      m: { line: [M, M1], role: auxiliary }
+      n: { line: [N, N1], role: auxiliary }
+      O: { intersection: [m, n] }
+      c: { circle: { center: O, through: A } }
+      OA: { segment: [O, A] }
+      OB: { segment: [O, B] }
+      OC: { segment: [O, C] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # The chord BC, seen from A and from the centre. F is the far end of the diameter from A
+  arc:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      B: { at: [-1.7, -1.053565], movable: true, on: c }
+      C: { at: [1.6, -1.2], movable: true, on: c }
+      A: { at: [-0.5, 1.936492], movable: true, on: c }
+    objects:
+      c: { circle: { center: O, radius: 2 } }
+      BC: { segment: [B, C] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      OA: { segment: [O, A] }
+      OB: { segment: [O, B] }
+      OC: { segment: [O, C] }
+      F: { turn: { point: A, around: O, by: 180 } }
+      OF: { segment: [O, F], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      BOC: { angle: [B, O, C] }
+      BAO: { angle: [B, A, O] }
+      ABO: { angle: [A, B, O] }
+      CAO: { angle: [C, A, O] }
+      ACO: { angle: [A, C, O] }
+      BOF: { angle: [B, O, F] }
+      COF: { angle: [C, O, F] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+
+  # D is the far end of the diameter from B: the angle in C is right
+  diameter:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      B: { at: [-1.7, -1.053565], movable: true, on: c }
+      C: { at: [1.2, -1.6], movable: true, on: c }
+      A: { at: [-0.5, 1.936492], movable: true, on: c }
+    objects:
+      c: { circle: { center: O, radius: 2 } }
+      BC: { segment: [B, C] }
+      AB: { segment: [A, B] }
+      CA: { segment: [C, A] }
+      D: { turn: { point: B, around: O, by: 180 } }
+      BD: { segment: [B, D] }
+      CD: { segment: [C, D] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      BDC: { angle: [B, D, C] }
+      BCD: { angle: [B, C, D], right: true }
+      BCD2: { polygon: [B, C, D] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+
+  # The circle of radius 1: P by α, R as far below. Seen from A, the chord PR has the angle α
+  chord:
+    space: euclidean
+    axes: { shows: [-1.15, -1.1, 1.15, 1.1] }
+    points:
+      O: { at: [0, 0] }
+      E: { at: [1, 0] }
+      A: { at: [-1, 0] }
+      P: { at: [0.7660444431, 0.6427876097], movable: true, on: c, step: 5 }
+    objects:
+      c: { circle: { center: O, radius: 1 } }
+      H: { corner: [O, P] }
+      R: { mirror: { point: P, in: [O, E] } }
+      OP: { segment: [O, P] }
+      HP: { segment: [H, P] }
+      HR: { segment: [H, R] }
+      PR: { segment: [P, R] }
+      AP: { segment: [A, P] }
+      AR: { segment: [A, R] }
+      EOP: { angle: [E, O, P] }
+      PAR: { angle: [P, A, R] }
+
+  sphere:
+    space: sphere
+    facing: [25, 0]
+    points:
+      A: { at: [60, 5], movable: true }
+      B: { at: [0, -40], movable: true }
+      C: { at: [5, 45], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+  disk:
+    space: poincare-disk
+    points:
+      A: { at: [-0.1, 0.6], movable: true }
+      B: { at: [-0.6, -0.3], movable: true }
+      C: { at: [0.65, -0.2], movable: true }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 3 }
+  - id: three-corners
+    kind: exploration
+    level: 3
+    scene: corners
+    show: [AB, BC, CA, c, m, n, O, OA, OB, OC]
+    quiet: [M1, N1]
+    equal: [[OA, OB, OC]]
+    measure:
+      - { equal: [OA, OB, OC] }
+    questions:
+      - { id: outside, choose: [acute, right, obtuse], answer: obtuse }
+    register: [F-157]
+  - id: running
+    kind: exploration
+    level: 3
+    scene: arc
+    show: [c, BC, AB, AC, BAC]
+    measure:
+      - { values: [BAC] }
+      - { identity: 'cos(BOC) = cos(2 * BAC)' }
+    questions:
+      - { id: along-the-arc, choose: [narrower, same, wider], answer: same }
+    register: [F-156]
+  - id: centre
+    kind: proof
+    level: 3
+    scene: arc
+    register: [F-156]
+    steps:
+      - id: two-isosceles
+        acts:
+          - { show: [c, BC, AB, AC, BAC] }
+        show: [c, O, AB, AC, OA, OB, OC]
+        equal: [[OA, OB, OC], [BAO, ABO], [CAO, ACO]]
+        labels: { BAO: α, ABO: α, CAO: β, ACO: β }
+        refs: [given.on-the-circle, def.15, prop.I.5]
+        measure:
+          - { equal: [OA, OB, OC] }
+          - { equal: [BAO, ABO] }
+          - { equal: [CAO, ACO] }
+      - id: outside-angles
+        show: [c, O, F, AB, AC, OA, OB, OC, OF, BOF, COF]
+        equal: [[BAO, ABO], [CAO, ACO]]
+        labels: { BAO: α, ABO: α, CAO: β, ACO: β, BOF: 2α, COF: 2β }
+        refs: [step.two-isosceles, prop.I.32]
+        measure:
+          - { identity: 'BOF = 2 * BAO' }
+          - { identity: 'COF = 2 * CAO' }
+      - id: double
+        show: [c, O, BC, AB, AC, OB, OC, BAC, BOC]
+        highlight: [BOC]
+        refs: [step.outside-angles, cn.2]
+        measure:
+          - { values: [BAC, BOC] }
+          - { identity: 'cos(BOC) = cos(2 * BAC)' }
+  - id: other-side
+    kind: exploration
+    level: 3
+    scene: diameter
+    show: [c, BC, AB, CA, D, BD, CD, BAC, BDC]
+    measure:
+      - { values: [BAC, BDC] }
+      - { identity: 'sin(BAC) = sin(BDC)' }
+    questions:
+      - { id: below, number: { answer: 120 } }
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro III, Prop. 22, pp. 51–52' }, register: F-156 }
+  - id: statement
+    kind: statement
+    level: 3
+    scene: corners
+    show: [AB, BC, CA, c, O, BAC, ABC, ACB]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - {
+          read:
+            {
+              'BC : sin α': 'BC / sin(BAC)',
+              'CA : sin β': 'CA / sin(ABC)',
+              'AB : sin γ': 'AB / sin(ACB)',
+            },
+        }
+      - { identity: 'BC / sin(BAC) = 2 * OA' }
+      - { identity: 'CA / sin(ABC) = 2 * OA' }
+      - { identity: 'AB / sin(ACB) = 2 * OA' }
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 8.1' }, register: F-158 }
+  - id: proof
+    kind: proof
+    level: 4
+    scene: diameter
+    register: [F-158]
+    steps:
+      - id: draw-diameter
+        acts:
+          - { show: [c, O, AB, BC, CA, BAC] }
+        show: [c, O, D, AB, BC, CA, BD, CD, BCD]
+        refs: [given.inscribed-triangle, prop.III.31]
+      - id: same-angle
+        show: [c, O, D, AB, BC, CA, BD, CD, BCD, BAC, BDC]
+        labels: { BAC: α }
+        refs: [step.draw-diameter, prop.III.21, prop.III.22]
+        measure:
+          - { values: [BAC, BDC] }
+          - { identity: 'sin(BAC) = sin(BDC)' }
+      - id: read-the-ratio
+        show: [c, O, D, BC, BD, CD, BCD, BDC, BCD2]
+        highlight: [BC, BD]
+        refs: [step.draw-diameter, step.same-angle]
+        measure:
+          - { values: [BD] }
+          - { read: { 'BC : sin α': 'BC / sin(BAC)' } }
+          - { identity: 'BC / sin(BAC) = BD' }
+          - { identity: 'CA / sin(ABC) = BD' }
+          - { identity: 'AB / sin(ACB) = BD' }
+  - id: back-to-chords
+    kind: exploration
+    level: 3
+    scene: chord
+    show: [c, O, A, P, R, H, OP, PR, AP, AR, EOP, PAR]
+    equal: [[EOP, PAR]]
+    labels: { EOP: α, PAR: α }
+    measure:
+      - { values: [EOP, PR] }
+      - { equal: [EOP, PAR] }
+      - { equal: [HP, HR] }
+      - { identity: 'PR = 2 * sin(EOP)' }
+    sources:
+      - { source: mactutor-trigonometry, at: { it: 'i paragrafi su Tolomeo' }, register: F-159 }
+  - id: other-spaces
+    kind: exploration
+    level: 4
+    scenes: [sphere, disk]
+    show: [AB, BC, CA, BAC, ABC, ACB]
+    labels: { BAC: α, ABC: β, ACB: γ }
+    measure:
+      - {
+          scene: sphere,
+          read:
+            {
+              'sin BC : sin α': 'sin(BC) / sin(BAC)',
+              'sin CA : sin β': 'sin(CA) / sin(ABC)',
+              'sin AB : sin γ': 'sin(AB) / sin(ACB)',
+            },
+        }
+      - {
+          scene: disk,
+          read:
+            {
+              'sinh BC : sin α': 'sinh(BC) / sin(BAC)',
+              'sinh CA : sin β': 'sinh(CA) / sin(ABC)',
+              'sinh AB : sin γ': 'sinh(AB) / sin(ACB)',
+            },
+        }
+      - { scene: sphere, identity: 'sin(BC) * sin(ABC) = sin(CA) * sin(BAC)' }
+      - { scene: sphere, identity: 'sin(AB) * sin(ABC) = sin(CA) * sin(ACB)' }
+      - { scene: disk, identity: 'sinh(BC) * sin(ABC) = sinh(CA) * sin(BAC)' }
+      - { scene: disk, identity: 'sinh(AB) * sin(ABC) = sinh(CA) * sin(ACB)' }
+    sources:
+      - { source: mathworld-sines, at: { it: 'formula 6' }, register: F-155 }
+      - { source: mathworld-hyperbolic-sines, at: { it: 'la prima formula' }, register: F-155 }
+  - id: across-the-river
+    kind: activity
+    level: 3
+    questions:
+      - { id: far-tree, number: { answer: 142 } }
+    register: [V-114]
+  - id: plate
+    kind: return
+    level: 3
+    questions:
+      - { id: how-wide, number: { answer: 24 } }
+    register: [V-115]

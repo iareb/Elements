@@ -1192,6 +1192,78 @@ F-150:
   sources:
     - { source: heath-1908-1, at: 'note on I.26, p. 305' }
 
+F-151:
+  claim: >-
+    In a right triangle the sine of an acute angle is the opposite side over the hypotenuse, the cosine the adjacent side over the hypotenuse, the tangent the opposite side over the adjacent one, that is sine over cosine. They are the sine and cosine of the circle of radius 1, and the sine of one acute angle is the cosine of the other.
+  status: checked
+  sources:
+    - { source: openstax-precalculus, at: 'section 5.4' }
+
+F-152:
+  claim: >-
+    The tangent came from shadows and was not at first associated with angles; the first known tables of shadows were made by Arabic mathematicians around 860. Thomas Fincke was the first to use the name tangent, in 1583. One source only.
+  status: checked-with-reserve
+  sources:
+    - { source: mactutor-trigonometry, at: 'the paragraphs on the tangent' }
+
+F-153:
+  claim: >-
+    II.12 and II.13: the square on the side opposite an obtuse angle exceeds the squares on the other two, and the one opposite an acute angle falls short of them, by twice the rectangle contained by one of the two sides and the piece cut off by the perpendicular. Euclid uses II.4 or II.7, and I.47. Heath reports a proof after the manner of I.47, with the squares cut by the perpendiculars into rectangles equal in pairs, from Gregory of St Vincent (1647).
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'II.12 and II.13 with their notes, pp. 403–408' }
+
+F-154:
+  claim: >-
+    Law of cosines: a² = b² + c² − 2bc cos α. With A in the origin and c along the axis, C is (b cos α, b sin α); the distance formula and cos² + sin² = 1 give it for every angle.
+  status: checked
+  sources:
+    - { source: openstax-precalculus, at: 'section 8.2' }
+
+F-155:
+  claim: >-
+    On the sphere of radius 1 the sines of the sides are in proportion with the sines of the opposite angles; in the hyperbolic plane of curvature −1 the hyperbolic sines of the sides are.
+  status: checked
+  sources:
+    - { source: mathworld-sines, at: 'formula 6' }
+    - { source: mathworld-hyperbolic-sines, at: 'the first formula' }
+
+F-156:
+  claim: >-
+    III.20: the angle at the centre is double of the angle at the circumference on the same arc, proved with I.5 and I.32, in two cases. III.21: angles in the same segment are equal, from III.20. III.22: the opposite angles of a quadrilateral in a circle are equal to two right angles, from I.32 and III.21.
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'Book III, Props. 20–22, pp. 46–52' }
+
+F-157:
+  claim: >-
+    IV.5: a circle can be circumscribed about any triangle, its centre being where the perpendiculars through the midpoints of two sides meet. The centre falls inside when the angles are acute, on a side when one is right, outside when one is obtuse.
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'Book IV, Prop. 5, pp. 88–90' }
+
+F-158:
+  claim: >-
+    Law of sines: a / sin A = b / sin B = c / sin C, and the common value is the diameter of the circumscribed circle.
+  status: checked
+  sources:
+    - { source: openstax-precalculus, at: 'section 8.1' }
+    - { source: mathworld-sines, at: 'formula 1' }
+
+F-159:
+  claim: >-
+    Ptolemy knew the law of sines, in terms of chords. One source only.
+  status: checked-with-reserve
+  sources:
+    - { source: mactutor-trigonometry, at: 'the paragraphs on Ptolemy' }
+
+F-160:
+  claim: >-
+    I.12: to a given straight line, from a point not on it, to draw a perpendicular; Euclid uses I.10 and I.8.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.12, pp. 270–271' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -2100,3 +2172,45 @@ V-109:
   status: checked
   how: >-
     36 : 3 = 12 and 12 × 2 = 24.
+
+V-110:
+  claim: >-
+    In a right triangle with an angle of 45°, the opposite side over the hypotenuse is always 0.71 in the plane; on the sphere it falls as the triangle grows, in the hyperbolic plane it grows towards 1.
+  status: checked
+  how: >-
+    sin a = sin c sin 45° gives a / c = 0.71 for a small c and 0.5 for c = 90°; sinh a = sinh c sin 45° gives, for a large c, a = c + ln(sin 45°), and a / c tends to 1. The three relations are checked on 1,000 figures by pnpm lessons.
+
+V-111:
+  claim: >-
+    From 20 m, with the eyes at 1.6 m and the top seen at 40° above the horizontal, a bell tower is 18.4 m high.
+  status: checked
+  how: >-
+    tan 40° = 0.8391, and 20 × 0.84 + 1.6 = 18.4.
+
+V-112:
+  claim: >-
+    In a triangle with sides 3, 5 and 7 the angle opposite 7 is 120°.
+  status: checked
+  how: >-
+    49 = 9 + 25 − 30 cos α gives cos α = −1/2.
+
+V-113:
+  claim: >-
+    Two points at 5 km and 8 km from a crossing, on roads 60° apart, are 7 km apart.
+  status: checked
+  how: >-
+    25 + 64 − 2 · 5 · 8 · 1/2 = 49.
+
+V-114:
+  claim: >-
+    With AB = 100 m and angles of 105° in A and 45° in B, AC is 142 m with sin 45° taken as 0.71.
+  status: checked
+  how: >-
+    The third angle is 30°; 100 / 0.5 = 200, and 200 × 0.71 = 142 (141.4 with more digits).
+
+V-115:
+  claim: >-
+    A chord of 12 cm seen from the short arc under 150° belongs to a circle 24 cm across.
+  status: checked
+  how: >-
+    12 / sin 150° = 12 / 0.5 = 24.

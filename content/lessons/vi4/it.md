@@ -290,6 +290,8 @@ Il metodo funziona con qualunque cosa stia dritta su un terreno piano: un lampio
 ### explain
 Bisogna misurare le due ombre alla stessa ora, perché il sole si sposta. E il terreno deve essere in piano: in salita l’ombra si accorcia, in discesa si allunga.
 
+Senza sole si può fare lo stesso, con un solo triangolo: basta [misurare un angolo](#/right-triangle/situation).
+
 ## question tower-height
 
 Un paletto alto 2 metri fa un’ombra di 3 metri. Alla stessa ora una torre fa un’ombra di 36 metri, misurata dal centro della base. Quanti metri è alta la torre?

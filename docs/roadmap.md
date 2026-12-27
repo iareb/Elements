@@ -11,7 +11,7 @@ Elements has a single maintainer, so there are no pull requests: work lands dire
 3. The maintainer commits and pushes.
 4. CI runs on every push to `main` and, when it passes, publishes the site to https://iareb.github.io/Elements/. A red CI is fixed before anything else.
 
-Spikes (M0.5) live on throwaway branches named `spike/<name>` that are never merged; only their write-up in `docs/spikes/` lands on `main`.
+Spikes (M0.5) lived on throwaway branches named `spike/<name>`, never merged and deleted on December 27, 2026; only their write-up in `docs/spikes/` landed on `main`.
 
 Lessons have one more gate: a lesson is finished only when the checklist in [principles.md](principles.md) is ticked, its facts are in the register with their sources, and the maintainer has read it.
 
@@ -29,7 +29,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M5 — Hyperbolic geometry | Steps 5.1–5.7 built (Dec 24, 2026): one plane on four maps, one of them a bowl to turn; points at infinity; four lessons. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.4** |
 | M6 — Fifth postulate and curvature | Steps 6.1–6.9 built (Dec 24, 2026): five lessons, a row of triangles, a sphere that grows, a sheet that rolls. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.5** |
 | M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons; tagged `v0.6.0`. To close: the trial on the phone | **0.6** |
-| M8 — Similar shapes and trigonometry | In progress, planned in detail (Dec 25, 2026); steps 8.1–8.5 built (Dec 27, 2026): a step that unrolls, and the four lessons on similar shapes. Now the pause for the maintainer's reading; then three lessons on trigonometry | **0.7** |
+| M8 — Similar shapes and trigonometry | Steps 8.1–8.9 built (Dec 27, 2026): a step that unrolls, four lessons on similar shapes and three on trigonometry. To close: the maintainer's trial on the phone, the reading of the lessons, the tag | **0.7** |
 | M9 — Projective geometry | Planned (Dec 25, 2026): five lessons, from a painter's window to the shadows of a circle, with figures in space that turn and constructions the reader makes | **0.8** |
 | M10 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.9** |
 | M11 — English, PWA, polish | | **1.0** |
@@ -293,10 +293,10 @@ M10 circle, VI.4 → radians → slopes and graphs → calculus
 | 8.4 Lesson: a line parallel to a side **(built)** | `vi2`, levels 2–4: VI.2, with Euclid's proof by areas. It rests on I.38 and VI.1, triangles under the same height, short citations to add with no lesson of their own. Level 4: ratios with no common unit, and how Euclid deals with them in Book V |
 | 8.5 Lesson: equal angles, sides in proportion **(built)** | `vi4`, levels 2–4: the height of a tree from its shadow and a stick; VI.4 and its converse VI.5; the altitude of a right triangle (VI.8), and Pythagoras' theorem once more. In the other spaces: no models, and Wallis (F-108) |
 | Pause | The maintainer reads the four lessons on similar shapes before trigonometry begins. The version stays one |
-| 8.6 Lesson: sine, cosine, tangent | `right-triangle`, levels 2–4: a height from an angle and a distance. The triangle inside the circle, enlarged: three ratios that depend on the angle alone. In the other spaces the ratio changes with the size |
-| 8.7 Lesson: Pythagoras corrected | `cosines`, levels 3–4: when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines, proved with the coordinates of M7. The three theorems of Pythagoras side by side (F-81) |
-| 8.8 Lesson: a triangle and its circle | `sines`, levels 3–4: the circle through the three vertices, equal angles on one arc (III.20, III.21), the law of sines: a side over the sine of the angle opposite is the diameter. It brings the sine back to the circle |
-| 8.9 Version 0.7 | As in 7.7 |
+| 8.6 Lesson: sine, cosine, tangent **(built)** | `right-triangle`, levels 2–4: a height from an angle and a distance. The triangle inside the circle, enlarged: three ratios that depend on the angle alone. In the other spaces the ratio changes with the size |
+| 8.7 Lesson: Pythagoras corrected **(built)** | `cosines`, levels 3–4: when the angle is not right, from II.12 and II.13 (F-85) to the law of cosines, proved with the coordinates of M7. The three theorems of Pythagoras side by side (F-81). The acute case is shown with the squares cut by the altitudes, in the manner of I.47, which Heath reports from Gregory of St Vincent; the obtuse one with the square of II.4, as Euclid does, because there the rectangles of the first figure would fall on the squares |
+| 8.8 Lesson: a triangle and its circle **(built)** | `sines`, levels 3–4: the circle through the three vertices, equal angles on one arc (III.20, III.21), the law of sines: a side over the sine of the angle opposite is the diameter. It brings the sine back to the circle |
+| 8.9 Version 0.7 **(built)** | Ten earlier lessons open the new ones where they speak of the same things. The whole path opened in the three layouts, at 1366 × 768 and 375 × 812; README and version 0.7.0. Left to the maintainer: the trial on the phone, the reading, the tag `v0.7.0` |
 
 **Order and pause** (decided by the maintainer on December 25, 2026). Larger and smaller comes before the diagonal, which the first plan put at the start: it is easier, and whether two lengths always have a common unit is a question that VI.2 raises. The last lesson, which the first plan would leave out first, stays.
 
