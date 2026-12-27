@@ -67,6 +67,25 @@ Lo spago teso è diventato il raggio, e il giro dello spago una circonferenza. D
 
 Se allontani A da B crescono anche i cerchi, perché il raggio è proprio AB. Per questo la figura cambia grandezza ma non forma.
 
+## section your-turn
+title: Adesso tocca a te
+
+Hai solo il segmento AB, una riga e un compasso. Costruisci un triangolo con i tre lati uguali.
+
+### explain
+La riga unisce due punti e non ha tacche: non puoi misurare. Il compasso vuole un centro e un punto per cui passare.
+
+Puoi usare soltanto punti che ci sono già. Dove due linee si tagliano nasce un punto nuovo, e da quel momento puoi usare anche quello. Se una mossa non ti serve, la togli.
+
+## question own-triangle
+
+Che cosa tracci per primo?
+
+### answer
+Bastano quattro mosse: due cerchi per trovare la punta e due segmenti per unirla ad A e a B. L’ordine dei due cerchi non conta, e la punta può stare da una parte o dall’altra di AB.
+
+Trascina A e B. Il triangolo cambia grandezza e posizione, ma i tre lati restano uguali: non dipendono da come era messo il disegno. Il perché lo dice la dimostrazione.
+
 ## section statement
 title: Enunciato
 

@@ -40,6 +40,26 @@ scenes:
       - when: { coincident: [A, B] }
         response: keep-last-valid
 
+  # The same construction left to the reader: what is not shown is what can come out
+  own:
+    space: euclidean
+    points:
+      A: { at: [-1, 0], movable: true }
+      B: { at: [1, 0], movable: true }
+    objects:
+      AB: { segment: [A, B], role: given }
+      roundA: { circle: { center: A, through: B } }
+      roundB: { circle: { center: B, through: A } }
+      top: { intersection: [roundA, roundB], pick: { left-of: [A, B] } }
+      low: { intersection: [roundA, roundB], pick: { right-of: [A, B] } }
+      topA: { segment: [A, top] }
+      topB: { segment: [B, top] }
+      lowA: { segment: [A, low] }
+      lowB: { segment: [B, low] }
+    degenerate:
+      - when: { coincident: [A, B] }
+        response: keep-last-valid
+
   # The critical note: two circles of the same radius, centres moved apart until they no longer meet
   circles-meet:
     space: euclidean
@@ -69,6 +89,16 @@ sections:
     level: 2
     scene: construction
     show: [AB, cA, cB, C]
+  - id: your-turn
+    kind: activity
+    level: 2
+    scene: own
+    show: [AB]
+    questions:
+      - id: own-triangle
+        build: [segment, circle]
+        goal: [[topA, topB], [lowA, lowB]]
+        way: [[circle, A, B], [circle, B, A], [segment, A, C], [segment, B, C]]
   - id: statement
     kind: statement
     level: 2

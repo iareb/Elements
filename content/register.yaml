@@ -2347,6 +2347,33 @@ F-172:
   status: checked
   sources: [{ source: hilbert-1902, at: '§§ 22–23, pp. 48–51' }]
 
+F-173:
+  claim: >-
+    A straight line without end, always through a fixed point and moved around a circle, traces a double cone, two cones opposite to each other that meet in the point. Its sections parallel to the circle are circles. Apollonius defines the cone this way.
+  status: checked
+  sources: [{ source: apollonius-heath-1896, at: 'pp. 1–2 (I.4)' }]
+  note: A section can also be a circle on a sheet that is not parallel, the subcontrary one (pp. 2–3, I.5), when the cone is oblique; the lesson says "for instance when it is parallel".
+
+F-174:
+  claim: >-
+    A plane that does not pass through the apex cuts the cone in a parabola when it is parallel to one side of the axial triangle, in a hyperbola when it meets the other side beyond the apex, and otherwise in a closed curve, a circle or an ellipse. When it cuts both parts of the double cone it makes two opposite branches.
+  status: checked
+  sources: [{ source: apollonius-heath-1896, at: 'pp. 5–13 (I.8, I.9, I.11–14)' }]
+  note: Apollonius calls each branch a hyperbola and the two together opposite sections; he treats them as one curve in I.16 (p. lxxxiv).
+
+F-175:
+  claim: >-
+    Geminus, quoted by Proclus, says that the conic sections were discovered by Menaechmus, a pupil of Eudoxus. The earlier geometers used three kinds of right cone, always cut square to a side, one kind for each curve.
+  status: checked
+  sources: [{ source: apollonius-heath-1896, at: 'introduction, pp. xix and xxiv' }]
+
+F-176:
+  claim: >-
+    Apollonius was born at Perga in the reign of Ptolemy Euergetes (247–222 B.C.). He makes the three curves by cutting any one cone at different slopes, and names them after a rectangle set on a fixed segment: it is applied exactly in the parabola, falls short in the ellipse, overlaps in the hyperbola.
+  status: checked
+  sources: [{ source: apollonius-heath-1896, at: 'pp. lxviii, lxxvii, lxxx and 9–12 (I.11–13)' }]
+  note: That other cuts give the same curves was known in part before him, to Euclid and Archimedes (pp. xxxvi and xlii–xlv); the lesson does not say he was the first.
+
 V-124:
   claim: >-
     A side of the triangle on the upright sheet and its shadow on the floor meet on the line the two sheets share.
@@ -2374,3 +2401,29 @@ V-127:
   status: checked
   how: >-
     The points of the edge are at one height, so the shadow is the edge enlarged from the lamp, by one factor.
+
+V-128:
+  claim: >-
+    The shadow of a circle on a sheet is an ellipse, a parabola or a hyperbola as none, one or two of its points send their ray along the sheet. With the rays drawn backwards too, the hyperbola has both its branches.
+  status: checked
+  how: >-
+    The rays along the sheet are on the parallel sheet through the lamp, and their points on the line it shares with the sheet of the circle. By calculation, src/engine/space/conic.test.ts: the points of the shadow satisfy one equation of the second degree, whose discriminant is negative, zero or positive for sheets that rise less than the rays (0.4 and 1), as much (4/3) and more (2 and 50); the two branches satisfy the same one.
+
+V-129:
+  claim: Seen from the lamp, the shadow and the circle are one over the other, whatever the sheet.
+  status: checked
+  how: >-
+    A point and its shadow are on one ray from the lamp. By calculation in the same test: brought back to the sheet of the circle, every point of the shadow is at the radius from the centre.
+
+V-130:
+  claim: A line meets the shadow of a circle in two points at most, and the shadow of the middle of a chord is not in general the middle of its shadow.
+  status: checked
+  how: >-
+    Lines go to lines (A′, D′ and B′ in a row on 1,000 random figures), and each point of the sheet comes from one point at most of the sheet of the circle: three common points would give three on the circle. With the lamp 1 above the circle and a sheet that rises 1 every 2, the chord from (−0.75, 0) to (0.75, 0) has shadows at x = −2.34 and 1.06, and its middle at x = 0, not −0.64.
+
+V-131:
+  claim: >-
+    A lamp with its bulb halfway between two equal round openings, one over the other, throws on an upright wall the two branches of one hyperbola.
+  status: checked
+  how: >-
+    The two circles are one the image of the other in the bulb, so the rays through the upper one are those through the lower one drawn backwards: a double cone. An upright sheet is parallel to a sheet through the bulb and the axis, which meets each circle in two points.
