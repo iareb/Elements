@@ -328,6 +328,7 @@ parts: [[], [AED], [DEB]] # an empty group: AED keeps the gold it had in the ste
 - Colour what the text compares, not everything: what stays in ink is what the others are seen against. With two or three classes of `equal` already there, leave the rest in ink.
 - A thing keeps its colour from step to step. In every lesson the sine is the first group, the cosine the second, the tangent the third; so are the vertical and the horizontal coordinate.
 - Not where the colour would answer the question of the section.
+- The measures under the figure take these colours by themselves: `BC = 1.80` that of BC, and each name of a formula its own.
 
 ## How long a text is
 
