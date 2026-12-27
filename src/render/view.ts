@@ -59,7 +59,7 @@ const FAR = 2.5
 /**
  * The smallest box holding every listed object of the figure, whole circles included, and of a
  * line its two points. `roaming` points, where two lines meet, can be as far as you like: each
- * is included only while it is near the rest.
+ * is included only while it is near the rest, and what is drawn as far as it follows.
  */
 export function boundsOf(
   figure: Figure<Point>,
@@ -78,6 +78,17 @@ export function boundsOf(
       : { minX: x, minY: y, maxX: x, maxY: y }
   }
   const listed = [...(names ?? figure.keys())]
+  const meetings = [...roaming].flatMap((name) => {
+    const v = figure.get(name)
+    return v?.kind === 'point' ? [{ name, at: v.at }] : []
+  })
+  const reached = new Set(listed.filter((n) => roaming.has(n)))
+  /** The end of a line: where two lines meet, it waits for the rest */
+  const end = (p: Point) => {
+    const meeting = meetings.find((m) => m.at.x === p.x && m.at.y === p.y)
+    if (meeting) reached.add(meeting.name)
+    else add(p.x, p.y)
+  }
   for (const name of listed) {
     const v = figure.get(name)
     if (!v || roaming.has(name)) continue
@@ -86,12 +97,12 @@ export function boundsOf(
         add(v.at.x, v.at.y)
         break
       case 'segment':
-        add(v.from.x, v.from.y)
-        add(v.to.x, v.to.y)
+        end(v.from)
+        end(v.to)
         break
       case 'line':
-        add(v.a.x, v.a.y)
-        add(v.b.x, v.b.y)
+        end(v.a)
+        end(v.b)
         break
       case 'circle':
         add(v.center.x - v.radius, v.center.y - v.radius)
@@ -101,7 +112,7 @@ export function boundsOf(
         add(v.vertex.x, v.vertex.y)
         break
       case 'polygon':
-        for (const p of v.vertices) add(p.x, p.y)
+        for (const p of v.vertices) end(p)
         break
       case 'graph':
         for (const p of v.frame) add(p.x, p.y)
@@ -115,9 +126,9 @@ export function boundsOf(
     }
   }
   const extent = (x: Bounds) => Math.max(x.maxX - x.minX, x.maxY - x.minY)
-  for (const name of listed) {
+  for (const name of reached) {
     const v = figure.get(name)
-    if (v?.kind !== 'point' || !roaming.has(name)) continue
+    if (v?.kind !== 'point') continue
     const before: Bounds | undefined = b
     add(v.at.x, v.at.y)
     if (before && extent(b!) > FAR * extent(before)) b = before

@@ -86,6 +86,20 @@ describe('the view', () => {
     })
   })
 
+  it('does not follow what is drawn as far as a meeting point far away', () => {
+    const at = (x: number): Figure<ReturnType<typeof point>> =>
+      new Map([
+        ['r', { kind: 'line', a: point(0, 0), b: point(2, 1) }],
+        ['X', { kind: 'point', at: point(x, 0) }],
+        ['OX', { kind: 'segment', from: point(0, 0), to: point(x, 0), length: x }],
+      ])
+    // Also when the point itself is not listed
+    for (const names of [undefined, ['r', 'OX']]) {
+      expect(boundsOf(at(4), names, new Set(['X']))?.maxX).toBe(4)
+      expect(boundsOf(at(400), names, new Set(['X']))?.maxX).toBe(2)
+    }
+  })
+
   it('zooms about a screen point, which stays on the same scene point', () => {
     const view = { center: point(0, 0), scale: 50 }
     const at = { x: 600, y: 150 }
