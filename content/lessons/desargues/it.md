@@ -159,10 +159,20 @@ title: Un triangolo a mezz’aria
 
 Fai lo stesso con B e con C, e trovi Q ed R. Il triangolo PQR è sospeso sopra il pavimento.
 
-Con la lampada T la sua ombra è ABC. Con la lampada S è A′B′C′.
+Accendi solo la lampada in alto, T. L’ombra di PQR è ABC.
 
 ### explain
-P sta sul raggio TA, quindi la sua ombra da T cade in A. Sta anche sul raggio SA′, quindi la sua ombra da S cade in A′.
+P sta sul raggio TA, quindi la sua ombra cade in A. Nello stesso modo l’ombra di Q cade in B, e quella di R in C.
+
+Qui si vedono solo i raggi di T, per non riempire la figura di linee.
+
+## step second-shadow
+title: Lo stesso triangolo, un’altra ombra
+
+Ora spegni T e accendi la lampada in basso, S. Il triangolo sospeso non si è mosso, ma la sua ombra è A′B′C′.
+
+### explain
+P sta anche sul raggio SA′: l’avevamo scelto proprio dove i due raggi si incrociano. Quindi da S la sua ombra cade in A′. Per Q ed R è lo stesso.
 
 I due triangoli del disegno sono due ombre di una cosa sola.
 

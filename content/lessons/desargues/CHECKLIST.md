@@ -7,7 +7,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 1 | Concrete situation | Yes: a stick in the ground and its shadow, which begins at its foot (`situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: a cut-out and its shadow, the drawing on one sheet, two lamps on a pole, then parallel sides |
 | 3 | An action before the explanation | Yes: a guess about where a side meets its shadow, before the figure; vertices to drag |
-| 4 | What, why, what it rests on | Yes: four steps for two sheets, five for one, on two sheets that share a line |
+| 4 | What, why, what it rests on | Yes: four steps for two sheets, six for one, on two sheets that share a line |
 | 5 | Numerical claims on random figures | Yes: X, Y and Z in a row, in space and in the plane, and equal angles in the short way, on 1,000 figures. The rest is worked out in V-124–V-127 |
 | 6 | Sources and register | Yes: Petrunin (2025), Riverside (2007), Hilbert (1902); F-168–F-172, V-124–V-127. The two lamps are our way of lifting the drawing: the argument is in V-125 |
 | 7 | Departures from Euclid | Not due: the theorem is not in Euclid |

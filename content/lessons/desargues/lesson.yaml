@@ -344,15 +344,20 @@ sections:
         parts: [[TA, ABC], [SA′, A′B′C′]]
         refs: [step.drawing]
       - id: hanging
-        show: [floor, S, T, OT, ABC, A′B′C′, TA, TB, TC, SA′, SB′, SC′, PQR]
-        quiet: [F1, F2, F3, F4, A, B, C, A′, B′, C′]
-        parts: [[TA, TB, TC, ABC], [SA′, SB′, SC′, A′B′C′], [PQR]]
+        show: [floor, S, T, OT, ABC, TA, TB, TC, PQR]
+        quiet: [F1, F2, F3, F4]
+        parts: [[TA, TB, TC, ABC], [], [PQR]]
         refs: [step.lamps]
+      - id: second-shadow
+        show: [floor, S, T, OT, A′B′C′, SA′, SB′, SC′, PQR]
+        quiet: [F1, F2, F3, F4]
+        parts: [[], [SA′, SB′, SC′, A′B′C′], [PQR]]
+        refs: [step.lamps, step.hanging]
       - id: touch-down
         show: [floor, PQR, ABC, A′B′C′, CX, C′X, RX]
         quiet: [F1, F2, F3, F4]
         parts: [[ABC, CX], [A′B′C′, C′X], [PQR, RX]]
-        refs: [step.hanging]
+        refs: [step.hanging, step.second-shadow]
         measure:
           - { concurrent: [BC, B′C′, QR] }
       - id: one-line
