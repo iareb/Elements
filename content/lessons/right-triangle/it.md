@@ -120,8 +120,6 @@ Per questo i colori sono gli stessi nelle due lezioni: viola il seno, oro il cos
 
 Resta da mostrare che ogni altro triangolo con lo stesso angolo è una copia di quello nel cerchio, ingrandita o rimpicciolita.
 
-Trascina B: cambiano insieme l’angolo e il triangolo grande.
-
 ## step small-one
 title: Il triangolo dentro il cerchio
 
@@ -145,6 +143,8 @@ Il triangolo OCB e il triangolo OHP hanno tutti e due un angolo retto, e hanno i
 
 ### explain
 In un triangolo rettangolo basta un angolo acuto per decidere tutta la forma. L’altro è quello che manca per arrivare a 90°.
+
+Trascina B: cambiano insieme l’angolo e il triangolo grande, ma gli angoli dei due triangoli restano uguali.
 
 ### acts
 - Il triangolo piccolo, dentro il cerchio.

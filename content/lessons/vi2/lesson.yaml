@@ -287,6 +287,7 @@ sections:
     level: 4
     scene: multiples
     show: [AHC, ACL, HG, GB, BC, CD, DL, AH, AC, AL, AG, AB, AD]
+    parts: [[AHC, HC, HG, GB, BC], [ACL, CL, CD, DL]]
     measure:
       - { identity: 'AHC / ACL = HC / CL' }
       - { values: [HC, CL, AHC, ACL] }

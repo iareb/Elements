@@ -215,12 +215,15 @@ sections:
           - { sum: [BAD, DAC], equals: BAC }
       - id: foot
         show: [BC, AD, ADB, ADC]
+        # On the side of B, and on the side of C: the colours of their angles
+        parts: [[], [ADB], [ADC]]
         labels: { ADB: δ₁, ADC: δ₂ }
         refs: [prop.I.13]
         measure:
           - { sum: [ADB, ADC], equals: 180 }
       - id: add
         show: [AB, BC, CA, AD, T1, T2]
+        parts: [[], [T1], [T2]]
         highlight: [T1, T2]
         labels: { T1: T₁, T2: T₂, T: T }
         refs: [step.cut, step.foot]

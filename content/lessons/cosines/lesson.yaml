@@ -280,6 +280,7 @@ sections:
     scene: obtuse
     show: [AB, BC, AC, AM, BM, BMC, BAC, onAC, onAM, beside, under]
     quiet: [P1, P2, Q1, Q2, R1, R2]
+    parts: [[BC], [AC, onAC], [AM, onAM]]
     equal: [[beside, under]]
     measure:
       - { identity: 'beside = under' }
@@ -344,6 +345,7 @@ sections:
     level: 4
     scenes: [plane, sphere, disk]
     show: [AB, AC, BC, ACB]
+    parts: [[BC], [AC]]
     measure:
       - { scene: plane, read: { 'AB²': 'AB^2', 'AC² + BC²': 'AC^2 + BC^2' } }
       - {

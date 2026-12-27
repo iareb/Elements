@@ -107,12 +107,14 @@ sections:
           - { identity: 'y.P = sin(EOP)' }
       - id: from-coordinates
         show: [c, O, P, Q, K, OP, OQ, PQ, QK, KP]
+        parts: [[KP], [QK]]
         highlight: [PQ]
         refs: [prop.I.47, step.two-points]
         measure:
           - { identity: 'PQ^2 = (x.P - x.Q)^2 + (y.P - y.Q)^2' }
       - id: open-squares
         show: [c, O, P, Q, K, OP, OQ, PQ, QK, KP]
+        parts: [[KP], [QK]]
         highlight: [PQ]
         refs: [prop.I.47, step.from-coordinates]
         measure:

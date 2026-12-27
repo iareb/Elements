@@ -264,17 +264,23 @@ sections:
         acts:
           - show: [AB, AC, BC, BAC]
           - show: [AB, AC, BC, BAC, onAB, BF, FG, GA]
+            equal: [[onAB]]
           - show: [AB, AC, BC, BAC, onAB, BF, FG, GA, onAC, AH, HK, CK]
+            equal: [[onAB], [onAC]]
+        # Each small square already has the colour it shares with its part at the end
         show: [AB, AC, BC, BAC, onAB, onAC, onBC, BD, DE, CE, BF, FG, GA, AH, HK, CK]
+        equal: [[onAB], [onAC]]
         refs: [given.triangle, prop.I.46]
       - id: one-line
         show: [AB, BC, BAC, BAG, onAB, onAC, onBC, BD, DE, CE, BF, FG, AH, HK, CK, GC, A]
+        equal: [[onAB], [onAC]]
         highlight: [GC]
         refs: [step.squares, prop.I.14]
         measure:
           - { sum: [BAG, BAC], equals: 180 }
       - id: parallel
         show: [AB, AC, BC, onAB, onAC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AL, partB, partC, M]
+        equal: [[onAB], [onAC]]
         highlight: [AL]
         refs: [prop.I.31]
       - id: two-triangles

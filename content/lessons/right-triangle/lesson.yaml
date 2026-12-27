@@ -215,6 +215,7 @@ sections:
         acts:
           - { show: [c, O, P, OP] }
         show: [c, O, P, H, OP, OH, HP, COB, OHP]
+        quiet: [B, C]
         parts: [[HP], [OH]]
         labels: { COB: α, OP: '1', OH: 'cos α', HP: 'sin α' }
         refs: [given.circle-of-one]
@@ -226,7 +227,7 @@ sections:
           - { identity: 'OH = cos(COB)' }
       - id: same-angles
         acts:
-          - { show: [c, O, P, H, OP, OH, HP, COB, OHP, small], highlight: [small] }
+          - { show: [c, O, P, H, OP, OH, HP, COB, OHP, small], quiet: [B, C], highlight: [small] }
           - { show: [c, O, P, H, B, C, OB, OC, BC, HP, COB, OHP, OCB, large], highlight: [large] }
         show: [c, O, P, H, B, C, OB, OC, BC, HP, OHP, OCB]
         equal: [[COB], [OPH, OBC]]
