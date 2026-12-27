@@ -41,6 +41,9 @@ export interface VisualState {
   arrival?: Arrival
   /** On the sphere: what the globe turns to show in front */
   face?: string
+  /** In space: from how high and from which side it is seen, or from the eye */
+  facing?: readonly [number, number]
+  fromEye?: true
 }
 
 /** Every object a section or a step draws: what it shows, what its marks and highlights need, and their points. */
@@ -125,6 +128,8 @@ function stateOf(
     ...(source.times && { times: source.times }),
     ...(source.arrive && { arrival: arrivalOf(scene, source.arrive) }),
     ...('face' in source && source.face && { face: source.face }),
+    ...('facing' in source && source.facing && { facing: source.facing }),
+    ...('from-eye' in source && source['from-eye'] && { fromEye: true as const }),
   }
 }
 

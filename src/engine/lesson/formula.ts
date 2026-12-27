@@ -22,7 +22,7 @@ const FUNCTIONS: Record<string, (x: number) => number> = {
 }
 
 const TOKEN =
-  /\s*(?:(\d+(?:\.\d+)?)|(?:([xy])\.)([A-Za-z][A-Za-z0-9]*)|([A-Za-z][A-Za-z0-9]*)|([-+*/^()]))\s*/y
+  /\s*(?:(\d+(?:\.\d+)?)|(?:([xy])\.)([A-Za-z][A-Za-z0-9′]*)|([A-Za-z][A-Za-z0-9′]*)|([-+*/^()]))\s*/y
 
 /** Reads a formula, or throws with what is wrong in it */
 export function parseFormula(text: string): Formula {

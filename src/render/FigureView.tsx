@@ -14,6 +14,7 @@ import { arriving } from '../engine/lesson/motion.ts'
 import { degreesOf, radiusOf, segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import { cycleAt } from '../engine/space/ideal.ts'
+import { sighted } from '../engine/space/solid.ts'
 import type { Mat3, Vec3 } from '../engine/space/vec3.ts'
 import type { SceneDef } from '../engine/lesson/schema.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
@@ -30,6 +31,7 @@ import {
   type Chart,
   type Geometry,
 } from './chart.ts'
+import { charted, glassOn, lookAt, solidChart, type SolidChart } from './solid.ts'
 import { dragged, keyed, turning, wheeled } from './turn.ts'
 import { axes, backdrop, draw, type Shape } from './draw.ts'
 import { between, ownerOf } from './unroll.ts'
@@ -123,6 +125,8 @@ const MAP_BOUNDS = { minX: -Math.PI, minY: -Math.PI / 2, maxX: Math.PI, maxY: Ma
 /** Each press of an arrow on the globe, in degrees; with Shift, a fine step */
 const KEY_TURN = 10
 const FINE_TURN = 2
+/** In space the figure is seen from anywhere above, down to level with it */
+const LEVEL = 0
 /** How long the globe takes to turn to what a step shows, in milliseconds */
 const TURN_TIME = 900
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -257,6 +261,33 @@ function chartedBounds(chart: Chart<unknown>, figure: Figure<unknown>, names: re
   }
 }
 
+/** Degrees a figure in space turns for each pixel of a drag, and how long a drag comes out of the eye */
+const SOLID_DRAG = 0.45
+const LEAVES = 12
+
+/** The box of a figure in space: from outside all of it, from the eye the glass, on the way between the two */
+function solidBounds(
+  chart: SolidChart,
+  scene: SceneDef,
+  figure: Figure<Vec3>,
+  names: readonly string[],
+  roaming: ReadonlySet<string>,
+  part: number,
+) {
+  // Always as from far away: what the eye comes close to would fill any box
+  const afar = solidChart({ ...chart.look, w: 0 })
+  const whole = boundsOf(charted(afar, figure, names), undefined, roaming)
+  const glass = part > 0 ? including(undefined, ...glassOn(chart, scene, figure)) : undefined
+  if (!glass || !whole) return whole ?? glass
+  const mix = (a: number, b: number) => a + (b - a) * part
+  return {
+    minX: mix(whole.minX, glass.minX),
+    minY: mix(whole.minY, glass.minY),
+    maxX: mix(whole.maxX, glass.maxX),
+    maxY: mix(whole.maxY, glass.maxY),
+  }
+}
+
 /** What the view holds at least, when the scene has axes: where they cross, and what they ask for */
 function cornersOf({ axes }: SceneDef): Point[] {
   if (!axes) return []
@@ -348,16 +379,27 @@ export function FigureView<P>({
   captions,
 }: FigureViewProps<P>) {
   // On the sphere the globe turns: with the finger, the arrows, and to what each step shows
-  const [turn, setTurn] = useState<Mat3>(
-    () => facing(figure as Figure<unknown>, state.face) ?? startTurn(scene),
-  )
+  // In space the figure turns too, to where each state is seen from
+  const solid = scene.space === 'solid'
+  const aim = (st: VisualState): Mat3 =>
+    solid
+      ? st.facing
+        ? facingTurn(...st.facing)
+        : startTurn(scene)
+      : (facing(figure as Figure<unknown>, st.face) ?? startTurn(scene))
+  const [turn, setTurn] = useState<Mat3>(() => aim(state))
+  /** In space: 0 from outside, 1 from the eye of the scene */
+  const [part, setPart] = useState(state.fromEye ? 1 : 0)
   const animation = useRef(0)
   const stopTurning = () => cancelAnimationFrame(animation.current)
-  const turnTo = (target: Mat3) => {
+  const turnTo = (target: Mat3, into = 0) => {
     stopTurning()
     // Always from a frame: a step that opens is drawn first, then the globe turns
     if (still()) {
-      animation.current = requestAnimationFrame(() => setTurn(target))
+      animation.current = requestAnimationFrame(() => {
+        setTurn(target)
+        setPart(into)
+      })
       return
     }
     const from = turn
@@ -367,14 +409,29 @@ export function FigureView<P>({
       start ??= now
       const t = Math.min(1, (now - start) / TURN_TIME)
       setTurn(path(ease(t)))
+      setPart(part + (into - part) * ease(t))
       if (t < 1) animation.current = requestAnimationFrame(frame)
     }
     animation.current = requestAnimationFrame(frame)
   }
   const faced = useRef(stateKey)
+  /** From where the last state asked to be seen: the next turns the figure only if it asks for another place */
+  const asked = useRef('')
+  const askedBy = (st: VisualState) => `${st.facing?.join()} ${st.fromEye}`
+  useEffect(() => {
+    asked.current = askedBy(state)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   useEffect(() => {
     if (faced.current === stateKey) return
     faced.current = stateKey
+    if (solid) {
+      const wanted = askedBy(state)
+      if (wanted !== asked.current || part !== (state.fromEye ? 1 : 0))
+        turnTo(aim(state), state.fromEye ? 1 : 0)
+      asked.current = wanted
+      return
+    }
     const target = facing(figure as Figure<unknown>, state.face)
     if (target) turnTo(target)
     // Only a new step turns the globe: moving a point does not
@@ -394,11 +451,20 @@ export function FigureView<P>({
       }),
     )
   }, [scene.projection, drag, figure, fitNames])
-  const chart = useMemo(() => chartOf(scene, turn, reach) as Chart<P>, [scene, turn, reach])
+  const chart = useMemo(
+    () =>
+      chartOf(
+        scene,
+        turn,
+        reach,
+        solid ? lookAt(scene, figure as Figure<unknown>, turn, part) : undefined,
+      ) as Chart<P>,
+    [scene, turn, reach, solid, figure, part],
+  )
   const geometry = useMemo(() => ({ space: given.space, chart }), [given.space, chart])
   const globe = chart.kind === 'hemisphere'
   const bowl = chart.kind === 'bowl'
-  const turns = globe || bowl
+  const turns = globe || bowl || solid
   const coast = useCoast(Boolean(scene.earth))
   const model = chart.kind === 'disk' || chart.kind === 'klein' || globe
   const box = useRef<HTMLDivElement>(null)
@@ -446,13 +512,22 @@ export function FigureView<P>({
                 ? chartedBounds(chart as Chart<unknown>, figure as Figure<unknown>, fitNames)
                 : chart.kind === 'half-plane'
                   ? halfPlaneBounds(figure as Figure<unknown>, fitNames, roaming)
-                  : including(
-                      boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
-                      ...cornersOf(scene),
-                      ...endsOf(ends as readonly Figure<unknown>[] | undefined, fitNames),
-                    ),
+                  : solid
+                    ? solidBounds(
+                        chart as unknown as SolidChart,
+                        scene,
+                        figure as Figure<unknown> as Figure<Vec3>,
+                        fitNames,
+                        roaming,
+                        part,
+                      )
+                    : including(
+                        boundsOf(figure as Figure<unknown> as Figure<Point>, fitNames, roaming),
+                        ...cornersOf(scene),
+                        ...endsOf(ends as readonly Figure<unknown>[] | undefined, fitNames),
+                      ),
     // A central map turns only toward what a step shows, and is fitted again on its way
-    [model, scene, bowl, turn, reach, chart, figure, ends, fitNames, roaming],
+    [model, scene, bowl, solid, part, turn, reach, chart, figure, ends, fitNames, roaming],
   )
   const isLow = size.height < LOW
   /** Nothing round, no axes and no ratios: the buttons go wherever they leave it larger */
@@ -532,11 +607,14 @@ export function FigureView<P>({
   }, [ticks, view, size, scene])
   const drawing = useMemo(() => {
     const buttons = low
-      ? { left: size.width - COLUMN, bottom: 8 + BUTTON * (play.replay ? 4 : 3) }
+      ? {
+          left: size.width - COLUMN,
+          bottom: 8 + BUTTON * (3 + (play.replay ? 1 : 0) + (scene.eye ? 1 : 0)),
+        }
       : undefined
     return (f: Figure<P>, st: VisualState) =>
-      draw(f, st, view, size, geometry, captions, buttons, axesDrawn.all)
-  }, [view, size, geometry, captions, low, play.replay, axesDrawn])
+      draw(f, st, view, size, geometry, captions, buttons, axesDrawn.all, scene.eye?.glass)
+  }, [view, size, geometry, captions, low, play.replay, axesDrawn, scene.eye])
   const complete = useMemo(() => drawing(drawn, now), [drawing, drawn, now])
   const earlier = useMemo(() => before && drawing(figure, before), [drawing, figure, before])
   const rested = useMemo(() => before && drawing(figure, now), [drawing, figure, before, now])
@@ -624,6 +702,15 @@ export function FigureView<P>({
     } else setDrag({ kind: turns ? 'turn' : 'pan', id: e.pointerId, ...at })
   }
 
+  /** A point put at a place of the drawing: in space, where the line of sight meets what it is bound to */
+  const moveTo = (name: string, c: Point) => {
+    if (!solid) return onMove(name, chart.fromChart(c))
+    const on = (figure as Figure<unknown> as Figure<Vec3>).get(scene.points[name]?.on ?? '')
+    if (on?.kind !== 'polygon' && on?.kind !== 'segment' && on?.kind !== 'line') return
+    const to = sighted(on, (chart as unknown as SolidChart).ray(c))
+    if (to) onMove(name, to as P)
+  }
+
   const onPointerMove = (e: PointerEvent<SVGSVGElement>) => {
     const at = local(e)
     if (fingers.current.has(e.pointerId)) fingers.current.set(e.pointerId, at)
@@ -641,6 +728,16 @@ export function FigureView<P>({
       const degrees = 180 / Math.PI / (view.scale * Math.sinh(reach))
       setTurn((m) => wheeled(m, (at.x - drag.x) * degrees, (at.y - drag.y) * degrees))
       setDrag({ ...drag, ...at })
+    } else if (drag.kind === 'turn' && solid) {
+      // From the eye the figure does not turn: a drag comes out of it first
+      if (part > 0) {
+        if (Math.hypot(at.x - drag.x, at.y - drag.y) < LEAVES) return
+        setDrag(undefined)
+        turnTo(state.fromEye ? startTurn(scene) : aim(state))
+        return
+      }
+      setTurn((m) => wheeled(m, (at.x - drag.x) * SOLID_DRAG, (at.y - drag.y) * SOLID_DRAG, LEVEL))
+      setDrag({ ...drag, ...at })
     } else if (drag.kind === 'turn') {
       // What was under the finger stays under it, as on a globe held in the hand
       const from = hemisphereChart.fromChart(toScene(view, size, drag))
@@ -649,7 +746,7 @@ export function FigureView<P>({
       setDrag({ ...drag, ...at })
     } else {
       const s = toScene(view, size, at)
-      onMove(drag.name, chart.fromChart({ x: s.x + drag.dx, y: s.y + drag.dy }))
+      moveTo(drag.name, { x: s.x + drag.dx, y: s.y + drag.dy })
     }
   }
 
@@ -679,7 +776,7 @@ export function FigureView<P>({
     if (jump && circle?.kind === 'circle') return onMove(name, jumped(circle, p.at, jump, dir))
     const step = Math.max((e.shiftKey ? FINE_STEP : KEY_STEP) / view.scale, jump)
     const c = chart.toChart(p.at)
-    onMove(name, chart.fromChart({ x: c.x + dir[0] * step, y: c.y - dir[1] * step }))
+    moveTo(name, { x: c.x + dir[0] * step, y: c.y - dir[1] * step })
   }
 
   const onGlobeKey = (e: KeyboardEvent<SVGSVGElement>) => {
@@ -688,11 +785,17 @@ export function FigureView<P>({
     e.preventDefault()
     stopTurning()
     const by = e.shiftKey ? FINE_TURN : KEY_TURN
+    if (solid) {
+      if (part > 0) turnTo(state.fromEye ? startTurn(scene) : aim(state))
+      else setTurn((m) => wheeled(m, dir[0] * by, dir[1] * by, LEVEL))
+      return
+    }
     setTurn((m) => (bowl ? wheeled(m, dir[0] * by, dir[1] * by) : keyed(m, dir[0], dir[1], by)))
   }
 
   const refit = () => {
     setFitting(true)
+    if (solid) return turnTo(aim(state), state.fromEye ? 1 : 0)
     if (turns || scene.space === 'sphere')
       turnTo(facing(figure as Figure<unknown>, state.face) ?? startTurn(scene))
   }
@@ -707,7 +810,9 @@ export function FigureView<P>({
             viewBox={`0 0 ${size.width} ${size.height}`}
             role="group"
             aria-labelledby="figure-title figure-desc"
-            aria-roledescription={globe ? strings.globe : bowl ? strings.bowl : undefined}
+            aria-roledescription={
+              globe ? strings.globe : bowl ? strings.bowl : solid ? strings.solid : undefined
+            }
             aria-keyshortcuts={turns ? 'ArrowLeft ArrowRight ArrowUp ArrowDown' : undefined}
             tabIndex={turns ? 0 : undefined}
             onKeyDown={onGlobeKey}
@@ -809,6 +914,18 @@ export function FigureView<P>({
         {play.replay && (
           <button type="button" onClick={play.replay}>
             ↻ {strings.replay}
+          </button>
+        )}
+        {scene.eye && (
+          <button
+            type="button"
+            onClick={() => {
+              setFitting(true)
+              if (part > 0) turnTo(state.fromEye ? startTurn(scene) : aim(state))
+              else turnTo(aim(state), 1)
+            }}
+          >
+            {part > 0 ? strings.fromOutside : strings.fromEye}
           </button>
         )}
         <button

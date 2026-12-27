@@ -262,7 +262,7 @@ describe('a figure on the four maps', () => {
       'flat is a map of the sphere, and this scene is in another space',
     ])
     expect(checkScene({ ...scene('half-plane'), facing: [30, 0] }).map((p) => p.message)).toEqual([
-      'facing is for what turns: the sphere and the hyperboloid',
+      'facing is for what turns: the sphere, the hyperboloid and space',
     ])
   })
 })

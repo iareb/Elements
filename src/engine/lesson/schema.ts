@@ -14,10 +14,13 @@ export const id = z
     'an identifier uses lowercase letters, digits and hyphens, like "circle-a"',
   )
 
-/** Name of a point or object in a scene, as in the figure: A, AB, cA, aBAC. */
+/** Name of a point or object in a scene, as in the figure: A, AB, cA, aBAC; A′ is what A becomes. */
 export const objectName = z
   .string()
-  .regex(/^[A-Za-z][A-Za-z0-9]*$/, 'a name uses letters and digits only, like "AB" or "cA"')
+  .regex(
+    /^[A-Za-z][A-Za-z0-9′]*$/,
+    'a name uses letters and digits only, like "AB" or "cA", and ′ after a letter, like "A′B′"',
+  )
 
 /** What a proof step can rest on: def.15, post.3, cn.1, prop.I.31, step.radii-a, given.segment, assume.circles-meet, choice.parallel-branch. */
 export const refId = z
@@ -52,9 +55,10 @@ const pair = z.tuple([objectName, objectName])
 const role = z.enum(['given', 'constructed', 'auxiliary', 'conclusion']).optional()
 
 export const pointDef = z.strictObject({
-  at: z.tuple([z.number(), z.number()]),
+  /** In space three numbers, the third upward */
+  at: z.union([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number(), z.number()])]),
   movable: z.boolean().optional(),
-  /** Stays on a segment, a line or a circle of the scene, at the place nearest to where it is put */
+  /** Stays on a segment, a line, a circle or, in space, a sheet of the scene, at the place nearest to where it is put */
   on: objectName.optional(),
   /**
    * In the plane: moves by jumps, to whole multiples of this. Bound to a circle the jumps are in
@@ -110,6 +114,25 @@ export const objectDef = z.union([
       .refine((a) => a.length === undefined || a.times === undefined, {
         message: 'use either length or times, not both',
       }),
+    role,
+  }),
+  /** In space: where a line, or the whole line of a segment, goes through the sheet of a polygon, which has no end */
+  z.strictObject({ pierce: z.strictObject({ line: objectName, sheet: objectName }), role }),
+  /** In space: the line the sheets of two polygons share */
+  z.strictObject({ crease: pair, role }),
+  /** In space: a floor of tiles, so many across and so many deep, along the first two sides of a sheet with four corners */
+  z.strictObject({
+    tiles: z.strictObject({
+      in: objectName,
+      by: z.tuple([z.number().int().min(1).max(20), z.number().int().min(1).max(20)]),
+      /** Only the lines, as the sleepers of a railway */
+      bare: z.literal(true).optional(),
+    }),
+    role,
+  }),
+  /** In space: where a point falls on a sheet seen from another point, or the picture of a floor of tiles */
+  z.strictObject({
+    cast: z.strictObject({ of: objectName, from: objectName, on: objectName }),
     role,
   }),
   /** In the plane: the point level with the first and straight above or below the second */
@@ -201,7 +224,7 @@ export const objectDef = z.union([
   z.strictObject({ equidistant: z.strictObject({ of: objectName, through: objectName }), role }),
 ])
 
-export const spaceName = z.enum(['euclidean', 'poincare-disk', 'sphere'])
+export const spaceName = z.enum(['euclidean', 'poincare-disk', 'sphere', 'solid'])
 
 /**
  * A record keyed by names. zod reports a bad key only as "Invalid key in record", so the
@@ -242,9 +265,14 @@ export const sceneDef = z.strictObject({
     .optional(),
   /**
    * On the sphere: the place in front at the start, [latitude, longitude] in degrees, north up.
-   * On the hyperboloid: from how high and from which side it is seen, in degrees
+   * On the hyperboloid and in space: from how high and from which side it is seen, in degrees
    */
   facing: z.tuple([z.number(), z.number()]).optional(),
+  /**
+   * In space: an eye and the glass it looks through, a polygon. The figure can be seen from there
+   * too: what is on the glass is then the picture of what is behind it
+   */
+  eye: z.strictObject({ at: objectName, glass: objectName }).optional(),
   /**
    * On the sphere, a map instead of the globe: flat, with meridians and parallels as evenly
    * spaced straight lines; central, seen from the centre on a plane touching the place faced,
@@ -339,6 +367,10 @@ export const measureDef = z.union([
    * { 'sin α': 'y.P' }
    */
   z.strictObject({ scene: id.optional(), read: z.record(z.string().min(1).max(24), z.string()) }),
+  /** Points in a row: on every figure they are on one line */
+  z.strictObject({ scene: id.optional(), aligned: z.array(objectName).min(3) }),
+  /** Lines, or the whole lines of segments, all through one point */
+  z.strictObject({ scene: id.optional(), concurrent: z.array(objectName).min(3) }),
   /** Two formulas that are equal on every figure: 'x.P^2 + y.P^2 = 1' (formula.ts) */
   z.strictObject({ scene: id.optional(), identity: z.string() }),
 ])
@@ -375,10 +407,16 @@ const visualState = {
   arrive: z.record(objectName, objectName).optional(),
   /** On the sphere: the globe turns to bring this point, segment, angle or polygon in front, north up */
   face: objectName.optional(),
+  /** In space: from how high and from which side this state is seen, in degrees */
+  facing: z.tuple([z.number(), z.number()]).optional(),
+  /** In space: this state is seen from the eye of the scene, through its glass */
+  'from-eye': z.literal(true).optional(),
 }
 
-/** A state on the way to the step's own: a step's globe turns once, so "face" is the step's */
-export const actDef = z.strictObject(visualState).omit({ face: true })
+/** A state on the way to the step's own: a step's globe turns once, so where it is seen from is the step's */
+export const actDef = z
+  .strictObject(visualState)
+  .omit({ face: true, facing: true, 'from-eye': true })
 
 export const stepDef = z.strictObject({
   id,
@@ -480,6 +518,8 @@ export const sectionDef = z
     quiet: visualState.quiet,
     arrive: visualState.arrive,
     face: visualState.face,
+    facing: visualState.facing,
+    'from-eye': visualState['from-eye'],
     measure: z.array(measureDef).optional(),
     steps: z.array(stepDef).min(1).optional(),
     questions: z.array(questionDef).min(1).optional(),

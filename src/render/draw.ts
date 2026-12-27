@@ -14,6 +14,7 @@ import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { MARKS } from '../palette/palette.ts'
 import { bowlOutline, fromCentre, PLANE, type Chart, type Charted, type Geometry } from './chart.ts'
+import { inFront, screensOf, straight, within as clipTo, type SolidChart } from './solid.ts'
 import { toScreen, type AxisTicks, type Size, type View } from './view.ts'
 
 /** Line widths and mark sizes, in screen pixels */
@@ -22,6 +23,8 @@ export const SIZES = {
   /** A part told apart by its colour: thin lines hide a colour */
   part: 2.75,
   auxiliary: 1.5,
+  /** The edge of a sheet in space */
+  rim: 1.25,
   point: 4.5,
   tick: 6,
   tickGap: 5,
@@ -198,6 +201,8 @@ export function draw<P>(
   buttons?: { left: number; bottom: number },
   /** Drawn behind, and names keep off it too: the axes and their numbers */
   around: readonly Shape[] = [],
+  /** In space: the glass, which hides nothing */
+  clear?: string,
 ): Shape[] {
   const { space, chart } = geometry
   const flat = chart.kind === 'plane'
@@ -207,6 +212,36 @@ export function draw<P>(
   /** On the globe, on the bowl and on a rolled sheet what goes behind is drawn too, faint */
   const through = globe || bowl || sheet
   const place = placer(chart, view, size)
+  // In space every line is straight, whole or in pieces: some of it can be behind a sheet
+  const look = chart.kind === 'solid' ? (chart as unknown as SolidChart).look : undefined
+  const screens = look
+    ? screensOf(
+        look,
+        state.visible.flatMap((n) => {
+          const v = figure.get(n)
+          return v?.kind === 'polygon' && n !== clear ? [v.vertices as unknown as Vec3[]] : []
+        }),
+      )
+    : []
+  const box = { minX: -OFF, minY: -OFF, maxX: size.width + OFF, maxY: size.height + OFF }
+  /** The paths of some straight lines of space: what is seen, and what is behind */
+  const straights = (ends: readonly (readonly [P, P])[], whole = false) => {
+    const paths = { seen: '', hidden: '' }
+    for (const [a, b] of ends) {
+      const pieces = straight(look!, screens, a as Vec3, b as Vec3, whole)
+      for (const side of ['seen', 'hidden'] as const)
+        for (const [p, q] of pieces[side]) {
+          const drawn = clipTo([place(p as P), place(q as P)], box)
+          if (drawn) paths[side] += pathOf([drawn])
+        }
+    }
+    return paths
+  }
+  /** A polygon of space, as far as it is in front of who looks */
+  const flatPiece = (vertices: readonly P[]) => {
+    const ps = inFront(look!, vertices as unknown as Vec3[]).map((p) => place(p as P))
+    return ps.length > 2 ? `${pathOf([ps])}Z` : ''
+  }
   /** A point a tiny step from p along the geodesic toward q: on screen, the direction of that geodesic at p */
   const toward = (p: P, q: P) => {
     const d = space.distance(p, q)
@@ -258,11 +293,13 @@ export function draw<P>(
   const style = (name: string) => {
     const hue = hueOf(name)
     const auxiliary = state.roles[name] === 'auxiliary' && hue === undefined
-    const width = auxiliary ? SIZES.auxiliary : SIZES.line
+    // In space dots mean behind something, so the edge of a sheet and the lines of a floor are thin and whole
+    const rim = auxiliary && look && ['polygon', 'net'].includes(figure.get(name)?.kind ?? '')
+    const width = rim ? SIZES.rim : auxiliary ? SIZES.auxiliary : SIZES.line
     const own = hue?.startsWith('part') ? SIZES.part : width
     const names = [
       'stroke',
-      auxiliary ? 'auxiliary' : (hue ?? 'ink'),
+      rim ? 'rim' : auxiliary ? 'auxiliary' : (hue ?? 'ink'),
       highlighted.has(name) ? 'highlight' : '',
     ]
     return {
@@ -401,7 +438,10 @@ export function draw<P>(
         const b = place(v.to)
         const path = segmentAt(space, v)
         if (flat) stroke(`M${f(a.x)} ${f(a.y)}L${f(b.x)} ${f(b.y)}`)
-        else curve(path, 0, 1)
+        else if (look) {
+          const { seen, hidden } = straights([[v.from, v.to]])
+          strokes(seen, hidden)
+        } else curve(path, 0, 1)
         const cls = classOf.get(name)
         if (cls === undefined) break
         // The marks go across the middle of the segment, along its direction there
@@ -437,7 +477,27 @@ export function draw<P>(
         })
         break
       }
+      case 'net': {
+        const { seen, hidden } = straights(v.lines)
+        strokes(seen, hidden)
+        const d = v.tiles.map(flatPiece).join('')
+        const hue = hueOf(name)
+        if (d)
+          fills.push({
+            type: 'path',
+            key: `${name}-tiles`,
+            d,
+            width: 0,
+            className: hue === undefined ? 'fill tiles' : `fill area ${hue}`,
+          })
+        break
+      }
       case 'line': {
+        if (look) {
+          const { seen, hidden } = straights([[v.a, v.b]], true)
+          strokes(seen, hidden)
+          break
+        }
         if (flat) {
           // From side to side of the screen, and past it: the line has no ends
           const a = place(v.a)
@@ -523,7 +583,8 @@ export function draw<P>(
         let d: string
         /** On the globe a polygon partly behind is cut along the outline, which is not one of its sides */
         let cut = false
-        if (flat)
+        if (look) d = flatPiece(v.vertices)
+        else if (flat)
           d =
             v.vertices
               .map(place)
@@ -562,13 +623,29 @@ export function draw<P>(
         if (state.pointed?.includes(name)) stroke(d, `${name}-pointed`)
         const cls = classOf.get(name)
         // With no side drawn as a segment of its own, the figure has its outline
-        const sided = state.visible.some((n) => {
+        const segments = state.visible.flatMap((n) => {
           const side = figure.get(n)
-          return (
-            side?.kind === 'segment' &&
-            [side.from, side.to].every((e) => v.vertices.some((p) => space.distance(p, e) < 1e-9))
-          )
+          return side?.kind === 'segment' ? [[side.from, side.to] as const] : []
         })
+        const sided = segments.some((ends) =>
+          ends.every((e) => v.vertices.some((p) => space.distance(p, e) < 1e-9)),
+        )
+        if (!d) break
+        // A sheet in space keeps its rim, but for the sides that are segments of their own
+        if (look && (!sided || s.width === SIZES.rim)) {
+          const n = v.vertices.length
+          const { seen, hidden } = straights(
+            v.vertices
+              .map((p, i) => [p, v.vertices[(i + 1) % n]!] as const)
+              .filter(
+                (side) =>
+                  !segments.some((ends) =>
+                    side.every((p) => ends.some((e) => space.distance(p, e) < 1e-9)),
+                  ),
+              ),
+          )
+          strokes(seen, hidden)
+        }
         if (cut && !sided) {
           // The outline follows the sides only, not the edge of the globe
           const outline = ways.flatMap((way) => trace(way, 0, 1, place))
@@ -582,13 +659,13 @@ export function draw<P>(
         }
         fills.push({
           type: 'path',
-          key: name,
+          key: look ? `${name}-fill` : name,
           d,
-          width: sided || cut ? 0 : s.width,
+          width: sided || cut || look ? 0 : s.width,
           className: [
             hueOf(name) === undefined ? 'fill' : `fill area ${hueOf(name)}`,
             highlighted.has(name) ? 'highlight' : '',
-            sided ? '' : 'outlined',
+            sided || look ? '' : 'outlined',
           ]
             .filter(Boolean)
             .join(' '),
@@ -1102,7 +1179,7 @@ export function backdrop(
   paper = false,
 ): Shape[] {
   const kind = chart.kind
-  if (kind === 'plane') return []
+  if (kind === 'plane' || kind === 'solid') return []
   if (kind === 'disk' || kind === 'klein' || kind === 'half-plane' || kind === 'bowl')
     return hyperbolicBackdrop(chart as Chart<Vec3>, view, size, paper)
   if (kind === 'sheet') return sheetBackdrop(chart as Chart<Point>, view, size)

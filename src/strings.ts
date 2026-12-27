@@ -20,6 +20,9 @@ const upToTwo = new Intl.NumberFormat('it-IT', { maximumFractionDigits: 2 })
 /** With its true minus, and not −0 for what is 0 but for rounding */
 const signed = (n: number) => upToTwo.format(Math.abs(n) < 0.005 ? 0 : n).replace('-', '−')
 
+/** A, B e C */
+const listed = (names: string[]) => `${names.slice(0, -1).join(', ')} e ${names.at(-1)}`
+
 export const strings = {
   appName: 'Elements',
   tagline:
@@ -176,6 +179,10 @@ export const strings = {
   fit: 'Adatta',
   globe: 'globo: si gira trascinandolo o con le frecce',
   bowl: 'superficie a ciotola: si gira trascinandola o con le frecce',
+  solid: 'figura nello spazio: si gira trascinandola o con le frecce',
+  /** In space: to the eye of the scene, and back */
+  fromEye: 'Dall’occhio',
+  fromOutside: 'Da fuori',
   replay: 'Rivedi',
   /** A step that unrolls: its button, its bar, and where the bar is */
   playActs: 'Riproduci',
@@ -215,6 +222,9 @@ export const strings = {
   /** Where a point is, by its two numbers: a semicolon, since the comma is in the numbers */
   coordinates: (name: string, x: number, y: number) => `${name} (${signed(x)}; ${signed(y)})`,
   read: (name: string, value: number) => `${name} = ${signed(value)}`,
+  /** Said of points and of lines, on this figure and on any other */
+  aligned: (names: string[]) => `${listed(names)}: sulla stessa retta`,
+  concurrent: (names: string[]) => `${listed(names)}: per uno stesso punto`,
   measuresNote: 'Misurate su questa figura: non sono una prova.',
   /** Which space to draw, in a section that compares several */
   chooseScene: 'Spazio',

@@ -19,6 +19,8 @@ export function movement<P>(
   from: readonly P[],
   to: readonly P[],
 ): (t: number) => P[] {
+  // In space every point goes straight to its place
+  if (space.carry) return (t) => from.map((p, i) => space.along(p, to[i]!, t))
   const still = from.findIndex((p, i) => space.distance(p, to[i]!) < NEAR)
   const pivot = Math.max(still, 0)
   const [p0, q0] = [from[pivot]!, to[pivot]!]

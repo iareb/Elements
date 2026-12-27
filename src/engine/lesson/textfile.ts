@@ -125,7 +125,7 @@ export function readTextFile(path: string, text: string, problems: Problem[]): T
 export function namesOf(block: TextBlock | undefined): Record<string, string> {
   const out: Record<string, string> = {}
   for (const line of (block?.parts.names ?? '').split('\n')) {
-    const m = line.match(/^\s*([A-Za-z][A-Za-z0-9]*)\s*:\s*(.+?)\s*$/)
+    const m = line.match(/^\s*([A-Za-z][A-Za-z0-9′]*)\s*:\s*(.+?)\s*$/)
     if (m) out[m[1]!] = m[2]!
   }
   return out

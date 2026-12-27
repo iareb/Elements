@@ -16,6 +16,9 @@ import {
   type Figure,
 } from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
+import { add, solid } from '../space/solid.ts'
+import { line, type Space } from '../space/space.ts'
+import type { Vec3 } from '../space/vec3.ts'
 
 export interface MeasureReport {
   /** "section proof › step radii-a › measure #1" */
@@ -35,6 +38,12 @@ const RELATIVE_TOLERANCE = 1e-9
 /** Whether a measure claims something, and does not only show values */
 export const claims = (m: MeasureDef): m is Exclude<Claim, { right: string }> =>
   !('values' in m || 'curvature' in m || 'coordinates' in m || 'read' in m)
+
+/** Points in a row and lines through one point: said in words under the figure */
+export const sayings = (
+  m: MeasureDef,
+): m is Extract<MeasureDef, { aligned: string[] } | { concurrent: string[] }> =>
+  'aligned' in m || 'concurrent' in m
 
 /**
  * The value of a formula on a figure: undefined when something it reads is missing. On the sphere a
@@ -129,6 +138,8 @@ type Claim =
 function describe(m: Claim, unit: string): string {
   if ('right' in m) return `${m.right} = 90°`
   if ('identity' in m) return m.identity
+  if ('aligned' in m) return `${m.aligned.join(', ')} in a row`
+  if ('concurrent' in m) return `${m.concurrent.join(', ')} through one point`
   if ('equal' in m) return m.equal.join(' = ')
   if ('greater' in m) return `${m.greater[0]} > ${m.greater.slice(1).join(', ')}`
   const sum = m.sum.join(' + ')
@@ -169,6 +180,7 @@ function checkOne(
 
   const random = seededRandom(seed)
   const written = defaultPositions(space, scene)
+  const places = placesOn(scene, written)
   for (let run = 0; run < runs; run++) {
     // The first figure is the one written in the file; the others are random, where the
     // space spreads its points: in the plane a square of side 20, the whole sphere, the
@@ -179,7 +191,7 @@ function checkOne(
         : Object.fromEntries(
             Object.entries(scene.points).map(([n, p]) => [
               n,
-              p.movable ? space.random(random) : written[n],
+              p.movable ? (places.get(p.on ?? '')?.(random) ?? space.random(random)) : written[n],
             ]),
           )
     // How many triangles are in a row is the reader's to choose, like the place of a point
@@ -220,7 +232,7 @@ function checkOne(
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
   if ('curvature' in m) return [m.curvature]
-  if ('coordinates' in m || 'read' in m || 'identity' in m) return []
+  if ('coordinates' in m || 'read' in m || 'identity' in m || sayings(m)) return []
   if ('equal' in m) return m.equal
   if ('greater' in m) return m.greater
   const others = [m.equals, m['at-least']].flat().filter((n) => typeof n === 'string')
@@ -235,7 +247,7 @@ export function readings(measures: readonly MeasureDef[]): string[][] {
   const all = measures.flatMap((m): string[][] => {
     const each = (names: string[]) => names.map((n) => [n])
     if ('curvature' in m) return [] // read as three numbers (bending in scene.ts)
-    if ('coordinates' in m || 'read' in m || 'identity' in m) return []
+    if ('coordinates' in m || 'read' in m || 'identity' in m || sayings(m)) return []
     if ('values' in m) return [...each(m.values), ...(m.total ? [m.values] : [])]
     if ('equal' in m) return each(m.equal)
     if ('greater' in m) return each(m.greater)
@@ -247,6 +259,38 @@ export function readings(measures: readonly MeasureDef[]): string[][] {
     const key = names.join('+')
     return !seen.has(key) && seen.add(key)
   })
+}
+
+/** How far from one line points in a row may be for rounding, as a part of how far apart they are */
+const ON_LINE = 1e-6
+
+/** How flat some points are: the height of the flattest triangles, over the longest distance */
+function offLine(space: Space<unknown>, ps: readonly unknown[]): number {
+  let [a, b, longest] = [ps[0], ps[0], 0]
+  for (const p of ps)
+    for (const q of ps) {
+      const d = space.distance(p, q)
+      if (d > longest) [a, b, longest] = [p, q, d]
+    }
+  if (longest === 0) return 0
+  return Math.max(...ps.map((p) => (2 * space.area(a, b, p)) / longest ** 2))
+}
+
+/** Random places on the sheets of a scene in space, for the points bound to them */
+function placesOn(scene: SceneDef, written: Record<string, unknown>) {
+  const places = new Map<string, (random: () => number) => unknown>()
+  if (scene.space !== 'solid') return places
+  const e = evaluate(solid, scene, written as Record<string, Vec3>)
+  if (e.ok)
+    for (const [name, v] of e.figure)
+      if (v.kind === 'polygon')
+        places.set(name, (random) => {
+          // Weights of the corners: any place inside can come out
+          const w = v.vertices.map(() => -Math.log(1 - random()))
+          const total = w.reduce((a, b) => a + b, 0)
+          return v.vertices.reduce<Vec3>((s, p, i) => add(s, p, w[i]! / total), [0, 0, 0])
+        })
+  return places
 }
 
 function close(a: number, b: number): boolean {
@@ -263,6 +307,32 @@ function test(m: Claim, scene: SceneDef, figure: Figure<unknown>): string | unde
   if ('identity' in m) {
     const [a, b] = parseIdentity(m.identity).map((f) => valueIn(f, scene, figure))
     return a !== undefined && b !== undefined && close(a, b) ? undefined : `${a} and ${b}`
+  }
+  if ('aligned' in m) {
+    const space = spaceOf(scene.space)
+    const ps = m.aligned.map((n) => {
+      const v = figure.get(n)
+      if (v?.kind !== 'point') throw new Error(`${n} is not in this figure`)
+      return v.at
+    })
+    const off = offLine(space, ps)
+    return off <= ON_LINE ? undefined : `off the line by ${off} of their distance`
+  }
+  if ('concurrent' in m) {
+    const space = spaceOf(scene.space)
+    const lines = m.concurrent.map((n) => {
+      const v = figure.get(n)
+      if (v?.kind === 'segment') return line(v.from, v.to)
+      if (v?.kind === 'line') return line(v.a, v.b)
+      throw new Error(`${n} is not in this figure`)
+    })
+    const [first, second, ...others] = lines
+    const p = space.meet(first!, second!)[0]
+    if (p === undefined) return `${m.concurrent.slice(0, 2).join(' and ')} do not meet`
+    const off = Math.max(
+      ...others.map((l) => (l.kind === 'line' ? offLine(space, [l.a, l.b, p]) : 1)),
+    )
+    return off <= ON_LINE ? undefined : `off the point by ${off}`
   }
   if ('right' in m) {
     const v = read(m.right)

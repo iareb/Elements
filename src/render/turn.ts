@@ -84,11 +84,11 @@ const HIGHEST = 90
 
 /**
  * The bowl of the hyperboloid turned as on a potter's wheel, by so many degrees to the right, and
- * tipped toward the reader by so many down: it never leans to a side.
+ * tipped toward the reader by so many down: it never leans to a side. So is a figure in space.
  */
-export function wheeled(turn: Mat3, right: number, down: number): Mat3 {
+export function wheeled(turn: Mat3, right: number, down: number, lowest = LOWEST): Mat3 {
   const degrees = 180 / Math.PI
   const height = Math.atan2(turn[2], turn[8]) * degrees + down
   const side = Math.atan2(-turn[3], turn[4]) * degrees - right
-  return facingTurn(Math.max(LOWEST, Math.min(HIGHEST, height)), side)
+  return facingTurn(Math.max(lowest, Math.min(HIGHEST, height)), side)
 }

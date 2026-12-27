@@ -23,6 +23,7 @@ import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import { euclidean } from '../engine/space/euclidean.ts'
 import type { Space } from '../engine/space/space.ts'
 import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
+import { SOLID_FACING, solidChart, type Look } from './solid.ts'
 import { facingTurn, transpose } from './turn.ts'
 
 export { facingTurn }
@@ -42,10 +43,20 @@ export interface Chart<P> {
    * with its edge; flat: longitude and latitude in radians; central: the plane touching the
    * sphere in front, at distance 1 from its centre; klein: the unit disk; half-plane: the points
    * above y = 0; bowl: the hyperboloid seen from far away, in its own units, its middle at 0;
-   * sheet: a sheet of the plane, rolled into a tube or on its way, seen from a little above
+   * sheet: a sheet of the plane, rolled into a tube or on its way, seen from a little above;
+   * solid: space, seen from far away or from the eye of the scene (solid.ts)
    */
   readonly kind:
-    'plane' | 'disk' | 'hemisphere' | 'flat' | 'central' | 'klein' | 'half-plane' | 'bowl' | 'sheet'
+    | 'plane'
+    | 'disk'
+    | 'hemisphere'
+    | 'flat'
+    | 'central'
+    | 'klein'
+    | 'half-plane'
+    | 'bowl'
+    | 'sheet'
+    | 'solid'
   /** On the sphere: the rotation that brings what is in front to latitude 0, longitude 0; the bowl's own */
   readonly turn?: Mat3
   /** The sheet: its width and height */
@@ -368,6 +379,7 @@ const CHARTS: Record<SpaceName, Chart<any>> = {
   euclidean: planeChart,
   'poincare-disk': diskChart,
   sphere: hemisphereChart,
+  solid: solidChart({ middle: [0, 0, 0], turn: IDENTITY, w: 0 }),
 }
 
 /** A space and where it is drawn */
@@ -393,13 +405,20 @@ export function geometryOf(name: SpaceName): Geometry<any> {
 
 /** Where a scene starts facing: on the sphere, the place it names, or latitude 0, longitude 0; the bowl, from above */
 export function startTurn(scene: SceneDef): Mat3 {
-  const [lat, lon] = scene.facing ?? (scene.projection === 'hyperboloid' ? BOWL_FACING : [0, 0])
+  const [lat, lon] =
+    scene.facing ??
+    (scene.space === 'solid'
+      ? SOLID_FACING
+      : scene.projection === 'hyperboloid'
+        ? BOWL_FACING
+        : [0, 0])
   return facingTurn(lat, lon)
 }
 
 /** The chart a scene is drawn in, with the globe turned as the reader left it, and the bowl as high as its figure asks */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function chartOf(scene: SceneDef, turn: Mat3, reach?: number): Chart<any> {
+export function chartOf(scene: SceneDef, turn: Mat3, reach?: number, look?: Look): Chart<any> {
+  if (scene.space === 'solid') return solidChart(look ?? { middle: [0, 0, 0], turn, w: 0 })
   if (scene.roll)
     return sheetChart(scene.roll.sheet, (scene.counts?.[scene.roll.by]?.at ?? 0) / 100)
   if (scene.projection === 'klein') return kleinChart

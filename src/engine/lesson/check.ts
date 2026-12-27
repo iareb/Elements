@@ -16,6 +16,20 @@ export interface SceneProblem {
 type Kind = Value<unknown>['kind']
 
 const HYPERBOLIC_KINDS = { ideal: 'point at infinity', cycle: 'horocycle or equidistant' }
+/** What a scene in space can hold besides its points */
+const IN_SPACE = [
+  'segment',
+  'line',
+  'polygon',
+  'angle',
+  'along',
+  'carry',
+  'intersection',
+  'pierce',
+  'crease',
+  'tiles',
+  'cast',
+]
 const HYPERBOLIC_MAPS = ['klein', 'half-plane', 'hyperboloid'] as const
 
 export function checkScene(scene: SceneDef): SceneProblem[] {
@@ -30,7 +44,13 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     const d = scene.objects[n]
     return d !== undefined && 'segment' in d && d.way !== undefined
   }
-  const maps = { euclidean: [], sphere: ['flat', 'central'], 'poincare-disk': HYPERBOLIC_MAPS }
+  const inSpace = scene.space === 'solid'
+  const maps = {
+    euclidean: [],
+    solid: [],
+    sphere: ['flat', 'central'],
+    'poincare-disk': HYPERBOLIC_MAPS,
+  }
   if (scene.projection && !(maps[scene.space] as readonly string[]).includes(scene.projection))
     report(
       ['projection'],
@@ -45,8 +65,17 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
   if (scene.axes) planeOnly(['axes'], 'axes with their numbers')
   if (scene.axes && scene.roll) report(['axes'], 'a sheet that rolls has no axes')
   if (scene.earth !== undefined && !sphere) report(['earth'], 'earth is for a scene on the sphere')
-  if (scene.facing && !sphere && scene.projection !== 'hyperboloid')
-    report(['facing'], 'facing is for what turns: the sphere and the hyperboloid')
+  if (scene.facing && !sphere && !inSpace && scene.projection !== 'hyperboloid')
+    report(['facing'], 'facing is for what turns: the sphere, the hyperboloid and space')
+  if (scene.eye && !inSpace) report(['eye'], 'only a scene in space has an eye')
+  if (scene.eye) {
+    for (const [key, kind] of [
+      ['at', 'point'],
+      ['glass', 'polygon'],
+    ] as const)
+      if (kinds.get(scene.eye[key]) !== kind)
+        report(['eye', key], `${scene.eye[key]} should be a ${kind} of this scene`)
+  }
   if (scene.facing && (Math.abs(scene.facing[0]) > 90 || Math.abs(scene.facing[1]) > 180))
     report(['facing'], 'facing is [latitude, longitude] in degrees, as a point of the sphere')
 
@@ -58,6 +87,18 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
         report(['points', name, 'step'], `${name}: on a curve, only a circle has jumps, in degrees`)
     }
     const [x, y] = p.at
+    if ((p.at.length === 3) !== inSpace)
+      report(
+        ['points', name, 'at'],
+        inSpace
+          ? `${name}: in space a point is [x, y, z], z upward`
+          : `${name}: a point has three numbers only in space (space: solid)`,
+      )
+    if (inSpace && p.movable && p.on === undefined)
+      report(
+        ['points', name],
+        `${name}: a finger moves on the screen, so in space a point to move stays on a sheet or a line (on)`,
+      )
     if (scene.space === 'poincare-disk' && Math.hypot(x, y) >= 1)
       report(
         ['points', name, 'at'],
@@ -118,7 +159,13 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     if (!(p.on in scene.objects)) report(['points', name, 'on'], `${p.on} is not in this scene`)
     else if (winding(p.on))
       report(['points', name, 'on'], `${name} cannot stay on ${p.on}, which is not the shorter arc`)
-    else if (kind !== 'segment' && kind !== 'line' && kind !== 'circle' && kind !== 'cycle')
+    else if (
+      kind !== 'segment' &&
+      kind !== 'line' &&
+      kind !== 'circle' &&
+      kind !== 'cycle' &&
+      !(inSpace && kind === 'polygon')
+    )
       report(
         ['points', name, 'on'],
         `${name} can stay on a segment, a line or a circle, but ${p.on} is a ${kind}`,
@@ -129,6 +176,9 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
   for (const [name, def] of Object.entries(scene.objects)) {
     const p = ['objects', name]
     if (defined.has(name)) report(p, `the name ${name} is used twice in this scene`)
+    const what = Object.keys(def).find((k) => k !== 'role')!
+    if (inSpace && !IN_SPACE.includes(what))
+      report(p, `${name}: a scene in space has no ${what}, only ${IN_SPACE.join(', ')}`)
     const hyperbolicOnly = (what: string) =>
       scene.space !== 'poincare-disk' && report(p, `${name}: only the hyperbolic plane has ${what}`)
     /** How many of some names are points at infinity */
@@ -161,7 +211,23 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       need(p, def.antipode, ['point'], 'the point')
       if (!sphere) report(p, `${name}: only the sphere has opposite points`)
     } else if ('line' in def) def.line.forEach((n) => need(p, n, ['point', 'ideal'], 'the point'))
-    else if ('corner' in def) {
+    else if ('pierce' in def) {
+      need(p, def.pierce.line, ['line', 'segment'], 'the line')
+      need(p, def.pierce.sheet, ['polygon'], 'the sheet')
+      if (!inSpace) report(p, `${name}: only in space does a line go through a sheet`)
+    } else if ('tiles' in def) {
+      need(p, def.tiles.in, ['polygon'], 'the sheet')
+      const sheet = scene.objects[def.tiles.in]
+      if (sheet && 'polygon' in sheet && sheet.polygon.length !== 4)
+        report(p, `${name}: tiles go in a sheet with four corners`)
+    } else if ('cast' in def) {
+      need(p, def.cast.of, ['point', 'net'], 'the point')
+      need(p, def.cast.from, ['point'], 'the eye')
+      need(p, def.cast.on, ['polygon'], 'the sheet')
+    } else if ('crease' in def) {
+      def.crease.forEach((n) => need(p, n, ['polygon'], 'the sheet'))
+      if (!inSpace) report(p, `${name}: only in space do two sheets share a line`)
+    } else if ('corner' in def) {
       def.corner.forEach((n) => need(p, n, ['point'], 'the point'))
       if (scene.space !== 'euclidean')
         report(

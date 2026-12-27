@@ -4,7 +4,7 @@
 
 import { checkScene } from './check.ts'
 import { parseFormula, parseIdentity, type Formula } from './formula.ts'
-import { namesIn } from './measure.ts'
+import { namesIn, sayings } from './measure.ts'
 import { parentsOf, ringOf } from './graph.ts'
 import { measuredNames } from './question.ts'
 import { kindsOf } from './scene.ts'
@@ -664,6 +664,8 @@ function checkSection(
       quiet?: string[]
       arrive?: Record<string, string>
       face?: string
+      facing?: [number, number]
+      'from-eye'?: true
       measure?: MeasureDef[]
     },
   ) => {
@@ -676,6 +678,15 @@ function checkSection(
             `face turns a globe, and scene "${sceneName}" is not on the sphere`,
           )
     }
+    for (const field of ['facing', 'from-eye'] as const)
+      for (const [sceneName, scene] of state[field] ? scenes : [])
+        if (scene.space !== 'solid' || (field === 'from-eye' && !scene.eye))
+          report(
+            [...statePath, field],
+            field === 'facing'
+              ? `facing says from where space is seen, and scene "${sceneName}" is not in space`
+              : `scene "${sceneName}" has no eye`,
+          )
     state.quiet?.forEach((n, i) => {
       const kind = checkName([...statePath, 'quiet', i], n, scenes, report)
       if (kind && kind !== 'point' && kind !== 'ideal')
@@ -705,7 +716,7 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : ['line', 'circle', 'cycle', 'row', 'road', 'graph'].includes(kind)
+          : ['line', 'circle', 'cycle', 'row', 'road', 'graph', 'net'].includes(kind)
             ? `${n} is a ${kind}: only segments, angles, polygons and points take a label`
             : !namesShown(scene, state).has(n) && (kind === 'segment' || !measured.has(n))
               ? `${n} has a label but is not shown: add it to show`
@@ -782,6 +793,20 @@ function checkSection(
           if (kind && kind !== 'point')
             report([...p, 'coordinates', j], `${n} is a ${kind}: only points have coordinates`)
         })
+      if (sayings(m)) {
+        const [field, names, kinds] =
+          'aligned' in m
+            ? (['aligned', m.aligned, ['point']] as const)
+            : (['concurrent', m.concurrent, ['line', 'segment']] as const)
+        return names.forEach((n, j) => {
+          const kind = checkName([...p, field, j], n, target, report)
+          if (kind && !(kinds as readonly string[]).includes(kind))
+            report(
+              [...p, field, j],
+              `${n} is a ${kind}: ${field} is for ${kinds.map(plural).join(' and ')}`,
+            )
+        })
+      }
       if ('read' in m || 'identity' in m) {
         const at = [...p, 'read' in m ? 'read' : 'identity']
         let formulas: Formula[] = []
@@ -825,7 +850,7 @@ function checkSection(
         const p = [...qp, 'touch', j]
         const kind = checkName(p, n, scenes, report)
         if (!kind) return
-        if (['line', 'cycle', 'ideal'].includes(kind))
+        if (['line', 'cycle', 'ideal', 'net'].includes(kind))
           report(p, `${n} is a ${kind}: it has no place to touch`)
         else if (!shown.has(n)) report(p, `${n} is not shown: add it to show`)
         const measured =

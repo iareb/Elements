@@ -27,7 +27,10 @@ export interface NameInText {
  * square and not its side. Not the I of "I.4", nor what an apostrophe ties to a word, as in "C’è".
  */
 const NAME =
-  /(?<![\p{L}\p{N}.])(?:(?:quadrato su|square on) [A-Z]{2}|[A-Z]{1,6}[₀-₉]?|[α-ω][₀-₉]?|[a-z]²)(?![\p{L}\p{N}²’']|\.\p{N})/gu
+  /(?<![\p{L}\p{N}.])(?:(?:quadrato su|square on) [A-Z]{2}|(?:[A-Z]′?){1,6}[₀-₉]?|[α-ω][₀-₉]?|[a-z]²)(?![\p{L}\p{N}²’'′]|\.\p{N})/gu
+
+/** The letters of a name, each with its ′: A′B′ has two */
+export const lettersOf = (name: string): string[] => name.match(/.′?/gu) ?? []
 
 /** Words of one letter, which are written as capitals where a sentence begins: "A che cosa serve?" */
 const WORDS = new Set(['A', 'E', 'I', 'O'])
@@ -87,7 +90,7 @@ export function namesIn(
   const called = (written: string, said: string): string[] => {
     const labelled = Object.keys(state.labels).filter((n) => state.labels[n] === written)
     if (labelled.length) return labelled.filter(isDrawn)
-    const letters = [...written]
+    const letters = lettersOf(written)
     const given = letters.every((l) => kinds.get(l) === 'point' && drawn.has(l))
     const distinct = new Set(letters).size === letters.length
     const same = (points: string[]) =>
@@ -142,7 +145,7 @@ export function namesIn(
     if (objects.length === 0) objects = called(written, said)
     if (objects.length === 0) return []
     // The pieces of a segment may be equal to each other: not to the whole
-    const whole = objects.length === 1 || !/^[A-Z]{2}$/.test(written)
+    const whole = objects.length === 1 || lettersOf(written).length !== 2
     const colour = whole && objects.map((o) => colours.get(o)).find((c) => c !== undefined)
     const part = whole && objects.map((o) => state.parts?.[o]).find((c) => c !== undefined)
     return [{ start, end, objects, ...(colour ? { colour } : part && { part }) }]
@@ -188,7 +191,9 @@ export function tintsIn(
 export function sceneWith(scene: SceneDef, objects: readonly string[]): SceneDef {
   const made = objects.flatMap((name) => {
     const [kind, letters] = name.split(':')
-    return letters && !(name in scene.objects) ? [[name, { [kind!]: [...letters] }] as const] : []
+    return letters && !(name in scene.objects)
+      ? [[name, { [kind!]: lettersOf(letters) }] as const]
+      : []
   })
   return made.length === 0
     ? scene

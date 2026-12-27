@@ -17,7 +17,7 @@ import {
 } from '../engine/lesson/scene.ts'
 import { restsOn, usedBy } from '../engine/lesson/graph.ts'
 import { parseFormula } from '../engine/lesson/formula.ts'
-import { claims, readings, valueIn } from '../engine/lesson/measure.ts'
+import { claims, readings, sayings, valueIn } from '../engine/lesson/measure.ts'
 import type {
   MeasureDef,
   QuestionDef,
@@ -626,13 +626,16 @@ function Around({
 }
 
 /** A section already opened: a tick, and the words for a screen reader */
-/** The points of a scene where two lines meet, which can be as far away as you like */
+/** The points of a scene where two lines, or a line and a sheet, meet, which can be as far away as you like */
 function meetingsOfLines(scene: SceneDef | undefined): ReadonlySet<string> {
   if (!scene) return new Set()
   const kinds = kindsOf(scene)
   return new Set(
     Object.entries(scene.objects).flatMap(([name, def]) =>
-      'intersection' in def && def.intersection.every((n) => kinds.get(n) === 'line') ? [name] : [],
+      'pierce' in def ||
+      ('intersection' in def && def.intersection.every((n) => kinds.get(n) === 'line'))
+        ? [name]
+        : [],
     ),
   )
 }
@@ -818,6 +821,12 @@ function Measures({
     )
   }
   for (const m of measures) {
+    if (sayings(m) && !suspended)
+      values.push([
+        {
+          text: 'aligned' in m ? strings.aligned(m.aligned) : strings.concurrent(m.concurrent),
+        },
+      ])
     if ('coordinates' in m)
       for (const n of m.coordinates) {
         const v = figure.get(n)

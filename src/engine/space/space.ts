@@ -20,9 +20,9 @@ export interface Space<P> {
 
   /**
    * From the coordinates a lesson writes: plane [x, y]; hyperbolic plane [x, y] in the
-   * Poincaré disk, x² + y² < 1; sphere [latitude, longitude] in degrees.
+   * Poincaré disk, x² + y² < 1; sphere [latitude, longitude] in degrees; space [x, y, z].
    */
-  fromScene(at: readonly [number, number]): P
+  fromScene(at: readonly [number, number, number?]): P
   toScene(p: P): [number, number]
   /** Where to draw: plane and disk [x, y]; sphere [x, y, z] on the unit sphere. */
   project(p: P): readonly number[]
@@ -46,6 +46,12 @@ export interface Space<P> {
    * from a toward b. Tangent curves give one point, curves that do not meet none.
    */
   meet(c1: Curve<P>, c2: Curve<P>): P[]
+
+  /**
+   * In space only, where no 3×3 matrix moves a figure: a point carried by the slide that takes
+   * one place to another
+   */
+  carry?(p: P, from: P, to: P): P
 
   /** Isometries are 3×3 matrices: homogeneous in the plane, orthogonal on the sphere, Lorentz transformations on the hyperboloid. */
   apply(m: Mat3, p: P): P

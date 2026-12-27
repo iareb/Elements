@@ -30,7 +30,7 @@ post.3:
 
 ## Order and places
 
-`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the circle and on waves from 401, those on similar shapes from 501, those on trigonometry from 601, those on the sphere from 701. Two lessons cannot share a place.
+`order` in `lesson.yaml` gives the lesson its place in the list: the first steps count from 1, the foundations from 51, proposition n of Book I is 100 + n, of Book III 300 + n, the lessons on the circle and on waves from 401, those on similar shapes from 501, those on trigonometry from 601, those on the sphere from 701, those on the hyperbolic plane from 801, those on what holds the spaces together from 901, those on projective geometry from 951. Two lessons cannot share a place.
 
 A reference (a postulate, a definition…) can name the `lesson` that explains it and, in that lesson, the `section`: a citation then opens exactly there. A section that states facts no entry or reference carries can list its own `sources`.
 
@@ -257,6 +257,35 @@ Such a segment cannot stand for its line where two curves meet, nor hold a point
 A slice of the sphere is a polygon: `sA: { lune: [B, A, C] }` lies between the half great circles from A through B and through C, as far as the point opposite to A, and its area is twice its angle. On the sphere an area is shown as a share of the whole sphere, on the Earth in km².
 
 The coastlines are made by `node scripts/make-coast.ts <land-110m.json>` from Natural Earth, land at 1:110,000,000, version 4.1.0, in the TopoJSON of the npm package world-atlas 2.0.2. The file downloaded stays out of the repository; the coastlines are downloaded by the reader only with a figure of the Earth.
+
+## Figures in space
+
+A scene with `space: solid` holds points, segments, lines and flat sheets in space. A point is `[x, y, z]`, z upward. The reader turns it with a finger or the arrows, as on a potter's wheel; what a sheet hides is dotted. A sheet is a polygon, and its corners must lie flat; one with `role: auxiliary` has a thin whole rim, because dashes would look like something hidden.
+
+```yaml
+space: solid
+facing: [20, -46] # from how high and from which side it is seen at the start, in degrees
+eye: { at: O, glass: glass } # the figure can be seen from O too, through a polygon
+points:
+  O: { at: [0, -4, 2] }
+  P: { at: [-1, 4, 0], movable: true, on: floor } # a point to drag is bound to a sheet or a line
+objects:
+  floor: { polygon: [F1, F2, F3, F4], role: auxiliary }
+  Q: { cast: { of: P, from: O, on: glass } } # the picture of P on the glass, or its shadow; also of tiles
+  V: { pierce: { line: OW, sheet: glass } } # where a line goes through a sheet, which has no end
+  h: { crease: [floor, glass] } # the line two sheets share
+  tiles: { tiles: { in: floor, by: [6, 9] } } # so many across, so many deep; bare: true for the lines only
+```
+
+Segments, lines, polygons, angles, `along`, `carry` and `intersection` work as in the plane; circles, turns and mirrors do not. A section or a step can say `facing: [height, side]`, or `from-eye: true` to be seen from the eye, where the scene becomes the flat drawing; a button goes in and out. Two measures serve here and in the plane:
+
+```yaml
+measure:
+  - { aligned: [X, Y, Z] } # points in a row
+  - { concurrent: [AB, CD, EF] } # lines through one point
+```
+
+A′ is the image of A: a name can hold ′ after a letter, and so in the text, `A′B′`. A side and its image share one colour of `parts`, with no ticks.
 
 ## Maps of the hyperbolic plane
 

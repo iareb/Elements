@@ -19,7 +19,8 @@ import {
   toIdeal,
   type Cycle,
 } from '../space/ideal.ts'
-import type { Vec3 } from '../space/vec3.ts'
+import { crease, isFlat, minus, nearestIn, pierce, planeOf, solid } from '../space/solid.ts'
+import { dot, type Vec3 } from '../space/vec3.ts'
 import type { SceneDef, SpaceName } from './schema.ts'
 
 export type Value<P> =
@@ -44,6 +45,8 @@ export type Value<P> =
   | { kind: 'row'; triangles: P[][] }
   /** Equal segments one after the other: the bases of a row, or from tip to tip */
   | { kind: 'road'; stops: P[]; length: number }
+  /** A floor of tiles, or its picture: its lines, and every other tile */
+  | { kind: 'net'; lines: [P, P][]; tiles: P[][] }
   /** `sides`: the way along each one, when a corner is at infinity */
   | { kind: 'polygon'; vertices: P[]; area: number; sides?: ((t: number) => P)[] }
 
@@ -110,9 +113,10 @@ const SPACES: Record<SpaceName, Space<any>> = {
   euclidean,
   'poincare-disk': hyperbolic,
   sphere,
+  solid,
 }
 
-/** The space a scene is computed in: the plane, the hyperbolic plane drawn in the Poincaré disk, or the sphere. */
+/** The space a scene is computed in: the plane, the hyperbolic plane drawn in the Poincaré disk, the sphere, or space. */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function spaceOf(name: SpaceName): Space<any> {
   return SPACES[name]
@@ -128,13 +132,14 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
   for (const [name, def] of Object.entries(scene.objects)) {
     if (kinds.has(name)) continue
     if ('segment' in def) kinds.set(name, 'segment')
-    else if ('line' in def) kinds.set(name, 'line')
+    else if ('line' in def || 'crease' in def) kinds.set(name, 'line')
     else if ('circle' in def) kinds.set(name, 'circle')
     else if ('ideal' in def) kinds.set(name, 'ideal')
     else if ('horocycle' in def || 'equidistant' in def) kinds.set(name, 'cycle')
     else if (
       'intersection' in def ||
       'along' in def ||
+      'pierce' in def ||
       'corner' in def ||
       'turn' in def ||
       'mirror' in def ||
@@ -146,6 +151,8 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     else if ('angle' in def) kinds.set(name, 'angle')
     else if ('row' in def) kinds.set(name, def.row.of === 'triangles' ? 'row' : 'road')
     else if ('lune' in def) kinds.set(name, 'polygon')
+    else if ('tiles' in def) kinds.set(name, 'net')
+    else if ('cast' in def) kinds.set(name, kinds.get(def.cast.of) === 'net' ? 'net' : 'point')
     else if ('wave' in def) kinds.set(name, 'graph')
     else kinds.set(name, 'polygon')
   }
@@ -387,6 +394,55 @@ export function evaluate<P>(
       if (space.distance(a, b) < DEGENERATE_EPSILON)
         return { ok: false, reason: `${name}: ${def.line.join(' and ')} coincide, so no one line` }
       figure.set(name, { kind: 'line', a, b })
+    } else if ('pierce' in def) {
+      // Only in space (check.ts), where a point is a Vec3
+      const [l, sheet] = [curveOf(def.pierce.line), figure.get(def.pierce.sheet)]
+      if (l?.kind !== 'line' || sheet?.kind !== 'polygon') continue
+      const s = planeOf(sheet.vertices as Vec3[])
+      const at = s && pierce(l.a as Vec3, l.b as Vec3, s)
+      if (!at)
+        return { ok: false, reason: `${name}: ${def.pierce.line} runs along ${def.pierce.sheet}` }
+      figure.set(name, { kind: 'point', at: at as P })
+    } else if ('tiles' in def) {
+      const sheet = figure.get(def.tiles.in)
+      if (sheet?.kind !== 'polygon') continue
+      const net = tilesOf(space, sheet.vertices, def.tiles.by)
+      figure.set(name, def.tiles.bare ? { ...net, tiles: [] } : net)
+    } else if ('cast' in def) {
+      const [of, sheet] = [figure.get(def.cast.of), figure.get(def.cast.on)]
+      const eye = pointOf(def.cast.from) as Vec3 | undefined
+      if (!of || !eye || sheet?.kind !== 'polygon') continue
+      const s = planeOf(sheet.vertices as Vec3[])
+      if (of.kind === 'point') {
+        const at = s && pierce(eye, of.at as Vec3, s)
+        if (!at)
+          return { ok: false, reason: `${name}: seen from there it is level with ${def.cast.on}` }
+        figure.set(name, { kind: 'point', at: at as P })
+      } else if (of.kind === 'net') {
+        // What is not in front of the eye has no picture
+        const seen = (ps: readonly P[]) => {
+          const out = ps.map((p) => s && pierce(eye, p as Vec3, s))
+          return out.every((q, i) => q && dot(minus(q, eye), minus(ps[i] as Vec3, eye)) > 0)
+            ? (out as P[])
+            : undefined
+        }
+        figure.set(name, {
+          kind: 'net',
+          lines: of.lines.flatMap((l) => [seen(l) ?? []].filter((x) => x.length > 0)) as [P, P][],
+          tiles: of.tiles.flatMap((t) => [seen(t) ?? []].filter((x) => x.length > 0)),
+        })
+      }
+    } else if ('crease' in def) {
+      const sheets = def.crease.map((n) => {
+        const v = figure.get(n)
+        return v?.kind === 'polygon' ? (v.vertices as Vec3[]) : undefined
+      })
+      if (!sheets[0] || !sheets[1]) continue
+      const [s, t] = sheets.map((v) => planeOf(v!))
+      const shared = s && t && crease(s, t, sheets[0][0]!)
+      if (!shared)
+        return { ok: false, reason: `${name}: ${def.crease.join(' and ')} are parallel sheets` }
+      figure.set(name, { kind: 'line', a: shared[0] as P, b: shared[1] as P })
     } else if ('corner' in def) {
       const [level, above] = def.corner.map(pointOf)
       if (level === undefined || above === undefined) continue
@@ -447,7 +503,9 @@ export function evaluate<P>(
           reason: `${name}: the direction ${def.along.direction.join('')} has no length`,
         }
       // Carry the direction to the starting point, then walk the length wanted along it
-      const ahead = space.apply(space.translation(d1, from), d2)
+      const ahead = space.carry
+        ? space.carry(d2, d1, from)
+        : space.apply(space.translation(d1, from), d2)
       const wanted = lengthOf(def.along.length ?? length)
       if (wanted === undefined) continue
       const many = def.along.times
@@ -470,7 +528,10 @@ export function evaluate<P>(
       if (p === undefined || a === undefined || b === undefined) continue
       if (space.distance(a, b) < DEGENERATE_EPSILON)
         return { ok: false, reason: `${name}: from and to coincide, so no direction` }
-      figure.set(name, { kind: 'point', at: space.apply(space.translation(a, b), p) })
+      figure.set(name, {
+        kind: 'point',
+        at: space.carry ? space.carry(p, a, b) : space.apply(space.translation(a, b), p),
+      })
     } else if ('row' in def) {
       const [a, b, c] = def.row.triangle.map(pointOf)
       const count = scene.counts?.[def.row.count]?.at
@@ -562,6 +623,8 @@ export function evaluate<P>(
       const vertices = def.polygon.map(pointOf)
       if (vertices.some((p) => p === undefined)) continue
       const ps = vertices as P[]
+      if (scene.space === 'solid' && !isFlat(ps as Vec3[]))
+        return { ok: false, reason: `${name}: its corners are not on one sheet, or are in a row` }
       figure.set(name, { kind: 'polygon', vertices: ps, area: polygonArea(space, ps) })
     }
   }
@@ -651,8 +714,35 @@ function onStepOf<P>(space: Space<P>, v: Value<P>, p: P, step: number): P {
   return space.fromScene([cx + v.radius * Math.cos(t), cy + v.radius * Math.sin(t)])
 }
 
-/** The point of a segment, a line or a circle nearest to a given one */
+/** The lines of a floor of tiles, and every other tile, in a sheet with four corners */
+function tilesOf<P>(
+  space: Space<P>,
+  [a, b, c, d]: readonly P[],
+  [across, deep]: readonly [number, number],
+): Extract<Value<P>, { kind: 'net' }> {
+  const at = (i: number, j: number) =>
+    space.along(space.along(a!, b!, i / across), space.along(d!, c!, i / across), j / deep)
+  const upTo = (n: number) => Array.from({ length: n + 1 }, (_, i) => i)
+  // Tile by tile, so that a picture can leave out what is behind the eye
+  const lines = [
+    ...upTo(across).flatMap((i) => upTo(deep - 1).map((j): [P, P] => [at(i, j), at(i, j + 1)])),
+    ...upTo(deep).flatMap((j) => upTo(across - 1).map((i): [P, P] => [at(i, j), at(i + 1, j)])),
+  ]
+  const tiles = upTo(across - 1).flatMap((i) =>
+    upTo(deep - 1).flatMap((j) =>
+      (i + j) % 2 ? [] : [[at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1)]],
+    ),
+  )
+  return { kind: 'net', lines, tiles }
+}
+
+/** The point of a segment, a line, a circle or a sheet nearest to a given one */
 function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
+  if (space.carry && (v.kind === 'segment' || v.kind === 'line' || v.kind === 'polygon'))
+    return nearestIn(
+      v as Extract<Value<Vec3>, { kind: 'segment' | 'line' | 'polygon' }>,
+      p as Vec3,
+    ) as P
   if (v.kind === 'circle') {
     const d = space.distance(v.center, p)
     // From the centre every point of the circle is as near: straight up, as a reader would expect

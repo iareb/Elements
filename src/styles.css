@@ -2269,6 +2269,16 @@ a.section-beside:hover {
   fill-opacity: 0.06;
 }
 
+/* The edge of a sheet in space, whole: dots are for what is behind */
+.stroke.rim {
+  stroke: var(--auxiliary);
+}
+
+/* Every other tile of a floor in space */
+.fill.tiles {
+  fill-opacity: 0.13;
+}
+
 /* Equal areas: a faint colour, and over it the pattern of the class (Patterns in FigureView.tsx) */
 .area {
   fill-opacity: var(--area-tint);
