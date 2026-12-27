@@ -16,6 +16,13 @@ heath-1908-2:
   year: 1908
   url: https://archive.org/details/thirteenbookseu00heibgoog
 
+heath-1908-3:
+  author: T. L. Heath
+  title: "The Thirteen Books of Euclid's Elements, vol. III: Books X–XIII and Appendix"
+  publisher: Cambridge University Press
+  year: 1908
+  url: https://archive.org/details/thirteenbookseu03heibgoog
+
 # The English translation by E. J. Townsend, authorised by Hilbert (copyright 1902); the copy read
 # is the 1950 reprint, with the same page numbers as cited. Facts are cited, nothing is copied.
 hilbert-1902:
@@ -34,6 +41,12 @@ petrunin-2025:
 
 # Encyclopedias on the web, for the history of Pythagoras' theorem. All rights reserved: cited for
 # facts, nothing is copied.
+huffman-pythagoreanism:
+  author: C. Huffman
+  title: 'Pythagoreanism, in The Stanford Encyclopedia of Philosophy (revised March 5, 2024)'
+  year: 2024
+  url: https://plato.stanford.edu/entries/pythagoreanism/
+
 huffman-2024:
   author: C. Huffman
   title: 'Pythagoras, in The Stanford Encyclopedia of Philosophy (revised February 5, 2024)'

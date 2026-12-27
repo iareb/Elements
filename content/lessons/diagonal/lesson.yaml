@@ -1,0 +1,211 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The diagonal of the square: no unit, however small, goes a whole number of times into the side
+# and into the diagonal. Folding a square gives a smaller one with the same problem. The letters of
+# the proof are Heath's, vol. III, pp. 19–20. Structure only: the text is in it.md.
+
+id: diagonal
+order: 502
+
+entries:
+  - id: common-measure
+    kind: definition
+    topic: figures
+    target: common-measure
+    sources:
+      - { source: heath-1908-3, at: { it: 'Libro X, Prop. 3, pp. 20–21' }, register: F-139 }
+  - id: diagonal-and-side
+    kind: proposition
+    target: statement
+    sources:
+      - { source: heath-1908-3, at: { it: 'nota alla Prop. X.2, pp. 19–20' }, register: F-139 }
+
+givens: [common-unit]
+
+scenes:
+  # A square of side 5, and its diagonal laid down along the squares, 7.07 long (V-102)
+  ruler:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [0, 0] }
+      B: { at: [5, 0] }
+      C: { at: [5, 5] }
+      D: { at: [0, 5] }
+      M: { at: [0, -1] }
+      R: { at: [8, -1] }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DA: { segment: [D, A] }
+      AC: { segment: [A, C] }
+      N: { along: { from: M, direction: [M, R], length: AC } }
+      MN: { segment: [M, N] }
+
+  # Two lengths, 10 and 6, and what the shorter lacks to be as long
+  rods:
+    space: euclidean
+    grid: unit
+    points:
+      A: { at: [0, 1] }
+      B: { at: [10, 1] }
+      C: { at: [0, 0] }
+      D: { at: [6, 0] }
+      E: { at: [10, 0] }
+    objects:
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E], role: auxiliary }
+
+  # ABCD folded so that AB falls on AC: B goes to F, the fold is AE. CFEG is the small square, and
+  # the same fold in it, from E, gives the next one, CHKL
+  fold:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0, 0], movable: true }
+      B: { at: [4, 0], movable: true }
+    objects:
+      C: { turn: { point: A, around: B, by: 90, clockwise: true } }
+      D: { turn: { point: B, around: A, by: 90 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DA: { segment: [D, A] }
+      AC: { segment: [A, C] }
+      F: { along: { from: A, direction: [A, C], length: AB } }
+      P: { turn: { point: A, around: F, by: 90 } }
+      across: { line: [F, P] }
+      side: { line: [B, C] }
+      E: { intersection: [across, side] }
+      AF: { segment: [A, F] }
+      CF: { segment: [C, F] }
+      AE: { segment: [A, E], role: auxiliary }
+      BE: { segment: [B, E] }
+      EF: { segment: [E, F] }
+      CE: { segment: [C, E] }
+      BAE: { angle: [B, A, E] }
+      EAF: { angle: [E, A, F] }
+      ABE: { angle: [A, B, E], right: true }
+      AFE: { angle: [A, F, E], right: true }
+      EFC: { angle: [E, F, C], right: true }
+      ECF: { angle: [E, C, F] }
+      CEF: { angle: [C, E, F] }
+      G: { carry: { point: C, from: F, to: E } }
+      EG: { segment: [E, G] }
+      GC: { segment: [G, C] }
+      H: { along: { from: E, direction: [E, C], length: EF } }
+      Q: { turn: { point: E, around: H, by: 90 } }
+      across2: { line: [H, Q] }
+      side2: { line: [C, F] }
+      K: { intersection: [across2, side2] }
+      L: { carry: { point: C, from: H, to: K } }
+      CH: { segment: [C, H] }
+      HK: { segment: [H, K] }
+      KL: { segment: [K, L] }
+      LC: { segment: [L, C] }
+      ABCD: { polygon: [A, B, C, D] }
+      CFEG: { polygon: [C, F, E, G] }
+      CHKL: { polygon: [C, H, K, L] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: ruler
+    kind: activity
+    level: 1
+    scene: ruler
+    show: [AB, BC, CD, DA, AC, MN]
+    quiet: [M, N, R]
+    labels: { AB: '5', MN: '?' }
+    arrive: { MN: AC }
+    questions:
+      - { id: seven, choose: [less, exactly, more], answer: more }
+    register: [V-102]
+  - id: common-measure
+    kind: exploration
+    level: 2
+    scene: rods
+    show: [AB, CD, DE]
+    labels: { AB: '10', CD: '6', DE: '4' }
+    questions:
+      - { id: largest-unit, number: { answer: 2 } }
+    register: [F-139]
+  - id: fold
+    kind: activity
+    level: 2
+    scene: fold
+    show: [AB, BC, CD, DA, AF, CF, AE, BE, CE, EF]
+    quiet: [P, G, H, K, L, Q]
+    questions:
+      - { id: same-as-the-fold, touch: [CF, CE, AF], answer: CF }
+    register: [V-103]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: fold
+    show: [AB, BC, CD, DA, AC]
+    labels: { AB: a, AC: d }
+    register: [F-139]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: fold
+    register: [F-139, V-103]
+    steps:
+      - id: suppose
+        show: [AB, BC, CD, DA, AC]
+        labels: { AB: a, AC: d }
+        refs: [given.common-unit]
+      - id: first-fold
+        show: [AB, BC, CD, DA, AC, AE, ABE, AFE]
+        equal: [[AB, AF], [BE, EF], [BAE, EAF]]
+        refs: [prop.I.4]
+        measure:
+          - { equal: [AB, AF] }
+          - { equal: [BE, EF] }
+      - id: small-square
+        show: [AB, BC, CD, DA, AC, EG, GC, EFC]
+        equal: [[BE, EF, CF], [ECF, CEF]]
+        refs: [prop.I.8, prop.I.32, prop.I.6, step.first-fold]
+        measure:
+          - { equal: [BE, EF, CF] }
+          - { equal: [ECF, CEF] }
+      - id: same-unit
+        show: [AB, BC, CD, DA, AF, EF, EG, GC, BE]
+        highlight: [CF, CE]
+        refs: [given.common-unit, step.small-square]
+        measure:
+          - { sum: [AF, CF], equals: AC }
+          - { sum: [BE, CE], equals: BC }
+      - id: less-than-half
+        show: [AB, BC, CD, DA, AC, EG, GC, CE]
+        equal: [[BE, EF, CF]]
+        refs: [prop.I.47, step.small-square]
+        measure:
+          - { greater: [CE, CF] }
+          - { sum: [BE, CE], equals: BC }
+      - id: again
+        show: [ABCD, CFEG, CHKL, AB, BC, CD, DA, AC, CE, CF, EF, EG, GC]
+        refs: [step.same-unit, step.less-than-half]
+      - id: impossible
+        show: [ABCD, CFEG, CHKL, AB, BC, CD, DA, AC, CE, CF, EF, EG, GC]
+        refs: [given.common-unit, step.again]
+  - id: history
+    kind: note
+    level: 3
+    sources:
+      - { source: heath-1908-1, at: { it: 'Introduzione, cap. IX, § 6, p. 136' }, register: F-140 }
+      - {
+          source: heath-1908-3,
+          at: { it: 'nota introduttiva al Libro X, pp. 1–2' },
+          register: F-140,
+        }
+      - { source: huffman-pythagoreanism, at: { it: '§ 3.4' }, register: F-141 }
+  - id: in-practice
+    kind: return
+    level: 2
+    questions:
+      - { id: one-metre, number: { answer: 141 } }
+    register: [V-104]

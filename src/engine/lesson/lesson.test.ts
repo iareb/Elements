@@ -71,6 +71,7 @@ describe('the content', () => {
       'waves',
       'angle-sum',
       'similarity',
+      'diagonal',
       'great-circles',
       'spherical-triangles',
       'euclid-on-the-sphere',
@@ -369,7 +370,7 @@ describe('"Consulta" with nothing typed', () => {
     const numbers = titles('proposition').flatMap(
       (t) => t.match(/(?:Proposizione |\()(I+\.\d+)/)?.[1] ?? [],
     )
-    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.8'])
+    expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.6'])
     expect(numbers.at(-1)).toBe('III.31')
   })
 
@@ -392,6 +393,7 @@ describe('"Consulta" with nothing typed', () => {
     // Cited by the steps, with no lesson planned of their own
     expect(closed.map((r) => r.title)).toEqual([
       'Proposizione I.3',
+      'Proposizione I.6 · Due angoli uguali, due lati uguali',
       'Proposizione I.8 · Tre lati',
       'Proposizione I.10',
       'Proposizione I.11',

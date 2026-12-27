@@ -264,6 +264,11 @@ prop.I.3:
   label: { it: I.3 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 3, p. 246' }, register: F-67 }]
 
+prop.I.6:
+  kind: proposition
+  label: { it: I.6 }
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 6, pp. 255–256' }, register: F-142 }]
+
 prop.I.8:
   kind: proposition
   label: { it: I.8 }

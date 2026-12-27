@@ -31,6 +31,7 @@ describe('what a lesson rests on', () => {
       'i16',
       'i47',
       'angle-sum',
+      'diagonal',
       'hyperbolic-parallels',
       'at-most-180',
       'consistency',

@@ -20,7 +20,7 @@ title: Figure e numeri
 Punti scritti con i numeri, onde da disegnare, e figure che crescono senza cambiare forma.
 
 ## area spaces
-title: Altri spazi
+title: Geometrie non euclidee
 
 Che cosa resta vero, e che cosa cambia, quando lo spazio non è piatto.
 
@@ -30,52 +30,52 @@ title: Più avanti
 Dove porterà il percorso.
 
 ## theme foundations
-title: Le fondamenta
+title: Spazi e postulati
 
 Che cos’è uno spazio, e da quali regole parte Euclide.
 
 ## theme first-steps
-title: Primi passi
+title: Geometria di base
 
 Figure da guardare, piegare e misurare, prima di ogni dimostrazione.
 
 ## theme triangles
-title: Triangoli uguali
+title: Geometria euclidea: triangoli
 
 Costruire un triangolo, riconoscere quando due sono uguali, e i primi teoremi sugli angoli.
 
 ## theme parallels
-title: Parallele
+title: Geometria euclidea: parallele
 
 Quando due rette non si incontrano, e perché gli angoli di un triangolo fanno 180°.
 
 ## theme pythagoras
-title: Pitagora e il cerchio
+title: Geometria euclidea: Pitagora
 
 Il teorema di Pitagora, il suo inverso, e l’angolo nel semicerchio.
 
 ## theme circle
-title: Il cerchio e le onde
+title: Goniometria
 
-Un punto diventa due numeri. Poi comincia a girare, e i due numeri disegnano un’onda.
+Misurare gli angoli con un punto che gira su un cerchio: coordinate, seno, coseno e onde.
 
 ## theme similar
-title: Figure simili
+title: Similitudine
 
-Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è.
+Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è. E una diagonale che nessun righello misura.
 
 ## theme sphere
-title: Sulla sfera
+title: Geometria sferica
 
-Che cosa diventa la geometria su un mondo rotondo.
+Triangoli e strade più brevi su un mondo rotondo.
 
 ## theme hyperbolic
-title: Il piano iperbolico
+title: Geometria iperbolica
 
 Lo spazio in cui il quinto postulato non vale.
 
 ## theme curvature-theme
-title: Il quinto postulato e la curvatura
+title: Quinto postulato e curvatura
 
 Perché il quinto postulato ha fatto discutere tanto, e che cosa tiene insieme i tre spazi.
 

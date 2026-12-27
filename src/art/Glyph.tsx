@@ -570,6 +570,21 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       </>
     )
   },
+  // A square, its diagonal, and the small square that folding leaves in the corner
+  diagonal: () => {
+    const corner: P = [52, 14]
+    const e: P = [52, 14 + 38 * (2 - Math.SQRT2)]
+    const half = (38 * (2 - Math.SQRT2)) / 2
+    const f: P = [52 - half, 14 + half]
+    const g: P = [52 + half, 14 + half]
+    return (
+      <>
+        {line('M14 14 H52 V52 H14 Z')}
+        {line(path([[14, 52], corner]))}
+        {line(path([corner, f, e, g], true), 'thin filled')}
+      </>
+    )
+  },
   coordinates: () => (
     <>
       {[16, 28, 40, 52].map((n) => (

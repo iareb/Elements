@@ -252,6 +252,11 @@ title: Proposizione I.5 · Triangoli isosceli
 
 Nei triangoli isosceli gli angoli alla base sono uguali fra loro; e, se si prolungano i lati uguali, sono uguali fra loro anche gli angoli sotto la base.
 
+## ref prop.I.6
+title: Proposizione I.6 · Due angoli uguali, due lati uguali
+
+Se in un triangolo due angoli sono uguali fra loro, sono uguali fra loro anche i lati opposti a quegli angoli.
+
 ## ref prop.I.15
 title: Proposizione I.15 · Angoli opposti al vertice
 
