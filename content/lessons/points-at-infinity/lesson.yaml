@@ -1,0 +1,266 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# One point more for every direction, where parallel lines meet, and all of them on one line. Seen
+# from a point above the sheet: points become lines through it, lines become sheets. Then the
+# sphere, and the Klein disk, whose points at infinity are another thing. The text is in it.md.
+
+id: points-at-infinity
+order: 952
+
+entries:
+  - id: ideal-point
+    kind: definition
+    topic: spaces
+    target: direction
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 121' }, register: F-165 }
+  - id: ideal-line
+    kind: definition
+    topic: spaces
+    target: line
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 121' }, register: F-165 }
+
+givens: [sheet]
+assumptions:
+  sheets-share-a-line:
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 122' }, register: F-163 }
+
+scenes:
+  # The line through P and C turns as C goes round
+  turning:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [-2, -1] }
+      B: { at: [2, -1] }
+      P: { at: [0, 0.6] }
+      C: { at: [0.8, -0.2], movable: true, on: round }
+    objects:
+      round: { circle: { center: P, radius: 1 }, role: auxiliary }
+      AB: { line: [A, B] }
+      PC: { line: [P, C] }
+      X: { intersection: [AB, PC], optional: true }
+    degenerate:
+      - { when: { coincident: [P, C] }, response: keep-last-valid }
+
+  # Looking at a line of the ground from O, farther and farther
+  looking:
+    space: solid
+    facing: [16, -40]
+    points:
+      O: { at: [0, 0, 2] }
+      G1: { at: [-3, -1, 0] }
+      G2: { at: [3, -1, 0] }
+      G3: { at: [3, 10, 0] }
+      G4: { at: [-3, 10, 0] }
+      A: { at: [1.2, 0, 0] }
+      B: { at: [1.2, 10, 0] }
+      P: { at: [1.2, 3, 0], movable: true, on: AB }
+    objects:
+      ground: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      AB: { segment: [A, B] }
+      OP: { segment: [O, P] }
+      W: { carry: { point: O, from: A, to: B } }
+      OW: { segment: [O, W] }
+
+  # From O: a and b cross in X, a and c are parallel. Every line has its sheet through O
+  sheets:
+    space: solid
+    facing: [22, -58]
+    points:
+      O: { at: [0, 0, 2.4] }
+      G1: { at: [-4, -4, 0] }
+      G2: { at: [4, -4, 0] }
+      G3: { at: [4, 4, 0] }
+      G4: { at: [-4, 4, 0] }
+      A: { at: [-1.6, -4, 0] }
+      B: { at: [-1.6, 4, 0] }
+      C: { at: [2.8, -4, 0] }
+      D: { at: [-4, 0.6, 0] }
+      E: { at: [2, -4, 0] }
+      F: { at: [2, 4, 0] }
+      L1: { at: [-3, -4, 2.4] }
+      L2: { at: [3, -4, 2.4] }
+      L3: { at: [3, 4, 2.4] }
+      L4: { at: [-3, 4, 2.4] }
+      I: { at: [0, 4, 2.4] }
+      J: { at: [0, -4, 2.4] }
+      P: { at: [2, 1, 0], movable: true, on: ground }
+    objects:
+      ground: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      EF: { segment: [E, F] }
+      OP: { segment: [O, P] }
+      OAB: { polygon: [O, A, B] }
+      OCD: { polygon: [O, C, D] }
+      OEF: { polygon: [O, E, F] }
+      X: { intersection: [AB, CD] }
+      OX: { segment: [O, X] }
+      OI: { segment: [O, I] }
+      OJ: { segment: [O, J] }
+      IJ: { segment: [I, J] }
+      level: { polygon: [L1, L2, L3, L4] }
+
+  # A sheet and its lines seen from the centre of a ball: E and E1 are opposite, on the equator
+  ball:
+    space: sphere
+    facing: [-24, 20]
+    points:
+      E: { at: [0, 0] }
+      E2: { at: [0, 70] }
+      A: { at: [-38, 40], movable: true }
+      B: { at: [-60, 10], movable: true }
+    objects:
+      edge: { line: [E, E2] }
+      EA: { line: [E, A] }
+      EB: { line: [E, B] }
+
+  # In the hyperbolic plane every line has two ends
+  klein:
+    space: poincare-disk
+    projection: klein
+    points:
+      A: { at: [-0.4, -0.15], movable: true }
+      B: { at: [0.35, -0.25], movable: true }
+      P: { at: [0, 0.3], movable: true }
+    objects:
+      AB: { line: [A, B] }
+      I: { ideal: [A, B] }
+      J: { ideal: [B, A] }
+      PI: { line: [P, I] }
+      PJ: { line: [P, J] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, P] }, response: keep-last-valid }
+
+  # A stretch of road, and its middle found in the picture with two diagonals
+  road:
+    space: solid
+    facing: [24, -40]
+    eye: { at: O, glass: glass }
+    points:
+      O: { at: [0, -4, 2] }
+      G1: { at: [-2.4, 0, 0] }
+      G2: { at: [2.4, 0, 0] }
+      G3: { at: [2.4, 0, 2.4] }
+      G4: { at: [-2.4, 0, 2.4] }
+      A: { at: [-1.6, 0.4, 0] }
+      B: { at: [1.6, 0.4, 0] }
+      C: { at: [1.6, 9, 0] }
+      D: { at: [-1.6, 9, 0] }
+    objects:
+      glass: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      ABCD: { polygon: [A, B, C, D], role: auxiliary }
+      AC: { segment: [A, C] }
+      BD: { segment: [B, D] }
+      M: { intersection: [AC, BD] }
+      K: { along: { from: A, direction: [A, D], times: 0.5 } }
+      H: { along: { from: B, direction: [B, C], times: 0.5 } }
+      KH: { segment: [K, H] }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: turning
+    kind: activity
+    level: 2
+    scene: turning
+    show: [AB, PC, round, A, B, P, C, X]
+    parts: [[AB], [PC]]
+    questions:
+      - { id: where-to, choose: [stops, other-side, same-side], answer: other-side }
+    register: [V-120]
+  - id: direction
+    kind: exploration
+    level: 2
+    scene: looking
+    show: [O, ground, AB, P, OP, OW]
+    quiet: [G1, G2, G3, G4, A, B, W]
+    parts: [[AB], [OP], [OW]]
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 121' }, register: F-165 }
+  - id: statement
+    kind: statement
+    level: 2
+    scene: sheets
+    show: [ground, AB, CD, EF, X]
+    quiet: [G1, G2, G3, G4]
+    parts: [[AB], [CD, EF]]
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 121' }, register: F-165 }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: sheets
+    register: [F-163, F-166]
+    steps:
+      - id: point
+        show: [O, ground, P, OP]
+        quiet: [G1, G2, G3, G4]
+        parts: [[OP]]
+        refs: [given.sheet, post.1]
+      - id: line
+        show: [O, ground, AB, OAB, A, B]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, OAB]]
+        refs: [step.point]
+      - id: crossing
+        show: [O, ground, AB, CD, OAB, OCD, X, OX]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, OAB], [CD, OCD], [OX]]
+        refs: [step.line, assume.sheets-share-a-line]
+        measure:
+          - { concurrent: [AB, CD, OX] }
+      - id: parallel
+        show: [O, ground, AB, EF, OAB, OEF, IJ]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, OAB], [EF, OEF], [IJ]]
+        refs: [step.line, assume.sheets-share-a-line, def.23]
+      - id: level
+        show: [O, ground, AB, OAB, level, IJ]
+        quiet: [G1, G2, G3, G4, L1, L2, L3, L4]
+        parts: [[AB, OAB], [level], [IJ]]
+        refs: [step.parallel, assume.sheets-share-a-line]
+  - id: line
+    kind: exploration
+    level: 3
+    scene: sheets
+    show: [O, ground, level, AB, EF, IJ]
+    quiet: [G1, G2, G3, G4, L1, L2, L3, L4]
+    parts: [[AB], [level], [IJ]]
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, pp. 121–123' }, register: F-166 }
+  - id: ball
+    kind: exploration
+    level: 3
+    scene: ball
+    show: [edge, EA, EB, E, A, B]
+    quiet: [E2]
+    parts: [[EA], [EB], [edge]]
+    questions:
+      - { id: how-many, choose: [one, two], answer: one }
+    register: [V-121]
+  - id: two-infinities
+    kind: exploration
+    level: 3
+    scene: klein
+    show: [AB, PI, PJ, I, J, P, A, B]
+    parts: [[AB], [PI, PJ]]
+    register: [V-122]
+  - id: history
+    kind: note
+    level: 2
+    sources:
+      - { source: riverside-2007, at: { it: 'sezione III.1, p. 47' }, register: F-167 }
+  - id: in-practice
+    kind: return
+    level: 2
+    scene: road
+    from-eye: true
+    show: [glass, ABCD, AC, BD, M, KH]
+    quiet: [G1, G2, G3, G4, A, B, C, D, K, H]
+    parts: [[AC, BD], [KH]]
+    questions:
+      - { id: middle, choose: [higher, half, lower], answer: higher, reveal: figure }
+    register: [V-123]

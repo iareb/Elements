@@ -692,6 +692,37 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       </>
     )
   },
+  perspective: () => (
+    <>
+      {line('M4 22H60', 'faint')}
+      {[30, 36, 45].map((y) => {
+        const w = (y - 22) * 0.72
+        return <g key={y}>{line(`M${32 - w} ${y}H${32 + w}`, 'faint')}</g>
+      })}
+      {part('M8 56L32 22', 1)}
+      {part('M56 56L32 22', 2)}
+      {dot([32, 22])}
+    </>
+  ),
+  'points-at-infinity': () => (
+    <>
+      {line('M4 18H60', 'faint')}
+      {part('M8 58L32 18', 1)}
+      {part('M30 58L32 18', 1)}
+      {part('M34 58L52 18', 2)}
+      {part('M56 58L52 18', 2)}
+      {dot([32, 18])}
+      {dot([52, 18])}
+    </>
+  ),
+  desargues: () => (
+    <>
+      {line('M32 4L12 52M32 4L34 60M32 4L56 48', 'faint')}
+      {part('M23.7 24L32.7 24L42.8 23.8Z', 1)}
+      {part('M12 52L34 60L56 48Z', 2)}
+      {dot([32, 4])}
+    </>
+  ),
   'gauss-bonnet': () => (
     <>
       {line('M8 40Q20 20 34 14Q50 22 58 36Q44 42 36 54Q20 50 8 40Z')}

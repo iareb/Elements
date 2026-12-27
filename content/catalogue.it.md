@@ -84,6 +84,11 @@ title: Quinto postulato e curvatura
 
 Perché il quinto postulato ha fatto discutere tanto, e che cosa tiene insieme i tre spazi.
 
+## theme projective
+title: Geometria proiettiva
+
+Che cosa resta di una figura quando la guardi da un altro posto. Binari che si incontrano, un punto in più per ogni direzione, e due triangoli in prospettiva.
+
 ## theme later
 title: Approfondimenti
 

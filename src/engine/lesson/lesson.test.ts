@@ -89,6 +89,9 @@ describe('the content', () => {
       'consistency',
       'curvature',
       'hilbert',
+      'perspective',
+      'points-at-infinity',
+      'desargues',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -738,7 +741,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

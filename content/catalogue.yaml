@@ -32,6 +32,7 @@ themes:
       area: spaces,
       items: [fifth-postulate, at-most-180, consistency, curvature, hilbert],
     }
+  - { id: projective, area: spaces, items: [perspective, points-at-infinity, desargues] }
   - { id: later, area: beyond, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:

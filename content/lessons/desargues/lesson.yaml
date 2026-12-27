@@ -1,0 +1,424 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Desargues' theorem: a triangle and its shadow on two sheets, where it is almost seen; then two
+# triangles on one sheet, lifted off it with two lamps; the short way, with parallel sides; and a
+# plane where it fails. Structure only: the text is in it.md.
+
+id: desargues
+order: 953
+
+entries:
+  - id: desargues-theorem
+    kind: proposition
+    target: statement
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 15.5, p. 125' }, register: F-168 }
+      - { source: riverside-2007, at: { it: 'Teorema IV.5, p. 71' }, register: F-168 }
+
+givens: [shadow, drawing]
+assumptions:
+  sheets-share-a-line:
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 122' }, register: F-163 }
+
+scenes:
+  # A cut-out triangle standing on an upright sheet, a lamp at O and the shadow on the floor
+  book:
+    space: solid
+    facing: [24, 38]
+    points:
+      O: { at: [0, -3, 4] }
+      W1: { at: [-3.2, 0, 0] }
+      W2: { at: [3.2, 0, 0] }
+      W3: { at: [3.2, 0, 2.6] }
+      W4: { at: [-3.2, 0, 2.6] }
+      F2: { at: [3.2, 5.5, 0] }
+      F1: { at: [-3.2, 5.5, 0] }
+      A: { at: [0.2, 0, 2.4], movable: true, on: sheet }
+      B: { at: [-0.6, 0, 0.9], movable: true, on: sheet }
+      C: { at: [1, 0, 1.6], movable: true, on: sheet }
+    objects:
+      sheet: { polygon: [W1, W2, W3, W4], role: auxiliary }
+      floor: { polygon: [W1, W2, F2, F1], role: auxiliary }
+      spine: { segment: [W1, W2] }
+      ABC: { polygon: [A, B, C] }
+      A′: { cast: { of: A, from: O, on: floor } }
+      B′: { cast: { of: B, from: O, on: floor } }
+      C′: { cast: { of: C, from: O, on: floor } }
+      A′B′C′: { polygon: [A′, B′, C′] }
+      OA′: { segment: [O, A′], role: auxiliary }
+      OB′: { segment: [O, B′], role: auxiliary }
+      OC′: { segment: [O, C′], role: auxiliary }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      A′B′: { segment: [A′, B′] }
+      B′C′: { segment: [B′, C′] }
+      C′A′: { segment: [C′, A′] }
+      X: { intersection: [BC, B′C′], optional: true }
+      Y: { intersection: [CA, C′A′], optional: true }
+      Z: { intersection: [AB, A′B′], optional: true }
+      CX: { segment: [C, X] }
+      C′X: { segment: [C′, X] }
+      AY: { segment: [A, Y] }
+      A′Y: { segment: [A′, Y] }
+      AZ: { segment: [A, Z] }
+      A′Z: { segment: [A′, Z] }
+      wall: { polygon: [O, B′, C′] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # Two triangles on one sheet, in perspective from O
+  flat:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0], movable: true }
+      A: { at: [-0.9, -1.7], movable: true }
+      B: { at: [-2.9, -1.4], movable: true }
+      C: { at: [-2, -2.4], movable: true }
+      A′: { at: [-1.998, -3.774], movable: true, on: a }
+      B′: { at: [-4.031, -1.946], movable: true, on: b }
+      C′: { at: [-3.32, -3.984], movable: true, on: c }
+    objects:
+      a: { line: [O, A], role: auxiliary }
+      b: { line: [O, B], role: auxiliary }
+      c: { line: [O, C], role: auxiliary }
+      ABC: { polygon: [A, B, C] }
+      A′B′C′: { polygon: [A′, B′, C′] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      AB: { segment: [A, B] }
+      B′C′: { segment: [B′, C′] }
+      C′A′: { segment: [C′, A′] }
+      A′B′: { segment: [A′, B′] }
+      X: { intersection: [BC, B′C′], optional: true }
+      Y: { intersection: [CA, C′A′], optional: true }
+      Z: { intersection: [AB, A′B′], optional: true }
+      CX: { segment: [C, X] }
+      C′X: { segment: [C′, X] }
+      AY: { segment: [A, Y] }
+      A′Y: { segment: [A′, Y] }
+      AZ: { segment: [A, Z] }
+      A′Z: { segment: [A′, Z] }
+      XY: { line: [X, Y] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [O, A, B] }, response: keep-last-valid }
+      - { when: { collinear: [O, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [O, A, C] }, response: keep-last-valid }
+
+  # The same drawing on the floor, with two lamps on a pole over O. PQR hangs in the air: its
+  # shadows are ABC from the upper lamp, A′B′C′ from the lower one
+  lamps:
+    space: solid
+    facing: [24, 128]
+    points:
+      O: { at: [0, 0, 0] }
+      S: { at: [0, 0, 2.2] }
+      T: { at: [0, 0, 4] }
+      A: { at: [-0.9, -1.7, 0] }
+      B: { at: [-2.9, -1.4, 0] }
+      C: { at: [-2, -2.4, 0] }
+      A′: { at: [-1.998, -3.774, 0] }
+      B′: { at: [-4.031, -1.946, 0] }
+      C′: { at: [-3.32, -3.984, 0] }
+      F1: { at: [0.8, 1.4, 0] }
+      F2: { at: [-5.8, 1.4, 0] }
+      F3: { at: [-5.8, -4.8, 0] }
+      F4: { at: [0.8, -4.8, 0] }
+    objects:
+      floor: { polygon: [F1, F2, F3, F4], role: auxiliary }
+      OT: { segment: [O, T] }
+      OA′: { segment: [O, A′], role: auxiliary }
+      OB′: { segment: [O, B′], role: auxiliary }
+      OC′: { segment: [O, C′], role: auxiliary }
+      ABC: { polygon: [A, B, C] }
+      A′B′C′: { polygon: [A′, B′, C′] }
+      TA: { segment: [T, A] }
+      TB: { segment: [T, B] }
+      TC: { segment: [T, C] }
+      SA′: { segment: [S, A′] }
+      SB′: { segment: [S, B′] }
+      SC′: { segment: [S, C′] }
+      P: { intersection: [TA, SA′] }
+      Q: { intersection: [TB, SB′] }
+      R: { intersection: [TC, SC′] }
+      PQR: { polygon: [P, Q, R] }
+      QR: { segment: [Q, R] }
+      BC: { segment: [B, C] }
+      B′C′: { segment: [B′, C′] }
+      CA: { segment: [C, A] }
+      AB: { segment: [A, B] }
+      C′A′: { segment: [C′, A′] }
+      A′B′: { segment: [A′, B′] }
+      X: { intersection: [BC, B′C′] }
+      Y: { intersection: [CA, C′A′] }
+      Z: { intersection: [AB, A′B′] }
+      RX: { segment: [R, X] }
+      CX: { segment: [C, X] }
+      C′X: { segment: [C′, X] }
+      PY: { segment: [P, Y] }
+      PZ: { segment: [P, Z] }
+      AY: { segment: [A, Y] }
+      A′Y: { segment: [A′, Y] }
+      AZ: { segment: [A, Z] }
+      A′Z: { segment: [A′, Z] }
+      XY: { segment: [X, Y] }
+
+  # C′ and B′ are built with parallels: B′C′ to BC and C′A′ to CA. A′B′ comes out parallel to AB
+  parallel:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0], movable: true }
+      A: { at: [1.6, 1.2], movable: true }
+      B: { at: [2.2, -0.1], movable: true }
+      C: { at: [1.2, -1], movable: true }
+      A′: { at: [3.04, 2.28], movable: true, on: a }
+    objects:
+      a: { line: [O, A], role: auxiliary }
+      b: { line: [O, B], role: auxiliary }
+      c: { line: [O, C], role: auxiliary }
+      U: { carry: { point: A′, from: A, to: C } }
+      ca: { line: [A′, U], role: auxiliary }
+      C′: { intersection: [ca, c] }
+      V: { carry: { point: C′, from: C, to: B } }
+      cb: { line: [C′, V], role: auxiliary }
+      B′: { intersection: [cb, b] }
+      ABC: { polygon: [A, B, C] }
+      A′B′C′: { polygon: [A′, B′, C′] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      AB: { segment: [A, B] }
+      B′C′: { segment: [B′, C′] }
+      C′A′: { segment: [C′, A′] }
+      A′B′: { segment: [A′, B′] }
+      OAB: { angle: [O, A, B] }
+      OA′B′: { angle: [O, A′, B′] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [O, A, B] }, response: keep-last-valid }
+      - { when: { collinear: [O, B, C] }, response: keep-last-valid }
+      - { when: { collinear: [O, A, C] }, response: keep-last-valid }
+      - { when: { coincident: [O, A′] }, response: keep-last-valid }
+
+  # Moulton's plane: above the line EF a line that rises to the right goes on with half the slope.
+  # Only B′C′ is bent here: from H it goes to X, and not to W, where the straight one would go
+  bent:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      A: { at: [-1.5, -1.9] }
+      B: { at: [-2.4, -1.7] }
+      C: { at: [-2.5, -1.1] }
+      A′: { at: [-2.055, -2.603] }
+      B′: { at: [-5.28, -3.74] }
+      C′: { at: [-4.575, -2.013] }
+      E: { at: [-6, 0.15] }
+      F: { at: [1, 0.15] }
+    objects:
+      EF: { segment: [E, F], role: auxiliary }
+      OA′: { segment: [O, A′], role: auxiliary }
+      OB′: { segment: [O, B′], role: auxiliary }
+      OC′: { segment: [O, C′], role: auxiliary }
+      ABC: { polygon: [A, B, C] }
+      A′B′C′: { polygon: [A′, B′, C′] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      AB: { segment: [A, B] }
+      B′C′: { segment: [B′, C′] }
+      C′A′: { segment: [C′, A′] }
+      A′B′: { segment: [A′, B′] }
+      W: { intersection: [BC, B′C′] }
+      H: { intersection: [B′C′, EF] }
+      K: { corner: [H, W] }
+      N: { along: { from: K, direction: [K, W], times: 0.5 } }
+      HN: { segment: [H, N] }
+      X: { intersection: [HN, BC] }
+      Y: { intersection: [CA, C′A′] }
+      Z: { intersection: [AB, A′B′] }
+      BW: { segment: [B, W] }
+      B′H: { segment: [B′, H] }
+      HX: { segment: [H, X] }
+      HW: { segment: [H, W], role: auxiliary }
+      AY: { segment: [A, Y] }
+      A′Y: { segment: [A′, Y] }
+      AZ: { segment: [A, Z] }
+      A′Z: { segment: [A′, Z] }
+      WY: { segment: [W, Y] }
+
+  # A door ajar, a lamp and the shadow of the door on the floor
+  door:
+    space: solid
+    facing: [26, 40]
+    points:
+      O: { at: [0.4, -2.5, 3.2] }
+      A: { at: [-0.8, 0, 0] }
+      B: { at: [0.8, 0, 0] }
+      C: { at: [0.8, 0, 2] }
+      D: { at: [-0.8, 0, 2] }
+      F1: { at: [-3, -3, 0] }
+      F2: { at: [2.4, -3, 0] }
+      F3: { at: [2.4, 5, 0] }
+      F4: { at: [-3, 5, 0] }
+    objects:
+      floor: { polygon: [F1, F2, F3, F4], role: auxiliary }
+      ABCD: { polygon: [A, B, C, D], role: auxiliary }
+      C′: { cast: { of: C, from: O, on: floor } }
+      D′: { cast: { of: D, from: O, on: floor } }
+      ABC′D′: { polygon: [A, B, C′, D′], role: auxiliary }
+      CD: { segment: [C, D] }
+      C′D′: { segment: [C′, D′] }
+      OC′: { segment: [O, C′], role: auxiliary }
+      OD′: { segment: [O, D′], role: auxiliary }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: shadow
+    kind: activity
+    level: 2
+    scene: book
+    show: [O, sheet, floor, ABC, A′B′C′, OA′, OB′, OC′, BC, B′C′, CX, C′X, X]
+    quiet: [W1, W2, W3, W4, F1, F2]
+    parts: [[ABC], [A′B′C′], [BC, B′C′, CX, C′X]]
+    questions:
+      - {
+          id: where-meet,
+          choose: [on-floor-only, on-spine, never],
+          answer: on-spine,
+          reveal: figure,
+        }
+    register: [V-124]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: flat
+    show: [O, a, b, c, ABC, A′B′C′, BC, CA, AB, B′C′, C′A′, A′B′, CX, C′X, AY, A′Y, AZ, A′Z, XY]
+    parts: [[ABC, BC, CA, AB, CX, AY, AZ], [A′B′C′, B′C′, C′A′, A′B′, C′X, A′Y, A′Z], [XY]]
+    measure:
+      - { aligned: [X, Y, Z] }
+  - id: in-space
+    kind: proof
+    level: 2
+    scene: book
+    register: [F-163, F-169]
+    steps:
+      - id: wall
+        show: [O, sheet, floor, BC, B′C′, wall]
+        quiet: [W1, W2, W3, W4, F1, F2]
+        parts: [[BC], [B′C′], [wall]]
+        refs: [given.shadow]
+      - id: meet
+        show: [O, sheet, floor, BC, B′C′, CX, C′X, X]
+        quiet: [W1, W2, W3, W4, F1, F2]
+        parts: [[BC, CX], [B′C′, C′X]]
+        refs: [step.wall]
+      - id: spine
+        show: [sheet, floor, ABC, A′B′C′, CX, C′X, spine]
+        quiet: [W1, W2, W3, W4, F1, F2]
+        parts: [[ABC, CX], [A′B′C′, C′X], [spine]]
+        refs: [step.meet, assume.sheets-share-a-line]
+      - id: three
+        show: [sheet, floor, ABC, A′B′C′, CX, C′X, AY, A′Y, AZ, A′Z, spine]
+        quiet: [W1, W2, W3, W4, F1, F2]
+        parts: [[ABC, CX, AY, AZ], [A′B′C′, C′X, A′Y, A′Z], [spine]]
+        refs: [step.spine]
+        measure:
+          - { aligned: [X, Y, Z] }
+  - id: lifted
+    kind: proof
+    level: 3
+    scene: lamps
+    register: [F-163, V-125]
+    steps:
+      - id: drawing
+        facing: [58, 128]
+        show: [floor, O, OA′, OB′, OC′, ABC, A′B′C′]
+        quiet: [F1, F2, F3, F4]
+        parts: [[ABC], [A′B′C′]]
+        refs: [given.drawing]
+      - id: lamps
+        show: [floor, OT, S, ABC, A′B′C′, A, A′, OA′, TA, SA′, P]
+        quiet: [F1, F2, F3, F4]
+        parts: [[TA, ABC], [SA′, A′B′C′]]
+        refs: [step.drawing]
+      - id: hanging
+        show: [floor, S, T, OT, ABC, A′B′C′, TA, TB, TC, SA′, SB′, SC′, PQR]
+        quiet: [F1, F2, F3, F4, A, B, C, A′, B′, C′]
+        parts: [[TA, TB, TC, ABC], [SA′, SB′, SC′, A′B′C′], [PQR]]
+        refs: [step.lamps]
+      - id: touch-down
+        show: [floor, PQR, ABC, A′B′C′, CX, C′X, RX]
+        quiet: [F1, F2, F3, F4]
+        parts: [[ABC, CX], [A′B′C′, C′X], [PQR, RX]]
+        refs: [step.hanging]
+        measure:
+          - { concurrent: [BC, B′C′, QR] }
+      - id: one-line
+        show: [floor, PQR, RX, PY, PZ, XY, Z, ABC, A′B′C′]
+        quiet: [F1, F2, F3, F4, A, B, C, A′, B′, C′]
+        parts: [[ABC], [A′B′C′], [PQR, RX, PY, PZ]]
+        refs: [step.touch-down, assume.sheets-share-a-line]
+        measure:
+          - { aligned: [X, Y, Z] }
+  - id: parallel-sides
+    kind: exploration
+    level: 3
+    scene: parallel
+    show: [O, a, b, c, ABC, A′B′C′, BC, CA, AB, B′C′, C′A′, A′B′, OAB, OA′B′]
+    parts: [[ABC, BC, CA, AB], [A′B′C′, B′C′, C′A′, A′B′]]
+    equal: [[OAB, OA′B′]]
+    measure:
+      - { equal: [OAB, OA′B′] }
+    sources:
+      - { source: petrunin-2025, at: { it: 'Teorema 15.5, pp. 125–126' }, register: F-170 }
+  - id: bent
+    kind: exploration
+    level: 4
+    scene: bent
+    show:
+      [
+        EF,
+        O,
+        OA′,
+        OB′,
+        OC′,
+        ABC,
+        A′B′C′,
+        CA,
+        AB,
+        C′A′,
+        A′B′,
+        BW,
+        B′H,
+        HX,
+        HW,
+        X,
+        W,
+        AY,
+        A′Y,
+        AZ,
+        A′Z,
+        WY,
+      ]
+    quiet: [E, F, H]
+    parts: [[ABC, CA, AB, BW, AY, AZ], [A′B′C′, C′A′, A′B′, B′H, HX, A′Y, A′Z], [WY]]
+    sources:
+      - { source: riverside-2007, at: { it: 'sezione IV.2, p. 73' }, register: F-171 }
+    register: [V-126]
+  - id: why-space
+    kind: note
+    level: 4
+    sources:
+      - { source: hilbert-1902, at: { it: '§§ 22–23, pp. 48–51' }, register: F-172 }
+  - id: door
+    kind: return
+    level: 2
+    scene: door
+    show: [O, floor, ABCD, ABC′D′, CD, C′D′, OC′, OD′]
+    quiet: [F1, F2, F3, F4]
+    parts: [[CD, C′D′]]
+    questions:
+      - { id: top-edge, choose: [towards, away, level], answer: level, reveal: figure }
+    register: [V-127]

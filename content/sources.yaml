@@ -225,3 +225,15 @@ mactutor-trigonometry:
   title: 'The trigonometric functions (MacTutor, University of St Andrews)'
   year: 1996
   url: https://mathshistory.st-andrews.ac.uk/HistTopics/Trigonometric_functions/
+
+mactutor-perspective:
+  author: J. J. O'Connor, E. F. Robertson
+  title: 'Mathematics and art: perspective (MacTutor, University of St Andrews)'
+  year: 2003
+  url: https://mathshistory.st-andrews.ac.uk/HistTopics/Art/
+
+riverside-2007:
+  author: University of California, Riverside
+  title: 'Essential Concepts of Projective Geometry (course notes, MA 561, revised)'
+  year: 2007
+  url: https://math.ucr.edu/~res/progeom/pg-all.pdf

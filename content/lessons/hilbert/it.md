@@ -131,7 +131,7 @@ Gli assiomi di Hilbert sono divisi in cinque gruppi. Ognuno si occupa di una cos
 ### more
 Manca un gruppo sui cerchi, e non è una dimenticanza. Per Hilbert il cerchio è una definizione: tutti i punti alla stessa distanza da un centro. Il compasso non serve fra le regole, perché a riportare le lunghezze ci pensa il quarto gruppo.
 
-Nel piano bastano questi. Per lo spazio, nel primo gruppo ci sono anche gli assiomi sui piani.
+Nel piano bastano questi. Per lo spazio, nel primo gruppo ci sono anche gli assiomi sui piani. C’è un teorema che ha bisogno proprio di loro, oppure di tutto il quarto gruppo: è quello di [Desargues](#/desargues/why-space).
 
 ## section now-theorems
 title: Che cosa cambia posto

@@ -2221,3 +2221,156 @@ V-116:
   status: checked
   how: >-
     6 × 0.5 = 3. With the point at (x, y) and r² = x² + y², (x/r)² + (y/r)² = 1; checked on 1,000 figures in the step same-ratios.
+
+F-161:
+  claim: >-
+    A perspective projection with centre O takes a point P to the point where the plane meets the line OP; it is undefined where OP is parallel to the plane.
+  status: checked
+  sources: [{ source: petrunin-2025, at: 'chapter 15, section D, p. 123' }]
+
+F-162:
+  claim: >-
+    Brunelleschi is credited with the first correct formulation of linear perspective, about 1413; he understood that the parallel lines of a plane, other than that of the canvas, converge to a single vanishing point, and wrote no explanation. Alberti was the first to explain the rules in writing, in De pictura, in Latin, 1435.
+  status: checked
+  sources: [{ source: mactutor-perspective, at: 'the paragraphs on Brunelleschi and on Alberti' }]
+
+F-163:
+  claim: >-
+    In space two distinct planes that meet share a line, and any three points lie on a plane.
+  status: checked
+  sources: [{ source: petrunin-2025, at: 'chapter 15, section B, p. 122' }]
+
+F-164:
+  claim: >-
+    Desargues published a short treatise on perspective, La perspective, in 1636, and in 1639 his treatise on projective geometry, Brouillon project d'une atteinte aux evenemens des rencontres du cone avec un plan.
+  status: checked
+  sources: [{ source: mactutor-perspective, at: 'the paragraphs on Desargues' }]
+
+V-117:
+  claim: >-
+    The pictures of three points in a row are in a row, and the picture of the middle of a segment is not the middle of the picture, unless the segment is parallel to the glass.
+  status: checked
+  how: >-
+    With the eye 4 from the glass and 2 high, a point of the ground y behind the glass is seen 2y/(4 + y) high: 1 at y = 4, 1.33 at y = 8, 1.5 at y = 12, equal steps that shrink. In a row on 1,000 random figures (section statement).
+
+V-118:
+  claim: >-
+    Every horizontal direction has its vanishing point at the height of the eye. With the eye 3 from the glass, that of the diagonals of square tiles is 3 to the side of that of their sides.
+  status: checked
+  how: >-
+    From O = (0, −3, 2) along (a, b, 0) the plane y = 0 is met at (3a/b, 0, 2): the height is 2 for every a and b, and for a = b the point is 3 to the side.
+
+V-119:
+  claim: >-
+    On level ground the horizon of a picture cuts every upright pole at the height of the camera, near or far: 1.6 m with the camera at 1.6 m.
+  status: checked
+  how: >-
+    A point at the height of the eye is seen level with it, whatever its distance; what is higher is seen above the horizon and what is lower below. The curvature of the Earth is left out.
+
+F-165:
+  claim: >-
+    The projective plane is the Euclidean plane with one ideal point added for each set of parallel lines; all the ideal points are on one line, the ideal line. Any two distinct lines then have exactly one point in common.
+  status: checked
+  sources: [{ source: petrunin-2025, at: 'chapter 15, section A, p. 121' }]
+
+F-166:
+  claim: >-
+    With O outside the plane, the points of the projective plane correspond to the lines through O, and its lines to the planes through O; the ideal line to the plane through O parallel to the first. A point is on a line when its line is in the plane. A perspective projection, extended to the ideal points, sends lines to lines.
+  status: checked
+  sources: [{ source: petrunin-2025, at: 'chapter 15, sections C and D, pp. 122–123' }]
+
+F-167:
+  claim: >-
+    The ideas of points at infinity, one for each line, the same for parallel lines, and of a line at infinity emerged near the beginning of the 17th century, and were developed and extended by Desargues and Kepler.
+  status: checked
+  sources: [{ source: riverside-2007, at: 'section III.1, p. 47, with notes 6 and 7' }]
+
+V-120:
+  claim: >-
+    A line that turns about P meets r farther and farther on one side, not at all when parallel, and then on the other side.
+  status: checked
+  how: >-
+    With P at the height h over r, a line that goes down to the right by the angle a meets r at h / tan a from the foot of P: it grows without bound as a goes to 0, and changes sign with a.
+
+V-121:
+  claim: >-
+    Seen from the centre of a ball, parallel lines of a sheet below it are great circles that cross on the equator, in two opposite points, which are one line through the centre.
+  status: checked
+  how: >-
+    The planes through the centre and two parallel lines share the line through the centre with the same direction, which is level with the equator and leaves the ball in two opposite points.
+
+V-122:
+  claim: >-
+    In the hyperbolic plane a line has two points at infinity and the lines from P to them are two; in the projective plane it has one.
+  status: checked
+  how: >-
+    In the Klein disk the lines are chords, each with two ends on the edge (F-100, the lesson hyperbolic-parallels). In the projective plane each line has one direction (F-165).
+
+V-123:
+  claim: >-
+    In the picture of a straight road going away the middle of the road is above half the height of the picture of the road.
+  status: checked
+  how: >-
+    With the eye 4 from the glass and 2 high, y behind the glass is seen 2y/(4 + y) high: 0.18 at 0.4, 1.38 at 9, and 1.08 at the middle, 4.7, against a half height of 0.78.
+
+F-168:
+  claim: >-
+    Desargues' theorem: when the lines AA′, BB′ and CC′ go through one point, the three points where BC meets B′C′, CA meets C′A′ and AB meets A′B′ are on one line.
+  status: checked
+  sources:
+    - { source: petrunin-2025, at: 'theorem 15.5, p. 125' }
+    - { source: riverside-2007, at: 'theorem IV.5, p. 71' }
+
+F-169:
+  claim: >-
+    When the two triangles are on two planes, the three points are on both, and so on the line the planes share.
+  status: checked
+  sources: [{ source: riverside-2007, at: 'section IV.2, case 1, p. 72' }]
+
+F-170:
+  claim: >-
+    The short proof in the plane: with the line XY sent to infinity two pairs of sides are parallel, and similar triangles make the third pair parallel; when AA′, BB′ and CC′ are parallel, parallelograms do.
+  status: checked
+  sources: [{ source: petrunin-2025, at: 'theorem 15.5, pp. 125–126, and theorem 15.2, p. 124' }]
+
+F-171:
+  claim: >-
+    The Moulton plane: lines with a positive slope go on with half of it above a horizontal line, the others are as usual. It is a projective plane, with the ideal points of the lower halves, and Desargues' theorem is false in it.
+  status: checked
+  sources: [{ source: riverside-2007, at: 'section IV.2, p. 73, with note 1' }]
+  note: >-
+    The year, 1902, is from the translator's note 14 in Hilbert (1902), p. 49, which cites Moulton, Simple Non-desarguesian Geometry, Transactions of the Amer. Math. Soc., April 1902. Hilbert's own example, on p. 50, is another: there the lines are bent inside an ellipse.
+
+F-172:
+  claim: >-
+    Hilbert, theorem 33: Desargues' theorem does not follow from the plane axioms of connection, order, parallels, continuity and all those of congruence but the last; its proof needs either the axioms of space or all the axioms of congruence. That it holds is necessary for a plane to be part of a space.
+  status: checked
+  sources: [{ source: hilbert-1902, at: '§§ 22–23, pp. 48–51' }]
+
+V-124:
+  claim: >-
+    A side of the triangle on the upright sheet and its shadow on the floor meet on the line the two sheets share.
+  status: checked
+  how: >-
+    In a row on 1,000 random figures (section in-space, step three), with the reason in F-169.
+
+V-125:
+  claim: >-
+    Two triangles on one plane, in perspective from O, are the shadows of one triangle in the air from two points S and T of a line through O that leaves the plane; so Desargues' theorem holds for them.
+  status: checked
+  how: >-
+    TA and SA′ are on the plane of the pole and of OA, and meet in P unless parallel, which another height of S avoids; Q and R in the same way. P, Q and R are not in a row, or their shadows ABC would be. QR is on the plane TBC, which meets the floor in BC, and on SB′C′, which meets it in B′C′: where QR meets the floor both do. The three points are on the floor and on the plane PQR. The figure is computed that way, and its measures (concurrent, aligned) are checked. Riverside (2007), p. 72, lifts the drawing in another way, with three pairs of triangles.
+
+V-126:
+  claim: >-
+    In the figure of the Moulton plane B′C′ is the only line that rises to the right and is used above the border, and with its bend X is not on the line YZ.
+  status: checked
+  how: >-
+    Slopes: B′C′ 2.45, bent to 1.22 at the height 0.15; BC −6; OA, OB and OC rise, but are used only below. X = (−2.87, 1.15) and W = (−2.99, 1.86), while the line YZ is at the height 1.66 over X.
+
+V-127:
+  claim: >-
+    The shadow on the floor of a horizontal edge is parallel to the edge, wherever the lamp is.
+  status: checked
+  how: >-
+    The points of the edge are at one height, so the shadow is the edge enlarged from the lamp, by one factor.

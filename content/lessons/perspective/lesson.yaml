@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The painter's window: a sheet of glass between the eye and a railway. What a picture changes and
+# what it keeps, and why parallel rails meet in it. Structure only: the text is in it.md.
+
+id: perspective
+order: 951
+
+entries:
+  - id: projection
+    kind: definition
+    topic: spaces
+    target: glass
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 123' }, register: F-161 }
+  - id: vanishing-point
+    kind: definition
+    topic: spaces
+    target: proof
+    sources:
+      - { source: mactutor-perspective, at: { it: 'Brunelleschi' }, register: F-162 }
+
+givens: [rails]
+assumptions:
+  sheets-share-a-line:
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 122' }, register: F-163 }
+
+scenes:
+  # The rails run straight away from the eye, on level ground; A and C are at the foot of the glass
+  railway:
+    space: solid
+    facing: [20, -46]
+    eye: { at: O, glass: glass }
+    points:
+      O: { at: [0, -4, 2] }
+      G1: { at: [-2.6, 0, 0] }
+      G2: { at: [2.6, 0, 0] }
+      G3: { at: [2.6, 0, 3] }
+      G4: { at: [-2.6, 0, 3] }
+      A: { at: [-1, 0, 0] }
+      B: { at: [-1, 9, 0] }
+      C: { at: [1, 0, 0] }
+      D: { at: [1, 9, 0] }
+      P: { at: [-1, 4, 0], movable: true, on: AB }
+    objects:
+      glass: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      track: { polygon: [A, C, D, B] }
+      sleepers: { tiles: { in: track, by: [1, 9], bare: true }, role: auxiliary }
+      OP: { segment: [O, P], role: auxiliary }
+      Q: { cast: { of: P, from: O, on: glass } }
+      B′: { cast: { of: B, from: O, on: glass } }
+      D′: { cast: { of: D, from: O, on: glass } }
+      AB′: { segment: [A, B′] }
+      CD′: { segment: [C, D′] }
+      picture: { cast: { of: sleepers, from: O, on: glass }, role: auxiliary }
+      OA: { segment: [O, A], role: auxiliary }
+      OB: { segment: [O, B], role: auxiliary }
+      OC: { segment: [O, C], role: auxiliary }
+      OD: { segment: [O, D], role: auxiliary }
+      OAB: { polygon: [O, A, B] }
+      OCD: { polygon: [O, C, D] }
+      # Straight in front of the eye, as the rails go
+      W: { carry: { point: O, from: A, to: B } }
+      ahead: { segment: [O, W], role: auxiliary }
+      V: { pierce: { line: ahead, sheet: glass } }
+      OV: { segment: [O, V] }
+      AV: { segment: [A, V] }
+      CV: { segment: [C, V] }
+
+  # A floor of square tiles, and the level sheet of the eye, which cuts the glass in the horizon
+  floor:
+    space: solid
+    facing: [22, -30]
+    eye: { at: O, glass: glass }
+    points:
+      O: { at: [0, -3, 2] }
+      G1: { at: [-3.5, 0, 0] }
+      G2: { at: [3.5, 0, 0] }
+      G3: { at: [3.5, 0, 3] }
+      G4: { at: [-3.5, 0, 3] }
+      F1: { at: [-3, 0, 0] }
+      F2: { at: [3, 0, 0] }
+      F3: { at: [3, 9, 0] }
+      F4: { at: [-3, 9, 0] }
+      E1: { at: [-3.5, 0, 2] }
+      E2: { at: [3.5, 0, 2] }
+      K1: { at: [-3, 3, 0] }
+      K2: { at: [3, 9, 0] }
+      K3: { at: [0, 0, 0] }
+      K4: { at: [3, 3, 0] }
+      K5: { at: [3, 6, 0] }
+    objects:
+      glass: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      ground: { polygon: [F1, F2, F3, F4], role: auxiliary }
+      tiles: { tiles: { in: ground, by: [6, 9] }, role: auxiliary }
+      picture: { cast: { of: tiles, from: O, on: glass }, role: auxiliary }
+      # The diagonals of the tiles, all in one direction
+      d1: { segment: [K1, K2] }
+      d2: { segment: [F1, K5] }
+      d3: { segment: [K3, K4] }
+      horizon: { segment: [E1, E2] }
+      W1: { carry: { point: O, from: F1, to: F4 } }
+      W2: { carry: { point: O, from: K3, to: K4 } }
+      toV: { line: [O, W1], role: auxiliary }
+      toU: { line: [O, W2], role: auxiliary }
+      V: { pierce: { line: toV, sheet: glass } }
+      U: { pierce: { line: toU, sheet: glass } }
+      OV: { segment: [O, V], role: auxiliary }
+      OU: { segment: [O, U], role: auxiliary }
+      level: { polygon: [O, E1, E2], role: auxiliary }
+
+  # Three points in a row on the ground, B halfway, and their pictures
+  row:
+    space: solid
+    facing: [36, -52]
+    eye: { at: O, glass: glass }
+    points:
+      O: { at: [0, -4, 2] }
+      G1: { at: [-2.6, 0, 0] }
+      G2: { at: [2.6, 0, 0] }
+      G3: { at: [2.6, 0, 3] }
+      G4: { at: [-2.6, 0, 3] }
+      F1: { at: [-3, 0.4, 0] }
+      F2: { at: [3, 0.4, 0] }
+      F3: { at: [3, 9, 0] }
+      F4: { at: [-3, 9, 0] }
+      A: { at: [-2, 2, 0], movable: true, on: ground }
+      C: { at: [2.4, 6.5, 0], movable: true, on: ground }
+    objects:
+      glass: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      ground: { polygon: [F1, F2, F3, F4], role: auxiliary }
+      B: { along: { from: A, direction: [A, C], times: 0.5 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      A′: { cast: { of: A, from: O, on: glass } }
+      B′: { cast: { of: B, from: O, on: glass } }
+      C′: { cast: { of: C, from: O, on: glass } }
+      A′B′: { segment: [A′, B′] }
+      B′C′: { segment: [B′, C′] }
+      OA: { segment: [O, A], role: auxiliary }
+      OB: { segment: [O, B], role: auxiliary }
+      OC: { segment: [O, C], role: auxiliary }
+    degenerate:
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+
+  # Three poles on level ground, seen by a camera 1.6 m high: two as high as the camera, one of 2 m
+  poles:
+    space: solid
+    facing: [16, -32]
+    eye: { at: O, glass: glass }
+    points:
+      O: { at: [0, -2, 1.6] }
+      G1: { at: [-1.5, 0, 0.2] }
+      G2: { at: [1.5, 0, 0.2] }
+      G3: { at: [1.5, 0, 2.2] }
+      G4: { at: [-1.5, 0, 2.2] }
+      E1: { at: [-1.5, 0, 1.6] }
+      E2: { at: [1.5, 0, 1.6] }
+      A: { at: [-1.2, 1, 0] }
+      A1: { at: [-1.2, 1, 1.6] }
+      B: { at: [0.4, 3, 0] }
+      B1: { at: [0.4, 3, 2] }
+      C: { at: [2.4, 6, 0] }
+      C1: { at: [2.4, 6, 1.6] }
+      F1: { at: [-3, 0, 0] }
+      F2: { at: [4, 0, 0] }
+      F3: { at: [4, 7, 0] }
+      F4: { at: [-3, 7, 0] }
+    objects:
+      glass: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      ground: { polygon: [F1, F2, F3, F4], role: auxiliary }
+      horizon: { segment: [E1, E2], role: auxiliary }
+      pA: { segment: [A, A1] }
+      pB: { segment: [B, B1] }
+      pC: { segment: [C, C1] }
+
+sections:
+  - { id: situation, kind: situation, level: 1 }
+  - id: glass
+    kind: activity
+    level: 1
+    scene: railway
+    show: [O, glass, AB, CD, sleepers, P, Q, OP]
+    quiet: [G1, G2, G3, G4, A, B, C, D]
+    parts: [[OP]]
+    questions:
+      - { id: far-away, choose: [down, up, still], answer: up }
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 15, p. 123' }, register: F-161 }
+  - id: from-the-eye
+    kind: activity
+    level: 1
+    scene: railway
+    from-eye: true
+    show: [O, glass, AB, CD, sleepers, picture, P, Q]
+    quiet: [G1, G2, G3, G4, A, B, C, D]
+    parts: [[AB, AB′], [CD, CD′]]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: row
+    show: [O, glass, ground, AB, BC, A′B′, B′C′, OA, OB, OC]
+    quiet: [G1, G2, G3, G4, F1, F2, F3, F4]
+    parts: [[AB, A′B′], [BC, B′C′]]
+    measure:
+      - { equal: [AB, BC] }
+      - { values: [A′B′, B′C′] }
+      - { aligned: [A′, B′, C′] }
+    register: [V-117]
+  - id: proof
+    kind: proof
+    level: 2
+    scene: railway
+    register: [F-161, F-163]
+    steps:
+      - id: sheet
+        show: [O, glass, AB, OAB, A, B, OA, OB]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, OAB]]
+        refs: [given.rails]
+      - id: cut
+        show: [O, glass, AB, OAB, A, B, OA, OB, AB′]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, OAB, AB′]]
+        refs: [step.sheet, assume.sheets-share-a-line]
+      - id: both
+        show: [O, glass, AB, CD, OAB, OCD, AB′, CD′]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, OAB, AB′], [CD, OCD, CD′]]
+        refs: [step.cut]
+      - id: ahead
+        show: [O, glass, AB, CD, AB′, CD′, OV]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, AB′], [CD, CD′], [OV]]
+        refs: [def.23]
+      - id: meeting
+        facing: [12, -66]
+        show: [O, glass, AB, CD, AV, CV, OV]
+        quiet: [G1, G2, G3, G4]
+        parts: [[AB, AV], [CD, CV], [OV]]
+        refs: [step.cut, step.ahead]
+        measure:
+          - { concurrent: [AB′, CD′, OV] }
+          - { aligned: [A, B′, V] }
+      - id: never
+        from-eye: true
+        show: [O, glass, AB, CD, V, sleepers]
+        quiet: [G1, G2, G3, G4, A, B, C, D]
+        parts: [[AB], [CD]]
+        refs: [step.meeting]
+  - id: horizon
+    kind: exploration
+    level: 2
+    scene: floor
+    from-eye: true
+    show: [O, glass, tiles, horizon, V, U, d1, d2, d3]
+    quiet: [G1, G2, G3, G4, F1, F2, F3, F4, E1, E2, K1, K2, K3, K4, K5]
+    parts: [[horizon], [d1, d2, d3]]
+    questions:
+      - {
+          id: diagonals,
+          choose: [same-point, on-horizon, nowhere],
+          answer: on-horizon,
+          reveal: figure,
+        }
+    register: [V-118]
+  - id: eye-level
+    kind: exploration
+    level: 2
+    scene: floor
+    show: [O, glass, tiles, level, horizon, V, U, OV, OU]
+    quiet: [G1, G2, G3, G4, E1, E2]
+    parts: [[horizon]]
+    register: [V-118]
+  - id: history
+    kind: note
+    level: 2
+    sources:
+      - { source: mactutor-perspective, at: { it: 'Brunelleschi, Alberti' }, register: F-162 }
+      - { source: mactutor-perspective, at: { it: 'Desargues' }, register: F-164 }
+  - id: photo
+    kind: return
+    level: 1
+    scene: poles
+    from-eye: true
+    show: [glass, ground, horizon, pA, pB, pC]
+    quiet: [G1, G2, G3, G4, F1, F2, F3, F4, E1, E2, A, A1, B, B1, C, C1]
+    questions:
+      - { id: tallest, touch: [pA, pB, pC], answer: pB, is: longest }
+    register: [V-119]
