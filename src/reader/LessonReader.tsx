@@ -26,9 +26,9 @@ import type {
   StepDef,
 } from '../engine/lesson/schema.ts'
 import { answerFor, rightTouch } from '../engine/lesson/question.ts'
-import { namesOf } from '../engine/lesson/textfile.ts'
+import { actLinesOf, namesOf } from '../engine/lesson/textfile.ts'
 import { namesIn, pointingAt, sceneWith } from '../engine/lesson/names.ts'
-import { addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
+import { actsOf, addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
 import { useLayout } from '../layout.ts'
@@ -40,6 +40,7 @@ import { updateProgress, useProgress } from '../progressStore.ts'
 import { hrefOf } from '../route.ts'
 import { stageWith } from '../stages.ts'
 import { LANG, strings } from '../strings.ts'
+import { ActsBar } from './ActsBar.tsx'
 import { Citations } from './Citations.tsx'
 import { SectionBar } from './SectionBar.tsx'
 import { FigureNamesContext, type FigureNames } from './figureNames.ts'
@@ -47,6 +48,7 @@ import { Markdown } from './Markdown.tsx'
 import { Question } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
 import { useSwipe } from './useSwipe.ts'
+import { useUnrolling } from './useUnrolling.ts'
 
 /** What a name in the text points at, and the state of the figure it belongs to */
 interface Pointed {
@@ -133,13 +135,22 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   const fitNames = useMemo(
     () => [
       ...new Set(
-        (steps ?? [undefined]).flatMap(
-          (s) => visualState(lesson, section, s, sceneName)?.visible ?? [],
+        (steps ?? [undefined]).flatMap((s) =>
+          [
+            visualState(lesson, section, s, sceneName),
+            ...(actsOf(lesson, section, s, sceneName) ?? []),
+          ].flatMap((st) => st?.visible ?? []),
         ),
       ),
     ],
     [lesson, section, steps, sceneName],
   )
+  // A step that unrolls: it opens complete, and the bar under the figure runs through its acts
+  const acts = useMemo(
+    () => actsOf(lesson, section, step, sceneName),
+    [lesson, section, step, sceneName],
+  )
+  const unrolling = useUnrolling(here, acts?.length)
   const roaming = useMemo(() => meetingsOfLines(scene), [scene])
   /** Where the points are kept: the views of a scene share them */
   const kept = sceneName && (def.views?.[sceneName]?.of ?? sceneName)
@@ -341,6 +352,8 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               targets={targets}
               geometry={geometry!}
               state={pointed ? pointingAt(state!, pointed) : state!}
+              acts={pointed ? acts?.map((a) => pointingAt(a, pointed)) : acts}
+              at={unrolling.at}
               fitNames={fitNames}
               roaming={roaming}
               ends={atEnds}
@@ -355,6 +368,9 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}
             </p>
+            {acts && (
+              <ActsBar unrolling={unrolling} last={acts.length} lines={actLinesOf(stepBlock)} />
+            )}
             <div className="counts">
               {countsOf(scene!, state!.visible).map((name) => {
                 const count = scene!.counts![name]!

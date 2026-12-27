@@ -13,6 +13,7 @@ import type {
   SceneDef,
   SectionDef,
   StepDef,
+  ActDef,
 } from './schema.ts'
 
 export interface Mark {
@@ -64,9 +65,30 @@ export function visualState(
   step?: StepDef,
   sceneName?: string,
 ): VisualState | undefined {
+  return stateOf(lesson, step ?? section, sceneName ?? section.scene ?? section.scenes?.[0])
+}
+
+/** The states a step goes through before its own; undefined when it has no acts */
+export function actsOf(
+  lesson: Lesson,
+  section: SectionDef,
+  step?: StepDef,
+  sceneName?: string,
+): VisualState[] | undefined {
   const name = sceneName ?? section.scene ?? section.scenes?.[0]
+  return step?.acts?.flatMap((act) => {
+    const state = stateOf(lesson, act, name)
+    // An area in the foreground of an act has its outline: it is what is about to move
+    return state ? [{ ...state, pointed: state.highlighted }] : []
+  })
+}
+
+function stateOf(
+  lesson: Lesson,
+  source: SectionDef | StepDef | ActDef,
+  name: string | undefined,
+): VisualState | undefined {
   const scene = name ? lesson.def.scenes?.[name] : undefined
-  const source = step ?? section
   if (!name || !scene || !source.show) return undefined
 
   const wanted = namesShown(scene, source)
@@ -94,14 +116,14 @@ export function visualState(
     labels: source.labels ?? {},
     ...(source.times && { times: source.times }),
     ...(source.arrive && { arrival: arrivalOf(scene, source.arrive) }),
-    ...(source.face && { face: source.face }),
+    ...('face' in source && source.face && { face: source.face }),
   }
 }
 
 /** A segment or a polygon arrives with its ends or its corners, in the order they are written */
 function arrivalOf(scene: SceneDef, arrive: Record<string, string>): Arrival {
   const kinds = kindsOf(scene)
-  const arrival: Arrival = { points: {}, angles: {} }
+  const arrival: Arrival = { points: {}, angles: {}, from: Object.values(arrive) }
   for (const [target, source] of Object.entries(arrive)) {
     const kind = kinds.get(target)
     if (kind === 'angle') arrival.angles[target] = source

@@ -229,9 +229,9 @@ Lessons are data: construction and steps in YAML/JSON validated by a schema, tex
 
 Every **step is a complete state** (what is visible, what is highlighted, which colour), not an event to apply. Forward, back and jump are trivial, and animation is only the interpolation between two states.
 
-**Three animations (planned, December 25, 2026).** Until now a part of a figure can only slide or turn into its place, in about a second (`arrive`). The maintainer asked for richer and interactive ones, for proofs and constructions. They come in this order:
+**Three animations (planned on December 25, 2026; the first is built).** Until now a part of a figure can only slide or turn into its place, in about a second (`arrive`). The maintainer asked for richer and interactive ones, for proofs and constructions. They come in this order:
 
-1. **A step that unrolls** (roadmap, 8.3a). A step can be split into acts, each a complete state like the step itself, which is the last of them. Between one act and the next, lines grow from an end, circles are swept as by a compass, areas appear, parts move as they do today. A bar under the figure runs through them: the finger goes forward, back and stops anywhere, and a button plays them.
+1. **A step that unrolls** (roadmap, 8.3a). A step can be split into acts, each a complete state like the step itself, which is the last of them. Between one act and the next, lines grow from an end, circles are swept as by a compass, areas appear, parts move as they do today. A bar under the figure runs through them: the finger goes forward, back and stops anywhere, and a button plays them. Built on December 27, 2026 (`acts` in a lesson, see [content/README.md](../content/README.md)): each act has a line of text, shown over the bar; the arrow keys go from act to act. Three steps of I.47 have it, and the proofs of VI.2 and VI.4.
 2. **A point of view that turns** (9.1), for figures in space: by hand, or because the step needs it.
 3. **A construction the reader makes** (9.5): the reader chooses what to draw, and the app answers.
 

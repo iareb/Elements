@@ -380,6 +380,18 @@ prop.I.37:
   section: sliding
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 37, p. 332' }, register: F-75 }]
 
+prop.I.38:
+  kind: proposition
+  label: { it: I.38 }
+  uses: [prop.I.31]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 38, pp. 333–334' }, register: F-143 }]
+
+prop.I.39:
+  kind: proposition
+  label: { it: I.39 }
+  uses: [prop.I.31, prop.I.37]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 39, pp. 336–337' }, register: F-147 }]
+
 prop.I.41:
   kind: proposition
   label: { it: I.41 }
@@ -412,3 +424,68 @@ prop.III.31:
   lesson: iii31
   uses: [def.15, prop.I.5, prop.I.32]
   sources: [{ source: heath-1908-2, at: { it: 'Libro III, Prop. 31, pp. 61–63' }, register: F-52 }]
+
+prop.V.7:
+  kind: proposition
+  label: { it: V.7 }
+  sources: [{ source: heath-1908-2, at: { it: 'Libro V, Prop. 7, pp. 148–149' }, register: F-145 }]
+
+prop.V.9:
+  kind: proposition
+  label: { it: V.9 }
+  sources: [{ source: heath-1908-2, at: { it: 'Libro V, Prop. 9, pp. 153–154' }, register: F-145 }]
+
+prop.V.11:
+  kind: proposition
+  label: { it: V.11 }
+  sources: [{ source: heath-1908-2, at: { it: 'Libro V, Prop. 11, p. 158' }, register: F-145 }]
+
+prop.V.18:
+  kind: proposition
+  label: { it: V.18 }
+  sources: [{ source: heath-1908-2, at: { it: 'Libro V, Prop. 18, pp. 169–170' }, register: F-145 }]
+
+prop.VI.1:
+  kind: proposition
+  label: { it: VI.1 }
+  lesson: vi2
+  section: same-height
+  uses: [prop.I.38]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 1, pp. 191–192' }, register: F-143 }]
+
+prop.VI.2:
+  kind: proposition
+  label: { it: VI.2 }
+  lesson: vi2
+  uses: [prop.I.37, prop.VI.1, prop.I.39]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 2, pp. 194–195' }, register: F-144 }]
+
+prop.VI.4:
+  kind: proposition
+  label: { it: VI.4 }
+  lesson: vi4
+  uses: [prop.VI.2]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 4, pp. 200–202' }, register: F-148 }]
+
+prop.VI.5:
+  kind: proposition
+  label: { it: VI.5 }
+  lesson: vi4
+  section: converse
+  uses: [prop.VI.4, prop.I.8]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 5, pp. 202–204' }, register: F-148 }]
+
+prop.VI.8:
+  kind: proposition
+  label: { it: VI.8 }
+  lesson: vi4
+  section: altitude
+  uses: [prop.I.32, prop.VI.4]
+  sources: [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 8, pp. 209–211' }, register: F-149 }]
+
+prop.VI.17:
+  kind: proposition
+  label: { it: VI.17 }
+  uses: [prop.VI.1]
+  sources:
+    [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 17, pp. 228–229' }, register: F-149 }]

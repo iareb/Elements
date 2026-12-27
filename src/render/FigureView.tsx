@@ -9,6 +9,7 @@ import {
   type PointerEvent,
 } from 'react'
 import type { Point } from '../engine/plane.ts'
+import { placeAmong } from '../engine/lesson/acts.ts'
 import { arriving } from '../engine/lesson/motion.ts'
 import { degreesOf, radiusOf, segmentAt, type Figure, type Value } from '../engine/lesson/scene.ts'
 import { hyperbolic, sphere } from '../engine/space/curved.ts'
@@ -31,6 +32,7 @@ import {
 } from './chart.ts'
 import { dragged, keyed, turning, wheeled } from './turn.ts'
 import { axes, backdrop, draw, type Shape } from './draw.ts'
+import { between, ownerOf } from './unroll.ts'
 import { useArrival } from './useArrival.ts'
 import {
   axisTicks,
@@ -70,6 +72,9 @@ export interface FigureViewProps<P> {
   /** The space of the figure; the scene says where it is drawn: the plane, the disk, the globe, a map */
   geometry: Geometry<P>
   state: VisualState
+  /** What a step that unrolls shows before its state, and the place along them: `state` is the last */
+  acts?: readonly VisualState[]
+  at?: number
   /** What the view fits: everything the section shows in any of its steps, so it does not jump between steps */
   fitNames: readonly string[]
   /** Points where two lines meet, which can run far away: the view follows them only while they are near */
@@ -329,6 +334,8 @@ export function FigureView<P>({
   targets,
   geometry: given,
   state,
+  acts,
+  at,
   fitNames,
   roaming,
   movable,
@@ -410,16 +417,21 @@ export function FigureView<P>({
     return () => observer.disconnect()
   }, [])
 
+  // A step that unrolls is one figure: its view holds what any act needs, and keeps still
+  const states = [...(acts ?? []), state]
   // Texts beside the figure need room at its sides; a letter, or what is inside an angle, does not
-  const written =
-    Object.entries(state.labels).some(
-      ([name, text]) =>
-        text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
-    ) || Object.keys(state.times ?? {}).some((name) => figure.get(name)?.kind === 'segment')
+  const written = states.some(
+    (st) =>
+      Object.entries(st.labels).some(
+        ([name, text]) =>
+          text.length > 2 && !['angle', 'polygon'].includes(figure.get(name)?.kind ?? ''),
+      ) || Object.keys(st.times ?? {}).some((name) => figure.get(name)?.kind === 'segment'),
+  )
   const sheet = chart.kind === 'sheet'
-  const ratios = Boolean(ends || state.times)
-  /** Low, and with an outline, axes or ratios: the buttons go beside it */
-  const low = (model || bowl || sheet || Boolean(scene.axes) || ratios) && size.height < LOW
+  const ratios = Boolean(ends || states.some((st) => st.times))
+  /** Low, and with an outline, axes, ratios or the bar of its acts: the buttons go beside it */
+  const low =
+    (model || bowl || sheet || Boolean(scene.axes) || ratios || Boolean(acts)) && size.height < LOW
   // The names on a sheet are inside its edge, as those on the bowl
   const room =
     bowl || (sheet && low)
@@ -481,12 +493,17 @@ export function FigureView<P>({
     ],
   )
   const view = drag?.kind === 'point' ? drag.view : fitting ? fitted : (manual ?? fitted)
-  const play = useArrival(state.arrival && stateKey)
+  // With acts the bar under the figure moves it, not the clock of one arrival
+  const play = useArrival(acts ? undefined : state.arrival && stateKey)
+  const place = placeAmong(acts ? (at ?? acts.length) : 0, acts?.length ?? 0)
+  const now = acts?.[place.to] ?? state
+  const before = place.t < 1 ? acts?.[place.to - 1] : undefined
   const onTheWay = useMemo(
-    () => state.arrival && arriving(geometry.space, scene, figure, state.arrival),
-    [geometry, scene, figure, state.arrival],
+    () => now.arrival && arriving(geometry.space, scene, figure, now.arrival),
+    [geometry, scene, figure, now.arrival],
   )
-  const drawn = play.t < 1 && onTheWay ? onTheWay(play.t) : figure
+  const time = acts ? place.t : play.t
+  const drawn = time < 1 && onTheWay ? onTheWay(time) : figure
   const ticks = useMemo(
     () => (scene.axes ? axisTicks(view, size, degreesOf(scene), scene.grid === 'unit') : undefined),
     [scene, view, size],
@@ -500,20 +517,26 @@ export function FigureView<P>({
       all,
     }
   }, [ticks, view, size, scene])
-  const shapes = useMemo(
-    () =>
-      draw(
-        drawn,
-        state,
-        view,
-        size,
-        geometry,
-        captions,
-        low ? { left: size.width - COLUMN, bottom: 8 + BUTTON * (play.replay ? 4 : 3) } : undefined,
-        axesDrawn.all,
-      ),
-    [drawn, state, view, size, geometry, captions, low, play.replay, axesDrawn],
-  )
+  const drawing = useMemo(() => {
+    const buttons = low
+      ? { left: size.width - COLUMN, bottom: 8 + BUTTON * (play.replay ? 4 : 3) }
+      : undefined
+    return (f: Figure<P>, st: VisualState) =>
+      draw(f, st, view, size, geometry, captions, buttons, axesDrawn.all)
+  }, [view, size, geometry, captions, low, play.replay, axesDrawn])
+  const complete = useMemo(() => drawing(drawn, now), [drawing, drawn, now])
+  const earlier = useMemo(() => before && drawing(figure, before), [drawing, figure, before])
+  const rested = useMemo(() => before && drawing(figure, now), [drawing, figure, before, now])
+  const shapes = useMemo(() => {
+    if (!earlier) return complete
+    const moving = new Set([...drawn].flatMap(([n, v]) => (figure.get(n) === v ? [] : [n])))
+    // Names are placed for the figure at rest: what passes by would make them jump at every moment
+    const placed = new Map((rested ?? []).map((s) => [s.key, s]))
+    const to = complete.flatMap((s) =>
+      s.type !== 'label' || moving.has(ownerOf(s.key)) ? [s] : (placed.get(s.key) ?? []),
+    )
+    return between(earlier, to, time, moving, new Set(now.arrival?.from))
+  }, [earlier, complete, rested, time, drawn, figure, now.arrival])
   const press = useRef<{ name: string; x: number; y: number } | undefined>(undefined)
   /** The fingers on the figure now, and where each is */
   const fingers = useRef(new Map<number, Point>())
@@ -702,6 +725,7 @@ export function FigureView<P>({
                         d={s.d}
                         strokeWidth={s.width}
                         className={s.className}
+                        opacity={s.opacity}
                         fill={s.pattern && `url(#${patterns}-${s.pattern})`}
                       />
                     )
@@ -714,11 +738,12 @@ export function FigureView<P>({
                         r={s.r}
                         strokeWidth={s.width}
                         className={s.className}
+                        opacity={s.opacity}
                       />
                     )
                   case 'label':
                     return (
-                      <text key={s.key} x={s.x} y={s.y} className={s.className}>
+                      <text key={s.key} x={s.x} y={s.y} className={s.className} opacity={s.opacity}>
                         {s.text}
                       </text>
                     )
@@ -740,6 +765,7 @@ export function FigureView<P>({
                     role="button"
                     aria-label={strings.movablePoint(s.name)}
                     className="movable"
+                    opacity={s.opacity}
                     onKeyDown={onPointKey(s.name)}
                   >
                     <circle cx={s.cx} cy={s.cy} r={TOUCH} className="hit" />
@@ -753,6 +779,7 @@ export function FigureView<P>({
                     cy={s.cy}
                     r={s.r}
                     className={s.className}
+                    opacity={s.opacity}
                     aria-hidden="true"
                   />
                 )

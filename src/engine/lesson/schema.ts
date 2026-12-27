@@ -371,9 +371,17 @@ const visualState = {
   face: objectName.optional(),
 }
 
+/** A state on the way to the step's own: a step's globe turns once, so "face" is the step's */
+export const actDef = z.strictObject(visualState).omit({ face: true })
+
 export const stepDef = z.strictObject({
   id,
   ...visualState,
+  /**
+   * What the figure shows on the way to this step, each a complete state like the step, which is
+   * the last. The reader runs through them with a bar under the figure
+   */
+  acts: z.array(actDef).min(1).optional(),
   refs: z.array(refId).min(1, 'every proof step says what it rests on (refs)'),
   measure: z.array(measureDef).optional(),
 })
@@ -629,6 +637,7 @@ export type PointDef = z.infer<typeof pointDef>
 export type ObjectDef = z.infer<typeof objectDef>
 export type SceneDef = z.infer<typeof sceneDef>
 export type MeasureDef = z.infer<typeof measureDef>
+export type ActDef = z.infer<typeof actDef>
 export type StepDef = z.infer<typeof stepDef>
 export type QuestionDef = z.infer<typeof questionDef>
 export type SectionDef = z.infer<typeof sectionDef>

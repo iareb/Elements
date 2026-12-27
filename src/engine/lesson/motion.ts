@@ -46,6 +46,8 @@ export function movement<P>(
 export interface Arrival {
   points: Record<string, string>
   angles: Record<string, string>
+  /** The objects it comes from: between two acts they go as soon as it leaves */
+  from?: string[]
 }
 
 /** The figure on its way into a state, at a time from 0 (all where it comes from) to 1 (in place) */

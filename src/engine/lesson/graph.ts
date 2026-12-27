@@ -195,20 +195,23 @@ export function mapOf(parents: ReadonlyMap<string, readonly string[]>): LessonMa
   })
 
   const x = (r: number, name: string) => (rows[r]!.indexOf(name) + 0.5) / rows[r]!.length
+  /** The pieces of the lines, by the row they start from */
+  const between = rows.map((): [string, string][] => [])
+  for (const w of ways)
+    w.places.slice(1).forEach((p, i) => between[rowOf.get(w.from)! + i]!.push([w.places[i]!, p]))
   /** Lines that cross count most, then how far aside the lines go */
   const cost = () => {
     let total = 0
-    const pieces = ways.flatMap((w) =>
-      w.places.slice(1).map((p, i) => {
-        const r = rowOf.get(w.from)! + i
-        return { r, top: x(r, w.places[i]!), bottom: x(r + 1, p) }
-      }),
-    )
-    pieces.forEach((p, i) => {
-      total += Math.abs(p.top - p.bottom)
-      for (const q of pieces.slice(i + 1))
-        if (p.r === q.r && (p.top - q.top) * (p.bottom - q.bottom) < 0) total += 100
-    })
+    const at = rows.map((line) => new Map(line.map((p, i) => [p, (i + 0.5) / line.length])))
+    for (const [r, pieces] of between.entries()) {
+      const drawn = pieces.map(([a, b]) => [at[r]!.get(a)!, at[r + 1]!.get(b)!] as const)
+      for (let i = 0; i < drawn.length; i++) {
+        const [top, bottom] = drawn[i]!
+        total += Math.abs(top - bottom)
+        for (let j = i + 1; j < drawn.length; j++)
+          if ((top - drawn[j]![0]) * (bottom - drawn[j]![1]) < 0) total += 100
+      }
+    }
     return total
   }
   /** Move a place of a row to another place of it, or swap two, while it helps */
@@ -236,7 +239,7 @@ export function mapOf(parents: ReadonlyMap<string, readonly string[]>): LessonMa
   let best = improve()
   let order = rows.map((r) => [...r])
   const random = seededRandom(1)
-  for (let attempt = 0; attempt < 12 && best >= 100; attempt++) {
+  for (let attempt = 0; attempt < 40 && best >= 100; attempt++) {
     for (const line of rows)
       for (let i = line.length - 1; i > 0; i--) {
         const j = Math.floor(random() * (i + 1))

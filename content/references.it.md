@@ -277,6 +277,16 @@ title: Proposizione I.37
 
 I triangoli con la stessa base, e fra le stesse parallele, hanno la stessa area.
 
+## ref prop.I.38
+title: Proposizione I.38
+
+I triangoli con basi uguali, e fra le stesse parallele, hanno la stessa area.
+
+## ref prop.I.39
+title: Proposizione I.39
+
+Se due triangoli hanno la stessa area e la stessa base, e stanno dalla stessa parte, i loro vertici sono su una parallela alla base.
+
 ## ref prop.I.41
 title: Proposizione I.41
 
@@ -301,3 +311,53 @@ Se in un triangolo il quadrato su uno dei lati è uguale ai quadrati sugli altri
 title: Proposizione III.31 · L’angolo nel semicerchio
 
 In un cerchio l’angolo nel semicerchio è retto: se unisci un punto della circonferenza ai due estremi di un diametro, i due segmenti formano un angolo retto.
+
+## ref prop.V.7
+title: Proposizione V.7
+
+Due grandezze uguali hanno lo stesso rapporto con una terza.
+
+## ref prop.V.9
+title: Proposizione V.9
+
+Due grandezze che hanno lo stesso rapporto con una terza sono uguali.
+
+## ref prop.V.11
+title: Proposizione V.11
+
+Due rapporti uguali a uno stesso rapporto sono uguali fra loro.
+
+## ref prop.V.18
+title: Proposizione V.18
+
+Se due grandezze sono divise nello stesso rapporto, anche gli interi stanno nello stesso rapporto con i pezzi.
+
+## ref prop.VI.1
+title: Proposizione VI.1 · Stessa altezza
+
+Se due triangoli hanno la stessa altezza, le loro aree stanno fra loro come le basi. Lo stesso vale per i parallelogrammi.
+
+## ref prop.VI.2
+title: Proposizione VI.2 · Una parallela a un lato
+
+Una parallela a un lato di un triangolo divide gli altri due nello stesso rapporto. E se due lati sono divisi nello stesso rapporto, la linea che unisce i punti di divisione è parallela al terzo.
+
+## ref prop.VI.4
+title: Proposizione VI.4 · Angoli uguali, lati in proporzione
+
+Se due triangoli hanno gli stessi angoli, i lati di fronte agli angoli uguali sono in proporzione.
+
+## ref prop.VI.5
+title: Proposizione VI.5 · Lati in proporzione, angoli uguali
+
+Se due triangoli hanno i lati in proporzione, hanno gli stessi angoli.
+
+## ref prop.VI.8
+title: Proposizione VI.8 · L’altezza di un triangolo rettangolo
+
+L’altezza che parte dall’angolo retto divide il triangolo in due triangoli simili a lui, e simili fra loro.
+
+## ref prop.VI.17
+title: Proposizione VI.17
+
+Se una lunghezza sta a una seconda come la seconda sta a una terza, il rettangolo fatto con la prima e la terza è uguale al quadrato sulla seconda.

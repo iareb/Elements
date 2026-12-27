@@ -152,6 +152,27 @@ arrive: { ACE: BAC } # the angle BAC travels to ACE
 arrive: { DEF: ABC } # a polygon brings its corners, in the order written
 ```
 
+A step of a proof can unroll: `acts` are what its figure shows on the way, each a complete state like the step, which is the last of them. Between one act and the next, new lines grow from their first end, circles are swept as by a compass, areas appear, and what has an `arrive` moves. A bar under the figure runs through them, and a button plays them; the step opens complete, and who prefers less motion goes from act to act with nothing between. A triangle whose vertex slides along a parallel to its base keeps its area all the way: give it corners of its own, as a copy moves alone. An act takes no `face`: the globe turns once, for the step.
+
+```yaml
+- id: left-side
+  acts:
+    - show: [onAB, halfSquare]
+    - { show: [onAB, slid], quiet: [S1, S2, S3], arrive: { slid: halfSquare } }
+  show: [AB, AL]
+```
+
+Each act has its line in the language file, in order, and the step has the last one:
+
+```markdown
+### acts
+- Metà del quadrato su AB.
+- Il vertice scorre fino a C: la metà diventa FBC.
+- Le metà sono uguali, quindi lo sono anche gli interi.
+```
+
+Use acts where they show something the figure at rest does not. The text of the step is written to be read without them.
+
 Only the points marked `movable` change in the random figures; the others stay where they are written, as they do for the reader.
 
 ## Axes, coordinates and waves

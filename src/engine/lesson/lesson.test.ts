@@ -72,6 +72,8 @@ describe('the content', () => {
       'angle-sum',
       'similarity',
       'diagonal',
+      'vi2',
+      'vi4',
       'great-circles',
       'spherical-triangles',
       'euclid-on-the-sphere',
@@ -368,10 +370,10 @@ describe('"Consulta" with nothing typed', () => {
     expect(titles('postulate')[0]).toContain('Postulato 1')
     // A proposition with a lesson is listed by the lesson's own entry: "Lato, angolo, lato (I.4)"
     const numbers = titles('proposition').flatMap(
-      (t) => t.match(/(?:Proposizione |\()(I+\.\d+)/)?.[1] ?? [],
+      (t) => t.match(/(?:Proposizione |\()([IVX]+\.\d+)/)?.[1] ?? [],
     )
     expect(numbers.slice(0, 5)).toEqual(['I.1', 'I.3', 'I.4', 'I.5', 'I.6'])
-    expect(numbers.at(-1)).toBe('III.31')
+    expect(numbers.at(-1)).toBe('VI.17')
   })
 
   it('keeps the groups together and says nothing twice', () => {
@@ -403,8 +405,15 @@ describe('"Consulta" with nothing typed', () => {
       'Proposizione I.23',
       'Proposizione I.24 · L’angolo più aperto',
       'Proposizione I.31',
+      'Proposizione I.38',
+      'Proposizione I.39',
       'Proposizione I.41',
       'Proposizione I.46',
+      'Proposizione V.7',
+      'Proposizione V.9',
+      'Proposizione V.11',
+      'Proposizione V.18',
+      'Proposizione VI.17',
     ])
     for (const r of all()) if (r.card) expect(content.catalogue.cards).toHaveProperty(r.card)
   })

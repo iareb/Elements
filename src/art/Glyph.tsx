@@ -585,6 +585,30 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       </>
     )
   },
+  // A triangle, the parallel to its base, and the two lines that cross in the lower part
+  vi2: () => {
+    const [a, b, c]: P[] = [
+      [26, 8],
+      [8, 54],
+      [58, 54],
+    ]
+    const on = (p: P, q: P): P => [p[0] + 0.55 * (q[0] - p[0]), p[1] + 0.55 * (q[1] - p[1])]
+    const [d, e] = [on(a!, b!), on(a!, c!)]
+    return (
+      <>
+        {line(path([a!, b!, c!], true))}
+        {line(path([a!, d, e], true), 'thin filled')}
+        <path className="faint" d={path([b!, e]) + path([c!, d])} />
+      </>
+    )
+  },
+  // A right triangle and the perpendicular from its right angle, which makes two more of its shape
+  vi4: () => (
+    <>
+      {line('M4 50H60L24.2 21.3Z')}
+      {line('M4 50H24.2V21.3Z', 'thin filled')}
+    </>
+  ),
   coordinates: () => (
     <>
       {[16, 28, 40, 52].map((n) => (

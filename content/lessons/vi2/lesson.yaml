@@ -1,0 +1,292 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# A line parallel to a side of a triangle cuts the other two in the same ratio (VI.2), with Euclid's
+# proof by areas and his letters. Level 4: ratios with no common unit. Text in it.md.
+
+id: vi2
+order: 503
+euclid: prop.VI.2
+
+entries:
+  - id: parallel-to-a-side
+    kind: proposition
+    target: statement
+    sources:
+      [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 2, pp. 194–195' }, register: F-144 }]
+  - id: same-ratio
+    kind: definition
+    topic: figures
+    target: no-common-unit
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro V, Def. 5, p. 114' }, register: F-145 }
+
+givens: [parallel-line, cut-in-proportion]
+
+scenes:
+  # A strip laid across the lines of an exercise book: five lines, four pieces
+  notebook:
+    space: euclidean
+    grid: none
+    points:
+      A0: { at: [-0.6, 4] }
+      A1: { at: [1.4, 4] }
+      B0: { at: [2, 0] }
+      B1: { at: [5.6, 0] }
+      A: { at: [0, 4], movable: true, on: top }
+      B: { at: [4.6, 0], movable: true, on: bottom }
+      H1: { at: [0, 3] }
+      K1: { at: [1, 3] }
+      H2: { at: [0, 2] }
+      K2: { at: [1, 2] }
+      H3: { at: [0, 1] }
+      K3: { at: [1, 1] }
+    objects:
+      top: { segment: [A0, A1] }
+      bottom: { segment: [B0, B1] }
+      line0: { line: [A0, A1], role: auxiliary }
+      line1: { line: [H1, K1], role: auxiliary }
+      line2: { line: [H2, K2], role: auxiliary }
+      line3: { line: [H3, K3], role: auxiliary }
+      line4: { line: [B0, B1], role: auxiliary }
+      strip: { line: [A, B] }
+      P: { intersection: [line1, strip] }
+      Q: { intersection: [line2, strip] }
+      R: { intersection: [line3, strip] }
+      AP: { segment: [A, P] }
+      PQ: { segment: [P, Q] }
+      QR: { segment: [Q, R] }
+      RB: { segment: [R, B] }
+
+  # Two triangles with one vertex and their bases in a line, 2 and 3 slices
+  slices:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [1.4, 3], movable: true }
+      B: { at: [0, 0] }
+      S1: { at: [1, 0] }
+      D: { at: [2, 0] }
+      S3: { at: [3, 0] }
+      S4: { at: [4, 0] }
+      C: { at: [5, 0] }
+    objects:
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      AD: { segment: [A, D] }
+      BD: { segment: [B, D] }
+      DC: { segment: [D, C] }
+      cut1: { segment: [A, S1], role: auxiliary }
+      cut3: { segment: [A, S3], role: auxiliary }
+      cut4: { segment: [A, S4], role: auxiliary }
+      BS1: { segment: [B, S1] }
+      S1D: { segment: [S1, D] }
+      DS3: { segment: [D, S3] }
+      S3S4: { segment: [S3, S4] }
+      S4C: { segment: [S4, C] }
+      ABD: { polygon: [A, B, D] }
+      ADC: { polygon: [A, D, C] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # Heath's figure for VI.2
+  cut:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [1.2, 3.2], movable: true }
+      B: { at: [0, 0], movable: true }
+      C: { at: [4.4, 0], movable: true }
+      D: { at: [0.48, 1.28], movable: true, on: track }
+    objects:
+      # D keeps off the ends, where there would be no triangle
+      T1: { along: { from: A, direction: [A, B], times: 0.1 } }
+      T2: { along: { from: A, direction: [A, B], times: 0.9 } }
+      track: { segment: [T1, T2] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      N: { along: { from: D, direction: [B, C] } }
+      across: { line: [D, N] }
+      E: { intersection: [across, AC] }
+      DE: { segment: [D, E] }
+      AD: { segment: [A, D] }
+      DB: { segment: [D, B] }
+      AE: { segment: [A, E] }
+      EC: { segment: [E, C] }
+      BE: { segment: [B, E], role: auxiliary }
+      CD: { segment: [C, D], role: auxiliary }
+      ADE: { polygon: [A, D, E] }
+      BDE: { polygon: [B, D, E] }
+      CDE: { polygon: [C, D, E] }
+      # The heights from E on AB and from D on AC
+      E1: { mirror: { point: E, in: [A, B] } }
+      H: { along: { from: E, direction: [E, E1], times: 0.5 } }
+      EH: { segment: [E, H], role: auxiliary }
+      D1: { mirror: { point: D, in: [A, C] } }
+      K: { along: { from: D, direction: [D, D1], times: 0.5 } }
+      DK: { segment: [D, K], role: auxiliary }
+      # BDE with its vertex slid from B to C, with corners of its own
+      X: { along: { from: C, direction: [B, C], times: 0 } }
+      Y: { along: { from: D, direction: [B, C], times: 0 } }
+      Z: { along: { from: E, direction: [B, C], times: 0 } }
+      slid: { polygon: [X, Y, Z] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # Euclid's figure for VI.1: BC taken three times, CD twice
+  multiples:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0.4, 2.4], movable: true }
+      B: { at: [-1, 0] }
+      C: { at: [0, 0] }
+      D0: { at: [0.8, 0] }
+      D2: { at: [2.2, 0] }
+      D: { at: [1.4142, 0], movable: true, on: range }
+    objects:
+      range: { segment: [D0, D2] }
+      G: { along: { from: B, direction: [C, B] } }
+      H: { along: { from: G, direction: [C, B] } }
+      L: { along: { from: D, direction: [C, D] } }
+      HG: { segment: [H, G] }
+      GB: { segment: [G, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DL: { segment: [D, L] }
+      HC: { segment: [H, C] }
+      CL: { segment: [C, L] }
+      AH: { segment: [A, H] }
+      AC: { segment: [A, C] }
+      AL: { segment: [A, L] }
+      AG: { segment: [A, G], role: auxiliary }
+      AB: { segment: [A, B], role: auxiliary }
+      AD: { segment: [A, D], role: auxiliary }
+      AHC: { polygon: [A, H, C] }
+      ACL: { polygon: [A, C, L] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 2, register: [V-105] }
+  - id: notebook
+    kind: activity
+    level: 2
+    scene: notebook
+    show: [AP, PQ, QR, RB, line0, line1, line2, line3, line4]
+    quiet: [A0, A1, B0, B1, H1, K1, H2, K2, H3, K3]
+    questions:
+      - { id: longest-piece, choose: [first, last, none], answer: none }
+  - id: same-height
+    kind: exploration
+    level: 2
+    scene: slices
+    show: [ABD, ADC, AB, AC, AD, cut1, cut3, cut4, BS1, S1D, DS3, S3S4, S4C]
+    quiet: [S1, S3, S4]
+    equal: [[BS1, S1D, DS3, S3S4, S4C]]
+    measure:
+      - { identity: 'ADC / ABD = DC / BD' }
+      - { values: [ABD, ADC] }
+    questions:
+      - { id: other-area, number: { answer: ADC, given: [ABD], digits: 1 } }
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro VI, Prop. 1, pp. 191–192' }, register: F-143 }
+  - id: statement
+    kind: statement
+    level: 2
+    scene: cut
+    show: [AD, DB, AE, EC, BC, DE]
+    measure:
+      - { identity: 'AD / DB = AE / EC' }
+      - { read: { 'AD : DB': 'AD / DB', 'AE : EC': 'AE / EC' } }
+    register: [F-144]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: cut
+    register: [F-144]
+    steps:
+      - id: join
+        acts:
+          - show: [AB, AC, BC]
+          - show: [AB, AC, BC, DE]
+        show: [AB, AC, BC, DE, BE, CD]
+        refs: [given.parallel-line, post.1]
+      - id: equal-areas
+        acts:
+          - show: [AB, AC, BC, DE, BE, BDE]
+            highlight: [BDE]
+          - show: [AB, AC, BC, DE, CD, slid]
+            quiet: [X, Y, Z]
+            highlight: [slid]
+            arrive: { slid: BDE }
+        show: [AB, AC, BC, DE, BE, CD]
+        equal: [[BDE, CDE]]
+        refs: [given.parallel-line, prop.I.37]
+        measure:
+          - equal: [BDE, CDE]
+      - id: left-side
+        acts:
+          - show: [AB, AC, BC, DE, BE, ADE]
+            highlight: [ADE]
+          - show: [AB, AC, BC, DE, BE, BDE]
+            highlight: [BDE]
+        show: [AD, DB, AC, BC, DE, BE, ADE, BDE, EH]
+        highlight: [AD, DB]
+        refs: [prop.VI.1]
+        measure:
+          - { identity: 'ADE / BDE = AD / DB' }
+          - { read: { 'ADE : BDE': 'ADE / BDE', 'AD : DB': 'AD / DB' } }
+      - id: right-side
+        acts:
+          - show: [AB, AC, BC, DE, CD, ADE]
+            highlight: [ADE]
+          - show: [AB, AC, BC, DE, CD, CDE]
+            highlight: [CDE]
+        show: [AB, AE, EC, BC, DE, CD, ADE, CDE, DK]
+        highlight: [AE, EC]
+        refs: [prop.VI.1]
+        measure:
+          - { identity: 'ADE / CDE = AE / EC' }
+          - { read: { 'ADE : CDE': 'ADE / CDE', 'AE : EC': 'AE / EC' } }
+      - id: together
+        show: [AD, DB, AE, EC, BC, DE, BE, CD]
+        equal: [[BDE, CDE]]
+        highlight: [AD, DB, AE, EC]
+        refs: [step.equal-areas, step.left-side, step.right-side, prop.V.7, prop.V.11]
+        measure:
+          - { identity: 'AD / DB = AE / EC' }
+          - { read: { 'AD : DB': 'AD / DB', 'AE : EC': 'AE / EC' } }
+  - id: converse
+    kind: proof
+    level: 3
+    scene: cut
+    register: [F-144]
+    steps:
+      - id: same-areas
+        show: [AD, DB, AE, EC, BC, DE, BE, CD]
+        equal: [[BDE, CDE]]
+        refs: [given.cut-in-proportion, prop.VI.1, prop.V.9]
+        measure:
+          - equal: [BDE, CDE]
+      - id: so-parallel
+        show: [AB, AC, BC, DE, BE, CD]
+        equal: [[BDE, CDE]]
+        highlight: [DE, BC]
+        refs: [step.same-areas, prop.I.39]
+  - id: no-common-unit
+    kind: exploration
+    level: 4
+    scene: multiples
+    show: [AHC, ACL, HG, GB, BC, CD, DL, AH, AC, AL, AG, AB, AD]
+    measure:
+      - { identity: 'AHC / ACL = HC / CL' }
+      - { values: [HC, CL, AHC, ACL] }
+    questions:
+      - { id: overtaking, choose: [before, together, after], answer: together }
+    register: [F-143, F-145, F-146, V-107]
+  - id: roof
+    kind: return
+    level: 2
+    questions:
+      - { id: rafter, number: { answer: 3 } }
+    register: [V-106]

@@ -169,6 +169,21 @@ scenes:
       Y: { along: { from: B, direction: [B, C], times: 0 } }
       Z: { turn: { point: D, around: B, by: 90 } }
       turned: { polygon: [X, Y, Z] }
+      # Triangles that move alone, for the acts: the halves cut by a diagonal, and where they arrive
+      S1: { along: { from: C, direction: [B, C], times: 0 } }
+      S2: { along: { from: F, direction: [B, C], times: 0 } }
+      S3: { along: { from: B, direction: [B, C], times: 0 } }
+      T1: { along: { from: D, direction: [B, C], times: 0 } }
+      T2: { along: { from: A, direction: [B, C], times: 0 } }
+      T3: { along: { from: B, direction: [B, C], times: 0 } }
+      U1: { along: { from: D, direction: [B, C], times: 0 } }
+      U2: { along: { from: M, direction: [B, C], times: 0 } }
+      U3: { along: { from: B, direction: [B, C], times: 0 } }
+      halfSquare: { polygon: [A, F, B] }
+      halfPart: { polygon: [D, M, B] }
+      slid: { polygon: [S1, S2, S3] }
+      raised: { polygon: [T1, T2, T3] }
+      lowered: { polygon: [U1, U2, U3] }
       DBA: { angle: [D, B, A] }
       CBF: { angle: [C, B, F] }
       onAB: { polygon: [A, B, F, G] }
@@ -243,6 +258,10 @@ sections:
     scene: euclid
     steps:
       - id: squares
+        acts:
+          - show: [AB, AC, BC, BAC]
+          - show: [AB, AC, BC, BAC, onAB, BF, FG, GA]
+          - show: [AB, AC, BC, BAC, onAB, BF, FG, GA, onAC, AH, HK, CK]
         show: [AB, AC, BC, BAC, onAB, onAC, onBC, BD, DE, CE, BF, FG, GA, AH, HK, CK]
         refs: [given.triangle, prop.I.46]
       - id: one-line
@@ -266,12 +285,40 @@ sections:
           - equal: [DBA, CBF]
           - equal: [ABD, FBC]
       - id: two-halves
+        acts:
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M, partB, halfPart]
+            highlight: [halfPart]
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, M, partB, raised]
+            quiet: [T1, T2, T3]
+            highlight: [raised]
+            arrive: { raised: halfPart }
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M, onAB, halfSquare]
+            highlight: [halfSquare]
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, FC, M, onAB, slid]
+            quiet: [S1, S2, S3]
+            highlight: [slid]
+            arrive: { slid: halfSquare }
         show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, FC, M, onAB, partB]
         equal: [[ABD, FBC]]
         refs: [step.one-line, step.parallel, prop.I.41]
         measure:
           - { sum: [ABD, ABD], equals: partB }
       - id: left-side
+        acts:
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M, onAB, halfSquare]
+            highlight: [halfSquare]
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M, onAB, slid]
+            quiet: [S1, S2, S3]
+            highlight: [slid]
+            arrive: { slid: halfSquare }
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M, raised]
+            quiet: [T1, T2, T3]
+            highlight: [raised]
+            arrive: { raised: slid }
+          - show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M, partB, lowered]
+            quiet: [U1, U2, U3]
+            highlight: [lowered]
+            arrive: { lowered: raised }
         show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, M]
         equal: [[onAB, partB]]
         refs: [step.two-triangles, step.two-halves, cn.2]

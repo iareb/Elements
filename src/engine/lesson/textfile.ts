@@ -130,3 +130,11 @@ export function namesOf(block: TextBlock | undefined): Record<string, string> {
   }
   return out
 }
+
+/** What each act of a step shows, one line each, under "### acts" */
+export function actLinesOf(block: TextBlock | undefined): string[] {
+  return (block?.parts.acts ?? '').split('\n').flatMap((line) => {
+    const m = line.match(/^- (.+?)\s*$/)
+    return m ? [m[1]!] : []
+  })
+}

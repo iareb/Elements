@@ -62,7 +62,7 @@ Misurare gli angoli con un punto che gira su un cerchio: coordinate, seno, cosen
 ## theme similar
 title: Similitudine
 
-Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è. E una diagonale che nessun righello misura.
+Ingrandire e rimpicciolire: che cosa si moltiplica, e che cosa resta com’è. Una diagonale che nessun righello misura, una parallela che divide due lati allo stesso modo, e l’altezza di un albero dalla sua ombra.
 
 ## theme sphere
 title: Geometria sferica

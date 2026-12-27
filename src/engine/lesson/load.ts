@@ -29,7 +29,7 @@ import {
   type SectionDef,
   type SourcesDef,
 } from './schema.ts'
-import { namesOf, readTextFile, type TextBlock, type TextFile } from './textfile.ts'
+import { actLinesOf, namesOf, readTextFile, type TextBlock, type TextFile } from './textfile.ts'
 
 export { LANGUAGES, type Language }
 
@@ -77,7 +77,7 @@ const TEXT_FIELDS: Record<
 > = {
   entry: { required: ['title'], optional: ['search'], parts: [] },
   section: { required: ['title'], optional: [], parts: ['explain', 'more', 'names'] },
-  step: { required: ['title'], optional: [], parts: ['explain', 'more'] },
+  step: { required: ['title'], optional: [], parts: ['explain', 'more', 'acts'] },
   given: { required: ['title'], optional: [], parts: [] },
   assumption: { required: ['title'], optional: [], parts: [] },
   choice: { required: ['title'], optional: [], parts: [] },
@@ -561,6 +561,22 @@ function checkLesson(
         const block = blocks.get(`question ${q.id}`)
         if (block) checkQuestionText(q, block, textPath, problems)
       }
+    // Every act has its line, and the step, which is the last, has one too
+    for (const s of def.sections)
+      for (const st of s.steps ?? []) {
+        const block = blocks.get(`step ${st.id}`)
+        if (!block) continue
+        const lines = actLinesOf(block).length
+        const wanted = st.acts ? st.acts.length + 1 : 0
+        if (lines !== wanted)
+          problems.push({
+            file: textPath,
+            line: block.line,
+            message: wanted
+              ? `step ${st.id} has ${wanted - 1} acts: "### acts" needs ${wanted} lines, "- …", the last for the step itself (found: ${lines})`
+              : `"### acts" says what step ${st.id} goes through, and it has no acts in lesson.yaml`,
+          })
+      }
     // A name goes above an object the section shows
     for (const s of def.sections) {
       const block = blocks.get(`section ${s.id}`)
@@ -837,6 +853,7 @@ function checkSection(
     const sp = [...path, 'steps', i]
     if (allStepIds.has(step.id)) report([...sp, 'id'], `two steps are called "${step.id}"`)
     allStepIds.add(step.id)
+    step.acts?.forEach((act, j) => checkState([...sp, 'acts', j], act))
     checkState(sp, step)
     checkMeasures([...sp, 'measure'], step.measure)
     step.refs.forEach((ref, j) => {

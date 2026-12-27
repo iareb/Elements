@@ -1,0 +1,404 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Equal angles, sides in proportion (VI.4), the converse (VI.5), the altitude of a right triangle
+# (VI.8) and Pythagoras' theorem from it. VI.4 is proved by laying one triangle on the other, as
+# De Morgan preferred and Heath reports, not with Euclid's figure. Text in it.md.
+
+id: vi4
+order: 504
+euclid: prop.VI.4
+
+entries:
+  - id: equal-angles
+    kind: proposition
+    target: statement
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro VI, Prop. 4, pp. 200–202' }, register: F-148 }
+  - id: sides-in-proportion
+    kind: proposition
+    target: converse
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro VI, Prop. 5, pp. 202–204' }, register: F-148 }
+  - id: altitude-of-a-right-triangle
+    kind: proposition
+    target: altitude
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro VI, Prop. 8, pp. 209–211' }, register: F-149 }
+
+givens: [same-angles, same-ratios, right-angle]
+
+scenes:
+  # A tree 4 m high and a stick 1 m high, with their shadows on level ground
+  shadow:
+    space: euclidean
+    grid: none
+    points:
+      T: { at: [0, 0] }
+      U: { at: [0, 4] }
+      P1: { at: [3, 0] }
+      P2: { at: [7, 0] }
+      P: { at: [6, 0], movable: true, on: reach }
+      S: { at: [8.5, 0] }
+      V: { at: [8.5, 1] }
+    objects:
+      reach: { segment: [P1, P2] }
+      ground: { line: [T, S], role: auxiliary }
+      N: { along: { from: V, direction: [U, P] } }
+      ray: { line: [V, N] }
+      W: { intersection: [ray, ground] }
+      TU: { segment: [T, U] }
+      TP: { segment: [T, P] }
+      UP: { segment: [U, P], role: auxiliary }
+      SV: { segment: [S, V] }
+      SW: { segment: [S, W] }
+      VW: { segment: [V, W], role: auxiliary }
+      UTP: { angle: [U, T, P], right: true }
+      VSW: { angle: [V, S, W], right: true }
+      TPU: { angle: [T, P, U] }
+      SWV: { angle: [S, W, V] }
+
+  # DEF has the angles of ABC, smaller and turned
+  pair:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [1.3, 3.4], movable: true }
+      B: { at: [0, 0], movable: true }
+      C: { at: [4.2, 0], movable: true }
+      D: { at: [6.3, 0.5] }
+    objects:
+      E0: { along: { from: D, direction: [A, B], times: 0.6 } }
+      F0: { along: { from: D, direction: [A, C], times: 0.6 } }
+      E: { turn: { point: E0, around: D, by: 150 } }
+      F: { turn: { point: F0, around: D, by: 150 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      DF: { segment: [D, F] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      EDF: { angle: [E, D, F] }
+      DEF: { angle: [D, E, F] }
+      DFE: { angle: [D, F, E] }
+      small: { polygon: [D, E, F] }
+      # DEF laid on the angle in A: AGH; and on the angle in B: MBN
+      G: { along: { from: A, direction: [A, B], length: DE } }
+      H: { along: { from: A, direction: [A, C], length: DF } }
+      AG: { segment: [A, G] }
+      GB: { segment: [G, B] }
+      AH: { segment: [A, H] }
+      HC: { segment: [H, C] }
+      GH: { segment: [G, H] }
+      AGH: { angle: [A, G, H] }
+      AHG: { angle: [A, H, G] }
+      M: { along: { from: B, direction: [B, A], length: DE } }
+      N: { along: { from: B, direction: [B, C], length: EF } }
+      MN: { segment: [M, N] }
+      BMN: { angle: [B, M, N] }
+      X1: { along: { from: A, direction: [A, B], times: 0 } }
+      X2: { along: { from: G, direction: [A, B], times: 0 } }
+      X3: { along: { from: H, direction: [A, B], times: 0 } }
+      onA: { polygon: [X1, X2, X3] }
+      Y1: { along: { from: M, direction: [A, B], times: 0 } }
+      Y2: { along: { from: B, direction: [A, B], times: 0 } }
+      Y3: { along: { from: N, direction: [A, B], times: 0 } }
+      onB: { polygon: [Y1, Y2, Y3] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # VI.5: DEF has its sides in proportion with those of ABC; GEF is built with the angles of ABC
+  built:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [0.9, 1.9], movable: true }
+      B: { at: [0, 0], movable: true }
+      C: { at: [2.4, 0], movable: true }
+      E: { at: [3.6, 0] }
+    objects:
+      F: { along: { from: E, direction: [B, C], times: 1.4 } }
+      D: { along: { from: E, direction: [B, A], times: 1.4 } }
+      G: { mirror: { point: D, in: [E, F] } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      DF: { segment: [D, F] }
+      EG: { segment: [E, G] }
+      FG: { segment: [F, G] }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      FEG: { angle: [F, E, G] }
+      EFG: { angle: [E, F, G] }
+      EGF: { angle: [E, G, F] }
+      DEF: { angle: [D, E, F] }
+      DFE: { angle: [D, F, E] }
+      EDF: { angle: [E, D, F] }
+    degenerate:
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  # A right triangle and the perpendicular from its right angle; under BC, the square on it, cut by AD
+  altitude:
+    space: euclidean
+    grid: none
+    points:
+      B: { at: [0, 0] }
+      C: { at: [5, 0] }
+      A: { at: [1.8, 2.4], movable: true, on: half }
+    objects:
+      O: { along: { from: B, direction: [B, C], times: 0.5 } }
+      half: { circle: { center: O, through: B } }
+      A1: { mirror: { point: A, in: [B, C] } }
+      D: { along: { from: A, direction: [A, A1], times: 0.5 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      AD: { segment: [A, D] }
+      BD: { segment: [B, D] }
+      DC: { segment: [D, C] }
+      BAC: { angle: [B, A, C], right: true }
+      ADB: { angle: [A, D, B], right: true }
+      ADC: { angle: [A, D, C], right: true }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      BAD: { angle: [B, A, D] }
+      DAC: { angle: [D, A, C] }
+      left: { polygon: [A, B, D] }
+      right: { polygon: [A, D, C] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+  squares:
+    space: euclidean
+    grid: none
+    points:
+      B: { at: [0, 0] }
+      C: { at: [5, 0] }
+      A: { at: [1.8, 2.4], movable: true, on: arc }
+      A0: { at: [1.8, 2.4] }
+    objects:
+      O: { along: { from: B, direction: [B, C], times: 0.5 } }
+      arc: { circle: { center: O, through: B } }
+      A1: { mirror: { point: A, in: [B, C] } }
+      D: { along: { from: A, direction: [A, A1], times: 0.5 } }
+      P: { turn: { point: C, around: B, by: 90, clockwise: true } }
+      Q: { turn: { point: B, around: C, by: 90 } }
+      L: { along: { from: D, direction: [B, P] } }
+      R: { turn: { point: A, around: B, by: 90 } }
+      S: { turn: { point: B, around: A, by: 90, clockwise: true } }
+      T: { turn: { point: C, around: A, by: 90 } }
+      U: { turn: { point: A, around: C, by: 90, clockwise: true } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      AC: { segment: [A, C] }
+      BD: { segment: [B, D] }
+      DC: { segment: [D, C] }
+      BP: { segment: [B, P] }
+      PQ: { segment: [P, Q] }
+      CQ: { segment: [C, Q] }
+      AL: { segment: [A, L], role: auxiliary }
+      BR: { segment: [B, R] }
+      RS: { segment: [R, S] }
+      SA: { segment: [S, A] }
+      AT: { segment: [A, T] }
+      TU: { segment: [T, U] }
+      UC: { segment: [U, C] }
+      onAB: { polygon: [A, B, R, S] }
+      onAC: { polygon: [A, C, U, T] }
+      onBC: { polygon: [B, C, Q, P] }
+      partB: { polygon: [B, D, L, P] }
+      partC: { polygon: [D, C, Q, L] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: shadow
+    kind: activity
+    level: 2
+    scene: shadow
+    show: [TU, TP, UP, SV, SW, VW, ground, UTP, VSW]
+    equal: [[TPU, SWV]]
+    labels: { TU: '?', SV: '1' }
+    measure:
+      - { identity: 'TU / TP = SV / SW' }
+      - { values: [TP, SW] }
+    questions:
+      - { id: tree, number: { answer: TU, given: [TP, SW], digits: 1, tolerance: 0.3 } }
+    register: [V-108]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: pair
+    show: [AB, BC, AC, DE, EF, DF]
+    equal: [[BAC, EDF], [ABC, DEF], [ACB, DFE]]
+    times: { AB: DE, BC: EF, AC: DF }
+    measure:
+      - { identity: 'AB / DE = BC / EF' }
+      - { identity: 'AB / DE = AC / DF' }
+      - { equal: [ABC, DEF] }
+      - { equal: [ACB, DFE] }
+      - { read: { 'AB : DE': 'AB / DE', 'BC : EF': 'BC / EF', 'AC : DF': 'AC / DF' } }
+    register: [F-148]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: pair
+    register: [F-148]
+    steps:
+      - id: on-top
+        acts:
+          - show: [AB, BC, AC, DE, EF, DF, small]
+            highlight: [small]
+          - show: [AB, BC, AC, DE, EF, DF, onA]
+            quiet: [X1, X2, X3]
+            highlight: [onA]
+            arrive: { onA: small }
+        show: [AG, GB, AH, HC, BC, GH, DE, EF, DF]
+        equal: [[AG, DE], [AH, DF], [BAC, EDF]]
+        refs: [given.same-angles, prop.I.3, prop.I.4]
+        measure:
+          - { equal: [GH, EF] }
+          - { equal: [AGH, DEF] }
+      - id: parallel
+        show: [AG, GB, AH, HC, BC, GH, DE, EF, DF]
+        equal: [[DEF, AGH, ABC]]
+        highlight: [GH, BC]
+        refs: [step.on-top, given.same-angles, prop.I.28]
+        measure:
+          - { equal: [AGH, ABC, DEF] }
+      - id: two-sides
+        show: [AG, GB, AH, HC, BC, GH, DE, EF, DF]
+        equal: [[AG, DE], [AH, DF]]
+        refs: [step.parallel, prop.VI.2, prop.V.18]
+        measure:
+          - { identity: 'AG / GB = AH / HC' }
+          - { identity: 'AB / DE = AC / DF' }
+          - { read: { 'AB : DE': 'AB / DE', 'AC : DF': 'AC / DF' } }
+      - id: third-side
+        acts:
+          - show: [AB, BC, AC, DE, EF, DF, small]
+            highlight: [small]
+          - show: [AB, BC, AC, DE, EF, DF, onB]
+            quiet: [Y1, Y2, Y3]
+            highlight: [onB]
+            arrive: { onB: small }
+        show: [AB, BC, AC, MN, DE, EF, DF]
+        equal: [[BAC, BMN, EDF]]
+        highlight: [MN, AC]
+        refs: [step.two-sides, prop.I.4, prop.I.28, prop.VI.2, prop.V.18, prop.V.11]
+        measure:
+          - { identity: 'AB / DE = BC / EF' }
+          - { read: { 'AB : DE': 'AB / DE', 'BC : EF': 'BC / EF', 'AC : DF': 'AC / DF' } }
+  - id: converse
+    kind: proof
+    level: 3
+    scene: built
+    register: [F-148]
+    steps:
+      - id: copy-angles
+        acts:
+          - show: [AB, BC, AC, DE, EF, DF]
+        show: [AB, BC, AC, DE, EF, DF, EG, FG]
+        equal: [[ABC, FEG], [ACB, EFG], [BAC, EGF]]
+        refs: [prop.I.23, prop.I.32]
+        measure:
+          - { equal: [ABC, FEG] }
+          - { equal: [ACB, EFG] }
+          - { equal: [BAC, EGF] }
+      - id: same-sides
+        show: [AB, BC, AC, DE, EF, DF, EG, FG]
+        equal: [[DE, EG], [DF, FG]]
+        refs: [given.same-ratios, step.copy-angles, prop.VI.4, prop.V.11, prop.V.9]
+        measure:
+          - { identity: 'EG / EF = AB / BC' }
+          - { equal: [DE, EG] }
+          - { equal: [DF, FG] }
+      - id: so-equal
+        acts:
+          - show: [AB, BC, AC, DE, EF, DF, EG, FG]
+            equal: [[DE, EG], [DF, FG]]
+        show: [AB, BC, AC, DE, EF, DF, EG, FG]
+        equal: [[ABC, FEG, DEF], [ACB, EFG, DFE], [BAC, EGF, EDF]]
+        refs: [step.same-sides, step.copy-angles, prop.I.8]
+        measure:
+          - { equal: [ABC, DEF] }
+          - { equal: [ACB, DFE] }
+          - { equal: [BAC, EDF] }
+  - id: altitude
+    kind: proof
+    level: 3
+    scene: altitude
+    register: [F-149]
+    steps:
+      - id: one-angle-each
+        acts:
+          - show: [AB, BC, AC, BAC]
+          - show: [AB, AC, AD, BD, DC, BAC, ADB, left]
+            highlight: [left]
+          - show: [AB, AC, AD, BD, DC, BAC, ADB, right]
+            highlight: [right]
+        show: [AB, AC, AD, BD, DC, ADB]
+        equal: [[ABC, DAC], [ACB, BAD]]
+        refs: [given.right-angle, prop.I.32]
+        measure:
+          - { equal: [ABC, DAC] }
+          - { equal: [ACB, BAD] }
+      - id: three-alike
+        show: [AB, AC, AD, BD, DC, ADB]
+        equal: [[ABC, DAC], [ACB, BAD]]
+        refs: [step.one-angle-each, prop.VI.4]
+        measure:
+          - { identity: 'BC / AB = AB / BD' }
+          - { identity: 'BC / AC = AC / DC' }
+          - { identity: 'BD / AD = AD / DC' }
+          - { read: { 'BC : AB': 'BC / AB', 'AB : BD': 'AB / BD' } }
+  - id: pythagoras-again
+    kind: proof
+    level: 3
+    scene: squares
+    register: [F-149]
+    steps:
+      - id: square-on-ab
+        acts:
+          - show: [AB, BC, AC, BD, onAB, BR, RS, SA]
+            highlight: [BC, AB, BD]
+        show: [AB, BC, AC, BP, PQ, CQ, AL, BR, RS, SA]
+        equal: [[onAB, partB]]
+        refs: [prop.VI.8, prop.VI.17]
+        measure:
+          - { identity: 'AB ^ 2 = BC * BD' }
+          - { equal: [onAB, partB] }
+      - id: both-squares
+        acts:
+          - show: [AB, BC, AC, BP, PQ, CQ, AL, BR, RS, SA]
+            equal: [[onAB, partB]]
+        show: [AB, BC, AC, BP, PQ, CQ, AL, BR, RS, SA, AT, TU, UC]
+        equal: [[onAB, partB], [onAC, partC]]
+        refs: [step.square-on-ab, prop.VI.8, prop.VI.17, cn.2]
+        measure:
+          - { equal: [onAC, partC] }
+          - { sum: [onAB, onAC], equals: onBC }
+  - id: elsewhere
+    kind: note
+    level: 4
+    register: [F-108]
+  - id: pyramid
+    kind: note
+    level: 2
+    sources:
+      - { source: heath-1908-1, at: { it: 'commento a I.26, p. 305' }, register: F-150 }
+  - id: tower
+    kind: return
+    level: 2
+    questions:
+      - { id: tower-height, number: { answer: 24 } }
+    register: [V-109]

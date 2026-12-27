@@ -141,6 +141,12 @@ Su ogni lato del triangolo costruisci un quadrato, verso l’esterno.
 
 Si può fare perché la I.46 insegna a costruire un quadrato su qualunque segmento.
 
+### acts
+- Il triangolo ABC, con l’angolo retto in A.
+- Il quadrato su AB.
+- Il quadrato su AC.
+- Il quadrato su BC, il più grande.
+
 ## step one-line
 title: Una retta sola
 
@@ -187,6 +193,13 @@ L’idea è della I.41. Un triangolo con la stessa base di un rettangolo, e il v
 
 L’errore più comune è cercare nel triangolo la metà «tagliata» del rettangolo. Non c’è: la forma è diversa, l’area no.
 
+### acts
+- La diagonale taglia a metà il rettangolo BDLM.
+- Il vertice sale da M fino ad A, lungo la parallela a BD: la forma cambia, l’area no.
+- Anche il quadrato su AB si taglia a metà.
+- Il vertice va da A fino a C, lungo la parallela a FB: l’area resta la stessa.
+- ABD è la metà del rettangolo, FBC è la metà del quadrato.
+
 ## step left-side
 title: Il primo quadrato
 
@@ -196,6 +209,13 @@ Anche i doppi dei due triangoli sono uguali: il quadrato su AB è grande quanto 
 Mettiamo in fila quello che sappiamo. Il rettangolo BDLM è il doppio di ABD. Il quadrato su AB è il doppio di FBC. ABD e FBC sono uguali. Quindi il rettangolo e il quadrato sono uguali.
 
 Siamo a metà strada, e questo risultato vale già da solo: dice esattamente quale parte del quadrato grande corrisponde al quadrato su AB.
+
+### acts
+- Metà del quadrato su AB.
+- Il vertice scorre fino a C: la metà diventa FBC.
+- Un quarto di giro intorno a B: FBC va su ABD.
+- Il vertice scende da A fino a M: è metà del rettangolo BDLM.
+- Le metà sono uguali, quindi lo sono anche gli interi.
 
 ## step right-side
 title: Il secondo quadrato

@@ -1129,6 +1129,69 @@ F-142:
   sources:
     - { source: heath-1908-1, at: 'Book I, Prop. 6, pp. 255–256' }
 
+F-143:
+  claim: >-
+    Triangles on equal bases and in the same parallels are equal in area (I.38). Triangles and parallelograms under the same height are to one another as their bases (VI.1): Euclid takes any multiples of the two bases and of the two triangles, compares them, and concludes by V. Def. 5.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Prop. 38, pp. 333–334' }
+    - { source: heath-1908-2, at: 'Book VI, Prop. 1, pp. 191–192' }
+
+F-144:
+  claim: >-
+    A line parallel to a side of a triangle cuts the other two proportionally, and a line that cuts two sides proportionally is parallel to the third (VI.2). Euclid compares ADE with BDE and CDE, which are equal. Todhunter observes that the second part should say which segments correspond: those next to the third side.
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'Book VI, Prop. 2 and its note, pp. 194–195' }
+
+F-145:
+  claim: >-
+    Magnitudes are in the same ratio when any equimultiples of the first and third alike exceed, equal or fall short of any equimultiples of the second and fourth (V. Def. 5). Equals have the same ratio to the same (V.7), and what has the same ratio to the same is equal (V.9); ratios the same with one ratio are the same (V.11); if AE : EB = CF : FD, then AB : BE = CD : FD (V.18).
+  status: checked
+  sources:
+    - {
+        source: heath-1908-2,
+        at: 'Book V, Def. 5, p. 114; Prop. 7, pp. 148–149; Prop. 9, pp. 153–154; Prop. 11, p. 158; Prop. 18, pp. 169–170',
+      }
+
+F-146:
+  claim: >-
+    An anonymous scholium to Book V says that, according to some, it is the discovery of Eudoxus, the teacher of Plato. Heath finds it most probable for the theory that holds without a common measure; the Pythagoreans had one for numbers.
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'introductory note to Book V, p. 112' }
+
+F-147:
+  claim: >-
+    Equal triangles on the same base and on the same side are in the same parallels (I.39).
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Prop. 39, pp. 336–337' }
+
+F-148:
+  claim: >-
+    In equiangular triangles the sides about the equal angles are proportional (VI.4); if two triangles have their sides proportional they are equiangular (VI.5). Euclid puts the two triangles side by side for VI.4; Heath notes that it follows at once from VI.2 by laying one on the other, an angle at a time, and that De Morgan prefers this. For VI.5 Euclid builds on EF a triangle with the angles of ABC.
+  status: checked
+  sources:
+    - {
+        source: heath-1908-2,
+        at: 'Book VI, Prop. 4 and its note, pp. 200–202; Prop. 5, pp. 202–204',
+      }
+
+F-149:
+  claim: >-
+    The perpendicular from the right angle of a right triangle divides it into two triangles similar to the whole and to one another, and is a mean proportional between the parts of the base (VI.8 and its porism). If three straight lines are proportional, the rectangle of the extremes equals the square on the mean (VI.17).
+  status: checked
+  sources:
+    - { source: heath-1908-2, at: 'Book VI, Prop. 8, pp. 209–211; Prop. 17, pp. 228–229' }
+
+F-150:
+  claim: >-
+    Diogenes Laertius, on the authority of Hieronymus of Rhodes (c. 300–260 BC), says that Thales measured the height of the pyramids by waiting for the moment when our shadows are as long as we are. Heath calls this the simpler and more probable version.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'note on I.26, p. 305' }
+
 V-05:
   claim: >-
     With the taxicab distance, when both coordinates change, the shortest paths between two
@@ -2002,3 +2065,38 @@ V-104:
   status: checked
   how: >-
     The root of 2 is 1.41421..., so 141.421 cm.
+
+V-105:
+  claim: >-
+    A strip 13 cm long in 5 equal parts has parts of 2.6 cm; equally spaced parallels cut any line across them into equal pieces.
+  status: checked
+  how: >-
+    13 : 5 = 2.6. If the lines are d apart and the strip makes an angle θ with them, every piece is d / sin θ long.
+
+V-106:
+  claim: >-
+    With 4 m and 2 m on one side of the roof, 6 m on the other are followed by 3 m.
+  status: checked
+  how: >-
+    4 : 2 = 6 : 3 = 2.
+
+V-107:
+  claim: >-
+    Three sides of a square are longer than two of its diagonals, seven sides shorter than five diagonals.
+  status: checked
+  how: >-
+    9 is more than 8, and 49 is less than 50: the squares of the lengths, with side 1.
+
+V-108:
+  claim: >-
+    A tree of 4 m and a stick of 1 m have shadows in the ratio 4 : 1; with a shadow of 6 m, that of the stick is 1.5 m. With both rounded to a tenth of a metre the height comes out within 0.3 m.
+  status: checked
+  how: >-
+    TU / TP = SV / SW is checked on 1,000 figures by pnpm lessons. The shadow of the tree goes from 3 to 7 m and that of the stick from 0.75 to 1.75 m; the worst roundings give 3.0 / 0.7 = 4.29 and 3.0 / 0.8 = 3.75. At the start, 6.0 and 1.5, they are exact.
+
+V-109:
+  claim: >-
+    A post of 2 m with a shadow of 3 m, and a tower with a shadow of 36 m: the tower is 24 m high.
+  status: checked
+  how: >-
+    36 : 3 = 12 and 12 × 2 = 24.

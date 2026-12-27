@@ -39,7 +39,7 @@ export const SIZES = {
   labelCharacter: 8,
 } as const
 
-export type Shape =
+export type Shape = (
   | {
       type: 'path'
       key: string
@@ -68,6 +68,10 @@ export type Shape =
       className: string
     }
   | { type: 'label'; key: string; x: number; y: number; text: string; className: string }
+) & {
+  /** Less than 1 while it comes or goes between two acts (unroll.ts) */
+  opacity?: number
+}
 
 const f = (n: number) => Math.round(n * 100) / 100
 
