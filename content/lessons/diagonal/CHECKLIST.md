@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: level 1 up to `ruler`, level 2 to the statement and at the end, level 3 for the proof and its history |
 | 11 | Palette and layouts | Yes: colour only for equal sides and angles. No sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the segments of the "touch" question are reached with Tab, equal sides have ticks. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M11 |
+| 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Misura comune" and "Diagonale e lato del quadrato" open the sections that explain them |

@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: level 3 for the ratio of ratios and its proof, the construction and the photograph; level 4 for the one point and for why the construction works |
 | 11 | Palette and layouts | Yes: a length and its image share a colour, with no ticks; every figure looked at in both themes. No sideways scroll, no name cut and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768. On the maintainer’s phone (December 27, 2026) points follow the finger, and the five lines are drawn with touches |
 | 12 | Accessibility | In part: points move with the arrows, and the construction can be made with Tab and Enter. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M11 |
+| 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Birapporto", "Il birapporto non cambia" and "Quarto armonico" open the lesson |

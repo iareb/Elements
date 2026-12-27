@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: level 1 up to `from-the-eye` and at the end, level 2 for the theorem and the horizon |
 | 11 | Palette and layouts | Yes: a side and its image share a colour, with no ticks; every figure looked at in both themes. No sideways scroll, no name cut and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768. On the maintainer’s phone (December 27, 2026) its figures in space turn under the finger |
 | 12 | Accessibility | In part: points move and the view turns with the arrows. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M11 |
+| 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Proiezione da un punto" and "Punto di fuga" open the sections that explain them |

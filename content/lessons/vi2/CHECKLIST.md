@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: level 2 to the statement and at the end, level 3 for the two proofs, level 4 for ratios with no common unit |
 | 11 | Palette and layouts | Yes: colour only for equal parts and areas. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the bar of the steps that unroll goes from scene to scene with them, equal parts have ticks or arcs. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M11 |
+| 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Una parallela a un lato" and "Stesso rapporto" open the sections that explain them |

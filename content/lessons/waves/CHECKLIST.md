@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: 2 for drawing and reading, 3 for the parts, 4 for the formula |
 | 11 | Palette and layouts | Yes: colour only for equal parts. Every section opened in the three layouts at 1366 × 768 and at 375 × 812, with no overflow. The three sliders stand side by side, to leave the height to the figure |
 | 12 | Accessibility | In part: the sliders work with the arrows and say their value. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M10 |
+| 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the two entries open the sections that define them |

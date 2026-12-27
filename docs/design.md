@@ -509,7 +509,7 @@ Checked on the prototype: all sections and cards open in the three layouts at 13
 
 ### From the prototype to the real project
 
-The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 the circle and waves, M8 similar shapes and trigonometry, M9 projective geometry, M10 radians and slopes, M11 English, PWA and polish.
+The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 the circle and waves, M8 similar shapes and trigonometry, M9 projective geometry, M10 transformations and solids, M11 radians and slopes, M12 English, PWA and polish.
 
 The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. In M2 the sphere is a fixed hemisphere drawn in SVG, as in the prototype, with the renderer of the plane and the disk (decided on December 14, 2026); in M4 the same renderer turns it (decided on December 16, 2026). (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
 

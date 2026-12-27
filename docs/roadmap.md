@@ -31,8 +31,9 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons; tagged `v0.6.0`. To close: the trial on the phone | **0.6** |
 | M8 — Similar shapes and trigonometry | Steps 8.1–8.9 built (Dec 27, 2026): a step that unrolls, four lessons on similar shapes and three on trigonometry; tagged `v0.7.0`, tried on the maintainer's phone. To close: the reading of the lessons | **0.7** |
 | M9 — Projective geometry | Steps 9.1–9.9 built (Dec 27, 2026): six lessons, from a painter's window to Pascal's six points, with figures in space that turn and constructions the reader makes; tried on the maintainer's phone. To close: the reading of the lessons, the tag | **0.8** |
-| M10 — Radians and slopes | Planned (Dec 25, 2026): the last two lessons before calculus | **0.9** |
-| M11 — English, PWA, polish | | **1.0** |
+| M10 — Transformations and solids | Planned (Dec 27, 2026): five lessons of geometry before the way to calculus | **0.9** |
+| M11 — Radians and slopes | Planned in detail (Dec 27, 2026): the last three lessons before calculus, on the length of a circle, radians and slopes | **0.10** |
+| M12 — English, PWA, polish | | **1.0** |
 
 The prototype already showed, in throwaway form, the lesson reader, the three layouts, "Consulta", I.1, I.32 and the plane-disk-sphere comparison. The milestones rebuild it with clean code, a lesson format, tests and checked content. No time estimates yet: they come after the M0.5 spikes.
 
@@ -148,7 +149,7 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 **For every lesson** the same rule as in M3: facts in the register before the text, numerical claims on 1,000 random figures, the card removed from the catalogue, the checklist, the maintainer's reading.
 
-**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M11, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
+**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M12, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
 
 **To check before writing**
 
@@ -245,7 +246,7 @@ This is the order of reading; what each proof rests on comes from its citations.
 
 ## Toward calculus
 
-Thirteen lessons in three milestones, M7, M8 and M10, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
+Fourteen lessons in three milestones, M7, M8 and M11, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
 
 **Why before calculus.** The slope of a curve is a tangent, sine and cosine are among the first functions to study, and calculus speaks of graphs, which the app does not have yet.
 
@@ -263,7 +264,8 @@ M7  I.47 → coordinates → circle → waves
 M8  larger and smaller → the diagonal of the square      │
     I.38, VI.1 → VI.2 → VI.4 ┬→ sine and cosine in a     │
                     circle ──┘  triangle → any triangle ←┘
-M10 circle, VI.4 → radians → slopes and graphs → calculus
+M11 circle, VI.4 → length of a circle → radians → calculus
+    tangent, coordinates → slopes ─────────────────┘
 ```
 
 **For every lesson** the same rule as in M3–M6, with an explanation always open (`### explain`) from the start.
@@ -337,16 +339,53 @@ What stays the same when a figure is seen from another place, or thrown as a sha
 
 **Not here:** homogeneous coordinates and matrices; a general lesson on duality, which 9.4 can name in a box; conic sections by their foci.
 
-## M10 — Radians and slopes (0.9)
+## M10 — Transformations and solids (0.9)
+
+Five lessons of geometry before the way to calculus, chosen with the maintainer on December 27, 2026. Until then the path had symmetries only at the first level, no solids and no regular polygon but the triangle and the hexagon.
 
 | Step | Content |
 | --- | --- |
-| 10.1 An arc in the engine | An arc with its length, wound round the circle and laid straight |
-| 10.2 Lesson: angles measured with the radius | `radians`, levels 2–4: the arc as long as the radius; why the ratio of arc and radius depends on the angle alone (VI.33). For very small angles the arc and the sine are nearly the same: the first door to calculus |
-| 10.3 Lesson: slopes and graphs | `slopes`, levels 2–4: a line that tilts, its slope as a tangent, its equation; then graphs that are not lines, and the question that opens calculus: what is the slope of a curve at one point? |
-| 10.4 Version 0.9 | As in 7.7 |
+| 10.1 Mirrors in the engine | A whole figure mirrored in a line, and a second and a third mirror after it, in the plane, on the sphere and in the hyperbolic plane; the movement shown on its way. Checked on random figures: lengths and angles stay |
+| 10.2 Lesson: two mirrors | `two-mirrors`, levels 1–3: two mirrors that cross turn a figure, by twice their angle; two that never meet slide it, by twice their distance |
+| 10.3 Lesson: three mirrors are enough | `three-mirrors`, levels 3–4: every movement that keeps distances is made of three mirrors at most, and the proof is the same in the three spaces. In a box, a geometry as what its movements leave alone, projections included |
+| 10.4 Lesson: the pentagon | `pentagon`, levels 3–4: its diagonals cut one another in extreme and mean ratio, by similar triangles; then the reader builds it with straightedge and compass |
+| Pause | The maintainer reads the three lessons before the solids begin |
+| 10.5 Solids in the engine | Solids with flat faces that turn under the finger, faces hidden and seen, a net that folds up, a solid blown up onto a sphere |
+| 10.6 Lesson: only five | `regular-solids`, levels 2–4: around a corner the angles make less than 360°, so no more than five regular solids are possible; the five are shown |
+| 10.7 Lesson: corners, edges, faces | `euler-formula`, levels 2–4: V − E + F = 2, counted first, then proved on the sphere with the area of a triangle, met in M4. It prepares the card on Gauss–Bonnet |
+| 10.8 Version 0.9 | As in 7.7 |
 
-**For M7, M8 and M10**
+**Their place on the path.** The pentagon goes in "Similitudine", on which it rests. The others go in a new area, "Movimenti e solidi", after the spaces they use, with two stages: "Trasformazioni" and "Geometria solida". The names are to be confirmed by the maintainer.
+
+**Sources**
+
+- *Mirrors:* M. P. Hitchman, *Geometry with an Introduction to Cosmic Topology*, in the maintainer's folder: two mirrors (Theorem 3.1.17) and three (Theorem 3.1.20, proved there only by reference). On the sphere, a book on differential geometry in the same folder says that three are enough. The proof is ours to write and check, and a source for the hyperbolic plane is still to be read.
+- *The pentagon:* Euclid, IV.10 and IV.11, in Heath's volume II. Pages to be read on the scan.
+- *The solids:* Book XIII, with the remark after XIII.18, is in Heath's volume III, not in the folder: to be downloaded with the maintainer's permission.
+- *V − E + F = 2:* a source for its history and for the proof on the sphere is still to be found.
+
+**Not here,** and why: conic sections by their foci go beside tangents, with calculus; the volumes of pyramid and sphere need limits; vectors and complex numbers are another branch; the notable points of a triangle open no other road.
+
+## M11 — Radians and slopes (0.10)
+
+| Step | Content |
+| --- | --- |
+| 11.1 Arcs and slopes in the engine | An arc that is laid out straight; polygons with more and more sides, inside and outside a circle; a line that tilts, and a line through two points of a curve that come closer. Tried on the maintainer's phone before the lessons, if it is free |
+| 11.2 Lesson: how long a circle is | `circle-length`, levels 2–4: how far a wheel goes in one turn. Polygons inside and outside close in on the circle, and the number π is born. In a larger circle the ratio of circumference and diameter is the same, because the polygons are similar (VI.4) |
+| 11.3 Lesson: angles measured with the radius | `radians`, levels 2–4: a string as long as the radius laid along the arc; how many of them make a turn. For a small angle the sine, the arc and the tangent are nearly the same: the central figure, with the angle to be made smaller by hand |
+| Pause | The maintainer reads the two lessons before the third begins |
+| 11.4 Lesson: how steep | `slopes`, levels 2–4: a ramp, its slope as the tangent of its angle, the equation of a line. Then a curve: two of its points come closer, and the line through them settles. It stops at the question "how steep is it at one point?"; the word derivative is left to calculus |
+| 11.5 Version 0.10 | As in 7.7 |
+
+**Three lessons, not two** (decided with the maintainer on December 27, 2026). A radian is an arc divided by the radius, and it means something only if the number is the same in every circle. VI.33, on which the first plan rested, compares angles in equal circles. For circles of different sizes one must first say what the length of a curve is: the lesson on polygons, planned as the first of calculus, comes here and speaks of length; the area is left to calculus.
+
+**Their place on the path.** A stage of their own, "Verso l'analisi", after "Trigonometria" and in the same area, "Figure e numeri". Not in "Goniometria", although radians measure angles: that stage comes before similar figures and the tangent, on which these lessons rest, and no lesson may come before those its proofs use. The lessons of calculus will have the next stage.
+
+**Colours.** The sine stays violet, and gold is the cosine: an arc shown together with them needs another tint.
+
+**The other spaces** in a box only: on the sphere and in the hyperbolic plane the ratio of a circle to its radius changes with the size, and two lessons already say so.
+
+**For M7, M8 and M11**
 
 **Sources**
 
@@ -354,6 +393,8 @@ What stays the same when a figure is seen from another place, or thrown as a sha
 - *Similar triangles:* Heath, vol. II, Book VI (VI.2, VI.4, VI.5, VI.8, VI.19, VI.33), III.20 and III.21, with Ptolemy's lemma among his additions to Book VI; Petrunin, chapter 6 (pp. 44–48). The propositions were found in the text; page numbers are to be read on the scan, lesson by lesson.
 - *The other spaces:* Petrunin, section 12E and Theorems 13.11, 13.16 and 16.12.
 - *History of trigonometry:* MacTutor, *The trigonometric functions*: Hipparchus' chords, Ptolemy, the half chords of Aryabhata, how *jya* became *sinus*, tangents born from shadows. To be set beside a second source.
+- *The length of a circle:* Archimedes, *Measurement of a Circle*, in Heath's edition of 1897, to be found and downloaded with the maintainer's permission.
+- *Secants, sine and arc of a small angle:* the maintainer's calculus book, already in the folder of the sources; edition and pages to be read before it is cited. A source for the history of the radian is still to be found.
 - *The radian:* NIST, SP 811, already in use for the degree (F-95): it gives the radian as m/m; the definition by the arc is to be read there or in the SI Brochure.
 - *Coordinates:* the *Stanford Encyclopedia of Philosophy* on Descartes' mathematics, which speaks of oblique coordinates. A source on Fermat is still to be found.
 - *School:* the Italian guidelines of 2010 ask for Thales' theorem and similarity, then circular functions and the solving of triangles; the ministry's text of April 2026 starts from the ratios of a right triangle and extends them to a function that repeats. Here the circle comes first, by choice: 8.6 says how the two meet.
@@ -362,8 +403,8 @@ What stays the same when a figure is seen from another place, or thrown as a sha
 
 ## Calculus
 
-After M10, and not yet planned. A first lesson could be the area of the circle, by polygons with more and more sides; then the slope of a curve, and the area under it.
+After M11, and not yet planned. A first lesson could be the area of the circle, with the polygons of 11.2; then the slope of a curve, and the area under it.
 
-## M11 — English, PWA, polish (1.0)
+## M12 — English, PWA, polish (1.0)
 
 The whole app in English, interface and lessons, written once the Italian is stable and reviewed by a native speaker; a way to choose the language; installable and offline as a PWA; an accessibility review. Parallel transport as its own lesson, the general Gauss–Bonnet proof and interactive tessellations come after 1.0.

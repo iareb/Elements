@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: 3, and 4 for the proof and the other formulas |
 | 11 | Palette and layouts | Yes: colour only for equal parts. Every section opened in the three layouts at 1366 × 768 and at 375 × 812, with no overflow |
 | 12 | Accessibility | In part: the points move with the arrows. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M10 |
+| 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: one entry opens the proof, the other the formulas |

@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: level 3 for the areas and the formula, level 4 for the coordinates, the sides that give an angle and the other spaces |
 | 11 | Palette and layouts | Yes: equal areas have patterns; the side and the angle the theorem speaks of share the colour of a part. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the bar of the steps that unroll goes from scene to scene with them, equal parts have ticks or arcs. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M11 |
+| 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: every entry opens the section that explains it |

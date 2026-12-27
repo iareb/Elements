@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: 1 for the place, 2 for signs and differences, 3 for distance and circle, 4 for what lies under it |
 | 11 | Palette and layouts | Yes: colour only for equal parts. Every section opened in the three layouts at 1366 × 768 and at 375 × 812, with no overflow |
 | 12 | Accessibility | In part: points move with the arrows, one whole step at a time. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M10 |
+| 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the two entries open the sections that define them |

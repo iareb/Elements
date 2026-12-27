@@ -16,6 +16,6 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 10 | Level | Yes: level 1 up to `grow`, level 2 from `sides` |
 | 11 | Palette and layouts | Yes: sides in proportion stay in ink with "× 2" beside them, and only equal angles and equal areas are coloured. No sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points and slider move with the keys, the figures of the two "touch" questions are reached with Tab, equal areas have a pattern. Not tried with a screen reader |
-| 13 | English text | Not due: English arrives with M11 |
+| 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Figure simili" and "Area di figure simili" open the sections that explain them |
