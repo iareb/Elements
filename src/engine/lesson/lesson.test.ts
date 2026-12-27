@@ -93,6 +93,8 @@ describe('the content', () => {
       'points-at-infinity',
       'desargues',
       'shadows',
+      'cross-ratio',
+      'pascal',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {

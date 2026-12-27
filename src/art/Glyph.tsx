@@ -731,6 +731,39 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       {dot([32, 4])}
     </>
   ),
+  'cross-ratio': () => (
+    <>
+      {line('M34 6L6 54M34 6L24 54M34 6L40 54M34 6L58 54', 'faint')}
+      {line('M4 54H60')}
+      {part('M13.8 40.6L50.6 29', 1)}
+      {(
+        [
+          [6, 54],
+          [24, 54],
+          [40, 54],
+          [58, 54],
+        ] as P[]
+      ).map((p) => (
+        <g key={p[0]}>{dot(p)}</g>
+      ))}
+    </>
+  ),
+  pascal: () => {
+    const at = (d: number) => onCircle(O, R, d)
+    const [a, b, c, d, e, f] = [150, 325, 95, 205, 35, 262].map(at) as [P, P, P, P, P, P]
+    return (
+      <>
+        {round()}
+        {part(path([a, b]), 1)}
+        {part(path([d, e]), 1)}
+        {part(path([b, c]), 2)}
+        {part(path([e, f]), 2)}
+        {part(path([c, d]), 3)}
+        {part(path([f, a]), 3)}
+        {line('M8 31L56 31.7')}
+      </>
+    )
+  },
   'gauss-bonnet': () => (
     <>
       {line('M8 40Q20 20 34 14Q50 22 58 36Q44 42 36 54Q20 50 8 40Z')}

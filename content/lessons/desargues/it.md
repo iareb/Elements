@@ -266,6 +266,8 @@ Così si controlla un’ombra in un disegno. Prolunga un bordo e la sua ombra: d
 
 Se non succede, l’ombra è sbagliata. Vale con una lampada, e vale con il sole.
 
+C’è un altro teorema fatto solo di punti, rette e incroci: parte da [sei punti su un cerchio](#/pascal).
+
 ## question top-edge
 towards: Si avvicina alla linea della porta da una parte
 away: Dipende da dove sta la lampada

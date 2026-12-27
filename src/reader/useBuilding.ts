@@ -168,7 +168,7 @@ export function useBuilding(
     on: (figure) => drawOn(space, figure, drawing),
     state: (state) => ({
       ...state,
-      visible: [...state.visible, ...names],
+      visible: [...state.visible, ...names, ...(done ? (question.then ?? []) : [])],
       highlighted: hand.first && !done ? [...state.highlighted, hand.first] : state.highlighted,
       // Once it has come out, what only served to get there steps back
       roles: {

@@ -120,6 +120,12 @@ dsb-girard:
   year: 2008
   url: https://www.encyclopedia.com/science/dictionaries-thesauruses-pictures-and-press-releases/girard-albert
 
+dsb-pascal:
+  author: R. Taton
+  title: 'Pascal, Blaise, in Complete Dictionary of Scientific Biography (copy at MacTutor, University of St Andrews)'
+  year: 2008
+  url: https://mathshistory.st-andrews.ac.uk/DSB/Pascal.pdf
+
 # Units of measure. A publication of the United States government: facts are cited.
 nist-sp811:
   author: NIST, Physical Measurement Laboratory

@@ -1,0 +1,315 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The cross-ratio: what a picture keeps of four points in a row. Proved with areas, then with the
+# angles at the eye; the fourth point drawn with the straightedge alone; distances read off a photo.
+# (A, B; C, D) is (AC : BC) : (AD : BD), taken without signs; which side D is on is said apart.
+
+id: cross-ratio
+order: 955
+
+entries:
+  - id: cross-ratio
+    kind: definition
+    topic: spaces
+    target: statement
+    sources:
+      - { source: riverside-2007, at: { it: 'pp. 92–95' }, register: F-177 }
+  - id: same-cross-ratio
+    kind: proposition
+    target: statement
+    sources:
+      - { source: riverside-2007, at: { it: 'Teorema V.15, p. 95' }, register: F-177 }
+  - id: harmonic
+    kind: definition
+    topic: spaces
+    target: fourth
+    sources:
+      - { source: riverside-2007, at: { it: 'pp. 105–107' }, register: F-178 }
+
+givens: [four-rays, quadrilateral]
+
+scenes:
+  # Four points on m, and where the rays to O cross the line n
+  rays:
+    space: euclidean
+    grid: none
+    points:
+      M1: { at: [-3.6, 0] }
+      M2: { at: [4, 0] }
+      O: { at: [0.2, 4], movable: true }
+      A: { at: [-3, 0], movable: true, on: m }
+      C: { at: [-0.8, 0], movable: true, on: m }
+      B: { at: [0.8, 0], movable: true, on: m }
+      D: { at: [3.4, 0], movable: true, on: m }
+      N: { at: [-2.4, 1.07], movable: true }
+      K: { at: [2.4, 2.59], movable: true }
+    objects:
+      m: { line: [M1, M2], role: auxiliary }
+      n: { line: [N, K], role: auxiliary }
+      OA: { segment: [O, A], role: auxiliary }
+      OB: { segment: [O, B], role: auxiliary }
+      OC: { segment: [O, C], role: auxiliary }
+      OD: { segment: [O, D], role: auxiliary }
+      A′: { intersection: [OA, n] }
+      B′: { intersection: [OB, n] }
+      C′: { intersection: [OC, n] }
+      D′: { intersection: [OD, n] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      AD: { segment: [A, D] }
+      BD: { segment: [B, D] }
+      A′C′: { segment: [A′, C′] }
+      B′C′: { segment: [B′, C′] }
+      A′D′: { segment: [A′, D′] }
+      B′D′: { segment: [B′, D′] }
+      OAC: { polygon: [O, A, C] }
+      OBC: { polygon: [O, B, C] }
+      OAD: { polygon: [O, A, D] }
+      OBD: { polygon: [O, B, D] }
+      AOC: { angle: [A, O, C] }
+      BOC: { angle: [B, O, C] }
+      AOD: { angle: [A, O, D] }
+      BOD: { angle: [B, O, D] }
+      # The height of the triangle OAC over the side OC
+      A1: { mirror: { point: A, in: [O, C] } }
+      H: { along: { from: A, direction: [A, A1], times: 0.5 } }
+      AH: { segment: [A, H], role: auxiliary }
+      OHA: { angle: [O, H, A], right: true }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { coincident: [A, D] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { coincident: [B, D] }, response: keep-last-valid }
+      - { when: { coincident: [C, D] }, response: keep-last-valid }
+      - { when: { collinear: [O, M1, M2] }, response: keep-last-valid }
+
+  # How many times AD is BD, as D goes along the line
+  slide:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [-1.5, 0] }
+      B: { at: [1.5, 0] }
+      D: { at: [0.5, 0], movable: true, on: ab }
+    objects:
+      ab: { line: [A, B], role: auxiliary }
+      AD: { segment: [A, D] }
+      BD: { segment: [B, D] }
+    degenerate:
+      - { when: { coincident: [A, D] }, response: keep-last-valid }
+      - { when: { coincident: [B, D] }, response: keep-last-valid }
+
+  # The four lines that find D from A, B and C, with the straightedge alone
+  harmonic:
+    space: euclidean
+    grid: none
+    points:
+      A: { at: [-3, 0], movable: true }
+      B: { at: [1, 0], movable: true }
+      C: { at: [-0.4, 0], movable: true, on: ab }
+      P: { at: [-1.2, 3.2], movable: true }
+      Q: { at: [-0.72, 1.28], movable: true, on: pc }
+    objects:
+      ab: { line: [A, B] }
+      pc: { line: [P, C], role: auxiliary }
+      PA: { segment: [P, A] }
+      PB: { segment: [P, B] }
+      AQ: { segment: [A, Q] }
+      BQ: { segment: [B, Q] }
+      E: { intersection: [AQ, PB] }
+      F: { intersection: [BQ, PA] }
+      AE: { segment: [A, E] }
+      BF: { segment: [B, F] }
+      ef: { line: [E, F] }
+      D: { intersection: [ef, ab] }
+      G: { intersection: [pc, ef] }
+      PD: { segment: [P, D], role: auxiliary }
+      QD: { segment: [Q, D], role: auxiliary }
+      PC: { segment: [P, C] }
+      QG: { segment: [Q, G] }
+      QC: { segment: [Q, C] }
+      FD: { segment: [F, D] }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      AD: { segment: [A, D] }
+      BD: { segment: [B, D] }
+      FG: { segment: [F, G] }
+      EG: { segment: [E, G] }
+      ED: { segment: [E, D] }
+    degenerate:
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { coincident: [P, Q] }, response: keep-last-valid }
+      - { when: { coincident: [Q, C] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, P] }, response: keep-last-valid }
+
+  # A straight road, 10 m for each unit: the eye is 20 m behind A, and the glass stands in A
+  road:
+    space: solid
+    facing: [20, -48]
+    eye: { at: O, glass: glass }
+    points:
+      O: { at: [0, -2, 1.8] }
+      G1: { at: [-1, 0, 0] }
+      G2: { at: [1, 0, 0] }
+      G3: { at: [1, 0, 2.1] }
+      G4: { at: [-1, 0, 2.1] }
+      R1: { at: [-0.5, 0, 0] }
+      R2: { at: [0.5, 0, 0] }
+      R3: { at: [0.5, 5, 0] }
+      R4: { at: [-0.5, 5, 0] }
+      A: { at: [0, 0, 0] }
+      C: { at: [0, 1, 0] }
+      B: { at: [0, 2, 0] }
+      D: { at: [0, 4, 0] }
+    objects:
+      glass: { polygon: [G1, G2, G3, G4], role: auxiliary }
+      asphalt: { polygon: [R1, R2, R3, R4], role: auxiliary }
+      AC: { segment: [A, C] }
+      BC: { segment: [B, C] }
+      BD: { segment: [B, D] }
+      C′: { cast: { of: C, from: O, on: glass } }
+      B′: { cast: { of: B, from: O, on: glass } }
+      D′: { cast: { of: D, from: O, on: glass } }
+      AC′: { segment: [A, C′] }
+      B′C′: { segment: [B′, C′] }
+      B′D′: { segment: [B′, D′] }
+      OC: { segment: [O, C], role: auxiliary }
+      OB: { segment: [O, B], role: auxiliary }
+      OD: { segment: [O, D], role: auxiliary }
+
+sections:
+  - { id: situation, kind: situation, level: 3 }
+  - id: picture
+    kind: activity
+    level: 3
+    scene: rays
+    show: [O, OA, OB, OC, m, n, AC, BC, A′C′, B′C′]
+    quiet: [M1, M2, N, K]
+    parts: [[AC, A′C′], [BC, B′C′]]
+    questions:
+      - { id: what-stays, choose: [lengths, ratio, neither], answer: neither, reveal: figure }
+    measure:
+      - { read: { 'AC : BC': AC / BC, 'A′C′ : B′C′': A′C′ / B′C′ } }
+    register: [V-132]
+  - id: statement
+    kind: statement
+    level: 3
+    scene: rays
+    show: [O, OA, OB, OC, OD, m, n, AC, BC, D, A′C′, B′C′, D′, N, K]
+    quiet: [M1, M2]
+    parts: [[AC, A′C′], [BC, B′C′]]
+    measure:
+      - read:
+          'AC : BC': AC / BC
+          'AD : BD': AD / BD
+          '(A, B; C, D)': (AC / BC) / (AD / BD)
+          '(A′, B′; C′, D′)': (A′C′ / B′C′) / (A′D′ / B′D′)
+      - { identity: '(AC / BC) / (AD / BD) = (A′C′ / B′C′) / (A′D′ / B′D′)' }
+  - id: proof
+    kind: proof
+    level: 3
+    scene: rays
+    register: [V-132]
+    steps:
+      - id: areas
+        show: [O, m, OAC, OBC, AC, BC]
+        quiet: [M1, M2]
+        parts: [[OAC, AC], [OBC, BC]]
+        refs: [given.four-rays, prop.VI.1]
+        measure:
+          - { identity: AC / BC = OAC / OBC }
+      - id: sines
+        show: [O, m, OAC, AC, OC, OA, AH, OHA, AOC]
+        quiet: [M1, M2, A1]
+        parts: [[OAC, AOC]]
+        refs: [prop.I.41]
+        measure:
+          - { identity: OAC = OA * OC * sin(AOC) / 2 }
+      - id: first-ratio
+        show: [O, m, OA, OB, OC, AOC, BOC, AC, BC]
+        quiet: [M1, M2]
+        parts: [[AOC, AC], [BOC, BC]]
+        refs: [step.areas, step.sines]
+        measure:
+          - { identity: AC / BC = (OA * sin(AOC)) / (OB * sin(BOC)) }
+      - id: second-ratio
+        show: [O, m, OA, OB, OD, AOD, BOD, A, B, D]
+        quiet: [M1, M2]
+        parts: [[AOD], [BOD]]
+        refs: [step.first-ratio]
+        measure:
+          - { identity: AD / BD = (OA * sin(AOD)) / (OB * sin(BOD)) }
+      - id: only-angles
+        show: [O, OA, OB, OC, OD, AOC, BOC, m, n, A′, B′, C′, D′]
+        quiet: [M1, M2, N, K]
+        parts: [[AOC], [BOC]]
+        refs: [step.first-ratio, step.second-ratio]
+        measure:
+          - { identity: '(AC / BC) / (AD / BD) = (sin(AOC) / sin(BOC)) / (sin(AOD) / sin(BOD))' }
+  - id: one-point
+    kind: exploration
+    level: 4
+    scene: slide
+    show: [ab, A, B, D, AD, BD]
+    parts: [[AD], [BD]]
+    measure:
+      - { read: { 'AD : BD': AD / BD } }
+    questions:
+      - { id: twice, choose: [one, two, many], answer: two }
+    register: [V-133]
+  - id: fourth
+    kind: activity
+    level: 3
+    scene: harmonic
+    show: [ab, pc, A, B, C, P, Q]
+    questions:
+      - id: find-fourth
+        build: [line]
+        goal: [[D]]
+        way: [[line, P, A], [line, P, B], [line, A, Q], [line, B, Q], [line, E, F]]
+    register: [F-178, V-134]
+  - id: why-fourth
+    kind: proof
+    level: 4
+    scene: harmonic
+    register: [V-134]
+    steps:
+      - id: drawing
+        show: [ab, PA, PB, AE, BF, PC, E, F, ef, D, G]
+        refs: [given.quadrilateral]
+      - id: from-p
+        show: [ab, ef, PA, PB, PC, PD, A, B, C, D, E, F, G]
+        parts: [[PA, PB, PC, PD]]
+        refs: [step.drawing, thm.cross-ratio]
+        measure:
+          - { identity: '(AC / BC) / (AD / BD) = (FG / EG) / (FD / ED)' }
+      - id: from-q
+        show: [ab, ef, AE, BF, QC, QG, QD, A, B, C, D, E, F, G, Q]
+        parts: [[], [AE, BF, QC, QG, QD]]
+        refs: [step.drawing, thm.cross-ratio]
+        measure:
+          - { identity: '(FG / EG) / (FD / ED) = (BC / AC) / (BD / AD)' }
+      - id: same-ratio
+        show: [ab, A, B, C, D, AC, BC, PA, PB, AE, BF, ef]
+        parts: [[AC], [BC]]
+        refs: [step.from-p, step.from-q]
+        measure:
+          - { read: { 'AC : BC': AC / BC, 'AD : BD': AD / BD } }
+          - { identity: AC / BC = AD / BD }
+  - id: photo
+    kind: return
+    level: 3
+    scene: road
+    show: [O, glass, asphalt, AC, BC, BD, AC′, B′C′, B′D′, OC, OB, OD]
+    quiet: [G1, G2, G3, G4, R1, R2, R3, R4]
+    parts: [[AC, AC′], [BC, B′C′], [BD, B′D′]]
+    questions:
+      - { id: how-far, number: { answer: 40 } }
+    register: [V-135]
+  - id: history
+    kind: note
+    level: 3
+    sources:
+      - { source: riverside-2007, at: { it: 'p. 91' }, register: F-179 }

@@ -154,7 +154,13 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     ? undefined
     : section.questions?.find((q): q is BuildQuestion => 'build' in q)
   const ground = useMemo(
-    () => (toBuild && scene ? { scene, shown: [...namesShown(scene, section)] } : undefined),
+    () =>
+      toBuild && scene
+        ? {
+            scene,
+            shown: [...namesShown(scene, section)].filter((n) => !section.quiet?.includes(n)),
+          }
+        : undefined,
     [toBuild, scene, section],
   )
   const building = useBuilding(

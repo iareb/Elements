@@ -13,7 +13,7 @@
     },
     "euclid": {
       "type": "string",
-      "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
+      "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(thm|step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
     },
     "entries": {
       "minItems": 1,
@@ -36,7 +36,7 @@
           },
           "euclid": {
             "type": "string",
-            "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
+            "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(thm|step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
           },
           "topic": {
             "type": "string",
@@ -2340,7 +2340,7 @@
                   "type": "array",
                   "items": {
                     "type": "string",
-                    "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
+                    "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(thm|step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
                   }
                 },
                 "measure": {
@@ -2729,6 +2729,14 @@
                         "items": false,
                         "minItems": 3,
                         "maxItems": 3
+                      }
+                    },
+                    "then": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
                       }
                     },
                     "reveal": {}

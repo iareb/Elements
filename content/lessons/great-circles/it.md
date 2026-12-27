@@ -193,7 +193,7 @@ title: Una carta per navigare
 C’è una carta su cui ogni cerchio massimo è una retta. La si ottiene guardando la Terra dal suo centro, su un piano che la tocca in un punto: si chiama proiezione centrale.
 
 ### explain
-**Perché viene dritta.** Immagina una lampadina al centro di una sfera trasparente, e le ombre che cadono su un foglio. Un cerchio massimo sta su un piano che passa per la lampadina. Quel piano taglia il foglio lungo una riga dritta: è lì che cade l’ombra.
+**Perché viene dritta.** Immagina una lampadina al centro di una sfera trasparente, e le ombre che cadono su un foglio. Un cerchio massimo sta su un piano che passa per la lampadina. Quel piano taglia il foglio lungo una riga dritta: è lì che cade l’ombra. È la stessa idea della [finestra del pittore](#/perspective/from-the-eye).
 
 **Che cosa si perde.** Lontano dal punto in cui il foglio tocca la sfera le ombre si allungano sempre di più. Per farci stare mezza Terra servirebbe un foglio senza fine.
 

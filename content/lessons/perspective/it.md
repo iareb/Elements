@@ -229,6 +229,8 @@ L’orizzonte segna, su ogni palo, il punto alla stessa altezza dell’obiettivo
 
 Provalo con una foto fatta in piedi, in una piazza o sulla spiaggia. Le teste degli adulti alti come te toccano tutte l’orizzonte, vicine o lontane che siano. I bambini restano sotto.
 
+L’orizzonte dice le altezze. Per le distanze lungo una strada serve un’altra idea: [quattro punti in fila](#/cross-ratio/photo).
+
 ## question tallest
 
 Quale dei tre pali è il più alto, nella realtà?

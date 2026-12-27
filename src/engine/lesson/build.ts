@@ -96,6 +96,10 @@ export function drawingOf<P>(
   const figure: Figure<P> = new Map(shown.flatMap((n) => (base.has(n) ? [[n, base.get(n)!]] : [])))
   const taken = new Set([...Object.keys(scene.points), ...Object.keys(scene.objects)])
   const free = [...LETTERS, ...[...LETTERS].map((l) => `${l}1`)].filter((l) => !taken.has(l))
+  // A point the scene has, under a capital letter and not shown, keeps its name when it is found
+  const waiting = [...base].flatMap(([n, v]) =>
+    /^[A-Z]$/.test(n) && v.kind === 'point' && !figure.has(n) ? [{ name: n, at: v.at }] : [],
+  )
   const steps: Step[] = []
   for (const [i, move] of moves.entries()) {
     const value = drawn(space, figure, move)
@@ -123,7 +127,8 @@ export function drawingOf<P>(
       return Math.abs(ay - by) > SAME ? by - ay : ax - bx
     })
     for (const { of, nth, at } of found) {
-      const letter = free.shift()
+      const own = waiting.find((w) => space.distance(w.at, at) < SAME)?.name
+      const letter = own ?? free.shift()
       if (!letter) break
       steps.push({ finds: letter, of, nth })
       figure.set(letter, { kind: 'point', at })
@@ -179,11 +184,15 @@ export function repeats<P>(space: Space<P>, ground: Ground, moves: readonly Move
 /** How many random places of the given points a construction is tried in, beside the one written */
 const TRIALS = 4
 
-/** The figure with its drawing, where it is written and where the given points are anywhere else */
-function everywhere<P>(space: Space<P>, { scene }: Ground, drawing: Drawing): Figure<P>[] {
+/** The scene and the figure with its drawing, where it is written and where the given points are anywhere else */
+function everywhere<P>(
+  space: Space<P>,
+  { scene }: Ground,
+  drawing: Drawing,
+): { base: Figure<P>; figure: Figure<P> }[] {
   const random = seededRandom(1)
   const start = defaultPositions(space, scene)
-  const free = Object.entries(scene.points).filter(([, p]) => p.movable && !p.on)
+  const free = Object.entries(scene.points).filter(([, p]) => p.movable)
   return Array.from({ length: TRIALS + 1 }, (_, i) =>
     i === 0
       ? start
@@ -191,7 +200,7 @@ function everywhere<P>(space: Space<P>, { scene }: Ground, drawing: Drawing): Fi
   ).flatMap((at) => {
     const e = evaluate(space, scene, at)
     const figure = e.ok && !e.degenerate ? drawOn(space, e.figure, drawing) : undefined
-    return figure ? [figure] : []
+    return e.ok && figure ? [{ base: e.figure, figure }] : []
   })
 }
 
@@ -220,8 +229,8 @@ export function judge<P>(
     mine.find(
       (n) =>
         figures.length > 0 &&
-        figures.every((f) => {
-          const [a, b] = [f.get(n), f.get(goal)]
+        figures.every(({ base, figure }) => {
+          const [a, b] = [figure.get(n), base.get(goal)]
           return a !== undefined && b !== undefined && same(space, a, b)
         }),
     )
@@ -258,7 +267,7 @@ export function closedLast<P>(
     if ('draws' in s && s.move[0] === 'segment') sides.set(s.draws, [s.move[1], s.move[2]])
   const between = (p: string, q: string) =>
     [...sides].find(([, e]) => e.includes(p) && e.includes(q))?.[0]
-  const figures = everywhere(space, ground, drawing)
+  const figures = everywhere(space, ground, drawing).map((e) => e.figure)
   const long = (f: Figure<P>, n: string) => {
     const v = f.get(n)
     return v?.kind === 'segment' ? v.length : Number.NaN

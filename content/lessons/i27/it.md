@@ -300,6 +300,8 @@ La traversa può essere messa come vuoi: cambia i due angoli, ma non la loro som
 
 È per questo che basta una misura fatta in un posto solo.
 
+E in una foto? Lì i binari sembrano toccarsi, laggiù in fondo. Che cosa succede lo racconta [la finestra del pittore](#/perspective).
+
 ## question other-side
 
 Il primo angolo misura 70°. Quanto deve misurare l’altro, dalla stessa parte?

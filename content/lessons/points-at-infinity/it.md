@@ -232,4 +232,4 @@ lower: Più in basso, verso di te
 Disegni un tratto di strada dritta che si allontana. Nel disegno, dove cade la metà del tratto vero?
 
 ### answer
-Più in alto. La parte lontana si vede più corta, quindi la metà vera è spostata verso il fondo.
+Più in alto. La parte lontana si vede più corta, quindi la metà vera è spostata verso il fondo. Di quanto, lo dice [un numero che il disegno non cambia](#/cross-ratio).

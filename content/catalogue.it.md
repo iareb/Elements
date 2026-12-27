@@ -87,7 +87,7 @@ Perché il quinto postulato ha fatto discutere tanto, e che cosa tiene insieme i
 ## theme projective
 title: Geometria proiettiva
 
-Che cosa resta di una figura quando la guardi da un altro posto. Binari che si incontrano, un punto in più per ogni direzione, due triangoli in prospettiva, e le ombre di un cerchio.
+Che cosa resta di una figura quando la guardi da un altro posto. Binari che si incontrano, un punto in più per ogni direzione, due triangoli in prospettiva, le ombre di un cerchio, e un numero che nessuna fotografia può cambiare.
 
 ## theme later
 title: Approfondimenti

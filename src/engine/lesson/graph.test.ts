@@ -39,7 +39,8 @@ describe('what a lesson rests on', () => {
       'consistency',
     ])
     expect(usedBy(content, 'iii31')).toEqual(['sines'])
-    expect(usedBy(content, 'sines')).toEqual([])
+    expect(usedBy(content, 'sines')).toEqual(['pascal'])
+    expect(usedBy(content, 'pascal')).toEqual([])
     for (const [id, ps] of parents) for (const p of ps) expect(usedBy(content, p)).toContain(id)
   })
 
@@ -82,16 +83,16 @@ describe('the map of the lessons', () => {
     for (const n of map.nodes) expect(ancestors(lines, n.id)).toEqual(ancestors(parents, n.id))
   })
 
-  it('crosses two lines at most, and gives each place of a row to one lesson or line', () => {
+  it('crosses three lines at most, and gives each place of a row to one lesson or line', () => {
     // I.47 and VI.2 rest on the same two lessons, and other lessons rest on both: no order of the
-    // rows found keeps all the lines apart
+    // rows found keeps all the lines apart. 1,500 shuffles find nothing under three
     const pieces = map.edges.flatMap((e) => e.way.slice(1).map((b, i) => ({ a: e.way[i]!, b })))
     const crossings = pieces.flatMap((p, i) =>
       pieces
         .slice(i + 1)
         .filter((q) => p.a.row === q.a.row && (p.a.x - q.a.x) * (p.b.x - q.b.x) < 0),
     )
-    expect(crossings.length).toBeLessThanOrEqual(2)
+    expect(crossings.length).toBeLessThanOrEqual(3)
     const places = [
       ...map.nodes.map((n) => `${n.row} ${n.x}`),
       ...map.edges.flatMap((e) => e.way.slice(1, -1).map((w) => `${w.row} ${w.x}`)),

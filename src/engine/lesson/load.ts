@@ -316,7 +316,9 @@ function checkReferences(
       'common-notion': 'cn.',
       proposition: 'prop.',
     }[ref.kind]
-    if (!id.startsWith(kindPrefix))
+    // A result that is not Euclid's is a proposition too, and says so: thm.
+    const later = ref.kind === 'proposition' && id.startsWith('thm.')
+    if (!id.startsWith(kindPrefix) && !later)
       problems.push({
         file: file.path,
         line: file.lineOf([id, 'kind']),
@@ -875,7 +877,10 @@ function checkSection(
       const scene = scenes[0]![1]
       if (scene.space !== 'euclidean')
         return report(bp, 'a construction to make is in the plane, for now')
-      const shown = namesShown(scene, section)
+      // A point that is quiet is there, and the reader cannot pick it: it can be what has to be found
+      const quiet = new Set(section.quiet)
+      const shown = new Set([...namesShown(scene, section)].filter((n) => !quiet.has(n)))
+      q.then?.forEach((n, j) => checkName([...qp, 'then', j], n, scenes, report))
       let known = true
       q.goal.forEach((goal, j) =>
         goal.forEach((n, k) => {
@@ -1054,6 +1059,7 @@ function resolveRef(
     case 'post':
     case 'cn':
     case 'prop':
+    case 'thm':
       return ref in ctx.references
         ? undefined
         : `${ref} is not in references.yaml: add it, with its source and its text`

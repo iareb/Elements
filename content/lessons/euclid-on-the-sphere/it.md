@@ -171,3 +171,5 @@ Se navigano sempre dritte, si incontrano?
 
 ### answer
 Al Polo Nord, comunque siano lontane all’inizio. Sulla Terra due rotte che partono come binari prima o poi si incontrano, come sulla sfera tutte le rette.
+
+Si può fare in modo che si incontrino tutte anche nel piano: basta aggiungere [un punto per ogni direzione](#/points-at-infinity).

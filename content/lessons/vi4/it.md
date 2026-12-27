@@ -290,6 +290,8 @@ Il metodo funziona con qualunque cosa stia dritta su un terreno piano: un lampio
 ### explain
 Bisogna misurare le due ombre alla stessa ora, perché il sole si sposta. E il terreno deve essere in piano: in salita l’ombra si accorcia, in discesa si allunga.
 
+Con una lampada vicina il metodo non funziona, perché i suoi raggi non sono paralleli. Che cosa fanno allora le ombre lo vedi [qui](#/shadows).
+
 Senza sole si può fare lo stesso, con un solo triangolo: basta [misurare un angolo](#/right-triangle/situation).
 
 ## question tower-height

@@ -271,3 +271,5 @@ Il paralume è aperto sopra e sotto, con due aperture rotonde uguali, e la lampa
 
 ### answer
 È un’iperbole, con un ramo in alto e uno in basso. Il muro è dritto in piedi, più inclinato di tutti i raggi: alcuni gli arrivano addosso, altri vanno verso la stanza.
+
+Attraverso la lampada passano anche i teoremi: quello di [Pascal](#/pascal/shadows) vale per il cerchio, e quindi per tutte le sue ombre.

@@ -227,7 +227,7 @@ two: Due
 A quanti punti all’infinito arriva una retta del piano iperbolico?
 
 ### answer
-Due, uno per parte: I e J. *Storia documentata.* Da qui viene il nome, che Felix Klein diede nel 1871. Anche un’iperbole va all’infinito in due direzioni. Una parabola ci arriva in una sola, e un’ellisse mai.
+Due, uno per parte: I e J. *Storia documentata.* Da qui viene il nome, che Felix Klein diede nel 1871. Anche un’iperbole va all’infinito in due direzioni. Una parabola ci arriva in una sola, e un’ellisse mai. Il perché si vede con [le ombre del cerchio](#/shadows/proof).
 
 ## section clocks
 title: Dove lo ritrovi

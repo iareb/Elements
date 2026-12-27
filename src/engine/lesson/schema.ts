@@ -22,12 +22,12 @@ export const objectName = z
     'a name uses letters and digits only, like "AB" or "cA", and ′ after a letter, like "A′B′"',
   )
 
-/** What a proof step can rest on: def.15, post.3, cn.1, prop.I.31, step.radii-a, given.segment, assume.circles-meet, choice.parallel-branch. */
+/** What a proof step can rest on: def.15, post.3, cn.1, prop.I.31, thm.cross-ratio (a result that is not Euclid's), step.radii-a, given.segment, assume.circles-meet, choice.parallel-branch. */
 export const refId = z
   .string()
   .regex(
-    /^((def|post|cn)\.\d+|prop\.[IVX]+\.\d+|(step|given|assume|choice)\.[a-z][a-z0-9-]*)$/,
-    'a reference looks like def.15, post.3, cn.1, prop.I.31, step.<id>, given.<id>, assume.<id> or choice.<id>',
+    /^((def|post|cn)\.\d+|prop\.[IVX]+\.\d+|(thm|step|given|assume|choice)\.[a-z][a-z0-9-]*)$/,
+    'a reference looks like def.15, post.3, cn.1, prop.I.31, thm.<id>, step.<id>, given.<id>, assume.<id> or choice.<id>',
   )
 
 export const level = z.number().int().min(1).max(4)
@@ -516,6 +516,8 @@ export const questionDef = z.union([
     goal: z.array(z.array(objectName).min(1)).min(1),
     /** Each move: the tool, then its two points; for a circle the centre comes first */
     way: z.array(z.tuple([toolName, objectName, objectName])).min(1),
+    /** What appears once it has come out, to see that it is right */
+    then: z.array(objectName).min(1).optional(),
     reveal: z.undefined().optional(),
   }),
   /**

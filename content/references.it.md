@@ -396,3 +396,13 @@ L’altezza che parte dall’angolo retto divide il triangolo in due triangoli s
 title: Proposizione VI.17
 
 Se una lunghezza sta a una seconda come la seconda sta a una terza, il rettangolo fatto con la prima e la terza è uguale al quadrato sulla seconda.
+
+## ref thm.cross-ratio
+title: Il birapporto non cambia
+
+Quattro punti in fila e le loro immagini, viste da un punto, hanno lo stesso birapporto. Dipende solo dagli angoli fra i quattro raggi.
+
+## ref thm.one-point
+title: Un punto solo per ogni birapporto
+
+Se tre punti su quattro sono fissati, il birapporto e la parte in cui cade il quarto dicono dov’è: c’è un punto solo.

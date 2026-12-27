@@ -60,7 +60,7 @@
             "type": "array",
             "items": {
               "type": "string",
-              "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
+              "pattern": "^((def|post|cn)\\.\\d+|prop\\.[IVX]+\\.\\d+|(thm|step|given|assume|choice)\\.[a-z][a-z0-9-]*)$"
             }
           },
           "start": {

@@ -89,7 +89,7 @@ wider: Si allarga vicino a B e a C
 Come cambia l’angolo in A, quando A corre lungo l’arco?
 
 ### answer
-Resta sempre lo stesso. È la III.21: tutti i punti dell’arco vedono la corda BC sotto lo stesso angolo.
+Resta sempre lo stesso. È la III.21: tutti i punti dell’arco vedono la corda BC sotto lo stesso angolo. Da qui nasce anche il teorema sui [sei punti di Pascal](#/pascal).
 
 ## section centre
 title: Il doppio, visto dal centro

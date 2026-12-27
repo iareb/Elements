@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: Menaechmus and Apollonius, marked as documented. It is not said that Apollonius was the first to cut one cone in every way |
 | 9 | Return to reality | Yes: a lampshade open above and below, near a wall (`lamp`) |
 | 10 | Level | Yes: level 1 for the leaning sheet and the lampshade, level 2 for the names and the chords, level 3 for the proof and the second branch |
-| 11 | Palette and layouts | Yes: the circle and its shadow share one colour, with no ticks; every figure looked at in both themes. No sideways scroll and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768. Seen from the lamp, T is out of the picture, and the text says to go outside to lean the sheet. Not tried on a phone yet |
+| 11 | Palette and layouts | Yes: the circle and its shadow share one colour, with no ticks; every figure looked at in both themes. No sideways scroll and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768. Seen from the lamp, T is out of the picture, and the text says to go outside to lean the sheet. On the maintainer’s phone (December 27, 2026) the sheet leans, the points stay on the circle and the view turns under the finger |
 | 12 | Accessibility | In part: points move and the view turns with the arrows. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |

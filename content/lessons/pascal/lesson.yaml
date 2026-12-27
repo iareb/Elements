@@ -1,0 +1,316 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Pascal's theorem: six points on a circle, and three crossings in a row. Proved on the circle with
+# equal angles on one arc and the cross-ratio, then carried to the other conics by a lamp.
+# The hexagon is ABCDEF; its opposite sides, AB and DE, BC and EF, CD and FA, share a colour.
+
+id: pascal
+order: 956
+
+entries:
+  - id: pascal
+    kind: proposition
+    target: statement
+    sources:
+      - { source: riverside-2007, at: { it: 'Teorema VII.24, p. 169' }, register: F-180 }
+
+givens: [six-points]
+
+scenes:
+  circle:
+    space: euclidean
+    grid: none
+    points: &points
+      M: { at: [0, 0] }
+      M1: { at: [2, 0] }
+      A: { at: [-1.732051, 1], movable: true, on: c }
+      B: { at: [1.638304, -1.147153], movable: true, on: c }
+      C: { at: [-0.174311, 1.992389], movable: true, on: c }
+      D: { at: [-1.812616, -0.845237], movable: true, on: c }
+      E: { at: [1.638304, 1.147153], movable: true, on: c }
+      F: { at: [-0.278346, -1.980536], movable: true, on: c }
+    objects: &objects
+      c: { circle: { center: M, through: M1 } }
+      ab: { line: [A, B], role: auxiliary }
+      bc: { line: [B, C], role: auxiliary }
+      cd: { line: [C, D], role: auxiliary }
+      de: { line: [D, E], role: auxiliary }
+      ef: { line: [E, F], role: auxiliary }
+      fa: { line: [F, A], role: auxiliary }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      FA: { segment: [F, A] }
+      X: { intersection: [ab, de], optional: true }
+      Y: { intersection: [bc, ef], optional: true }
+      Z: { intersection: [cd, fa], optional: true }
+      XY: { line: [X, Y] }
+      # For the proof: where CD meets AB, and where BC meets DE
+      P: { intersection: [cd, ab], optional: true }
+      Q: { intersection: [bc, de], optional: true }
+      AC: { segment: [A, C] }
+      AD: { segment: [A, D] }
+      EB: { segment: [E, B] }
+      EC: { segment: [E, C] }
+      AP: { segment: [A, P] }
+      AZ: { segment: [A, Z] }
+      EQ: { segment: [E, Q] }
+      EY: { segment: [E, Y] }
+      DAC: { angle: [D, A, C] }
+      DEC: { angle: [D, E, C] }
+      DP: { segment: [D, P] }
+      CP: { segment: [C, P] }
+      DZ: { segment: [D, Z] }
+      CZ: { segment: [C, Z] }
+      QB: { segment: [Q, B] }
+      CB: { segment: [C, B] }
+      QY: { segment: [Q, Y] }
+      CY: { segment: [C, Y] }
+      XC: { segment: [X, C] }
+      XD: { segment: [X, D] }
+      XP: { segment: [X, P] }
+      XB: { segment: [X, B] }
+      XQ: { segment: [X, Q] }
+      XZ: { line: [X, Z] }
+    degenerate: &degenerate
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, C] }, response: keep-last-valid }
+      - { when: { coincident: [A, D] }, response: keep-last-valid }
+      - { when: { coincident: [A, E] }, response: keep-last-valid }
+      - { when: { coincident: [A, F] }, response: keep-last-valid }
+      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { coincident: [B, D] }, response: keep-last-valid }
+      - { when: { coincident: [B, E] }, response: keep-last-valid }
+      - { when: { coincident: [B, F] }, response: keep-last-valid }
+      - { when: { coincident: [C, D] }, response: keep-last-valid }
+      - { when: { coincident: [C, E] }, response: keep-last-valid }
+      - { when: { coincident: [C, F] }, response: keep-last-valid }
+      - { when: { coincident: [D, E] }, response: keep-last-valid }
+      - { when: { coincident: [D, F] }, response: keep-last-valid }
+      - { when: { coincident: [E, F] }, response: keep-last-valid }
+
+  # The regular hexagon: its opposite sides are parallel
+  regular:
+    space: euclidean
+    grid: none
+    points:
+      M: { at: [0, 0] }
+      M1: { at: [2, 0] }
+      A: { at: [-1, 1.732051] }
+      B: { at: [1, 1.732051] }
+      C: { at: [2, 0] }
+      D: { at: [1, -1.732051] }
+      E: { at: [-1, -1.732051] }
+      F: { at: [-2, 0] }
+    objects:
+      c: { circle: { center: M, through: M1 } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      FA: { segment: [F, A] }
+
+  # Five points and a line through A: where does the circle cut it again?
+  sixth:
+    space: euclidean
+    grid: none
+    points: *points
+    objects: *objects
+    degenerate: *degenerate
+
+  # The six points on a round hole, and their shadows on a leaning sheet
+  lamp:
+    space: solid
+    facing: [24, -122]
+    eye: { at: O, glass: disc }
+    points:
+      O: { at: [0, 0, 4.5] }
+      M: { at: [0, 0, 2] }
+      M1: { at: [0.9, 0, 2] }
+      S1: { at: [-1.1, -1.1, 2] }
+      S2: { at: [1.1, -1.1, 2] }
+      S3: { at: [1.1, 1.1, 2] }
+      S4: { at: [-1.1, 1.1, 2] }
+      B1: { at: [2.1, -2.3, 0.235] }
+      B2: { at: [2.1, 2.3, 0.235] }
+      B3: { at: [-2.6, 2.3, -1.41] }
+      B4: { at: [-2.6, -2.3, -1.41] }
+      A: { at: [-0.779423, 0.45, 2] }
+      B: { at: [0.737237, -0.516219, 2] }
+      C: { at: [-0.07844, 0.896575, 2] }
+      D: { at: [-0.815677, -0.380356, 2] }
+      E: { at: [0.737237, 0.516219, 2] }
+      F: { at: [-0.125256, -0.891241, 2] }
+    objects:
+      disc: { polygon: [S1, S2, S3, S4], role: auxiliary }
+      board: { polygon: [B1, B2, B3, B4], role: auxiliary }
+      c: { ring: { center: M, through: M1, in: disc } }
+      c′: { shadow: { of: c, from: O, on: board } }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DE: { segment: [D, E] }
+      EF: { segment: [E, F] }
+      FA: { segment: [F, A] }
+      X: { intersection: [AB, DE] }
+      Y: { intersection: [BC, EF] }
+      Z: { intersection: [CD, FA] }
+      A′: { cast: { of: A, from: O, on: board } }
+      B′: { cast: { of: B, from: O, on: board } }
+      C′: { cast: { of: C, from: O, on: board } }
+      D′: { cast: { of: D, from: O, on: board } }
+      E′: { cast: { of: E, from: O, on: board } }
+      F′: { cast: { of: F, from: O, on: board } }
+      X′: { cast: { of: X, from: O, on: board } }
+      Y′: { cast: { of: Y, from: O, on: board } }
+      Z′: { cast: { of: Z, from: O, on: board } }
+      A′B′: { segment: [A′, B′] }
+      B′C′: { segment: [B′, C′] }
+      C′D′: { segment: [C′, D′] }
+      D′E′: { segment: [D′, E′] }
+      E′F′: { segment: [E′, F′] }
+      F′A′: { segment: [F′, A′] }
+      YZ: { segment: [Y, Z] }
+      Y′Z′: { segment: [Y′, Z′] }
+      OX: { segment: [O, X′], role: auxiliary }
+      OY: { segment: [O, Y′], role: auxiliary }
+      OZ: { segment: [O, Z′], role: auxiliary }
+
+sections:
+  - { id: situation, kind: situation, level: 4 }
+  - id: three-crossings
+    kind: activity
+    level: 4
+    scene: circle
+    show: [c, AB, BC, CD, DE, EF, FA, X, Y, Z]
+    quiet: [M, M1]
+    parts: [[AB, DE], [BC, EF], [CD, FA]]
+    questions:
+      - { id: what-shape, choose: [triangle, row, on-circle], answer: row, reveal: figure }
+  - id: statement
+    kind: statement
+    level: 4
+    scene: circle
+    show: [c, ab, bc, cd, de, ef, fa, AB, BC, CD, DE, EF, FA, X, Y, Z, XY]
+    quiet: [M, M1]
+    parts: [[AB, DE], [BC, EF], [CD, FA]]
+    measure:
+      - { aligned: [X, Y, Z] }
+  - id: proof
+    kind: proof
+    level: 4
+    scene: circle
+    register: [V-136]
+    steps:
+      - id: two-more
+        show: [c, AB, BC, CD, DE, EF, FA, P, Q, X, Y, Z]
+        quiet: [M, M1]
+        parts: [[AB, DE], [BC, EF], [CD, FA]]
+        refs: [given.six-points]
+      - id: from-a
+        show: [c, CD, AD, AC, AP, AZ, B, F]
+        quiet: [M, M1]
+        parts: [[AD, AC, AP, AZ]]
+        refs: [step.two-more, thm.cross-ratio]
+      - id: from-e
+        show: [c, QB, CB, EQ, EC, EB, EY, D, F]
+        quiet: [M, M1]
+        parts: [[], [EQ, EC, EB, EY]]
+        refs: [step.two-more, thm.cross-ratio]
+      - id: same-angles
+        show: [c, CD, QB, CB, AD, AC, AP, AZ, EQ, EC, EB, EY, DAC, DEC]
+        quiet: [M, M1]
+        parts: [[AD, AC, AP, AZ, DAC], [EQ, EC, EB, EY, DEC]]
+        refs: [step.from-a, step.from-e, prop.III.21, prop.III.22]
+        measure:
+          - { identity: sin(DAC) = sin(DEC) }
+          - { identity: '(DP / CP) / (DZ / CZ) = (QB / CB) / (QY / CY)' }
+      - id: from-x
+        show: [c, CD, QB, CB, XC, XD, XQ, XP, XB, XZ, Z, Y]
+        quiet: [M, M1]
+        parts: [[], [], [XC, XD, XQ, XP, XB, XZ]]
+        refs: [step.two-more, thm.cross-ratio]
+      - id: in-a-row
+        show: [c, AB, BC, CD, DE, EF, FA, X, Y, Z, XY]
+        quiet: [M, M1]
+        parts: [[AB, DE], [BC, EF], [CD, FA]]
+        refs: [step.same-angles, step.from-x, thm.one-point]
+        measure:
+          - { aligned: [X, Y, Z] }
+  - id: regular
+    kind: exploration
+    level: 4
+    scene: regular
+    show: [c, AB, BC, CD, DE, EF, FA]
+    quiet: [M, M1]
+    parts: [[AB, DE], [BC, EF], [CD, FA]]
+    questions:
+      - { id: where-now, choose: [centre, nowhere, infinity], answer: infinity }
+    register: [F-180]
+  - id: sixth-point
+    kind: activity
+    level: 4
+    scene: sixth
+    show: [fa, A, B, C, D, E]
+    quiet: [F]
+    questions:
+      - id: find-sixth
+        build: [line]
+        goal: [[F]]
+        way: [[line, A, B], [line, D, E], [line, C, D], [line, B, C], [line, X, Z], [line, E, Y]]
+        then: [c]
+    register: [V-137]
+  - id: shadows
+    kind: exploration
+    level: 4
+    scene: lamp
+    show:
+      [
+        O,
+        disc,
+        board,
+        c,
+        c′,
+        AB,
+        BC,
+        CD,
+        DE,
+        EF,
+        FA,
+        YZ,
+        X,
+        A′B′,
+        B′C′,
+        C′D′,
+        D′E′,
+        E′F′,
+        F′A′,
+        Y′Z′,
+        X′,
+        OX,
+        OY,
+        OZ,
+      ]
+    quiet: [S1, S2, S3, S4, B1, B2, B3, B4]
+    parts: [[AB, DE, A′B′, D′E′], [BC, EF, B′C′, E′F′], [CD, FA, C′D′, F′A′]]
+    sources:
+      - { source: riverside-2007, at: { it: 'Teorema VII.24, p. 169' }, register: F-180 }
+    register: [V-138]
+  - id: history
+    kind: note
+    level: 4
+    sources:
+      - {
+          source: dsb-pascal,
+          at: { it: 'sezione «Projective Geometry» e nota 1' },
+          register: F-181,
+        }
+  - id: five-points
+    kind: return
+    level: 4
+    scene: circle
+    show: [c, AB, BC, CD, DE, EF, FA, X, Y, Z, XY]
+    quiet: [M, M1]
+    parts: [[AB, DE], [BC, EF], [CD, FA]]

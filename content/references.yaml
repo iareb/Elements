@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=schema/references.schema.json
-# Everything a proof step can cite from Euclid: definitions, postulates, common notions and
-# propositions. Their text, per language, is in references.<lang>.md. A reference with a lesson
+# Everything a proof step can cite from Euclid, definitions, postulates, common notions and
+# propositions, and from later geometry, under thm: results another lesson proves. Their text, per language, is in references.<lang>.md. A reference with a lesson
 # opens it, at the section named or at the lesson's statement; one without a lesson yet shows
 # only its short text.
 
@@ -544,3 +544,18 @@ prop.VI.17:
   uses: [prop.VI.1]
   sources:
     [{ source: heath-1908-2, at: { it: 'Libro VI, Prop. 17, pp. 228–229' }, register: F-149 }]
+
+thm.cross-ratio:
+  kind: proposition
+  label: { it: Birapporto }
+  lesson: cross-ratio
+  uses: [prop.I.41, prop.VI.1]
+  sources: [{ source: riverside-2007, at: { it: 'Teorema V.15, p. 95' }, register: F-177 }]
+
+thm.one-point:
+  kind: proposition
+  label: { it: Un punto solo }
+  lesson: cross-ratio
+  section: one-point
+  sources:
+    [{ source: riverside-2007, at: { it: 'Teoremi V.10 e V.14, pp. 93–95' }, register: F-177 }]

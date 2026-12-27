@@ -2374,6 +2374,53 @@ F-176:
   sources: [{ source: apollonius-heath-1896, at: 'pp. lxviii, lxxvii, lxxx and 9–12 (I.11–13)' }]
   note: That other cuts give the same curves was known in part before him, to Euclid and Archimedes (pp. xxxvi and xlii–xlv); the lesson does not say he was the first.
 
+F-177:
+  claim: >-
+    Four points in a row and their images on another line, seen from one point, have the same cross-ratio, which is that of the four lines through the point. With three of the points and the cross-ratio, the fourth is determined.
+  status: checked
+  sources:
+    [
+      {
+        source: riverside-2007,
+        at: 'pp. 92–95 (Definition, Theorems V.10, V.14, V.15) and 96 (origin of the term)',
+      },
+    ]
+  note: The notes use signed ratios. The lesson takes lengths without sign and says apart on which side the point is (V-133).
+
+F-178:
+  claim: >-
+    In a complete quadrilateral two vertices and the points the diagonals cut on their line are a harmonic set, with cross-ratio −1; when one point is the midpoint, the fourth is at infinity.
+  status: checked
+  sources: [{ source: riverside-2007, at: 'pp. 105–107 (Theorems V.24 and V.25)' }]
+  note: Without signs the cross-ratio is 1, so the two ratios are equal.
+
+F-179:
+  claim: >-
+    The cross-ratio was apparently first defined algebraically by P. de la Hire (1640–1718); that it does not change was essentially known to Pappus of Alexandria (c. 290 – c. 350).
+  status: checked
+  sources: [{ source: riverside-2007, at: 'p. 91' }]
+  note: The source itself says "apparently", and marks the dates of Pappus as uncertain.
+
+F-180:
+  claim: >-
+    Pascal's theorem: for six points of a conic, the crossings of the opposite sides of the hexagon are on one line; for a regular hexagon in a circle it is the line at infinity. Pappus' theorem is the case of two lines.
+  status: checked
+  sources:
+    [
+      {
+        source: riverside-2007,
+        at: 'pp. 169–170 (Theorem VII.24 and its notes) and 171 (converse, Theorem VII.26)',
+      },
+    ]
+  note: The proof of the lesson follows theirs; the equal cross-ratios are taken on a circle, from III.21 (V-136).
+
+F-181:
+  claim: >-
+    Pascal found the property by June 1639 and published it in the Essay pour les coniques (February 1640), of which few copies were printed. The Essay has statements without proofs and seems limited to the circle, though its figure shows an ellipse. His treatise on conics, where the theorem was called "hexagramme mystique", is lost; Leibniz saw it.
+  status: checked
+  sources: [{ source: dsb-pascal, at: 'section "Projective Geometry" and note 1' }]
+  note: He was born on June 19, 1623, so he turned 16 in June 1639.
+
 V-124:
   claim: >-
     A side of the triangle on the upright sheet and its shadow on the floor meet on the line the two sheets share.
@@ -2427,3 +2474,52 @@ V-131:
   status: checked
   how: >-
     The two circles are one the image of the other in the bulb, so the rays through the upper one are those through the lower one drawn backwards: a double cone. An upright sheet is parallel to a sheet through the bulb and the axis, which meets each circle in two points.
+
+V-132:
+  claim: >-
+    The cross-ratio of four points in a row is (sin AOC : sin BOC) : (sin AOD : sin BOD) for any point O off the line, and the ratio AC : BC alone changes from one line to another.
+  status: checked
+  how: >-
+    The triangles OAC and OBC have one height, so AC : BC is the ratio of their areas (VI.1), and the area of OAC is half of OA · OC · sin AOC. In the quotient of the two ratios OA, OB, OC and OD cancel. Each equality is checked on 1,000 random figures.
+
+V-133:
+  claim: >-
+    On the line of A and B each value of AD : BD but 1 is taken twice, once between A and B and once outside; 1 is taken at the middle and at infinity. Whether C and D are on the same side is kept by a projection.
+  status: checked
+  how: >-
+    With A at 0, B at 1 and D at x, x/(1 − x) grows from 0 without end between them; outside, x/(x − 1) falls from any size to 1 beyond B, and (−x)/(1 − x) grows from 0 to 1 beyond A. The lines OA and OB cut the other lines through O into two groups, and a point and its image are on one line through O.
+
+V-134:
+  claim: >-
+    A, B and C in a row, P off the line, Q on PC; E where AQ meets PB, F where BQ meets PA. The line EF meets AB in the point D with AD : BD = AC : BC, whatever P and Q are.
+  status: checked
+  how: >-
+    Seen from P, (A, B; C, D) = (F, E; G, D); seen from Q, (F, E; G, D) = (B, A; C, D), its inverse. A positive number equal to its inverse is 1. With C between A and B, the points E and F are both on the sides of PAB or both off them, so the line EF does not cut the segment AB, and D is not C. On 1,000 random figures.
+
+V-135:
+  claim: >-
+    Marks at 10, 20 and 40 m from A on a straight road are at 2, 3 and 4 cm from A in a picture taken from 20 m behind A, at the right scale.
+  status: checked
+  how: >-
+    A point x metres beyond A is seen on the glass that stands in A at a height in proportion to x/(x + 20): 1/3, 1/2 and 2/3, which are as 2, 3 and 4.
+
+V-136:
+  claim: >-
+    Six points on a circle, X = AB·DE, Y = BC·EF, Z = CD·FA. With P = CD·AB and Q = BC·DE, (D, C; P, Z) = (Q, C; B, Y), and from X the points D, C, P go to Q, C, B: so X, Y and Z are in a row.
+  status: checked
+  how: >-
+    The rays from A to D, C, B, F cut CD in D, C, P, Z; those from E cut BC in Q, C, B, Y. The angles at A and at E on one arc are equal, or add up to 180° (III.21, III.22), so their sines are equal and so are the cross-ratios (V-132). Whether B and F are on the same arc of the chord DC is seen alike from A and from E, and kept from X (V-133), so the fourth point is one. When a line is parallel to another and P or Q is missing, by continuity. On 1,000 random figures.
+
+V-137:
+  claim: >-
+    Given five points of a circle and a line through A, the straightedge alone finds the second point F of the circle on that line.
+  status: checked
+  how: >-
+    X = AB·DE and Z = CD·(the line) do not need F. By V-136 Y is on XZ and on BC, and F is on EY and on the line. The construction is judged where it is written and in four random places.
+
+V-138:
+  claim: >-
+    The theorem holds for the shadows of a circle.
+  status: checked
+  how: >-
+    From a lamp off the sheet of the circle, a line has a line as shadow and a crossing the crossing of the shadows, so the shadows of X, Y and Z are in a row. Six points of the shadow are the shadows of six points of the circle.

@@ -10,7 +10,7 @@ Every lesson follows [the principles](../docs/principles.md): it starts from an 
 |---|---|
 | `lessons/<id>/lesson.yaml` | The lesson's data: entries for "Consulta", scenes (points, constructed objects, degenerate cases), sections and proof steps with what they show, mark equal and measure |
 | `lessons/<id>/it.md` | Its Italian text: one `## <kind> <id>` block for every part of `lesson.yaml` |
-| `references.yaml`, `references.it.md` | Euclid's definitions, postulates, common notions and propositions that the steps cite, with their source and short text |
+| `references.yaml`, `references.it.md` | Euclid's definitions, postulates, common notions and propositions that the steps cite, and later results (`thm.`) that a lesson proves and another cites, with their source and short text |
 | `catalogue.yaml`, `catalogue.it.md` | The whole path, as the home page shows it: the themes, the lessons written and the cards of those to come |
 | `sources.yaml` | The editions the lessons cite, with a link to a scan |
 | `register.yaml` | The register of checks: every fact a citation rests on (F-xx, checked on a source) or every calculation (V-xx), with where or how it was checked |
@@ -396,6 +396,8 @@ questions:
 `reveal: figure` keeps the section's figure hidden until the question is answered, and the part that goes deeper (`### more`) with it. The main text stays in sight: it must not give the answer away. A number answer can also be a plain number (`answer: 65`). A measured answer is right within one unit of its last digit, so a reply worked out from the values shown, rounded as they are, counts as right; `tolerance` changes that. Until it is answered, the measures under the figure are not shown; nor are they for a question to touch that compares sizes.
 
 A construction (`build`) starts from what the section shows, in one scene of the plane. The reader picks two points and draws; where the new line or circle meets the others, points appear, named with the first capital letters the scene does not use, from the top and then from the left. So the objects of the goal need names of their own (`top`, not `C`), while `way` uses the names the reader sees; for a circle the centre comes first. The names are given where the scene is written, and do not change when the given points move. The goal is judged there and with the given points in random places, so what is right only by the look of one figure is not right. The view leaves room for everything in the scene, shown or not. `pnpm lessons` follows `way`, and refuses it if it does not reach a goal; the reader can ask to see it. A section has one construction at most.
+
+A point to be found can also be there, `quiet`: it is neither shown nor picked, and when it is found it keeps its own name if this is one capital letter (`F`, not `F′`); then it can be the goal itself, and `way` uses that name. `then` lists what appears once the construction has come out, to see that it is right.
 
 In the language file each question has a block: one line per option, the question as its body, the explanation under `### answer`. `{name}` shows a measure of the question.
 
