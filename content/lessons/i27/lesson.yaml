@@ -153,6 +153,7 @@ sections:
         refs: [given.equal-alternates]
       - id: a-triangle
         show: [AE, EG, CF, FG, EF, AEF, EFD, triangle]
+        parts: [[AEF], [EFD]]
         labels: { AEF: α, EFD: φ }
         refs: [step.suppose, prop.I.16]
         measure:

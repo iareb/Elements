@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: Ptolemy's chords, marked as documented; one source only, and the lesson says so |
 | 9 | Return to reality | Yes: a tree across a river and the plate (`across-the-river`, `plate`) |
 | 10 | Level | Yes: level 3, and level 4 for the proof and the other spaces |
-| 11 | Palette and layouts | Yes: colour only for equal angles and radii. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
+| 11 | Palette and layouts | Yes: equal angles and radii have marks; a side and the angle in front of it share the colour of a part. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the bar of the steps that unroll goes from scene to scene with them, equal parts have ticks or arcs. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |

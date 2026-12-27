@@ -148,6 +148,7 @@ sections:
     level: 2
     scene: triangle
     show: [AB, BC, CA, BAC, ABC, ACB]
+    equal: [[BAC], [ABC], [ACB]]
     labels: { BAC: α, ABC: β, ACB: γ }
     measure:
       - { sum: [BAC, ABC, ACB], equals: 180 }
@@ -156,6 +157,7 @@ sections:
     level: 2
     scene: proof
     show: [AB, BC, CA, CD, BAC, ABC, ACB, ACD]
+    equal: [[BAC], [ABC], [ACB]]
     labels: { BAC: α, ABC: β, ACB: γ, ACD: δ }
     measure:
       - { sum: [BAC, ABC, ACB], equals: 180 }
@@ -177,11 +179,13 @@ sections:
     steps:
       - id: extension
         show: [AB, BC, CA, CD, ACD]
+        parts: [[ACD]]
         highlight: [CD]
         labels: { ACD: δ }
         refs: [post.2]
       - id: parallel
         show: [AB, BC, CA, CD, CE, ACD]
+        parts: [[ACD]]
         highlight: [CE]
         labels: { ACD: δ }
         refs: [prop.I.31, choice.parallel-branch]

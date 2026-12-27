@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes, marked as documented and with reserve: the story of the word rests on one source, and the lesson says so |
 | 9 | Return to reality | Yes: how high the cabin is (`wheel`) |
 | 10 | Level | Yes: 2 for the definition and the signs, 3 for the values and the symmetries |
-| 11 | Palette and layouts | Yes: colour only for equal parts. Every section opened in the three layouts at 1366 × 768 and at 375 × 812, with no overflow |
+| 11 | Palette and layouts | Yes: equal parts have marks; the sine is violet and the cosine gold, in every lesson that has them. Every section opened in the three layouts at 1366 × 768 and at 375 × 812, with no overflow |
 | 12 | Accessibility | In part: the point goes round with the arrows, 5° at a time. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M10 |
 | 14 | Claims about effectiveness | None in the lesson |

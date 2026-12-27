@@ -141,6 +141,7 @@ sections:
     level: 3
     scene: opposite
     show: [l, m, AB, BP, AC, CP, A, P, B, C]
+    parts: [[AB, BP], [AC, CP]]
     measure:
       - { sum: [AB, BP], equals: [AC, CP] }
     questions:

@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: II.12 and II.13, marked as documented |
 | 9 | Return to reality | Yes: the distance between the villages (`two-roads`) |
 | 10 | Level | Yes: level 3 for the areas and the formula, level 4 for the coordinates, the sides that give an angle and the other spaces |
-| 11 | Palette and layouts | Yes: colour only for equal areas. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
+| 11 | Palette and layouts | Yes: equal areas have patterns; the side and the angle the theorem speaks of share the colour of a part. No sideways scroll in the three layouts at 1366 × 768, nor at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the bar of the steps that unroll goes from scene to scene with them, equal parts have ticks or arcs. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |

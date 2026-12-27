@@ -86,6 +86,7 @@ sections:
     level: 3
     scene: sum
     show: [c, O, E, P, S, F, OE, OP, OS, EOP, POS, FS]
+    parts: [[EOP], [POS]]
     labels: { EOP: α, POS: β }
     measure:
       - { read: { 'sin α': 'y.P', 'sin β': 'y.Q', 'sin (α + β)': 'y.S' } }
@@ -98,6 +99,7 @@ sections:
     steps:
       - id: two-points
         show: [c, O, E, P, Q, OE, OP, OQ, EOP, EOQ]
+        parts: [[EOP], [EOQ]]
         labels: { EOP: α, EOQ: β }
         refs: [given.two-turns]
         measure:

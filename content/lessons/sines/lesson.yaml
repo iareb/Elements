@@ -192,6 +192,7 @@ sections:
     level: 3
     scene: arc
     show: [c, BC, AB, AC, BAC]
+    parts: [[BC, BAC]]
     measure:
       - { values: [BAC] }
       - { identity: 'cos(BOC) = cos(2 * BAC)' }
@@ -225,6 +226,7 @@ sections:
           - { identity: 'COF = 2 * CAO' }
       - id: double
         show: [c, O, BC, AB, AC, OB, OC, BAC, BOC]
+        parts: [[BAC], [BOC]]
         highlight: [BOC]
         refs: [step.outside-angles, cn.2]
         measure:
@@ -235,6 +237,7 @@ sections:
     level: 3
     scene: diameter
     show: [c, BC, AB, CA, D, BD, CD, BAC, BDC]
+    parts: [[BC], [BAC], [BDC]]
     measure:
       - { values: [BAC, BDC] }
       - { identity: 'sin(BAC) = sin(BDC)' }
@@ -247,6 +250,7 @@ sections:
     level: 3
     scene: corners
     show: [AB, BC, CA, c, O, BAC, ABC, ACB]
+    parts: [[BC, BAC], [CA, ABC], [AB, ACB]]
     labels: { BAC: α, ABC: β, ACB: γ }
     measure:
       - {
@@ -272,9 +276,11 @@ sections:
         acts:
           - { show: [c, O, AB, BC, CA, BAC] }
         show: [c, O, D, AB, BC, CA, BD, CD, BCD]
+        parts: [[], [BD]]
         refs: [given.inscribed-triangle, prop.III.31]
       - id: same-angle
         show: [c, O, D, AB, BC, CA, BD, CD, BCD, BAC, BDC]
+        parts: [[BC, BAC, BDC], [BD]]
         labels: { BAC: α }
         refs: [step.draw-diameter, prop.III.21, prop.III.22]
         measure:
@@ -282,6 +288,7 @@ sections:
           - { identity: 'sin(BAC) = sin(BDC)' }
       - id: read-the-ratio
         show: [c, O, D, BC, BD, CD, BCD, BDC, BCD2]
+        parts: [[BC, BDC], [BD]]
         highlight: [BC, BD]
         refs: [step.draw-diameter, step.same-angle]
         measure:
@@ -309,6 +316,7 @@ sections:
     level: 4
     scenes: [sphere, disk]
     show: [AB, BC, CA, BAC, ABC, ACB]
+    parts: [[BC, BAC], [CA, ABC], [AB, ACB]]
     labels: { BAC: α, ABC: β, ACB: γ }
     measure:
       - {

@@ -122,6 +122,7 @@ sections:
     level: 2
     scene: hinge
     show: [c, AB, CA, BC, CD, DE, BE, BAC, onBC]
+    parts: [[BC, BAC, onBC]]
     labels: { AB: '4', CA: '3' }
     measure:
       - { values: [BAC, onBC] }

@@ -91,9 +91,9 @@ sections:
     level: 2
     scene: drawing
     show: [c, C, B, P, H, CB, CP, HP, BCP, sine, Q, F, FQ, PQ]
+    parts: [[sine, HP, FQ]]
     quiet: [O]
     labels: { BCP: α }
-    equal: [[HP, FQ]]
     measure:
       - { equal: [HP, FQ] }
       - { identity: 'y.Q = y.P' }
@@ -108,8 +108,8 @@ sections:
     level: 2
     scene: drawing
     show: [c, C, B, P, H, CB, CP, HP, BCP, sine, Q, F, FQ, PQ]
+    parts: [[sine, HP, FQ]]
     labels: { BCP: α }
-    equal: [[HP, FQ]]
     questions:
       - { id: below, number: { answer: 270 } }
   - id: steps
@@ -129,6 +129,7 @@ sections:
     level: 3
     scene: cosine
     show: [sine, cosine, K, F, FK]
+    parts: [[], [cosine, FK]]
     measure:
       - { read: { 'cos α': 'y.K' } }
       - { identity: 'y.K = cos(t)' }
@@ -141,6 +142,7 @@ sections:
     level: 3
     scene: parts
     show: [plain, changed]
+    parts: [[changed]]
     questions:
       - {
           id: longer-period,
@@ -155,6 +157,7 @@ sections:
     level: 4
     scene: parts
     show: [plain, changed]
+    parts: [[changed]]
     questions:
       - { id: how-many, number: { answer: 4 } }
     sources:

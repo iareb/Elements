@@ -195,6 +195,7 @@ sections:
     level: 2
     scene: cut
     show: [AD, DB, AE, EC, BC, DE]
+    parts: [[AD, AE], [DB, EC]]
     measure:
       - { identity: 'AD / DB = AE / EC' }
       - { read: { 'AD : DB': 'AD / DB', 'AE : EC': 'AE / EC' } }
@@ -227,10 +228,13 @@ sections:
       - id: left-side
         acts:
           - show: [AB, AC, BC, DE, BE, ADE]
+            parts: [[ADE]]
             highlight: [ADE]
           - show: [AB, AC, BC, DE, BE, BDE]
+            parts: [[], [BDE]]
             highlight: [BDE]
         show: [AD, DB, AC, BC, DE, BE, ADE, BDE, EH]
+        parts: [[AD, ADE], [DB, BDE]]
         highlight: [AD, DB]
         refs: [prop.VI.1]
         measure:
@@ -239,10 +243,13 @@ sections:
       - id: right-side
         acts:
           - show: [AB, AC, BC, DE, CD, ADE]
+            parts: [[ADE]]
             highlight: [ADE]
           - show: [AB, AC, BC, DE, CD, CDE]
+            parts: [[], [CDE]]
             highlight: [CDE]
         show: [AB, AE, EC, BC, DE, CD, ADE, CDE, DK]
+        parts: [[AE, ADE], [EC, CDE]]
         highlight: [AE, EC]
         refs: [prop.VI.1]
         measure:
@@ -250,6 +257,7 @@ sections:
           - { read: { 'ADE : CDE': 'ADE / CDE', 'AE : EC': 'AE / EC' } }
       - id: together
         show: [AD, DB, AE, EC, BC, DE, BE, CD]
+        parts: [[AD, AE], [DB, EC]]
         equal: [[BDE, CDE]]
         highlight: [AD, DB, AE, EC]
         refs: [step.equal-areas, step.left-side, step.right-side, prop.V.7, prop.V.11]
@@ -264,6 +272,7 @@ sections:
     steps:
       - id: same-areas
         show: [AD, DB, AE, EC, BC, DE, BE, CD]
+        parts: [[AD, AE], [DB, EC]]
         equal: [[BDE, CDE]]
         refs: [given.cut-in-proportion, prop.VI.1, prop.V.9]
         measure:

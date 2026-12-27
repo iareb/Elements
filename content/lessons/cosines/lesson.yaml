@@ -220,6 +220,7 @@ sections:
     level: 3
     scene: hinge
     show: [AB, AC, BC, BAC]
+    parts: [[BC, BAC]]
     measure:
       - { values: [BAC] }
       - { read: { 'AB² + AC²': 'AB^2 + AC^2', 'BC²': 'BC^2' } }
@@ -292,6 +293,7 @@ sections:
     level: 3
     scene: axes
     show: [AB, AC, BC, BAC]
+    parts: [[BC, BAC]]
     labels: { BAC: α }
     measure:
       - { values: [BAC] }
@@ -309,6 +311,7 @@ sections:
     steps:
       - id: place
         show: [A, B, C, S, AB, AC, BC, CS, BAC]
+        parts: [[CS]]
         labels: { BAC: α }
         refs: [given.any-triangle]
         measure:
@@ -317,12 +320,14 @@ sections:
           - { identity: 'y.C^2 = (AC * sin(BAC))^2' }
       - id: distance
         show: [A, B, C, S, AB, AC, BC, CS, SB, CSB]
+        parts: [[CS], [SB]]
         highlight: [BC]
         refs: [step.place, prop.I.47]
         measure:
           - { identity: 'BC^2 = (AC * cos(BAC) - AB)^2 + (AC * sin(BAC))^2' }
       - id: open-squares
         show: [A, B, C, AB, AC, BC, BAC]
+        parts: [[BC, BAC]]
         labels: { BAC: α }
         highlight: [BC]
         refs: [step.distance, prop.I.47]

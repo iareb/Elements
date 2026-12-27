@@ -160,6 +160,7 @@ sections:
     level: 2
     scene: shortest
     show: [s, AP, PB, O, A, B, P]
+    parts: [[s], [AP, PB]]
     labels: { s: s }
     measure:
       - { sum: [AP, PB], at-least: s }

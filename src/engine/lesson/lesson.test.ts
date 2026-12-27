@@ -520,6 +520,8 @@ describe('readable problems in broken content', () => {
         /(id: plane[\s\S]*?show: )\[AH, HB, AB, AHB\]/,
         '$1[AH, AB]',
       )
+      // A part would bring it back
+      l.yaml.text = l.yaml.text.replaceAll('parts: [[HB], [AH]]', 'parts: [[AH]]')
     })
     expect(hidden.map((p) => p.message)).toEqual([
       'HB has a label but is not shown: add it to show',
@@ -529,6 +531,18 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, "HB: '|y₂", "HQ: '|y₂")
     })
     expect(unknown.map((p) => p.message)).toEqual(['HQ is not in scene "right-triangle"'])
+  })
+
+  it('refuses a part that is also equal to something, in two parts, or a point', () => {
+    const after = (parts: string) =>
+      problemsAfter((f) => {
+        const l = f.lessons.find((x) => x.yaml.text.includes('\nid: vi2'))!
+        l.yaml.text = l.yaml.text.replaceAll('parts: [[AD, AE], [DB, EC]]', `parts: ${parts}`)
+      }).map((p) => p.message)
+    expect(after('[[AD, AE], [], [DB, EC]]')).toEqual([])
+    expect(after('[[AD, AE], [AD]]')).toContain('AD is in two parts')
+    expect(after('[[BDE]]')).toContain('BDE is among the equal things: it has their colour already')
+    expect(after('[[A]]')).toContain('A is a point: a part is a line, an angle or an area')
   })
 
   it('refuses a ratio of two kinds, or beside what is hidden or has a text already', () => {

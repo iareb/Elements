@@ -85,6 +85,7 @@ sections:
     level: 1
     scene: place
     show: [P, H, K, O, HP, KP]
+    parts: [[HP], [KP]]
     measure:
       - { coordinates: [P] }
     sources:
@@ -101,6 +102,7 @@ sections:
     level: 2
     scene: signs
     show: [P, H, K, O, HP, KP]
+    parts: [[HP], [KP]]
     measure:
       - { coordinates: [P] }
     questions:
@@ -122,6 +124,7 @@ sections:
     level: 3
     scene: two
     show: [A, B, H, AH, HB, AB, AHB]
+    parts: [[HB], [AH]]
     labels: { AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' }
     measure:
       - { coordinates: [A, B] }

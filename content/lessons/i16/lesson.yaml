@@ -121,6 +121,7 @@ sections:
     level: 2
     scene: plane
     show: [AB, BC, AC, CD, BAC, ABC, ACD]
+    equal: [[BAC], [ABC]]
     labels: { BAC: α, ABC: β, ACD: δ }
     measure:
       - greater: [ACD, BAC, ABC]

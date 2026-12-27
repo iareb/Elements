@@ -9,6 +9,8 @@ const R = 26
 const line = (d: string, className = 'thin') => <path className={className} d={d} />
 const fill = (d: string, n: 1 | 2 | 3) => <path className={`solid equal-${n}`} d={d} />
 const stroke = (d: string, n: 1 | 2 | 3) => <path className={`coloured equal-${n}`} d={d} />
+/** Told apart, not equal: the sine is always the first, the cosine the second */
+const part = (d: string, n: 1 | 2 | 3) => <path className={`coloured part-${n}`} d={d} />
 const dot = ([x, y]: P, r = 2.4) => <circle className="dot" cx={x} cy={y} r={r} />
 const round = (r = R) => <circle className="thin" cx={32} cy={32} r={r} />
 
@@ -613,6 +615,8 @@ const DRAWINGS: Record<string, () => ReactNode> = {
     <>
       {line('M6 52H58V14Z')}
       {line('M6 52H32V33Z', 'thin filled')}
+      {part('M58 52V14', 1)}
+      {part('M6 52H58', 2)}
     </>
   ),
   // The three squares, and what is left over beside the angle that is not right
@@ -654,8 +658,8 @@ const DRAWINGS: Record<string, () => ReactNode> = {
         {line('M2 32H62M32 2V62', 'faint')}
         {round()}
         {line(path([O, p]))}
-        {stroke(path([[p[0], 32], p]), 1)}
-        {stroke(path([O, [p[0], 32]]), 2)}
+        {part(path([[p[0], 32], p]), 1)}
+        {part(path([O, [p[0], 32]]), 2)}
         {dot(p, 3)}
       </>
     )
@@ -669,7 +673,7 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       <>
         {line('M2 32H62', 'faint')}
         {line(path(wave))}
-        {stroke('M18 32V15', 1)}
+        {part('M18 32V15', 1)}
         {dot([18, 15], 3)}
       </>
     )

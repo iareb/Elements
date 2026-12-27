@@ -188,6 +188,7 @@ sections:
     level: 2
     scene: hinge
     show: [AB, AC, BC, BAC]
+    parts: [[BC, BAC]]
     measure:
       - { values: [AB, AC, BAC, BC] }
     questions:
@@ -303,6 +304,7 @@ sections:
     level: 4
     scene: taxicab
     show: [AB, BC, AC, DE, EF, DF, DH, HE, DK, KF, BAC, EDF]
+    parts: [[BC], [EF]]
     labels: { AB: '2', AC: '2', BC: '4', DE: '2', DF: '2', EF: '2' }
     measure:
       - { sum: [DH, HE], equals: AB }

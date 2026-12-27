@@ -176,6 +176,7 @@ sections:
           - { scene: disk, equal: [BAC, DCE] }
       - id: angle-left
         show: [AB, BC, AC, CD, DE, CE, ABC, BCD, ACB, DCE, A, B, C, D, E]
+        parts: [[ABC], [BCD]]
         labels: { ABC: β, BCD: δ }
         refs: [given.more-than-180, step.copy, prop.I.13]
         measure:
@@ -187,6 +188,7 @@ sections:
           - { scene: disk, greater: [BCD, ABC] }
       - id: tips-nearer
         show: [AB, BC, AC, CD, BD, ABC, BCD, A, B, C, D]
+        parts: [[AC, ABC], [BD, BCD]]
         equal: [[AB, CD]]
         labels: { ABC: β, BCD: δ }
         highlight: [AC, BD]

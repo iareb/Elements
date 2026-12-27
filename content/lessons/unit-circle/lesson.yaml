@@ -130,6 +130,7 @@ sections:
     level: 2
     scene: turning
     show: [c, O, E, P, H, OP, HP, EOP]
+    parts: [[HP], [OH]]
     labels: { EOP: α }
     measure:
       - { values: [EOP] }
@@ -143,6 +144,7 @@ sections:
     level: 2
     scene: turning
     show: [c, O, E, P, H, OP, OH, HP, EOP]
+    parts: [[HP], [OH]]
     labels: { EOP: α, P: '(cos α, sin α)' }
     measure:
       - { values: [EOP] }
@@ -158,6 +160,7 @@ sections:
     level: 2
     scene: turning
     show: [c, O, E, P, H, OP, OH, HP, EOP]
+    parts: [[HP], [OH]]
     labels: { EOP: α }
     measure:
       - { values: [EOP] }
@@ -175,6 +178,7 @@ sections:
     level: 3
     scene: turning
     show: [c, O, P, H, OP, OH, HP, EOP]
+    parts: [[HP], [OH]]
     labels: { EOP: α, OP: '1' }
     measure:
       - { read: { 'cos² α': 'x.P^2', 'sin² α': 'y.P^2', 'cos² α + sin² α': 'x.P^2 + y.P^2' } }

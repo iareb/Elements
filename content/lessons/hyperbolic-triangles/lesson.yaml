@@ -190,6 +190,7 @@ sections:
     level: 2
     scene: triangle
     show: [AB, BC, CA, T, BAC, ABC, ACB, A, B, C]
+    parts: [[BAC], [ABC], [ACB]]
     quiet: [D]
     labels: { BAC: α, ABC: β, ACB: γ, T: T }
     measure:
@@ -207,6 +208,7 @@ sections:
     steps:
       - id: cut
         show: [AB, BC, CA, AD, BAD, DAC, ABC, ACB]
+        parts: [[BAD, DAC], [ABC], [ACB]]
         labels: { BAD: α₁, DAC: α₂, ABC: β, ACB: γ }
         refs: [given.triangle, post.1]
         measure:
@@ -249,6 +251,7 @@ sections:
     level: 3
     scene: doubled
     show: [AD, AE, BC, DE, small, large, ABC, ACB, ADE, AED, A, B, C, D, E]
+    parts: [[BC], [DE]]
     measure:
       - { values: [ABC, ACB, ADE, AED] }
     questions:

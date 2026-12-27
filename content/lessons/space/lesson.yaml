@@ -110,6 +110,7 @@ sections:
     level: 2
     scene: right-triangle
     show: [AH, HB, AB, AHB]
+    parts: [[HB], [AH]]
     measure:
       - { sum: [AH, HB], at-least: AB }
   - id: detour
@@ -117,6 +118,7 @@ sections:
     level: 2
     scene: detour
     show: [AB, AM, MB]
+    parts: [[AM, MB]]
     measure:
       - { sum: [AM, MB], at-least: AB }
     questions:
@@ -127,6 +129,7 @@ sections:
     level: 3
     scene: detour
     show: [AB, AM, MB]
+    parts: [[AM, MB]]
     measure:
       - { sum: [AM, MB], at-least: AB }
   - id: plane
@@ -134,6 +137,7 @@ sections:
     level: 3
     scene: right-triangle
     show: [AH, HB, AB, AHB]
+    parts: [[HB], [AH]]
     # With the bars: A and B can be dragged past each other, and a length is never negative
     labels: { A: '(x₁, y₁)', B: '(x₂, y₂)', H: '(x₂, y₁)', AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' }
     measure:

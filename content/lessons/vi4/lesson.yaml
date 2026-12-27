@@ -226,6 +226,7 @@ sections:
     level: 2
     scene: shadow
     show: [TU, TP, UP, SV, SW, VW, ground, UTP, VSW]
+    parts: [[TU, SV], [TP, SW]]
     equal: [[TPU, SWV]]
     labels: { TU: '?', SV: '1' }
     measure:
@@ -286,12 +287,15 @@ sections:
       - id: third-side
         acts:
           - show: [AB, BC, AC, DE, EF, DF, small]
+            parts: [[AB, DE], [AC, DF], [BC, EF]]
             highlight: [small]
           - show: [AB, BC, AC, DE, EF, DF, onB]
+            parts: [[AB, DE], [AC, DF], [BC, EF]]
             quiet: [Y1, Y2, Y3]
             highlight: [onB]
             arrive: { onB: small }
         show: [AB, BC, AC, MN, DE, EF, DF]
+        parts: [[AB, DE], [AC, DF], [BC, EF]]
         equal: [[BAC, BMN, EDF]]
         highlight: [MN, AC]
         refs: [step.two-sides, prop.I.4, prop.I.28, prop.VI.2, prop.V.18, prop.V.11]

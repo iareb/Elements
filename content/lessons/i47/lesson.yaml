@@ -221,6 +221,7 @@ sections:
     level: 2
     scene: frame
     show: [t1, t2, t3, t4, a1, b1, a2, b2, JK, KL, PQ, QR, RT, TP, hole]
+    parts: [[a1, a2], [b1, b2]]
     quiet: [I, J, K, L, Q, R, T]
     equal: [[t1, t2, t3, t4]]
     labels: { a1: a, b1: b, a2: a, b2: b, PQ: c, QR: c, RT: c, TP: c, hole: c² }
@@ -232,6 +233,7 @@ sections:
     level: 2
     scene: frame
     show: [t1, n2, n3, n4, a1, b1, a2, b2, JK, KL, small, large]
+    parts: [[a1, a2, small], [b1, b2, large]]
     quiet: [I, J, K, L, T, U, V, W, X2, Y2, Z2, X3, Y3, Z3, X4, Y4, Z4]
     equal: [[t1, n2, n3, n4]]
     labels: { a1: a, b1: b, a2: a, b2: b, small: a², large: b², hole: c² }
@@ -248,6 +250,7 @@ sections:
     level: 2
     scene: squares
     show: [AB, AC, BC, BAC, BD, DE, CE, BF, FG, GA, AH, HK, CK, onAB, onAC, onBC]
+    parts: [[AB, onAB], [AC, onAC], [BC, onBC]]
     quiet: [D, E, F, G, H, K]
     labels: { onAB: a², onAC: b², onBC: c² }
     measure:

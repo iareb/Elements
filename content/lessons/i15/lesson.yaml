@@ -112,6 +112,7 @@ sections:
     steps:
       - id: first-half-turn
         show: [AB, CD, AEC, AED]
+        parts: [[AEC], [AED]]
         highlight: [CD]
         labels: { AEC: α, AED: β }
         refs: [given.crossing-lines, prop.I.13]
@@ -119,6 +120,7 @@ sections:
           - { sum: [AEC, AED], equals: 180 }
       - id: second-half-turn
         show: [AB, CD, AED, DEB]
+        parts: [[], [AED], [DEB]]
         highlight: [AB]
         labels: { AED: β, DEB: '?' }
         refs: [given.crossing-lines, prop.I.13]
@@ -126,6 +128,7 @@ sections:
           - { sum: [AED, DEB], equals: 180 }
       - id: same-sum
         show: [AB, CD, AEC, AED, DEB]
+        parts: [[AEC], [AED], [DEB]]
         labels: { AEC: α, AED: β, DEB: '?' }
         refs: [step.first-half-turn, step.second-half-turn, cn.1]
         measure:

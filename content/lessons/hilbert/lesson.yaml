@@ -109,6 +109,7 @@ sections:
     level: 4
     scene: entering
     show: [ABC, AB, BC, AC, d, A, B, C, D, G]
+    parts: [[d]]
     highlight: [d]
     questions:
       - { id: way-out, choose: [always, may-stop, all-three], answer: always, reveal: figure }

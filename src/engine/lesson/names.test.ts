@@ -43,6 +43,21 @@ describe('names of the figure in a text', () => {
     ])
   })
 
+  it('gives a part its colour, apart from those of the equal things', () => {
+    const vi2 = lessons.get('vi2')!
+    const section = vi2.def.sections.find((s) => s.id === 'statement')!
+    const names = namesIn(
+      'AD sta a DB, e BC',
+      vi2.def.scenes![section.scene!]!,
+      visualState(vi2, section)!,
+    )
+    expect(names.map((n) => [n.objects[0], n.part, n.colour])).toEqual([
+      ['AD', 1, undefined],
+      ['DB', 2, undefined],
+      ['BC', undefined, undefined],
+    ])
+  })
+
   it('knows a figure by its corners, an angle by its vertex, an area by what is written in it', () => {
     expect(found('Il rettangolo CELM', 'right-side')).toEqual(['CELM → partC'])
     expect(found('un angolo retto più ABC', 'two-triangles')).toEqual(['ABC → ABC'])

@@ -194,6 +194,7 @@ sections:
     steps:
       - id: slice
         show: [AB, BC, CA, BAC, lA]
+        parts: [[BAC, lA]]
         highlight: [lA]
         labels: { BAC: α, lA: sA }
         refs: [given.triangle, assume.slices]
@@ -201,6 +202,7 @@ sections:
           - { values: [BAC, lA] }
       - id: three
         show: [AB, BC, CA, BAC, ABC, ACB, lA, lB, lC]
+        parts: [[BAC, lA], [ABC, lB], [ACB, lC]]
         labels: { BAC: α, ABC: β, ACB: γ, lA: sA, lB: sB, lC: sC }
         refs: [step.slice]
         measure:
@@ -214,6 +216,7 @@ sections:
           - { sum: [lA, lB, lC], equals: [half, T, T] }
       - id: girard
         show: [AB, BC, CA, BAC, ABC, ACB, T]
+        parts: [[BAC], [ABC], [ACB]]
         labels: { BAC: α, ABC: β, ACB: γ, T: T }
         refs: [step.cover, step.three]
         measure:
