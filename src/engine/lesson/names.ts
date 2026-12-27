@@ -149,6 +149,41 @@ export function namesIn(
   })
 }
 
+/** The colour a part has in the figure: of its class of equal things, or of the part told apart */
+export type Tint = Pick<NameInText, 'colour' | 'part'>
+
+export function tintOf(state: VisualState, object: string): Tint {
+  const colour = state.classes.find((c) => c.members.includes(object))?.mark.count
+  const part = state.parts?.[object]
+  return colour ? { colour } : part ? { part } : {}
+}
+
+/** The pieces of a formula written under the figure, "BC² : AB", each with the colour of its part */
+export function tintsIn(
+  formula: string,
+  scene: SceneDef,
+  state: VisualState,
+): ({ text: string } & Tint)[] {
+  // What is written beside a segment, "tan α", is its name as a whole
+  const named = Object.keys(state.labels).find((n) => state.labels[n] === formula)
+  if (named) return [{ text: formula, ...tintOf(state, named) }]
+  const out: ({ text: string } & Tint)[] = []
+  let last = 0
+  // BC² is the side BC, as far as colour goes
+  for (const n of namesIn(formula.replace(/(?<=[A-Z]{2})²/g, ' '), scene, state)) {
+    if (!n.colour && !n.part) continue
+    const end = formula[n.end] === '²' ? n.end + 1 : n.end
+    if (n.start > last) out.push({ text: formula.slice(last, n.start) })
+    out.push({
+      text: formula.slice(n.start, end),
+      ...(n.colour ? { colour: n.colour } : { part: n.part }),
+    })
+    last = end
+  }
+  if (last < formula.length) out.push({ text: formula.slice(last) })
+  return out
+}
+
 /** The scene with what is pointed at, when only its points were there: "segment:AE" */
 export function sceneWith(scene: SceneDef, objects: readonly string[]): SceneDef {
   const made = objects.flatMap((name) => {

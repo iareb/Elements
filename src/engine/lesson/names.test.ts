@@ -2,7 +2,7 @@ import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { readContentFiles } from '../../../scripts/content-files.ts'
 import { loadContent } from './load.ts'
-import { namesIn, pointingAt, sceneWith } from './names.ts'
+import { namesIn, pointingAt, sceneWith, tintsIn } from './names.ts'
 import { defaultPositions, evaluate, spaceOf } from './scene.ts'
 import { visualState } from './state.ts'
 
@@ -32,6 +32,21 @@ describe('names of the figure in a text', () => {
       'A → A',
       'AL → AL',
     ])
+  })
+
+  it('colours the names of a formula under the figure as their parts are', () => {
+    const right = lessons.get('right-triangle')!
+    const at = (id: string) => {
+      const section = right.def.sections.find((s) => s.id === id)!
+      return { scene: right.def.scenes![section.scene!]!, state: visualState(right, section)! }
+    }
+    const ratios = at('why-ratios')
+    expect(tintsIn('BC² : AB', ratios.scene, ratios.state)).toEqual([
+      { text: 'BC²', part: 1 },
+      { text: ' : AB' },
+    ])
+    const tangent = at('tangent')
+    expect(tintsIn('tan α', tangent.scene, tangent.state)).toEqual([{ text: 'tan α', part: 3 }])
   })
 
   it('gives equal sides one colour', () => {

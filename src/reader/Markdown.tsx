@@ -1,5 +1,5 @@
 import { Fragment, useContext, type ReactNode } from 'react'
-import { FigureNamesContext, type FigureNames } from './figureNames.ts'
+import { FigureNamesContext, tintClass, type FigureNames } from './figureNames.ts'
 
 // The little Markdown the lessons use: paragraphs, lists (- ), *italics*, **bold** and links to other places of
 // the app, [words](#/lesson/section). Rendered as React elements, never as HTML, so a text can
@@ -18,7 +18,7 @@ export function Markdown({ text, className }: { text: string; className?: string
       {paragraphs.map((p, i) => {
         const items = p.trim().split(/\n(?=- )/)
         return items.every((item) => item.startsWith('- ')) ? (
-          <ul key={i}>
+          <ul key={i} className="written">
             {items.map((item, j) => (
               <li key={j}>{written(item.slice(2))}</li>
             ))}
@@ -38,14 +38,15 @@ function named(text: string, before: string, names: FigureNames, met: Set<string
   if (found.length === 0) return text
   const out: ReactNode[] = []
   let last = 0
-  for (const { start, end, objects, colour, part } of found) {
+  for (const { start, end, objects, ...tint } of found) {
     const key = objects.join()
+    const coloured = tintClass(tint)
     out.push(text.slice(last, start))
     out.push(
       <button
         key={start}
         type="button"
-        className={colour ? `name in-class-${colour}` : part ? `name in-part-${part}` : 'name'}
+        className={coloured ? `name ${coloured}` : 'name'}
         aria-pressed={pointed === key}
         tabIndex={met.has(key) ? -1 : 0}
         onClick={() => names.onPick(objects)}

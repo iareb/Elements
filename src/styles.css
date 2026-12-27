@@ -312,6 +312,10 @@ select {
   padding-left: 1.2rem;
 }
 
+.written li + li {
+  margin-top: 0.3rem;
+}
+
 /* The four levels, side by side where there is room, each with its large numeral */
 .levels {
   display: grid;
@@ -1785,20 +1789,21 @@ a.section-beside:hover {
   text-decoration: underline 1.5px wavy var(--equal-3);
 }
 
-/* A part told apart, not equal to anything: a double line, as no class has */
+/* A part told apart, not equal to anything: a double line, as no class has. Each of the two lines
+   is as thick as this says, so thin ones keep clear of the line of text below */
 .name.in-part-1 {
   color: var(--part-1-text);
-  text-decoration: underline 3px double var(--part-1);
+  text-decoration: underline 1px double var(--part-1);
 }
 
 .name.in-part-2 {
   color: var(--part-2-text);
-  text-decoration: underline 3px double var(--part-2);
+  text-decoration: underline 1px double var(--part-2);
 }
 
 .name.in-part-3 {
   color: var(--part-3-text);
-  text-decoration: underline 3px double var(--part-3);
+  text-decoration: underline 1px double var(--part-3);
 }
 
 .name:hover,
@@ -2136,14 +2141,39 @@ a.section-beside:hover {
 }
 
 /* A value never breaks in two: the line breaks between one and the next */
-.measures .values span {
+.measures .values > span {
   display: inline-block;
   white-space: nowrap;
 }
 
-.measures .values span:not(:last-child)::after {
+.measures .values > span:not(:last-child)::after {
   margin: 0 0.3em;
   content: '·';
+}
+
+/* A measure wears the colour of its part; its name is written, so it needs no underline */
+.measures .in-class-1 {
+  color: var(--equal-1-text);
+}
+
+.measures .in-class-2 {
+  color: var(--equal-2-text);
+}
+
+.measures .in-class-3 {
+  color: var(--equal-3-text);
+}
+
+.measures .in-part-1 {
+  color: var(--part-1-text);
+}
+
+.measures .in-part-2 {
+  color: var(--part-2-text);
+}
+
+.measures .in-part-3 {
+  color: var(--part-3-text);
 }
 
 .measures .note {

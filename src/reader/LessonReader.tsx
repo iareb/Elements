@@ -27,8 +27,22 @@ import type {
 } from '../engine/lesson/schema.ts'
 import { answerFor, rightTouch } from '../engine/lesson/question.ts'
 import { actLinesOf, namesOf } from '../engine/lesson/textfile.ts'
-import { namesIn, pointingAt, sceneWith } from '../engine/lesson/names.ts'
-import { actsOf, addressOf, pointsOf, sectionSources, visualState } from '../engine/lesson/state.ts'
+import {
+  namesIn,
+  pointingAt,
+  sceneWith,
+  tintOf,
+  tintsIn,
+  type Tint,
+} from '../engine/lesson/names.ts'
+import {
+  actsOf,
+  addressOf,
+  pointsOf,
+  sectionSources,
+  visualState,
+  type VisualState,
+} from '../engine/lesson/state.ts'
 import { geometryOf } from '../render/chart.ts'
 import { FigureView } from '../render/FigureView.tsx'
 import { useLayout } from '../layout.ts'
@@ -43,7 +57,7 @@ import { LANG, strings } from '../strings.ts'
 import { ActsBar } from './ActsBar.tsx'
 import { Citations } from './Citations.tsx'
 import { SectionBar } from './SectionBar.tsx'
-import { FigureNamesContext, type FigureNames } from './figureNames.ts'
+import { FigureNamesContext, tintClass, type FigureNames } from './figureNames.ts'
 import { Markdown } from './Markdown.tsx'
 import { Question } from './Question.tsx'
 import { SourcesBox } from './SourcesBox.tsx'
@@ -389,7 +403,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 measures={measures}
                 figure={figure}
                 scene={scene!}
-                labels={state!.labels}
+                state={state!}
                 suspended={Boolean(suspended)}
               />
             )}
@@ -690,16 +704,17 @@ function Measures({
   measures,
   figure,
   scene,
-  labels,
+  state,
   suspended,
 }: {
   measures: MeasureDef[]
   figure: Figure<unknown>
   scene: SceneDef
-  /** An angle or an area with something written in the figure is called by it */
-  labels: Record<string, string>
+  /** An angle or an area with something written in the figure is called by it; a part keeps its colour */
+  state: VisualState
   suspended: boolean
 }) {
+  const { labels } = state
   const shown = readings(measures)
   // Two equal angles share their letter in the figure: here each needs its own name
   const letters = [...new Set(shown.flat())].map((n) => labels[n])
@@ -744,7 +759,21 @@ function Measures({
           : scene.earth
             ? area * EARTH_RADIUS ** 2
             : (100 * area) / (4 * Math.PI)
-  const values = shown.flatMap((names) => {
+  type Pieces = ({ text: string } & Tint)[]
+  /** A value alone wears the colour of its part, number and all; in a sum each name has its own */
+  const tinted = (names: string[], write: (called: string) => string): Pieces => {
+    const called = names.map(callOf)
+    const all = write(called.join(' + '))
+    if (names.length === 1) return [{ text: all, ...tintOf(state, names[0]!) }]
+    return [
+      ...names.flatMap((n, i) => [
+        ...(i > 0 ? [{ text: ' + ' }] : []),
+        { text: called[i]!, ...tintOf(state, n) },
+      ]),
+      { text: all.slice(called.join(' + ').length) },
+    ]
+  }
+  const values: Pieces[] = shown.flatMap((names): Pieces[] => {
     let total = 0
     let unit: 'degrees' | 'length' | 'area' = 'length'
     for (const n of names) {
@@ -762,12 +791,19 @@ function Measures({
     }
     // An angle whose sides have no direction, with two points in one place: there is none to show
     if (!Number.isFinite(total)) return []
-    const called = names.map(callOf).join(' + ')
-    if (unit === 'area' && hyperbolic) return [strings.defect(called, total)]
-    if (unit === 'area' && sphere && radius === undefined)
-      return [(scene.earth ? strings.squareKilometres : strings.shareOfSphere)(called, total)]
-    if (unit === 'degrees') return [strings.degrees(called, total)]
-    return [(sphere && scene.earth ? strings.kilometres : strings.length)(called, total)]
+    const write =
+      unit === 'area' && hyperbolic
+        ? strings.defect
+        : unit === 'area' && sphere && radius === undefined
+          ? scene.earth
+            ? strings.squareKilometres
+            : strings.shareOfSphere
+          : unit === 'degrees'
+            ? strings.degrees
+            : sphere && scene.earth
+              ? strings.kilometres
+              : strings.length
+    return [tinted(names, (called) => write(called, total))]
   })
   for (const m of measures) {
     const v = 'curvature' in m && !suspended ? figure.get(m.curvature) : undefined
@@ -776,9 +812,9 @@ function Measures({
     // Not −0,00 for what is 0 but for rounding
     const clean = (n: number) => (Math.abs(n) < 0.005 ? 0 : n)
     values.push(
-      strings.length(callOf(m.curvature), area),
-      strings.excess(clean(excess)),
-      strings.forEachUnit(clean(excess / area)),
+      tinted([m.curvature], (called) => strings.length(called, area)),
+      [{ text: strings.excess(clean(excess)) }],
+      [{ text: strings.forEachUnit(clean(excess / area)) }],
     )
   }
   for (const m of measures) {
@@ -786,12 +822,20 @@ function Measures({
       for (const n of m.coordinates) {
         const v = figure.get(n)
         if (v?.kind === 'point')
-          values.push(strings.coordinates(n, ...spaceOf(scene.space).toScene(v.at)))
+          values.push([{ text: strings.coordinates(n, ...spaceOf(scene.space).toScene(v.at)) }])
       }
     if ('read' in m)
       for (const [name, formula] of Object.entries(m.read)) {
         const value = valueIn(parseFormula(formula), scene, figure)
-        if (value !== undefined) values.push(strings.read(name, value))
+        if (value === undefined) continue
+        const pieces: Pieces = tintsIn(name, scene, state)
+        const number = strings.read(name, value).slice(name.length)
+        // One name and nothing else: the number wears its colour too
+        values.push(
+          pieces.length === 1
+            ? [{ ...pieces[0]!, text: name + number }]
+            : [...pieces, { text: number }],
+        )
       }
   }
   if (values.length === 0) return null
@@ -800,7 +844,13 @@ function Measures({
       <h2>{strings.measures}</h2>
       <p className="values">
         {values.map((v, i) => (
-          <span key={i}>{v}</span>
+          <span key={i}>
+            {v.map(({ text, ...tint }, j) => (
+              <span key={j} className={tintClass(tint)}>
+                {text}
+              </span>
+            ))}
+          </span>
         ))}
       </p>
       <p className="note">{strings.measuresNote}</p>
