@@ -379,6 +379,8 @@ Approved December 28, 2026. All steps below are planned. Use **M10.5-A** through
 
 ### M10.5-A — Review all 49 lessons
 
+**3 of 49 reviewed (December 28, 2026).** [Sample sheets, findings and independent tasks](reviews/m10-5-a/README.md) for `figures`, `i32` and `euler-formula`. Paused for the maintainer’s reading before the other 46. Findings are open. The lessons are unchanged.
+
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
 - Say what the learner should be able to do unaided, and give one fresh task with the expected reasoning. Distinguish recognising a figure, explaining a reason, proving and examining assumptions.

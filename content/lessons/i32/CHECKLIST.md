@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entries "Somma degli angoli di un triangolo (I.32)" and "Angolo esterno di un triangolo (I.32)" open the statement, which says the same, the Euclidean plane included |
+| 16 | Meaning before use (P12) | Partial, December 28, 2026. From paper in `try-it` to the parallel in `proof`. Qualify the drag and distinguish the hypotheses in `other-spaces`. Reconstruct the angles on a reversed pennant. [Review and task](../../../docs/reviews/m10-5-a/i32.md) |

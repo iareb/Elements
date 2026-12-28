@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | The formula opens the statement and the definitions of the three parts open the cube in `three-words` |
+| 16 | Meaning before use (P12) | Partial, December 28, 2026. From `three-words` to `count` and `statement`. Clarify the projection and which counts change in `proof`. Recheck item 4 and the scope of `hole`. Test a kit with two cancelling errors. [Review and task](../../../docs/reviews/m10-5-a/euler-formula.md) |

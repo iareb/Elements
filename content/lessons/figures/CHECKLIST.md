@@ -21,3 +21,4 @@ Revised on December 18, 2026, when the section on degrees and the names above th
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry "Poligono, lato e vertice" and nine of Euclid's definitions open the sections that show them |
+| 16 | Meaning before use (P12) | Partial, December 28, 2026. Trace the outline in `try-it`, name parts in `parts`, then compare marks in `triangles`. Recheck item 15 for the folded definition. Test an unmarked side on a rotated pennant. [Review and task](../../../docs/reviews/m10-5-a/figures.md) |
