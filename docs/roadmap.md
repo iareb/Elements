@@ -32,8 +32,12 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M8 — Similar shapes and trigonometry | Steps 8.1–8.9 built (Dec 27, 2026): a step that unrolls, four lessons on similar shapes and three on trigonometry; tagged `v0.7.0`, tried on the maintainer's phone. To close: the reading of the lessons | **0.7** |
 | M9 — Projective geometry | Steps 9.1–9.9 built (Dec 27, 2026): six lessons, from a painter's window to Pascal's six points, with figures in space that turn and constructions the reader makes; tried on the maintainer's phone. To close: the reading of the lessons, the tag | **0.8** |
 | M10 — Transformations and solids | Done in 0.9: five lessons of geometry before the way to calculus; they wait to be read | **0.9** |
-| M11 — Radians and slopes | Planned in detail (Dec 27, 2026): the last three lessons before calculus, on the length of a circle, radians and slopes | **0.10** |
-| M12 — English, PWA, polish | | **1.0** |
+| M10.5 — Consolidation | [Planned](#m105--consolidation) (Dec 28, 2026). Review the 49 lessons, try them with learners and test changes before expanding the path | |
+| M11 — Radians, polar coordinates and slopes | Four lessons, including a return to Cartesian coordinates before polar coordinates | **0.10** |
+| M12 — Triangles and loci | Proposed. From building a triangle to finding its four centres | **0.11** |
+| M13 — Quadrilaterals and circles | Proposed. Families of figures, chords, tangents and cyclic figures | **0.12** |
+| M14 — Analytic geometry and conics | Proposed. From a distance condition to an equation and back | **0.13** |
+| M15 — English, PWA, polish | Previously M12. Translate after the Italian geometry sequence has been reviewed | **1.0** |
 
 The prototype already showed, in throwaway form, the lesson reader, the three layouts, "Consulta", I.1, I.32 and the plane-disk-sphere comparison. The milestones rebuild it with clean code, a lesson format, tests and checked content. No time estimates yet: they come after the M0.5 spikes.
 
@@ -149,7 +153,7 @@ Three lessons, on a globe that turns. Planned in detail on December 16, 2026.
 
 **For every lesson** the same rule as in M3: facts in the register before the text, numerical claims on 1,000 random figures, the card removed from the catalogue, the checklist, the maintainer's reading.
 
-**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M12, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
+**Not in M4:** loading each lesson only when it is opened. The lessons are 55 of the 174 kB the app downloads, and "Consulta", the map and the citations need part of every one, so little would be spared now. To assess again with the offline version in M15, or before if the app passes 250 kB. Also left out: map projections as a subject of their own, the trigonometry of the sphere beyond I.47, parallel transport (after 1.0).
 
 **To check before writing**
 
@@ -246,15 +250,15 @@ This is the order of reading; what each proof rests on comes from its citations.
 
 ## Toward calculus
 
-Fourteen lessons in three milestones, M7, M8 and M11, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
+Fifteen lessons in three milestones, M7, M8 and M11, from finding a place with two numbers to the slope of a line. Asked for by the maintainer on December 24, 2026, before calculus and after M6. Each milestone is complete by itself.
 
-**Why before calculus.** The slope of a curve is a tangent, sine and cosine are among the first functions to study, and calculus speaks of graphs, which the app does not have yet.
+**Why before calculus.** The slope of a tangent gives meaning to the slope of a curve. Sine and cosine provide early examples of functions and their graphs.
 
 **The circle before the triangle** (decided by the maintainer on December 24, 2026). Sine and cosine are first the coordinates of a point that goes round, once and for every angle, signs included; the ratios of a right triangle come after, as the same triangle enlarged.
 
 **Similar triangles between the two** (decided by the maintainer on December 25, 2026; the first plan put them at the start). The coordinates of the point rest on Pythagoras alone. Similar triangles are needed only to go from the circle to a triangle of any size: the sine of an angle is a ratio of two sides, and it depends on the angle alone because triangles with equal angles have their sides in proportion (VI.4). So in M7 the radius 1 is a convenient choice, and the lesson says so; M8 says why any circle would do.
 
-**Radians late.** Waves can be read in degrees; radians are needed only by calculus, so they stand next to it.
+**Radians late.** Waves can be read in degrees. M11 introduces radians after similarity and uses them again in polar coordinates.
 
 **What only Elements can show.** A grid of squares needs rectangles, and rectangles need the fifth postulate. In the hyperbolic plane there are no scale models, so the ratio of two sides depends on the size of the triangle too. With an angle of 30° the side opposite is half the hypotenuse in the plane of Euclid; in the hyperbolic plane it is about 0.56 of it when the hypotenuse is 1, and 0.68 when it is 2. The sine as a ratio belongs to Euclid's plane.
 
@@ -264,8 +268,9 @@ M7  I.47 → coordinates → circle → waves
 M8  larger and smaller → the diagonal of the square      │
     I.38, VI.1 → VI.2 → VI.4 ┬→ sine and cosine in a     │
                     circle ──┘  triangle → any triangle ←┘
-M11 circle, VI.4 → length of a circle → radians → calculus
-    tangent, coordinates → slopes ─────────────────┘
+M11 circle, VI.4 → length of a circle → radians ──────┐
+    coordinates, unit circle, similarity, radians → polar coordinates
+    tangent, coordinates → slopes ────────────────────┴→ calculus
 ```
 
 **For every lesson** the same rule as in M3–M6, with an explanation always open (`### explain`) from the start.
@@ -364,9 +369,78 @@ Five lessons of geometry before the way to calculus, chosen with the maintainer 
 - *The solids:* Book XIII, with the remark after XIII.18, is in Heath's volume III, not in the folder: to be downloaded with the maintainer's permission.
 - *V − E + F = 2:* a source for its history and for the proof on the sphere is still to be found.
 
-**Not here,** and why: conic sections by their foci go beside tangents, with calculus; the volumes of pyramid and sphere need limits; vectors and complex numbers are another branch; the notable points of a triangle open no other road.
+**Deferred from M10.** The new plan uses triangle centres to introduce loci in M12 and returns to conics through their foci in M14. Volumes, vectors and complex numbers remain separate from M10.
 
-## M11 — Radians and slopes (0.10)
+## M10.5 — Consolidation
+
+Approved December 28, 2026. All steps below are planned. Use **M10.5-A** through **M10.5-H** in the diary and commit notes. Step **10.5** remains the solids engine in M10. Release 0.10 belongs to M11.
+
+**Order.** Capture the current experience first. Start A and B together, use C to choose the first repairs, and run the first part of D before changing the sample. E, F and G can then proceed in small, separately tested changes. Return to D with the revised sample and close with H. Record any urgent mathematical correction immediately.
+
+### M10.5-A — Review all 49 lessons
+
+Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
+
+- Say what the learner should be able to do unaided, and give one fresh task with the expected reasoning. Distinguish recognising a figure, explaining a reason, proving and examining assumptions.
+- Trace each new term, symbol and formula to the section where its meaning is built. Check the situation, action, example, contrast or counterexample, statement, proof where due and return to reality. Look for unexplained jumps and needless repetition.
+- Record each finding by stable address, evidence, severity, proposed repair and how to verify it. Distinguish incorrect mathematics, missing prerequisites, obstacles to understanding and polish. Keep a count of reviewed lessons out of 49 and a prioritised list of fixes. Review all before a broad rewrite.
+
+### M10.5-B — Establish the technical baseline
+
+- Add a permanent Playwright suite and a CI check. Open every lesson and exercise representative deep links, back and jump, “Consulta”, citations, touch and keyboard. Assert that required sliders exist and change the figure, names highlight the right parts and focus survives redraws. Check clipping, overlapping labels, controls and essential text in all three layouts at 375 × 812 and 1366 × 768. Keep selected screenshots in both themes for regression review. Include the two Euler sliders and the pentagon construction.
+- Measure a production build before KaTeX. The December 28 build reported about 480 kB gzip for the main JavaScript file. Separate code, catalogue, lesson text, scenes, fonts and other assets. Record cold and repeat visits to home, lookup and a direct lesson on a phone. Compare with a prototype that loads lessons on demand while keeping the index, definitions, statements, prerequisites and citations immediately available. Check navigation and the future offline cache. Record bytes and timings before deciding what to ship.
+- Prototype a local author preview using the checked content. Open a lesson by address, inspect its figure, steps, sources, references and measured claims, and locate a broken reference without reading code. Have the maintainer try it before expanding the tool.
+
+### M10.5-C — Map prerequisites and gaps
+
+Compare first use with first explanation across the sheets. Include vocabulary and visual conventions that the proof graph misses. Mark missing links, circular dependencies, abrupt level changes and gaps. For each, choose a reminder, a link, a change in suggested order, a new section or a future lesson. Preserve addresses and free access.
+
+Check the proposed M11–M14 sequence below against the 49 sheets. For each gap, identify the competence it develops and the lessons it supports. Bring forward any explanation a current lesson needs. Prefer extending a section when a new lesson would repeat it.
+
+| Area | Coverage to check |
+| --- | --- |
+| Plane figures | Quadrilateral properties and inclusion, medians, altitudes, angle and perpendicular bisectors, triangle centres, equidistance and loci |
+| Circles and measurement | Chords, tangents, arcs, central and inscribed angles, units, perimeter, area, decomposition and equivalence |
+| Analytic geometry | Lines, distances, midpoint, polar coordinates, loci, conics through foci and directrices |
+| Solids | Prisms, pyramids, cylinders, cones, surfaces and volumes, including which arguments require limits |
+| Vectors | Components, projections, scalar product and their prerequisites |
+
+Sketch six optional routes through existing sections: starting from zero, learning to prove, Euclid’s propositions, beyond Euclid, figures to formulas and preparation for calculus. Give each a goal, entry point, levels, suggested next steps and a final independent task. Prototype one route and check that switching routes preserves progress and direct access.
+
+### M10.5-D — Trial 0 and independent review
+
+Use the [Trial 0 protocol](design.md#trial-0) with a small group unfamiliar with the app. Observe I.32, a direct lookup and the distinction between an edge and its endpoints on a new solid. Ask for a prediction and a reason, then close the lesson and ask for an unaided explanation or application. Record hints needed, obstacles and aggregate outcomes in the diary. Respect consent for minors and collect no personal data. Repeat with comparable fresh tasks after the repairs. Report limitations and unexpected results.
+
+Arrange an independent reading of a sample by a teacher and of advanced proofs by a mathematician. Give reviewers the statements, proofs and sources. Check assumptions, boundary cases, overgeneralisation, circular reasoning and what the source actually supports. Record passages reviewed, objections, resolutions and open questions separately from the author’s checks. Turn reported mistakes into regression tests where possible.
+
+### M10.5-E — Repair explanations and try active reasoning
+
+Fix the highest-priority findings from A, C and D first. For each change, keep a before-and-after example and check the same learning goal. Pilot these four tasks in existing lessons, one change at a time:
+
+| Task | What the reader does | What to check |
+| --- | --- | --- |
+| Missing reason | Supply the common notion behind a chain of equalities and open its citation | The explanation connects the given equalities to the conclusion |
+| Find the error | Explain why ten measured triangles cannot establish I.32 | Feedback distinguishes measurement from proof |
+| Construct a counterexample | Make a quadrilateral with equal sides that is not a square | Check side lengths, angles and non-degeneracy, accept different valid constructions |
+| Transfer | Use a known result on an unfamiliar figure or everyday problem | Ask for the reasoning and compare with an explicit solution |
+
+Explain plausible mistakes, allow retry and skipping, and give no grades. Check keyboard, touch and direct links. Use D to decide which tasks to extend.
+
+### M10.5-F — Connect figures, words and operations
+
+Audit clutter, semantic colour and non-colour cues across the sheets. On Euler’s cube, pick an edge to locate its name, E in the formula, its endpoints and adjacent faces. Try showing only vertices, edges or faces, then restore the whole. Verify both directions with keyboard and touch, in greyscale and in both themes. Recheck a crowded proof.
+
+Prioritise controllable animations where an operation needs explaining. Compare equal areas in I.47, build a formula from a figure, show an invariant under a transformation and plan the tracing of a locus and the approach to a limit for the relevant lessons. For each, specify what to predict and what remains true when paused. Check reverse, jump, reduced motion and a readable final state.
+
+### M10.5-G — Introduce KaTeX
+
+Start with one existing trigonometric ratio and compare it with the current notation. Support inline and displayed formulas, local fonts, accessible mathematical output and build-time errors with lesson addresses. Preserve the palette, marks and interaction between symbols and figures. Check “Consulta”, citations, mobile overflow, text enlargement, keyboard, screen reader and both themes. Test fractions, roots, powers and subscripts before extending to limits, sums and integrals. Measure the extra download against B and decide when to load it. Keep simple notation readable without a wholesale conversion.
+
+### M10.5-H — Decide what goes into M11
+
+Publish a review summary in the repo with 49 sheet outcomes, a prerequisite map, prioritised repairs and remaining gaps. Link the browser results, size comparison, KaTeX example, route and interaction trials. Record which changes to keep, revise or defer and why. Report actual learner sessions and independent readings separately, explicitly marking any still pending. Recheck the affected lessons with the maintainer and on a real phone. Agree on the M11 sequence in light of the findings. No claim of effectiveness follows from passing software tests.
+
+## M11 — Radians, polar coordinates and slopes (0.10)
 
 | Step | Content |
 | --- | --- |
@@ -374,12 +448,20 @@ Five lessons of geometry before the way to calculus, chosen with the maintainer 
 | 11.2 Lesson: how long a circle is | `circle-length`, levels 2–4: how far a wheel goes in one turn. Polygons inside and outside close in on the circle, and the number π is born. In a larger circle the ratio of circumference and diameter is the same, because the polygons are similar (VI.4) |
 | 11.3 Lesson: angles measured with the radius | `radians`, levels 2–4: a string as long as the radius laid along the arc; how many of them make a turn. For a small angle the sine, the arc and the tangent are nearly the same: the central figure, with the angle to be made smaller by hand |
 | Pause | The maintainer reads the two lessons before the third begins |
-| 11.4 Lesson: how steep | `slopes`, levels 2–4: a ramp, its slope as the tangent of its angle, the equation of a line. Then a curve: two of its points come closer, and the line through them settles. It stops at the question "how steep is it at one point?"; the word derivative is left to calculus |
-| 11.5 Version 0.10 | As in 7.7 |
+| 11.4 Lesson: one point, two coordinate systems | `polar-coordinates`, levels 2–3, part of the main path. Locate a boat on a chart, first by Cartesian coordinates, then by distance and direction from a lighthouse. See the sequence below |
+| 11.5 Lesson: how steep | `slopes`, levels 2–4: compare ramps rising 2 over 10 and 4 over 20 before naming the ratio. Try descending, horizontal and vertical lines. Connect slope to the tangent and the equation of a line. Bring two points of a curve closer. Stop at “how steep is it at one point?” |
+| 11.6 Version 0.10 | As in 7.7 |
 
-**Three lessons, not two** (decided with the maintainer on December 27, 2026). A radian is an arc divided by the radius, and it means something only if the number is the same in every circle. VI.33, on which the first plan rested, compares angles in equal circles. For circles of different sizes one must first say what the length of a curve is: the lesson on polygons, planned as the first of calculus, comes here and speaks of length; the area is left to calculus.
+**Why length comes first** (December 27, 2026). Measuring an angle by arc length divided by radius requires explaining why the ratio is independent of the circle. VI.33 compares angles in equal circles. The lesson on polygons therefore comes before radians. Area stays with calculus.
 
-**Their place on the path.** A stage of their own, "Verso l'analisi", after "Trigonometria" and in the same area, "Figure e numeri". Not in "Goniometria", although radians measure angles: that stage comes before similar figures and the tangent, on which these lessons rest, and no lesson may come before those its proofs use. The lessons of calculus will have the next stage.
+**Cartesian before polar (11.4).** Both systems must make sense to a reader entering M11 directly. Keep the existing M7 lesson and its addresses. The suggested sequence is:
+
+1. Rebuild the Cartesian grid on the chart. Set the origin and scale, read x then y as signed displacements, try the axes and different quadrants. Link to `coordinates/two-numbers`, `coordinates/signs` and `coordinates/distance`.
+2. Keep the boat still and replace the grid with concentric circles and rays. Ask what distance alone leaves undecided and what direction alone leaves undecided. Introduce the pole, reference ray, positive sense and ordered pair (r, θ), with r ≥ 0. Distinguish the chosen angle convention from compass bearings.
+3. Drag the same point in both views. Vary one coordinate at a time. Derive x = r cos θ and y = r sin θ from M7 and M8, then recover the radius by Pythagoras and determine the direction using both signs. Include vertical axes, full turns and the origin, where no unique direction can be read.
+4. Ask the reader to place a second boat from each description and explain which description is easier when the boat moves around the lighthouse. Check round trips in all quadrants, comparing points rather than raw angles. Verify a source for the conventions and conversions before writing. Polar curves can follow later.
+
+**Their place on the path.** A stage of their own, “Verso l’analisi”, after “Trigonometria” in “Figure e numeri”. M7 introduces Cartesian coordinates and the unit circle. M8 provides similarity and the tangent. The reader can go from slopes to calculus when that stage exists, independently of the conics route.
 
 **Colours.** The sine stays violet, and gold is the cosine: an arc shown together with them needs another tint.
 
@@ -401,10 +483,64 @@ Five lessons of geometry before the way to calculus, chosen with the maintainer 
 
 **To check before writing:** the ratios in the hyperbolic plane go into the register with the lesson; how a mark for proportion reads beside ticks and colours; whether a curve that is drawn while a point moves stays fluid on the maintainer's phone.
 
-## Calculus
+## Completing the geometry path
 
-After M11, and not yet planned. A first lesson could be the area of the circle, with the polygons of 11.2; then the slope of a curve, and the area under it.
+**Proposal, December 28, 2026.** Build these lessons after M11 and review the Italian before translation. Place each lesson where its ideas first help the reader. A reader starting with triangles should reach the first loci without trigonometry. M10.5-C checks this order against the actual prerequisites. Titles and lesson boundaries are provisional.
 
-## M12 — English, PWA, polish (1.0)
+**For each milestone.** Start by checking the sources for the proposed statements, proofs and exceptional cases. For Euclid, read the relevant propositions in Heath and record pages. For other material, identify a modern source or verify and label our argument. Record the facts before writing. Each row below gives a question and an independent task for checklist item 16. Test constructions at the limits as well as on seeded figures. End each milestone with the maintainer’s reading, the lesson checklists, links in both directions, a catalogue and citation order check, and browser and phone trials.
+
+### M12 — Triangles and loci (0.11)
+
+Start from `figures/triangles`, I.4, I.5 and I.16. Use a frame made of strips, a folded sheet and a triangular plot of land. Check Heath’s Book I on congruence, constructions, inequalities and parallels. Check Books III, IV and VI for the circles and ratios. Source the centre proofs individually.
+
+| Step | Question and construction | Independent task |
+| --- | --- | --- |
+| 12.1 When do three lengths work? | Try to close three hinged strips. Compare sides with opposite angles, build the triangle inequality and explore equality | Choose a third strip, explain both bounds and identify a flat case |
+| 12.2 What fixes a triangle? | Return to I.4 and its ambiguous case. Compare three sides, two angles with a specified side, and angles alone. Revisit the converse of I.5 | Specify enough measurements to replace a broken triangular tile and justify the choice |
+| 12.3 All the possible places | Find every point at a fixed distance from a post, then every point equally far from two posts. Build the perpendicular bisector by folding and construction. Prove both directions of the locus statement | Find the places satisfying both conditions and explain why none were missed |
+| 12.4 A circle through three points | Find a site equally far from three houses. Intersect two perpendicular bisectors, justify the third, locate the circumcentre and draw the circle | Predict where the centre goes for right and obtuse triangles and explain the collinear case |
+| 12.5 A circle inside a triangle | Measure distance to a line perpendicularly. Find points inside an angle equally far from its sides, distinguish internal and external bisectors, then construct the incentre and contact points | Fit a circular bed against three boundaries and justify all three contacts |
+| 12.6 Medians and centroid | Mark side midpoints and compare the areas on either side of a median. Establish concurrence and the division ratio, with similarity if needed | Locate the centroid without drawing the third median and explain the construction |
+| 12.7 Altitudes and orthocentre | Choose each base in turn. Extend a side when necessary. Prove concurrence, then compare the four centres on one draggable triangle | Identify a hidden centre by its defining property and find a triangle where two constructions coincide |
+
+**Reading order.** Place 12.1–12.3 in the elementary path as soon as their cited results allow. Place the centres after the needed work on parallels and areas. If a ratio needs VI.4, put its proof after that result. Link 12.4 to `sines/three-corners` and 12.7 to the earlier height and area figures. Keep the distinction between an altitude, median, angle bisector and perpendicular bisector visible throughout.
+
+### M13 — Quadrilaterals and circles (0.12)
+
+Extend `figures/quadrilaterals`, `figures/circle` and `measuring`. Introduce the elementary vocabulary before III.31 and M11 in the reading path. Bring any missing prerequisite for M11 into those existing sections during consolidation. Check Heath’s Books I, III and IV. State the conventions for inclusive families of quadrilaterals.
+
+| Step | Question and construction | Independent task |
+| --- | --- | --- |
+| 13.1 What stays true when a frame bends? | Build parallelograms, rectangles, rhombi, squares and trapezoids. Test side, angle and diagonal conditions in both directions | Sort one figure into every family it belongs to and disprove a false converse |
+| 13.2 How much material? | Cut and rearrange a trapezoid and a rhombus. Relate bases, perpendicular heights and diagonals to earlier area proofs | Measure a new plot in two ways and explain which lengths were unnecessary |
+| 13.3 Boundary and interior | Contrast a hoop with a filled disk. Mark radii, diameters, chords, arcs, sectors and circular segments. Use symmetry to recover the centre from chords | Reconstruct the centre of a broken plate and distinguish an arc from its chord |
+| 13.4 When does a line just touch? | Move a straightedge across a circle and compare its distance from the centre with the radius. Prove the radius and tangent criterion, then construct tangents from an external point with III.31 | Predict and justify the number of tangents from a point inside, on or outside |
+| 13.5 Four points on one circle | Return to III.31 and the central and inscribed angles in `sines`. Examine both sides of a chord and establish a criterion for a convex cyclic quadrilateral and its converse | Decide whether four marked corners lie on a circle and justify it without fitting by eye |
+
+Reuse the proofs at `sines/centre` and `sines/other-side`. If an earlier lesson needs their reasoning, factor out the geometric argument while preserving the original addresses and avoiding a citation cycle. Connect arcs to 11.2–11.3. Reserve the area of the disk for the planned work on limits.
+
+### M14 — Analytic geometry and conics (0.13)
+
+Start from M7 coordinates, M11 slopes and M12 loci. M9 already shows the shapes as projections. Here the reader constructs them from distances, then derives and checks equations. Check a modern analytic geometry text for the locus definitions, parameter ranges, converses and degenerate cases. Check a separate source for the link to projections.
+
+| Step | Question and construction | Independent task |
+| --- | --- | --- |
+| 14.1 Lines on a plan | Find a midpoint, write a line through two points including vertical lines, compare parallel and perpendicular directions and construct the distance from a point to a line | Describe a perpendicular bisector geometrically and by an equation |
+| 14.2 A condition becomes a curve | Move the centre of the circle from `coordinates/a-rule`. Translate a distance condition into an equation and recover the centre and radius | Decide whether a road misses, touches or crosses a circular boundary, then check geometrically |
+| 14.3 Ellipse | Draw with two pins and a loop of string. Identify the fixed sum, foci and axes, then derive the equation in aligned coordinates | Choose a string length for given foci and explain the limiting cases |
+| 14.4 Parabola | Find places equally far from a marked point and a straight boundary. Construct the trace and recover its focus, directrix and vertex | Construct another point and verify both distances without relying on the trace |
+| 14.5 Hyperbola | Compare distances to two fixed points. Keep their absolute difference fixed, distinguish the two branches and investigate asymptotes | Predict which branch remains if the difference has a specified sign and check for extraneous solutions after squaring |
+| 14.6 One curve, several descriptions | Revisit `shadows` with the corresponding focal construction and equation. Explain the link with a sourced argument or explicitly state what is assumed. Compare eccentricities and the circle as a special case | Identify a conic from a new distance rule and justify the choice independently of the picture |
+
+Start each curve with a construction accessible without algebra. Offer the derivation separately and check both implications. General rotations of axes, polar equations of conics and orbital applications can follow later.
+
+## M15 — English, PWA, polish (1.0)
+
+This replaces the earlier M12 release slot. References to M12 for English in historical checklists refer to this release. Moving the release allows review of the additional Italian lessons before translation.
 
 The whole app in English, interface and lessons, written once the Italian is stable and reviewed by a native speaker; a way to choose the language; installable and offline as a PWA; an accessibility review. Parallel transport as its own lesson, the general Gauss–Bonnet proof and interactive tessellations come after 1.0.
+
+## After 1.0
+
+- **Vectors and solids.** Build displacements, components, projections and the scalar product from coordinates. Return to nets, sections and surface areas of prisms, pyramids, cylinders, cones and spheres. Distinguish what can be established by dissection from what needs a limiting argument.
+- **Calculus.** Begin from the polygons of 11.2 and the area of a disk, the secants of 11.5 and the slope at a point, then area under a curve. Return to volumes of pyramids, cones and spheres when the required arguments are available. M10.5-C can bring elementary sections forward where needed.

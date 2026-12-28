@@ -6,17 +6,17 @@ Instructions for coding agents working on Elements. Read this first, then [docs/
 
 Elements is a web app for learning geometry through guided lessons written by us. Every explanation is a sequence of discrete steps the learner moves through freely (forward, back, jump); **colour carries meaning**, after Oliver Byrne's 1847 edition of Euclid: equal things share a colour and a mark. A proof opens on request, after the statement and the figure. The path starts from everyday situations and goes from concrete to abstract, over four levels of competence, up to non-Euclidean geometries in depth.
 
-It is for learners of every age, in Italian first, English by version 1.0. Not in scope for now: other branches of mathematics, accounts, a backend, exercises beyond prediction and transfer questions.
+It is for learners of every age, in Italian first, English by version 1.0. M10.5 adds pilots for missing reasons, errors and counterexamples alongside predictions, constructions and transfer questions. Other branches of mathematics, accounts and a backend remain out of scope.
 
 ## Stack
 
 | Layer | Technology |
 | --- | --- |
-| Platform | Static web app on GitHub Pages; a PWA at the end (M12) |
+| Platform | Static web app on GitHub Pages; a PWA at the end (M15) |
 | UI | React 19 + TypeScript, built with Vite |
 | 2D figures | SVG, through a thin layer of our own |
 | 3D figures | three.js with React Three Fiber, loaded only by lessons that need it: none yet; the hyperboloid is drawn in SVG (M5) |
-| Formulas | KaTeX (when the first lesson needs one) |
+| Formulas | KaTeX planned for an M10.5 pilot with local fonts and accessible output |
 | Tests | Vitest |
 | Lessons | `lesson.yaml` (structure) and one Markdown file per language, checked by a zod schema when the site is built and by `pnpm lessons`; format settled by the [`lesson-format` spike](docs/spikes/lesson-format.md), described in [content/README.md](content/README.md) |
 
@@ -39,6 +39,7 @@ These come from the project's goals and from [docs/principles.md](docs/principle
 
 - **Only true, checked facts, with a source.** Nothing written from memory, nothing invented. Theorems and proofs follow Heath's translation of Euclid (1908). History needs Heath **and** a modern source, and is labelled *documented* or *tradition*. A fact that cannot be checked is not written. Wikipedia is for orientation, never the only source.
 - **No skipped steps.** Every proof step states what is done, why it may be done, and what it rests on (given, definition, postulate, common notion, earlier result, extra assumption).
+- **Build meaning before use (P12).** Introduce each new concept through a motivating example and an action, or link to its introduction. Record the section and an independent task in checklist item 16. Keep direct lookup immediate.
 - **Measured is not proved.** Numbers read off a figure are labelled "Misure della figura" (figure measurements); a check on random figures guards against content errors but is never presented as a proof.
 - **Degenerate figures say so.** When points coincide or lie on one geodesic, measurements of angles and area are suspended with an explicit message.
 - **Colour is never the only signal.** Equal segments carry ticks, equal angles single, double or triple arcs; a figure must read in black and white and with colour blindness.

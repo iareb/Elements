@@ -38,7 +38,7 @@ export const registerId = z
   .string()
   .regex(/^[FV]-\d{2,3}$/, 'a register entry looks like F-04 or V-10')
 
-/** Languages every text must exist in. English joins in M12. */
+/** Languages every text must exist in. English joins in M15. */
 export const LANGUAGES = ['it'] as const
 export type Language = (typeof LANGUAGES)[number]
 

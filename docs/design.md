@@ -2,7 +2,9 @@
 
 Started on December 13, 2026. This file is the source of the design; an Italian guide kept in step with it lives in the maintainer's notes. The binding rules for every lesson are in [principles.md](principles.md), the steps in [roadmap.md](roadmap.md).
 
-> **Status (December 15, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; all its steps are built (version 0.1): the engine computes scenes in the plane, the Poincaré disk and on the sphere, the reader draws them, the sphere as a hemisphere, sections can ask prediction and number questions, and the two foundations lessons and I.32, from torn paper to the comparison of plane, disk and sphere, are written and wait for the maintainer's reading. The home page shows the whole path, written or to come, and the reader's progress stays on the device.
+> **Current plan (December 28, 2026).** M10 is built. [M10.5](roadmap.md#m105--consolidation) reviews the 49 lessons and resumes Trial 0 before M11.
+
+> **Historical snapshot (December 15, 2026).** The design is closed and validated on a single-file prototype (outside the repo): the sample path on the angle sum of a triangle, the minimal map, the distinction between the first testable version and 1.0, and direct access to definitions and statements are approved. Trial 0 with learners is postponed. The repository was created on December 13, 2026; M0 (the skeleton) is done and the home page is online. M0.5 (the risk check) is done: four spikes, reports in `docs/spikes/`. M1 (the first reader) is built: lesson I.1 runs in the reader, with dragging, keyboard, addresses and "Consulta"; it is online and waits for the maintainer's reading of the lesson. M2 (the sample path) is planned in detail in the roadmap; all its steps are built (version 0.1): the engine computes scenes in the plane, the Poincaré disk and on the sphere, the reader draws them, the sphere as a hemisphere, sections can ask prediction and number questions, and the two foundations lessons and I.32, from torn paper to the comparison of plane, disk and sphere, are written and wait for the maintainer's reading. The home page shows the whole path, written or to come, and the reader's progress stays on the device.
 
 ## Overview and goals
 
@@ -49,7 +51,11 @@ What sets it apart:
 14. **Quick lookup.** "Consulta" is reachable from the main bar on desktop and phone. It opens on the whole list, grouped in definitions, postulates, common notions and propositions (definitions under their topics, from points and lines to spaces, unless the reader sorts them by name or in Euclid's order; asked December 16, 2026) (asked by the maintainer on December 15, 2026), and typing filters it by term, synonym or proposition number; when no name matches, the texts are searched. The definition or statement is read directly in the list. Every entry leads to the exact section, which opens with the essential text highlighted. The same section is reachable from the lesson. Proof, activities and further reading are optional for whoever looks something up.
 15. **Stable addresses** for every lesson, section and didactic step. A shared or reopened link shows the same step, and Back retraces the navigation. Identifiers are the same across languages and do not depend on the step's position.
 
-For later: exercises, constructions with straightedge and compass made by the user (as a construction game), other subjects.
+**Consolidation before M11 (December 28, 2026).** The maintainer adopted [P12](principles.md#the-principles) after the Euler lesson needed a way to distinguish a point, a segment and a face before counting them. Every lesson review starts with a question: what can the learner do unaided after closing the lesson? The [M10.5 plan](roadmap.md#m105--consolidation) applies this to all 49 lessons. Its teaching choices remain hypotheses until tried.
+
+The existing construction questions are joined by pilots where the reader supplies a missing reason, finds an error, constructs a counterexample or transfers a result to a new case. Feedback explains why an answer fails and leaves room to retry. The reader can skip any task. Optional routes reuse section addresses and levels. The numbered path and direct lookup remain available.
+
+Try the link between words and figures in both directions. Picking a part can point back to its name, its place in a formula and the parts that meet it. Isolating it and replaying an operation should answer a specific question. Preserve the existing marks, keyboard access, reduced motion and a complete state at every address.
 
 ### Non-functional
 
@@ -177,7 +183,7 @@ A numerical test on a figure, a justification on the drawing and a proof are dif
 
 ### Trial 0
 
-**Status (December 15, 2026): still postponed by the maintainer, with no date.** It could resume from version 0.1, which is online. The protocol stays available. Until then the didactic choices stay hypotheses (P9).
+**Status (December 28, 2026).** Trial 0 is planned for M10.5. No session has been recorded. Try the existing lesson before revising it, then use a fresh task to check the revision. Record what participants could explain independently and where help was needed. Conclusions apply to the observed group (P9).
 
 When the trial resumes: use I.32 with a small group of people with different competences. For minors, the agreed condition on parental consent applies. Only behaviour and aggregate outcomes are recorded, with no personal data.
 
@@ -433,7 +439,7 @@ Decided on December 13, 2026, after weighing alternatives.
 | Interface | **React** | the maintainer wants to learn it; its "interface = function of state" model matches steps as complete states |
 | 2D | **SVG**, a thin layer of our own | sharp at every zoom, styled with CSS, accessible; steps + colour are the heart of the product and a library would fight them |
 | 3D | **three.js** with React Three Fiber | curvature; loaded only where needed, not used yet. The figures in space of M9 are drawn in SVG |
-| Formulas | **KaTeX** | |
+| Formulas | **KaTeX** | M10.5 pilot on a fraction in an existing lesson. Keep notation in content, rendering in the reader, fonts local and formulas accessible. Check the effect on loading and the links between symbols and figures before extending it. |
 | Tests | **Vitest** | numerical checks of the claims |
 | Content | **YAML/JSON + Markdown**, validated by a schema | replaceable engine, contributions without code |
 
@@ -523,11 +529,13 @@ Checked on the prototype: all sections and cards open in the three layouts at 13
 
 ### From the prototype to the real project
 
-The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 the circle and waves, M8 similar shapes and trigonometry, M9 projective geometry, M10 transformations and solids, M11 radians and slopes, M12 English, PWA and polish.
+The milestones, step by step, are in [roadmap.md](roadmap.md): M0 skeleton, M0.5 risk check (lesson format, `Space` contract, sphere with R3F, palette), M1 first reader with I.1, M2 the sample path, M3 Book I and levels 1–2, M4 sphere, M5 hyperbolic geometry, M6 fifth postulate and curvature, M7 the circle and waves, M8 similar shapes and trigonometry, M9 projective geometry, M10 transformations and solids, M10.5 consolidation, M11 radians, polar coordinates and slopes, M12 triangles and loci, M13 quadrilaterals and circles, M14 analytic geometry and conics, M15 English, PWA and polish.
 
 The sample path needs a minimal disk and sphere already in M2 (a triangle and its angles, enough for the comparison in I.32); M4 and M5 complete those spaces. In M2 the sphere is a fixed hemisphere drawn in SVG, as in the prototype, with the renderer of the plane and the disk (decided on December 14, 2026); in M4 the same renderer turns it (decided on December 16, 2026). (Decided on December 13, 2026, when the roadmap was written: earlier, the sphere came only in M4, after the first testable version that already needed it.)
 
 **First testable version (0.1, end of M2).** The complete sample path crosses the four levels in Italian, from paper to the comparison between plane, disk and sphere. It includes quick lookup, citations and shareable addresses. The map may show the rest of the catalogue as "coming soon" cards.
+
+**Extending the geometry path (December 28, 2026).** The M11 plan explains Cartesian coordinates again on the same chart before introducing polar coordinates to everyone on the suggested path. The [proposed M12–M14 lessons](roadmap.md#completing-the-geometry-path) connect elementary constructions to equations. A triangle centre gives a reason to find every point satisfying a condition. The same question leads to circles and conics. M9 supplies a second view through projection. The hypothesis is that moving between these descriptions helps learners recognise one curve in a new setting. Development order leaves M11 intact. Reading order inserts the elementary material earlier, after its prerequisites. M15 gives the expanded Italian path time for review before translation.
 
 **Version 1.0.** Italian and English. Agreed catalogue, four levels and a non-Euclidean exploration with the fifth postulate, geodesics, parallels, triangles, area and an explanation of the link with curvature. Parallel transport as a lesson of its own, the general Gauss–Bonnet proof and interactive tilings follow in later releases. The basic use is individual study. Shareable addresses also serve in class. A projector mode may be assessed after the first release.
 
@@ -545,12 +553,12 @@ Confirmed on December 13, 2026.
 
 - **Extending levels 1–2:** answered for M3 (December 15, 2026): figures and their parts, symmetries, measuring and areas, each before the theorem it prepares (I.4, I.5, I.47). Which language registers to try stays open.
 - **Suggested starting point:** answered in M3 (step 3.11) with "Parti da zero", beside the four levels. To be tried with learners.
-- **Exercises:** M3 adds "touch it in the figure"; after the first lessons, assess when to add "order the steps", "find the mistake" and constructions.
+- **Exercises:** M3 introduced touch answers and M9 added constructions. M10.5 pilots reasoning tasks with feedback.
 - **Syncing progress:** assess whether export and import cover moving between devices.
 
 **Points to keep in mind during development**
 
-- **External review:** a proposed reading by a teacher and, for the advanced part, by a mathematician. A "report a mistake" channel can lead to the repository's issues (the "Content error" form).
+- **External review:** a sample reading planned for M10.5 by a teacher and, for the advanced part, by a mathematician. A "report a mistake" channel can lead to the repository's issues (the "Content error" form).
 - **Minors and personal data:** progress only on the device, with no account or tracking. Check the applicable requirements before release.
 - **Accessibility of reading:** resizable text, a readable typeface, short sentences at the lower levels; assess reading aloud with people.
 - **Images and materials:** original illustrations or freely licensed ones with attribution, activities with common materials.

@@ -19,12 +19,15 @@ A principle that cannot be checked is not respected: so each one says **how it i
 | **P9** | **No claim of effectiveness without evidence.** Didactic choices are hypotheses until they are tried with learners. | proposed | Every new didactic choice is marked *hypothesis* in the design doc; the results of trials are recorded. |
 | **P10** | **Respect for learners of every age.** A tone never childish nor judgemental; mistakes are part of the path; no humiliating scores; no tracking and no accounts. | proposed | A style guide with examples; trials with people of different ages; no analytics code. |
 | **P11** | **Definition or statement at a glance.** "Consulta" shows the essential text at once, with the conditions under which it holds. | decided | Search by term or proposition from desktop and phone, text readable in the result and at the top of the section reached. The two views use the same text. The proof opens on request. |
+| **P12** | **Build the meaning of every new concept.** Before the suggested path asks a learner to use it, let them encounter the need for it, act on an example and connect what they see to the name, definition or formula. | decided (December 28, 2026) | For each concept, record the section where its meaning is built or link to the earlier one. Give a contrasting case where confusion is likely. Ask what the learner can now explain or do unaided on a fresh example. |
+
+**Applying P12.** A learner should be able to point to a whole edge, distinguish it from either endpoint and say what the number E counts before using Euler’s formula. A learner comparing ramps should have a reason to divide rise by run before seeing the slope formula. The amount of explanation depends on the level. A short reminder and a direct link suffice for a familiar concept. Direct access through “Consulta” stays immediate (P11). A reviewer checks the sequence. A trial checks what a learner actually understands.
 
 ## How they are enforced during development
 
 1. **A mandatory lesson sheet.** The lesson data format (schema) requires the fields the principles make necessary: *situation* (P1), order of the sections (P2), for every step *what / why / rests on* (P4), *sources* (P5), *level* (P7). A lesson without them **fails the tests**.
 2. **An end-of-work checklist** (below): no lesson counts as finished until it is ticked, and the ticks are recorded.
-3. **Three review passes** before a lesson is published: (a) the checklist; (b) a reading by the maintainer; (c) *proposed*: a review by someone outside (a teacher and, for the advanced part, a mathematician), because the maintainer cannot check the correctness of everything alone.
+3. **Review passes.** Each lesson needs (a) the checklist and (b) the maintainer’s reading. For (c), M10.5 plans independent review of a sample by a teacher and, for advanced mathematics, a mathematician. Record the scope and outcome separately. A sample review covers only the passages reviewed.
 4. **In the repo**, `CLAUDE.md` and `AGENTS.md` point to this file; automatic tests check what can be checked (schema fields, sources, numerical claims).
 5. **Changing a principle** needs a decision of the maintainer, recorded with its date.
 
@@ -45,6 +48,7 @@ A principle that cannot be checked is not respected: so each one says **how it i
 13. The **English text** was written after the Italian was stable and reviewed by a native speaker (when due).
 14. **Claims about didactic effectiveness**, if any, have evidence or are marked as hypotheses (P9).
 15. "Consulta" and the lesson show **the same statement or definition**, with its conditions and a stable link (P11).
+16. **New concepts have meaning before use** (P12). List the introductions or prerequisite links, the distinction a learner might miss and a task they can try independently. For older checklists, record this item on review in M10.5.
 
 ## From gaps to requirements
 
