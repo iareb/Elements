@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entries "Spazio metrico", "Piano euclideo" and "Distanza del taxi" open the section that defines them, with the same conditions |
+| 16 | Meaning before use (P12) | Partial at `0fa5b22`. Compare a shortest route with a walk in `situation`. Test equality in `detour` and `taxicab`, then sort stops by distance. Recheck items 5, 7, 8 and 15. [Review and task](../../../docs/reviews/m10-5-a/space.md) |

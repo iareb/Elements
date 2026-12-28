@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the eleven entries open the section that states them; a citation of a postulate, a definition or a common notion opens the same section |
+| 16 | Meaning before use (P12) | Partial at `0fa5b22`. Connect the regress in `try-it` to the roles of the starting rules. Test both sides of `postulate-5` and explain the countermodel in `in-the-disk`. Identify the extra assumption in a two-circle construction. Recheck items 4, 5, 6 and 8. [Review and task](../../../docs/reviews/m10-5-a/foundations.md) |

@@ -1,14 +1,24 @@
 # M10.5-A · Lesson reviews
 
-**5 of 49 reviewed and revised, 44 remaining.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline.
+**7 of 49 reviewed, 5 revised, 42 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
 | First steps | [Figures, sides and angles](figures.md) | Can the learner distinguish a measurement from a mark on the page? |
 | First steps | [Symmetries](symmetries.md) | Can the learner rule out every fold while keeping a half-turn? |
 | First steps | [Measuring and comparing](measuring.md) | Can the learner find an outside height and separate paint from edging? |
+| Foundations | [What is a space?](space.md) | Can the learner justify a minimum and test a stop under two distances? |
+| Foundations | [Euclid’s starting rules](foundations.md) | Can the learner say which rule permits a construction and what remains to prove? |
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
+
+## Open findings in Foundations
+
+1. **High, figure behaviour.** Test the free taxi point (SP4), same-side angles across a drag (EU2) and exact versus rounded equality at 180° (EU3).
+2. **High, meaning and reasoning.** Establish the minimum, zero condition and scope of the triangle inequality (SP1–SP3). Separate definitions, assumptions and conclusions (EU1). Explain why the hyperbolic example addresses the angle form of the fifth postulate (EU4).
+3. **Medium.** Build coordinates, preserve valid lengths at alignment and qualify changes of metric (SP5–SP7). Separate existence from uniqueness, cover diameters and revisit the two circles (EU5–EU7).
+
+For M10.5-C, follow the equality case from `space/detour` into `space/statement`, and the difference between assumption and consequence from `space/euclids-road` through `foundations` into `i1/proof/intersection`. Recheck the historical source gaps on both sheets before publication.
 
 ## Revisions in First steps
 
