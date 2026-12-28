@@ -257,3 +257,27 @@ hitchman-2018:
   title: 'Geometry with an Introduction to Cosmic Topology (2018 edition, compiled October 2020)'
   year: 2018
   url: https://mphitchman.com
+
+mactutor-theaetetus:
+  author: J. J. O’Connor, E. F. Robertson
+  title: 'Theaetetus of Athens, in MacTutor (University of St Andrews, updated April 1999)'
+  year: 1999
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Theaetetus/
+
+mactutor-topology:
+  author: J. J. O’Connor, E. F. Robertson
+  title: 'A history of Topology, in MacTutor (University of St Andrews, updated May 1996)'
+  year: 1996
+  url: https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/
+
+eppstein-euler:
+  author: D. Eppstein
+  title: 'Twenty-one Proofs of Euler’s Formula, in The Geometry Junkyard (University of California, Irvine; read in December 2026)'
+  year: 2026
+  url: https://ics.uci.edu/~eppstein/junkyard/euler/
+
+mathworld-ball:
+  author: E. W. Weisstein
+  title: 'Truncated Icosahedron, in MathWorld (Wolfram Research)'
+  year: 2026
+  url: https://mathworld.wolfram.com/TruncatedIcosahedron.html

@@ -719,7 +719,7 @@ function checkSection(
         const kind = kindsOf(scene).get(n)
         const message = !kind
           ? `${n} is not in scene "${sceneName}"`
-          : ['circle', 'cycle', 'row', 'road', 'graph', 'net', 'conic'].includes(kind)
+          : ['circle', 'cycle', 'row', 'road', 'graph', 'net', 'conic', 'solid'].includes(kind)
             ? `${n} is a ${kind}: only segments, lines, angles, polygons and points take a label`
             : !namesShown(scene, state).has(n) &&
                 (kind === 'segment' || kind === 'line' || !measured.has(n))
@@ -791,6 +791,17 @@ function checkSection(
         return report(p, 'this section has several scenes: say which one the measure is on (scene)')
       if ('curvature' in m)
         return void checkName([...p, 'curvature'], m.curvature, target, report, ['polygon'])
+      if ('counted' in m || 'around' in m) {
+        const [field, n, made] =
+          'counted' in m
+            ? (['counted', m.counted, 'solid'] as const)
+            : (['around', m.around, 'fan'] as const)
+        checkName([...p, field], n, target, report, ['solid'])
+        for (const [, scene] of target)
+          if (n in scene.objects && !(made in scene.objects[n]!))
+            report([...p, field], `${n} is not a ${made}`)
+        return
+      }
       if ('coordinates' in m)
         return m.coordinates.forEach((n, j) => {
           const kind = checkName([...p, 'coordinates', j], n, target, report)
@@ -854,7 +865,7 @@ function checkSection(
         const p = [...qp, 'touch', j]
         const kind = checkName(p, n, scenes, report)
         if (!kind) return
-        if (['line', 'cycle', 'ideal', 'net', 'conic'].includes(kind))
+        if (['line', 'cycle', 'ideal', 'net', 'conic', 'solid'].includes(kind))
           report(p, `${n} is a ${kind}: it has no place to touch`)
         else if (!shown.has(n)) report(p, `${n} is not shown: add it to show`)
         const measured =

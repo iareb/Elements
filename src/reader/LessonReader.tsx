@@ -17,7 +17,14 @@ import {
 } from '../engine/lesson/scene.ts'
 import { restsOn, usedBy } from '../engine/lesson/graph.ts'
 import { parseFormula } from '../engine/lesson/formula.ts'
-import { claims, readings, sayings, valueIn } from '../engine/lesson/measure.ts'
+import {
+  aroundOf,
+  claims,
+  countedOf,
+  readings,
+  sayings,
+  valueIn,
+} from '../engine/lesson/measure.ts'
 import type {
   MeasureDef,
   QuestionDef,
@@ -426,7 +433,12 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
                 return slider ? (
                   <Slider key={name} what={slider} count={count} onChange={onChange} />
                 ) : (
-                  <Stepper key={name} count={count} onChange={onChange} />
+                  <Stepper
+                    key={name}
+                    count={count}
+                    words={ofFan(scene!, name) ? strings.faces : strings.triangles}
+                    onChange={onChange}
+                  />
                 )
               })}
             </div>
@@ -700,20 +712,26 @@ function Slider({
   )
 }
 
+/** Whether a count says how many faces are around a corner */
+const ofFan = (scene: SceneDef, count: string) =>
+  Object.values(scene.objects).some((d) => 'fan' in d && d.fan.count === count)
+
 /** Two buttons and the number between them */
 function Stepper({
   count,
+  words,
   onChange,
 }: {
   count: { at: number; from: number; to: number }
+  words: { name: string; fewer: string; more: string }
   onChange: (n: number) => void
 }) {
   return (
-    <div className="stepper" role="group" aria-label={strings.triangles}>
-      <span>{strings.triangles}</span>
+    <div className="stepper" role="group" aria-label={words.name}>
+      <span>{words.name}</span>
       <button
         type="button"
-        aria-label={strings.oneFewer}
+        aria-label={words.fewer}
         disabled={count.at <= count.from}
         onClick={() => onChange(count.at - 1)}
       >
@@ -722,7 +740,7 @@ function Stepper({
       <output aria-live="polite">{count.at}</output>
       <button
         type="button"
-        aria-label={strings.oneMore}
+        aria-label={words.more}
         disabled={count.at >= count.to}
         onClick={() => onChange(count.at + 1)}
       >
@@ -859,6 +877,8 @@ function Measures({
           text: 'aligned' in m ? strings.aligned(m.aligned) : strings.concurrent(m.concurrent),
         },
       ])
+    if ('counted' in m)
+      values.push(...strings.counted(...countedOf(scene, m.counted)).map((text) => [{ text }]))
     if ('coordinates' in m)
       for (const n of m.coordinates) {
         const v = figure.get(n)
@@ -879,6 +899,12 @@ function Measures({
         )
       }
   }
+  // Said once, then the sums: each in the colour of its faces
+  const arounds = measures.flatMap((m) => ('around' in m ? [m.around] : []))
+  arounds.forEach((name, i) => {
+    const sum = { text: strings.anglesTimes(...aroundOf(scene, name)), ...tintOf(state, name) }
+    values.push(i ? [sum] : [{ text: strings.around }, sum])
+  })
   if (values.length === 0) return null
   return (
     <div className="measures" aria-live="polite">

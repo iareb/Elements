@@ -32,6 +32,8 @@ const IN_SPACE = [
   'ring',
   'shadow',
   'rays',
+  'solid',
+  'fan',
 ]
 const HYPERBOLIC_MAPS = ['klein', 'half-plane', 'hyperboloid'] as const
 
@@ -238,6 +240,18 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
         report(p, `${name}: ${of} should be a ring defined above`)
       need(p, from, ['point'], 'the light')
       need(p, on, ['polygon'], 'the sheet')
+    } else if ('solid' in def) {
+      const { is, at, open, round } = def.solid
+      need(p, at, ['point'], 'the middle')
+      if (!inSpace) report(p, `${name}: a solid is in space`)
+      for (const c of [open, round]) if (c !== undefined) needCount(p, c)
+      if (is === 'frame' && (open ?? round) !== undefined)
+        report(p, `${name}: a solid with a hole does not open or blow up`)
+    } else if ('fan' in def) {
+      const { at, count, fold } = def.fan
+      need(p, at, ['point'], 'the corner')
+      if (!inSpace) report(p, `${name}: faces around a corner are in space`)
+      for (const c of [count, fold]) if (typeof c === 'string') needCount(p, c)
     } else if ('crease' in def) {
       def.crease.forEach((n) => need(p, n, ['polygon'], 'the sheet'))
       if (!inSpace) report(p, `${name}: only in space do two sheets share a line`)

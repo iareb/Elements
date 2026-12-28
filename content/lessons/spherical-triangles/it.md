@@ -106,6 +106,8 @@ Tre spicchi, uno per vertice, e un conto sulle aree. È il ragionamento di Petru
 
 È lo stesso trucco di quando appoggi dei fogli su un tavolo: dove si sovrappongono li conti più volte, e poi devi togliere quello che hai contato in più.
 
+Questa formula serve anche dove la sfera non si vede: con lei si dimostra un fatto sui solidi, in [Vertici, spigoli, facce](#/euler-formula/proof).
+
 ## step slice
 title: Lo spicchio di A
 

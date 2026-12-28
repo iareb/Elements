@@ -10,11 +10,20 @@
 import type { Point } from '../engine/plane.ts'
 import { segmentAt, timesOf, type Figure } from '../engine/lesson/scene.ts'
 import { cycleAt, FAR } from '../engine/space/ideal.ts'
-import { apply, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
+import { planeOf } from '../engine/space/solid.ts'
+import { apply, dot as inner, IDENTITY, type Mat3, type Vec3 } from '../engine/space/vec3.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { MARKS } from '../palette/palette.ts'
 import { bowlOutline, fromCentre, PLANE, type Chart, type Charted, type Geometry } from './chart.ts'
-import { inFront, screensOf, straight, within as clipTo, type SolidChart } from './solid.ts'
+import {
+  hullOf,
+  inFront,
+  isBehind,
+  screensOf,
+  straight,
+  within as clipTo,
+  type SolidChart,
+} from './solid.ts'
 import { toScreen, type AxisTicks, type Size, type View } from './view.ts'
 
 /** Line widths and mark sizes, in screen pixels */
@@ -219,6 +228,7 @@ export function draw<P>(
         look,
         state.visible.flatMap((n) => {
           const v = figure.get(n)
+          if (v?.kind === 'solid') return v.round ? [] : (v.faces as unknown as Vec3[][])
           return v?.kind === 'polygon' && n !== clear ? [v.vertices as unknown as Vec3[]] : []
         }),
       )
@@ -240,6 +250,12 @@ export function draw<P>(
   /** A polygon of space, as far as it is in front of who looks */
   const flatPiece = (vertices: readonly P[]) => {
     const ps = inFront(look!, vertices as unknown as Vec3[]).map((p) => place(p as P))
+    // All turning one way: two pieces one over the other must not cancel out
+    const turn = ps.reduce((s, p, i) => {
+      const q = ps[(i + 1) % ps.length]!
+      return s + p.x * q.y - q.x * p.y
+    }, 0)
+    if (turn < 0) ps.reverse()
     return ps.length > 2 ? `${pathOf([ps])}Z` : ''
   }
   /** A point a tiny step from p along the geodesic toward q: on screen, the direction of that geodesic at p */
@@ -489,6 +505,77 @@ export function draw<P>(
           if (m.visible && long)
             marks.push(...ticks(`${name}-${i + 1}`, m, ahead, state.classes[cls]!.mark.count))
         })
+        break
+      }
+      case 'solid': {
+        const to: Vec3 = [look!.turn[0], look!.turn[1], look!.turn[2]]
+        const hue = hueOf(name)
+        const fill = (key: string, d: string, strong = false) => {
+          const plain = strong ? 'fill tiles' : 'fill'
+          const className = hue === undefined ? plain : `fill area ${hue}`
+          if (d) fills.push({ type: 'path', key: `${name}-${key}`, d, width: 0, className })
+        }
+        const dot = (p: P, i: number, hidden: boolean) => {
+          const { x, y } = place(p)
+          const [r, className] = [SIZES.point * 0.7, hidden ? 'point behind' : 'point']
+          const list = hidden ? behind : points
+          list.push({
+            type: 'circle',
+            key: `${name}-corner${i}`,
+            cx: x,
+            cy: y,
+            r,
+            width: hidden ? 1 : 0,
+            className,
+          })
+        }
+        if (v.round) {
+          const runs = { seen: [] as Point[][], hidden: [] as Point[][] }
+          for (const edge of v.round.edges)
+            edge.slice(1).forEach((q, i) => {
+              const p = edge[i]!
+              const side = [...p.out, ...q.out].some((n) => inner(n, to) > 0) ? 'seen' : 'hidden'
+              const last = runs[side].at(-1)
+              const [from, end] = [place(p.at), place(q.at)]
+              if (last && last.at(-1)!.x === from.x && last.at(-1)!.y === from.y) last.push(end)
+              else runs[side].push([from, end])
+            })
+          strokes(pathOf(runs.seen), pathOf(runs.hidden))
+          const outline = hullOf(v.round.skin.map(place))
+          const d = `${pathOf([outline])}Z`
+          lines.push({
+            type: 'path',
+            key: `${name}-outline`,
+            d,
+            width: SIZES.rim,
+            className: 'stroke rim',
+          })
+          fill('fill', d)
+          v.corners.forEach((p, i) => {
+            const out = v
+              .round!.edges.flat()
+              .filter((e) => e.at === p || space.distance(e.at, p) < 1e-9)
+            dot(p, i, !out.some((e) => e.out.some((n) => inner(n, to) > 0)))
+          })
+          break
+        }
+        const { seen, hidden } = straights(v.edges)
+        strokes(seen, hidden)
+        // Of a closed solid only what faces the reader; faces laid open show both their sides
+        const front = v.faces
+          .map((f, i) => ({ f, strong: v.dark.includes(i) }))
+          .filter(({ f }) => {
+            const s = planeOf(f as unknown as Vec3[])
+            return !v.closed || (s !== undefined && inner(s.normal, to) > 0)
+          })
+        fill('fill', front.flatMap(({ f, strong }) => (strong ? [] : [flatPiece(f)])).join(''))
+        fill(
+          'dark',
+          front.flatMap(({ f, strong }) => (strong ? [flatPiece(f)] : [])).join(''),
+          true,
+        )
+        if (v.closed)
+          v.corners.forEach((p, i) => dot(p, i, isBehind(screens, p as unknown as Vec3)))
         break
       }
       case 'net': {

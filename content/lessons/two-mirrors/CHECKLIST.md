@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | None in the lesson |
 | 9 | Return to reality | Yes: a lift with facing mirrors (`lift`) |
 | 10 | Level | Yes: levels 1–3 |
-| 11 | Palette and layouts | Yes: violet the figure, gold its image. Every figure looked at in both themes. No sideways scroll, no name cut and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768; the points were dragged at 433 × 814. **Not yet tried on the maintainer’s phone** |
+| 11 | Palette and layouts | Yes: violet the figure, gold its image. Every figure looked at in both themes. No sideways scroll, no name cut and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768; the points were dragged at 433 × 814. Tried with a finger on the maintainer’s phone on December 28, 2026 |
 | 12 | Accessibility | In part: points move with the arrows and the sliders with the keyboard. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |

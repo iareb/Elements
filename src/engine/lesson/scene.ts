@@ -20,6 +20,7 @@ import {
   type Cycle,
 } from '../space/ideal.ts'
 import { litBy, nearestOnRing, raysOf, ringIn, type Ring } from '../space/conic.ts'
+import { bodyOf, fanOf } from '../space/polyhedron.ts'
 import { crease, isFlat, minus, nearestIn, pierce, planeOf, solid } from '../space/solid.ts'
 import { dot, type Vec3 } from '../space/vec3.ts'
 import type { SceneDef, SpaceName } from './schema.ts'
@@ -53,6 +54,21 @@ export type Value<P> =
    * leave of it, each point by point; `lit` is what is inside, on the sheet
    */
   | { kind: 'conic'; arcs: P[][]; lit: P[][]; ring?: Ring }
+  /**
+   * A solid with flat faces, or some faces around a corner. `round`: blown up, its edges point by
+   * point, each with the way out on its two sides, and points all over it
+   */
+  | {
+      kind: 'solid'
+      corners: P[]
+      faces: P[][]
+      edges: [P, P][]
+      middle: P
+      reach: number
+      closed: boolean
+      dark: number[]
+      round?: { edges: { at: P; out: [Vec3, Vec3] }[][]; skin: P[] }
+    }
   /** `sides`: the way along each one, when a corner is at infinity */
   | { kind: 'polygon'; vertices: P[]; area: number; sides?: ((t: number) => P)[] }
 
@@ -162,6 +178,7 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     else if ('ring' in def || 'shadow' in def) kinds.set(name, 'conic')
     else if ('tiles' in def || 'rays' in def) kinds.set(name, 'net')
     else if ('cast' in def) kinds.set(name, kinds.get(def.cast.of) === 'net' ? 'net' : 'point')
+    else if ('solid' in def || 'fan' in def) kinds.set(name, 'solid')
     else if ('wave' in def) kinds.set(name, 'graph')
     else kinds.set(name, 'polygon')
   }
@@ -237,7 +254,11 @@ export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
               ? [def.wave.to, def.wave.height, def.wave.period, def.wave.shift]
               : 'reached' in def
                 ? [def.reached.at]
-                : []
+                : 'solid' in def
+                  ? [def.solid.open, def.solid.round]
+                  : 'fan' in def
+                    ? [def.fan.count, def.fan.fold]
+                    : []
     return read.filter((c) => typeof c === 'string' && c in (scene.counts ?? {})) as string[]
   })
   return [...new Set([...whole, ...used])]
@@ -458,6 +479,21 @@ export function evaluate<P>(
         const lines = raysOf(v.ring, eye, corners, def.rays.by, both) as [P, P][]
         figure.set(name, { kind: 'net', lines, tiles: [] })
       } else figure.set(name, { kind: 'conic', ...(litBy(v.ring, eye, corners, both) as Lit<P>) })
+    } else if ('solid' in def) {
+      const { is, at, size, open, round, split } = def.solid
+      const middle = pointOf(at) as Vec3 | undefined
+      if (!middle) continue
+      const shown = { open: amount(open, 0) / 100, round: amount(round, 0) / 100, split }
+      figure.set(name, {
+        kind: 'solid',
+        ...bodyOf(is, middle, size, shown),
+      } as Value<unknown> as Value<P>)
+    } else if ('fan' in def) {
+      const { sides, count, at, size, fold } = def.fan
+      const tip = pointOf(at) as Vec3 | undefined
+      if (!tip) continue
+      const body = fanOf(sides, amount(count, 3), tip, size, amount(fold, 0) / 100)
+      figure.set(name, { kind: 'solid', ...body } as Value<unknown> as Value<P>)
     } else if ('crease' in def) {
       const sheets = def.crease.map((n) => {
         const v = figure.get(n)

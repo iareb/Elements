@@ -179,3 +179,63 @@ describe('a scene in space', () => {
     expect(norm(minus([1, 0, 0], [1, 0, 0]))).toBe(0)
   })
 })
+
+describe('solids with flat faces', () => {
+  const shapesOf = (solid: object, facing: [number, number], value?: number) => {
+    const s = {
+      space: 'solid',
+      counts: { n: { at: value ?? 0, from: 0, to: 100, as: 'open' } },
+      points: { O: { at: [0, 0, 0] } },
+      objects: { S: { solid: { at: 'O', size: 2, ...solid } } },
+    } as unknown as SceneDef
+    expect(checkScene(s)).toEqual([])
+    const f = figureOf(s)
+    const state: VisualState = {
+      scene: 's',
+      visible: ['S'],
+      highlighted: [],
+      classes: [],
+      roles: {},
+      labels: {},
+    }
+    const chart = solidChart(lookAt(s, f, facingTurn(...facing), 0))
+    const view = { center: { x: 0, y: 0 }, scale: 40 }
+    return draw(f, state, view, { width: 400, height: 400 }, { space, chart })
+  }
+  const d = (shapes: ReturnType<typeof shapesOf>, key: string) => {
+    const s = shapes.find((x) => x.key === key)
+    return s?.type === 'path' ? s.d : ''
+  }
+  const pieces = (path: string) => path.split('M').length - 1
+  const corners = (shapes: ReturnType<typeof shapesOf>, className: string) =>
+    shapes.filter((s) => s.type === 'circle' && s.className === className).length
+
+  it('shows three faces and seven corners of a cube, and hides one', () => {
+    const shapes = shapesOf({ is: 'cube' }, [24, -65])
+    expect(pieces(d(shapes, 'S-fill'))).toBe(3)
+    expect([corners(shapes, 'point'), corners(shapes, 'point behind')]).toEqual([7, 1])
+  })
+
+  it('shows every face of a net seen from above', () => {
+    const shapes = shapesOf({ is: 'cube', open: 'n' }, [89, -65], 100)
+    expect(pieces(d(shapes, 'S-fill'))).toBe(6)
+  })
+
+  it('keeps as many corners when it is blown up, each seen or hidden', () => {
+    const shapes = shapesOf({ is: 'dodecahedron', round: 'n' }, [20, -65], 100)
+    expect(corners(shapes, 'point') + corners(shapes, 'point behind')).toBe(20)
+    expect(d(shapes, 'S-outline')).not.toBe('')
+  })
+
+  it('refuses to open a solid with a hole', () => {
+    const s = {
+      space: 'solid',
+      counts: { n: { at: 0, from: 0, to: 100, as: 'open' } },
+      points: { O: { at: [0, 0, 0] } },
+      objects: { S: { solid: { is: 'frame', at: 'O', size: 2, open: 'n' } } },
+    } as SceneDef
+    expect(checkScene(s).map((p) => p.message)).toEqual([
+      'S: a solid with a hole does not open or blow up',
+    ])
+  })
+})

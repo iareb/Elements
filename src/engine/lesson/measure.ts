@@ -17,6 +17,7 @@ import {
 } from './scene.ts'
 import type { MeasureDef, SceneDef } from './schema.ts'
 import { onRing } from '../space/conic.ts'
+import { angleOfRegular, countOf } from '../space/polyhedron.ts'
 import { add, solid } from '../space/solid.ts'
 import { line, type Space } from '../space/space.ts'
 import type { Vec3 } from '../space/vec3.ts'
@@ -38,13 +39,19 @@ const RELATIVE_TOLERANCE = 1e-9
 
 /** Whether a measure claims something, and does not only show values */
 export const claims = (m: MeasureDef): m is Exclude<Claim, { right: string }> =>
-  !('values' in m || 'curvature' in m || 'coordinates' in m || 'read' in m)
+  !('values' in m || 'curvature' in m || 'coordinates' in m || 'read' in m || 'around' in m)
 
 /** Points in a row and lines through one point: said in words under the figure */
 export const sayings = (
   m: MeasureDef,
 ): m is Extract<MeasureDef, { aligned: string[] } | { concurrent: string[] }> =>
   'aligned' in m || 'concurrent' in m
+
+/** What is counted on a solid, or summed around a corner: no names of lengths, angles or areas */
+export const ofSolid = (
+  m: MeasureDef,
+): m is Extract<MeasureDef, { counted: string } | { around: string }> =>
+  'counted' in m || 'around' in m
 
 /**
  * The value of a formula on a figure: undefined when something it reads is missing. On the sphere a
@@ -132,6 +139,7 @@ type Claim =
       | { curvature: string }
       | { coordinates: string[] }
       | { read: Record<string, string> }
+      | { around: string }
     >
   | { right: string }
 
@@ -139,6 +147,7 @@ type Claim =
 function describe(m: Claim, unit: string): string {
   if ('right' in m) return `${m.right} = 90°`
   if ('identity' in m) return m.identity
+  if ('counted' in m) return `corners − sides + faces of ${m.counted} = ${m.gives}`
   if ('aligned' in m) return `${m.aligned.join(', ')} in a row`
   if ('concurrent' in m) return `${m.concurrent.join(', ')} through one point`
   if ('equal' in m) return m.equal.join(' = ')
@@ -233,7 +242,7 @@ function checkOne(
 export function namesIn(m: MeasureDef): string[] {
   if ('values' in m) return m.values
   if ('curvature' in m) return [m.curvature]
-  if ('coordinates' in m || 'read' in m || 'identity' in m || sayings(m)) return []
+  if ('coordinates' in m || 'read' in m || 'identity' in m || sayings(m) || ofSolid(m)) return []
   if ('equal' in m) return m.equal
   if ('greater' in m) return m.greater
   const others = [m.equals, m['at-least']].flat().filter((n) => typeof n === 'string')
@@ -248,7 +257,7 @@ export function readings(measures: readonly MeasureDef[]): string[][] {
   const all = measures.flatMap((m): string[][] => {
     const each = (names: string[]) => names.map((n) => [n])
     if ('curvature' in m) return [] // read as three numbers (bending in scene.ts)
-    if ('coordinates' in m || 'read' in m || 'identity' in m || sayings(m)) return []
+    if ('coordinates' in m || 'read' in m || 'identity' in m || sayings(m) || ofSolid(m)) return []
     if ('values' in m) return [...each(m.values), ...(m.total ? [m.values] : [])]
     if ('equal' in m) return each(m.equal)
     if ('greater' in m) return each(m.greater)
@@ -298,6 +307,22 @@ function placesOn(scene: SceneDef, written: Record<string, unknown>) {
   return places
 }
 
+/** The corners, sides and faces of a solid of the scene */
+export function countedOf(scene: SceneDef, name: string): [number, number, number] {
+  const def = scene.objects[name]
+  if (!def || !('solid' in def)) throw new Error(`${name} is not a solid`)
+  return countOf(def.solid.is, def.solid.split)
+}
+
+/** How many polygons are around a corner of the scene, and the angle of each, in degrees */
+export function aroundOf(scene: SceneDef, name: string): [number, number] {
+  const def = scene.objects[name]
+  if (!def || !('fan' in def)) throw new Error(`${name} is not a fan`)
+  const { count, sides } = def.fan
+  const n = typeof count === 'string' ? amountOf(scene, count)! : count
+  return [n, angleOfRegular(sides)]
+}
+
 function close(a: number, b: number): boolean {
   return Math.abs(a - b) <= RELATIVE_TOLERANCE * Math.max(1, Math.abs(a), Math.abs(b))
 }
@@ -312,6 +337,10 @@ function test(m: Claim, scene: SceneDef, figure: Figure<unknown>): string | unde
   if ('identity' in m) {
     const [a, b] = parseIdentity(m.identity).map((f) => valueIn(f, scene, figure))
     return a !== undefined && b !== undefined && close(a, b) ? undefined : `${a} and ${b}`
+  }
+  if ('counted' in m) {
+    const [v, e, f] = countedOf(scene, m.counted)
+    return v - e + f === m.gives ? undefined : `${v} − ${e} + ${f}`
   }
   if ('aligned' in m) {
     const space = spaceOf(scene.space)

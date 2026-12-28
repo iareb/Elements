@@ -202,9 +202,17 @@ export const strings = {
     `Punto ${name}, si può spostare: trascinalo, oppure usa le frecce (con Maiuscole per passi piccoli)`,
   measures: 'Misure della figura',
   /** How many triangles are in a row: two buttons and the number */
-  triangles: 'Triangoli in fila',
-  oneFewer: 'Un triangolo in meno',
-  oneMore: 'Un triangolo in più',
+  triangles: {
+    name: 'Triangoli in fila',
+    fewer: 'Un triangolo in meno',
+    more: 'Un triangolo in più',
+  },
+  /** The same, for the faces around a corner */
+  faces: {
+    name: 'Facce',
+    fewer: 'Una faccia in meno',
+    more: 'Una faccia in più',
+  },
   /** The sliders: how large the sphere is, how much of a tube the sheet makes, and the parts of a wave */
   sliders: {
     radius: { name: 'Raggio della sfera', value: (n: number) => String(n) },
@@ -215,6 +223,9 @@ export const strings = {
     height: { name: 'Altezza', value: (n: number) => upToTwo.format(n / 10) },
     period: { name: 'Periodo', value: (n: number) => `${n}°` },
     shift: { name: 'Spostamento', value: (n: number) => `${n}°` },
+    open: { name: 'Quanto è aperto', value: (n: number) => `${n}%` },
+    fold: { name: 'Quanto è chiuso', value: (n: number) => `${n}%` },
+    round: { name: 'Quanto è gonfio', value: (n: number) => `${n}%` },
     factor: { name: 'Ingrandimento', value: (n: number) => `× ${upToTwo.format(n / 10)}` },
   },
   /** A triangle, its area, how far its angles are from 180°, and the second for each unit of the first */
@@ -224,6 +235,16 @@ export const strings = {
   /** Where a point is, by its two numbers: a semicolon, since the comma is in the numbers */
   coordinates: (name: string, x: number, y: number) => `${name} (${signed(x)}; ${signed(y)})`,
   read: (name: string, value: number) => `${name} = ${signed(value)}`,
+  /** Of a solid: vertices, sides, faces, and the first less the second plus the third */
+  counted: (v: number, e: number, f: number) => [
+    `vertici ${v}`,
+    `spigoli ${e}`,
+    `facce ${f}`,
+    `${v} − ${e} + ${f} = ${signed(v - e + f)}`,
+  ],
+  around: 'angoli attorno al vertice: ',
+  anglesTimes: (count: number, angle: number) =>
+    `${count} × ${upToTwo.format(angle)}° = ${upToTwo.format(count * angle)}°`,
   /** Said of points and of lines, on this figure and on any other */
   aligned: (names: string[]) => `${listed(names)}: sulla stessa retta`,
   concurrent: (names: string[]) => `${listed(names)}: per uno stesso punto`,

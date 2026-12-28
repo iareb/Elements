@@ -5,6 +5,7 @@
 // files are checked in check.ts and load.ts.
 
 import { z } from 'zod'
+import { SOLIDS } from '../space/polyhedron.ts'
 
 /** Identifier of a lesson, section, step, scene, entry: lowercase words joined by hyphens. */
 export const id = z
@@ -161,6 +162,40 @@ export const objectDef = z.union([
       on: objectName,
       by: z.number().int().min(3).max(48),
       both: z.literal(true).optional(),
+    }),
+    role,
+  }),
+  /**
+   * In space: a solid with flat faces, its farthest corners at a distance from its middle. `open`
+   * and `round` name counts, in hundredths: how far it is opened into a flat net, and how far it is
+   * blown up onto a sphere. `split` cuts its faces into triangles
+   */
+  z.strictObject({
+    solid: z
+      .strictObject({
+        is: z.enum(SOLIDS),
+        at: objectName,
+        size: z.number().positive(),
+        open: objectName.optional(),
+        round: objectName.optional(),
+        split: z.literal(true).optional(),
+      })
+      .refine((s) => s.open === undefined || s.round === undefined, {
+        message: 'use either open or round, not both',
+      }),
+    role,
+  }),
+  /**
+   * In space: regular polygons around a corner, with sides of a length, as many as a number or a
+   * count says; `fold` names a count, in hundredths: how far they are folded until they close
+   */
+  z.strictObject({
+    fan: z.strictObject({
+      sides: z.number().int().min(3).max(8),
+      count: z.union([z.number().int().min(1).max(8), objectName]),
+      at: objectName,
+      size: z.number().positive(),
+      fold: objectName.optional(),
     }),
     role,
   }),
@@ -322,10 +357,23 @@ export const sceneDef = z.strictObject({
         from: z.int().nonnegative(),
         to: z.int().positive(),
         /**
-         * What a slider moves: an angle turned, the angle between two mirrors, an angle called α, the period or the shift of a wave, in degrees; the
+         * What a slider moves: how far a solid is opened, closed or blown up, in hundredths; an angle turned, the angle between two mirrors, an angle called α, the period or the shift of a wave, in degrees; the
          * height of a wave, or how many times larger a figure is, in tenths
          */
-        as: z.enum(['angle', 'mirrors', 'alpha', 'height', 'period', 'shift', 'factor']).optional(),
+        as: z
+          .enum([
+            'angle',
+            'mirrors',
+            'alpha',
+            'height',
+            'period',
+            'shift',
+            'factor',
+            'open',
+            'fold',
+            'round',
+          ])
+          .optional(),
         /** How far each step of the slider goes */
         by: z.int().positive().optional(),
       })
@@ -400,6 +448,10 @@ export const measureDef = z.union([
   z.strictObject({ scene: id.optional(), aligned: z.array(objectName).min(3) }),
   /** Lines, or the whole lines of segments, all through one point */
   z.strictObject({ scene: id.optional(), concurrent: z.array(objectName).min(3) }),
+  /** Of a solid: its corners, sides and faces, and what corners − sides + faces gives */
+  z.strictObject({ scene: id.optional(), counted: objectName, gives: z.number().int() }),
+  /** No claim: how many polygons are around a corner, and the sum of their angles there */
+  z.strictObject({ scene: id.optional(), around: objectName }),
   /** Two formulas that are equal on every figure: 'x.P^2 + y.P^2 = 1' (formula.ts) */
   z.strictObject({ scene: id.optional(), identity: z.string() }),
 ])

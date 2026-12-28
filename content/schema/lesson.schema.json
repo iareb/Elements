@@ -307,7 +307,10 @@
                     "height",
                     "period",
                     "shift",
-                    "factor"
+                    "factor",
+                    "open",
+                    "fold",
+                    "round"
                   ]
                 },
                 "by": {
@@ -1028,6 +1031,131 @@
                   },
                   "required": [
                     "rays"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "solid": {
+                      "type": "object",
+                      "properties": {
+                        "is": {
+                          "type": "string",
+                          "enum": [
+                            "tetrahedron",
+                            "cube",
+                            "octahedron",
+                            "dodecahedron",
+                            "icosahedron",
+                            "bipyramid",
+                            "pyramid",
+                            "prism",
+                            "cut-cube",
+                            "ball",
+                            "frame"
+                          ]
+                        },
+                        "at": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "open": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "round": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "split": {
+                          "type": "boolean",
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "is",
+                        "at",
+                        "size"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "solid"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "fan": {
+                      "type": "object",
+                      "properties": {
+                        "sides": {
+                          "type": "integer",
+                          "minimum": 3,
+                          "maximum": 8
+                        },
+                        "count": {
+                          "anyOf": [
+                            {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 8
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                            }
+                          ]
+                        },
+                        "at": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "size": {
+                          "type": "number",
+                          "exclusiveMinimum": 0
+                        },
+                        "fold": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        }
+                      },
+                      "required": [
+                        "sides",
+                        "count",
+                        "at",
+                        "size"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "fan"
                   ],
                   "additionalProperties": false
                 },
@@ -2120,6 +2248,46 @@
                       "type": "string",
                       "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
                     },
+                    "counted": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                    },
+                    "gives": {
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "counted",
+                    "gives"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
+                    "around": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                    }
+                  },
+                  "required": [
+                    "around"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "scene": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                    },
                     "identity": {
                       "type": "string"
                     }
@@ -2567,6 +2735,46 @@
                         },
                         "required": [
                           "concurrent"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scene": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                          },
+                          "counted": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          },
+                          "gives": {
+                            "type": "integer",
+                            "minimum": -9007199254740991,
+                            "maximum": 9007199254740991
+                          }
+                        },
+                        "required": [
+                          "counted",
+                          "gives"
+                        ],
+                        "additionalProperties": false
+                      },
+                      {
+                        "type": "object",
+                        "properties": {
+                          "scene": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$"
+                          },
+                          "around": {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          }
+                        },
+                        "required": [
+                          "around"
                         ],
                         "additionalProperties": false
                       },

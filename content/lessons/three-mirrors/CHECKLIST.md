@@ -14,7 +14,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | Yes: Klein and the Erlangen Program, marked as documented |
 | 9 | Return to reality | Yes: a piece of a puzzle (`puzzle`) |
 | 10 | Level | Yes: levels 3–4 |
-| 11 | Palette and layouts | Yes: violet where the triangle has come to, gold the copy to cover. Every figure looked at in both themes. No sideways scroll, no name cut and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768; the points were dragged at 433 × 814. **Not yet tried on the maintainer’s phone** |
+| 11 | Palette and layouts | Yes: violet where the triangle has come to, gold the copy to cover. Every figure looked at in both themes. No sideways scroll, no name cut and no point under the buttons at 433 × 814, 375 × 812, 814 × 360 and 1366 × 768; the points were dragged at 433 × 814. Tried with a finger on the maintainer’s phone on December 28, 2026 |
 | 12 | Accessibility | In part: points move with the arrows and the sliders with the keyboard. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |

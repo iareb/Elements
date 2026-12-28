@@ -280,6 +280,23 @@ objects:
   rays: { rays: { of: c, from: O, on: wall, by: 12 } } # so many of the rays that make it
 ```
 
+Solids and faces around a corner stand in space too:
+
+```yaml
+counts:
+  net: { at: 0, from: 0, to: 100, as: open, by: 5 } # hundredths; also `round` and `fold`
+  faces: { at: 3, from: 3, to: 5 } # two buttons, one face more or fewer
+objects:
+  S: { solid: { is: cube, at: O, size: 2, open: net } } # size: how far its corners are from O
+  B: { solid: { is: cube, at: O, size: 2, round: air } } # blown up onto a sphere; not with `open`
+  fan: { fan: { sides: 3, count: faces, at: V, size: 2, fold: shut } } # triangles around V
+measure:
+  - { counted: S, gives: 2 } # corners, edges, faces, and corners − edges + faces
+  - { around: fan } # 3 × 60° = 180°; no claim
+```
+
+The solids are `tetrahedron`, `cube`, `octahedron`, `dodecahedron`, `icosahedron`, `bipyramid`, `pyramid`, `prism`, `cut-cube`, `ball` (pentagons and hexagons) and `frame` (with a hole, so it neither opens nor blows up). `split: true` cuts the faces into triangles.
+
 Segments, lines, polygons, angles, `along`, `carry` and `intersection` work as in the plane; circles, turns and mirrors do not. A section or a step can say `facing: [height, side]`, or `from-eye: true` to be seen from the eye, where the scene becomes the flat drawing; a button goes in and out. Two measures serve here and in the plane:
 
 ```yaml

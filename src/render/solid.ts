@@ -98,6 +98,14 @@ export function charted(chart: SolidChart, figure: Figure<Vec3>, names: readonly
   const out: Figure<Point> = new Map()
   for (const n of names) {
     const v = figure.get(n)
+    if (v?.kind === 'solid' && v.closed) {
+      // The ball that holds it: the view keeps still while it turns
+      const c = chart.toChart(v.middle)
+      const [r, at] = [v.reach, (x: number, y: number) => ({ x: c.x + x, y: c.y + y })]
+      const vertices = [at(-r, -r), at(r, -r), at(r, r), at(-r, r)]
+      if (!c.gone) out.set(n, { kind: 'polygon', vertices, area: 0 })
+      continue
+    }
     const ps =
       v?.kind === 'point'
         ? [v.at]
@@ -109,7 +117,9 @@ export function charted(chart: SolidChart, figure: Figure<Vec3>, names: readonly
               ? v.lines.flat()
               : v?.kind === 'conic'
                 ? v.arcs.flat()
-                : []
+                : v?.kind === 'solid'
+                  ? v.faces.flat()
+                  : []
     const seen = ps.map(chart.toChart).filter((c) => !c.gone)
     if (v?.kind === 'point' && seen[0]) out.set(n, { kind: 'point', at: seen[0] })
     else if (seen.length > 0) out.set(n, { kind: 'polygon', vertices: seen, area: 0 })
@@ -156,6 +166,12 @@ export function screensOf(look: Look, polygons: readonly (readonly Vec3[])[]): S
     ]
   })
 }
+
+/** Whether a point is behind some sheet */
+export const isBehind = (screens: readonly Screen[], p: Vec3): boolean =>
+  screens.some(({ walls }) =>
+    walls.every(({ normal, on, least }) => dot(normal, minus(p, on)) > least),
+  )
 
 /** The parts of a + t·d, t from t0 to t1, behind some sheet: in order, and never one over another */
 export function hiddenParts(
@@ -236,6 +252,24 @@ export function inFront(look: Look, vertices: readonly Vec3[]): Vec3[] {
     const cut = a >= 0 !== b >= 0 ? [add(p, minus(q, p), a / (a - b))] : []
     return a >= 0 ? [p, ...cut] : cut
   })
+}
+
+/** The least outline without hollows around some places of the drawing */
+export function hullOf(places: readonly Point[]): Point[] {
+  const ps = [...places].sort((a, b) => a.x - b.x || a.y - b.y)
+  const half = (list: readonly Point[]) => {
+    const out: Point[] = []
+    for (const p of list) {
+      while (out.length > 1) {
+        const [a, b] = [out.at(-2)!, out.at(-1)!]
+        if ((b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x) > 0) break
+        out.pop()
+      }
+      out.push(p)
+    }
+    return out.slice(0, -1)
+  }
+  return [...half(ps), ...half(ps.reverse())]
 }
 
 /** The part of a piece of the drawing within a box: a line without end would be too long to dash */
