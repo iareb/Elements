@@ -1,0 +1,205 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# The five regular solids: what fits around a corner, why no more than five, and what the argument
+# leaves out. A fan is some regular polygons around a corner; `shut` folds them. Text in it.md.
+
+id: regular-solids
+order: 973
+
+entries:
+  - id: regular-solid
+    kind: definition
+    topic: figures
+    target: statement
+    sources:
+      - { source: joyce-1998, at: { it: 'Libro XIII, Prop. 18, osservazione' }, register: F-189 }
+  - id: only-five
+    kind: proposition
+    target: statement
+    sources:
+      - { source: joyce-1998, at: { it: 'Libro XIII, Prop. 18, osservazione' }, register: F-189 }
+
+givens: [regular]
+
+assumptions:
+  less-than-a-turn:
+    sources:
+      - { source: joyce-1998, at: { it: 'Libro XI, Prop. 21' }, register: F-190 }
+
+scenes:
+  corner:
+    space: solid
+    facing: [42, -70]
+    counts:
+      faces: { at: 3, from: 3, to: 5 }
+      shut: { at: 0, from: 0, to: 100, as: fold, by: 5 }
+    points:
+      V: { at: [0, 0, 0] }
+    objects:
+      fan: { fan: { sides: 3, count: faces, at: V, size: 2, fold: shut } }
+  six:
+    space: solid
+    facing: [50, -70]
+    counts:
+      shut: { at: 0, from: 0, to: 100, as: fold, by: 5 }
+    points:
+      V: { at: [0, 0, 0] }
+    objects:
+      fan: { fan: { sides: 3, count: 6, at: V, size: 2, fold: shut } }
+
+  # What the proof compares, side by side; one slider folds them all
+  fans:
+    space: solid
+    facing: [40, -90]
+    counts:
+      shut: { at: 0, from: 0, to: 100, as: fold, by: 5 }
+    points:
+      V: { at: [0, 0, 0] }
+      L: { at: [-1.9, 0, 0] }
+      R: { at: [2, 0, 0] }
+      P: { at: [-1.6, 0, 0] }
+      Q: { at: [1.6, 0, 0] }
+    objects:
+      two: { fan: { sides: 3, count: 2, at: V, size: 2, fold: shut } }
+      any: { fan: { sides: 3, count: 5, at: V, size: 2, fold: shut } }
+      t3: { fan: { sides: 3, count: 3, at: L, size: 1, fold: shut } }
+      t4: { fan: { sides: 3, count: 4, at: V, size: 1, fold: shut } }
+      t5: { fan: { sides: 3, count: 5, at: R, size: 1, fold: shut } }
+      q3: { fan: { sides: 4, count: 3, at: P, size: 1, fold: shut } }
+      q4: { fan: { sides: 4, count: 4, at: Q, size: 1, fold: shut } }
+      p3: { fan: { sides: 5, count: 3, at: V, size: 1, fold: shut } }
+      h3: { fan: { sides: 6, count: 3, at: V, size: 1, fold: shut } }
+
+  tetrahedron:
+    space: solid
+    facing: &seen [34, -65]
+    counts: &opens { net: { at: 0, from: 0, to: 100, as: open, by: 5 } }
+    points: &middle { O: { at: [0, 0, 0] } }
+    objects: { S: { solid: { is: tetrahedron, at: O, size: 2, open: net } } }
+  cube:
+    space: solid
+    facing: *seen
+    counts: *opens
+    points: *middle
+    objects: { S: { solid: { is: cube, at: O, size: 2, open: net } } }
+  octahedron:
+    space: solid
+    facing: *seen
+    counts: *opens
+    points: *middle
+    objects: { S: { solid: { is: octahedron, at: O, size: 2, open: net } } }
+  dodecahedron:
+    space: solid
+    facing: *seen
+    counts: *opens
+    points: *middle
+    objects: { S: { solid: { is: dodecahedron, at: O, size: 2, open: net } } }
+  icosahedron:
+    space: solid
+    facing: *seen
+    counts: *opens
+    points: *middle
+    objects: { S: { solid: { is: icosahedron, at: O, size: 2, open: net } } }
+
+  twin:
+    space: solid
+    facing: [14, -75]
+    points: *middle
+    objects: { S: { solid: { is: bipyramid, at: O, size: 2 } } }
+  football:
+    space: solid
+    facing: [20, -65]
+    points: *middle
+    objects: { S: { solid: { is: ball, at: O, size: 2 } } }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: corner
+    kind: activity
+    level: 2
+    scene: corner
+    show: [fan, V]
+    measure:
+      - { around: fan }
+    register: [V-152]
+  - id: six
+    kind: exploration
+    level: 2
+    scene: six
+    show: [fan, V]
+    measure:
+      - { around: fan }
+    questions:
+      - { id: six-triangles, choose: [taller, flat, closed], answer: flat, reveal: figure }
+    register: [V-152]
+  - id: statement
+    kind: statement
+    level: 2
+    scenes: [tetrahedron, cube, octahedron, dodecahedron, icosahedron]
+    show: [S]
+    register: [F-189, V-153]
+  - id: proof
+    kind: proof
+    level: 3
+    scene: fans
+    register: [V-152]
+    steps:
+      - id: three-at-least
+        show: [two, V]
+        refs: [given.regular]
+      - id: less-than-a-turn
+        show: [any, V]
+        refs: [assume.less-than-a-turn]
+        measure:
+          - { around: any }
+      - id: triangles
+        show: [t3, t4, t5]
+        quiet: [L, V, R]
+        parts: [[t3], [t4], [t5]]
+        refs: [step.three-at-least, step.less-than-a-turn, prop.I.32]
+        measure:
+          - { around: t3 }
+          - { around: t4 }
+          - { around: t5 }
+      - id: squares
+        show: [q3, q4]
+        quiet: [P, Q]
+        parts: [[q3]]
+        refs: [step.three-at-least, step.less-than-a-turn]
+        measure:
+          - { around: q3 }
+          - { around: q4 }
+      - id: pentagons
+        show: [p3]
+        parts: [[p3]]
+        refs: [step.three-at-least, step.less-than-a-turn, prop.I.32]
+        measure:
+          - { around: p3 }
+      - id: hexagons
+        show: [h3]
+        refs: [step.three-at-least, step.less-than-a-turn, prop.I.32]
+        measure:
+          - { around: h3 }
+  - id: not-enough
+    kind: exploration
+    level: 4
+    scene: twin
+    show: [S]
+    questions:
+      - { id: why-not, choose: [faces, corners, sides], answer: corners }
+    register: [F-191, V-154]
+  - id: history
+    kind: note
+    level: 3
+    sources:
+      - { source: joyce-1998, at: { it: 'Libro XIII, Prop. 13–18' }, register: F-191 }
+      - { source: mactutor-theaetetus, at: { it: 'Theaetetus' }, register: F-192 }
+  - id: football
+    kind: return
+    level: 2
+    scene: football
+    show: [S]
+    questions:
+      - { id: gap, number: { answer: 12 } }
+    sources:
+      - { source: mathworld-ball, at: { it: 'Truncated Icosahedron' }, register: F-193 }
+    register: [V-155]

@@ -68,7 +68,7 @@ Un punto e il suo compagno stanno alla stessa distanza dalla piega. Il segmento 
 
 È quello che fa uno specchio: se ti avvicini, la tua immagine si avvicina anche lei.
 
-Più avanti lo specchio farà risparmiare dei conti: [Allo specchio](#/unit-circle/mirrors).
+Più avanti lo specchio farà risparmiare dei conti: [Allo specchio](#/unit-circle/mirrors). E con due pieghe, una dopo l’altra, succede una cosa inattesa: [Due specchi](#/two-mirrors).
 
 ## question where-it-goes
 point-a: Su A
@@ -154,6 +154,8 @@ Il punto che tieni fermo conta molto. Se lo scegli in un angolo, la figura va a 
 
 ### more
 Il punto fermo, O, si chiama **centro di simmetria**.
+
+Girare e piegare sono più vicini di quanto sembri: [un giro è fatto di due specchi](#/two-mirrors/crossing).
 
 Altre figure tornano su se stesse con meno di mezzo giro. A un triangolo con i lati tutti uguali basta un terzo di giro, a un quadrato un quarto.
 

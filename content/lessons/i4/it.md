@@ -209,6 +209,8 @@ Perché è un problema? Perché una dimostrazione dovrebbe appoggiarsi solo su r
 
 **Come si fa oggi.** Si può mettere l’enunciato fra i punti di partenza. Hilbert prende come assioma che gli altri due angoli sono uguali, e da lì dimostra che è uguale anche il terzo lato. Petrunin prende come assioma l’enunciato intero. Le altre regole di Hilbert sono in [Gli assiomi di Hilbert](#/hilbert/groups).
 
+E che cos’è, in fondo, spostare una figura? Bastano al massimo tre specchi: [Tre specchi bastano](#/three-mirrors).
+
 ### more
 La nozione comune 4, «cose che coincidono sono uguali», sembra messa lì apposta per giustificarlo. Per Heath, però, è più probabile che l’abbia aggiunta qualcun altro.
 

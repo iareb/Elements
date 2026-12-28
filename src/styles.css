@@ -371,19 +371,14 @@ select {
 /* What rests on what: the lessons in rows, each under those its proofs use, and the lines between */
 .path-map {
   position: relative;
+  min-width: 60rem;
   max-width: 62rem;
   margin: 1rem auto 2rem;
 }
 
-/* On a phone the map keeps a width its words fit in, and moves sideways in its own frame */
+/* The map keeps a width its words fit in, and moves sideways in its own frame */
 .path-scroll {
   overflow-x: auto;
-}
-
-@media (max-width: 40rem) {
-  .path-map {
-    min-width: 54rem;
-  }
 }
 
 .path-map svg {

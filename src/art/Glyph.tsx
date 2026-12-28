@@ -795,6 +795,37 @@ const DRAWINGS: Record<string, () => ReactNode> = {
       {part('M41 53L52 38L57 57Z', 2)}
     </>
   ),
+  // An octahedron, its far sides behind
+  'regular-solids': () => (
+    <>
+      {line('M8 34L32 26L56 34M32 26L32 5M32 26L32 59', 'dashed')}
+      {line('M32 5L56 34L32 59L8 34ZM8 34L36 41L56 34M36 41L32 5M36 41L32 59')}
+    </>
+  ),
+  // A cube with its corners
+  'euler-formula': () => {
+    const front: P[] = [
+      [10, 22],
+      [42, 22],
+      [42, 54],
+      [10, 54],
+    ]
+    const back: P[] = [
+      [22, 10],
+      [54, 10],
+      [54, 42],
+    ]
+    return (
+      <>
+        {line(path(front, true))}
+        {line(path([front[0]!, ...back, front[2]!]))}
+        {line(path([front[1]!, back[1]!]))}
+        {[...front, ...back].map((p) => (
+          <g key={p.join()}>{dot(p, 3)}</g>
+        ))}
+      </>
+    )
+  },
   // The five diagonals, and the pentagon they leave in the middle
   pentagon: () => {
     const corners = regular([32, 34], 27, 5, 90)

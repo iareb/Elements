@@ -145,6 +145,8 @@ Per questo né sulla sfera né nel piano iperbolico si può ingrandire un triang
 
 Adesso si capisce anche il foglio che non aderisce alla palla. Il foglio ha curvatura 0, la palla no: senza strappi e senza allungare la carta, non c’è modo.
 
+Tutta la sfera, grande o piccola, vale sempre 720°. Da lì viene un numero che non cambia mai: il 2 di [Vertici, spigoli, facce](#/euler-formula).
+
 ### more
 *Storia documentata.* In una lettera del 1824 Gauss scrive di avere sviluppato una geometria in cui gli angoli di un triangolo fanno meno di 180°. Dice di saper risolvere ogni problema, tranne uno: trovare il valore di una costante, che non si può stabilire in anticipo. Più è grande, più ci si avvicina a Euclide. Quella costante dice quanto è curvo lo spazio.
 

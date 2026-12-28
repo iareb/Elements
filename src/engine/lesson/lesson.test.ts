@@ -98,6 +98,8 @@ describe('the content', () => {
       'pascal',
       'two-mirrors',
       'three-mirrors',
+      'regular-solids',
+      'euler-formula',
     ])
     const ids = Object.keys(content.references)
     for (const n of [1, 2, 3, 4, 5]) {
@@ -454,11 +456,12 @@ describe('the catalogue', () => {
     expect([...items].sort()).toEqual([...lessons.keys(), ...Object.keys(catalogue.cards)].sort())
   })
 
+  const messages = (from: string, to: string) =>
+    problemsAfter((f) => {
+      f.catalogue.text = edit(f.catalogue.text, from, to)
+    }).map((p) => p.message)
+
   it('refuses a lesson in no theme, a card for a written lesson and a start that does not exist', () => {
-    const messages = (from: string, to: string) =>
-      problemsAfter((f) => {
-        f.catalogue.text = edit(f.catalogue.text, from, to)
-      }).map((p) => p.message)
     expect(messages('items: [space, foundations]', 'items: [space]')).toEqual([
       'lesson "foundations" is in no theme',
     ])
@@ -469,6 +472,9 @@ describe('the catalogue', () => {
       '"iii32" is neither a lesson nor a card',
       'lesson "iii31" is in no theme',
     ])
+  })
+
+  it('refuses an area in two places, and a lesson before those it rests on', () => {
     // An area is one heading on the home page: its stages stand together
     expect(messages('id: parallels, area: euclid', 'id: parallels, area: basics')).toEqual([
       'the themes of the area "basics" are not side by side',
@@ -767,7 +773,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, ring, shadow, rays, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, ring, shadow, rays, solid, fan, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

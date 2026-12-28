@@ -2672,3 +2672,118 @@ V-151:
   status: checked
   how: >-
     With radius 1, MN = MK = √(5/4), so ON = MN − 1/2 has ON(ON + 1) = 1: radius and ON are as diagonal and side. The triangle ONB has two sides of 1 and one of ON, the shape of the triangle ACD of the pentagon (VI.5), so 72° in O. The compass carries AB twice more, and 360° − 4 · 72° = 72° is left. Built by the engine too, in the lesson's test of the construction.
+
+F-189:
+  claim: >-
+    Besides the five, no figure can be made of equal equilateral and equiangular figures: Euclid shows it after XIII.18, with the angles around a corner. Three, four and five triangles, three squares and three pentagons make less than four right angles; any more, or other polygons, do not.
+  status: checked
+  sources:
+    - { source: joyce-1998, at: 'Book XIII, Prop. 18, remark and lemma' }
+
+F-190:
+  claim: >-
+    XI.21: a solid angle is contained by plane angles that together make less than four right angles. The proof as written is for three angles, and goes the same way for more.
+  status: checked
+  sources:
+    - { source: joyce-1998, at: 'Book XI, Prop. 21, with the notes' }
+
+F-191:
+  claim: >-
+    Book XIII builds the pyramid (13), the octahedron (14), the cube (15), the icosahedron (16) and the dodecahedron (17), and compares their sides in 18.
+  status: checked
+  sources:
+    - { source: joyce-1998, at: 'Book XIII, table of the propositions' }
+
+F-192:
+  claim: >-
+    An ancient note, thought to come from Geminus, says that the five figures are not Plato's: cube, pyramid and dodecahedron are due to the Pythagoreans, octahedron and icosahedron to Theaetetus (about 417–369 BC).
+  status: checked
+  sources:
+    - { source: mactutor-theaetetus, at: 'biography' }
+
+F-193:
+  claim: >-
+    The truncated icosahedron has 60 corners and 32 faces, 20 hexagons and 12 pentagons; the football of 1970, with white hexagons around black pentagons, has its pattern.
+  status: checked
+  sources:
+    - { source: mathworld-ball, at: 'Truncated Icosahedron' }
+
+F-194:
+  claim: >-
+    V − E + F = 2 for any convex polyhedron. Euler wrote of it in 1750 and published it in 1752, with a faulty proof; Legendre gave a complete one in 1794, with spherical angles.
+  status: checked
+  sources:
+    - { source: eppstein-euler, at: 'index page' }
+
+F-195:
+  claim: >-
+    The proof on the sphere: cut the faces into triangles, throw the edges on a sphere from a light inside, and add the angles by corners and by triangles. Sommerville attributes it to Legendre.
+  status: checked
+  sources:
+    - { source: eppstein-euler, at: 'Proof 9: Spherical Angles' }
+
+F-196:
+  claim: >-
+    Euler gives the formula in a letter to Goldbach in 1750. The first of two papers of 1752 admits that he cannot prove it; the second has a proof that takes for granted that the solid is convex. In 1813 Lhuilier noticed that it fails for solids with holes: with g of them it gives 2 − 2g.
+  status: checked
+  sources:
+    - { source: mactutor-topology, at: 'A history of Topology' }
+
+V-152:
+  claim: >-
+    Equal regular polygons around a corner fold until they close when their angles make less than 360°, and only then; three at least. It happens in five ways: 3, 4 or 5 triangles, 3 squares, 3 pentagons.
+  status: checked
+  how: >-
+    With an angle a and k faces, the sides out of the corner lean from the axis by an angle whose sine is sin(a/2)/sin(180°/k), less than 1 only when k·a < 360°. The case of hexagons: 3 · 120° = 360°, and more sides have wider angles. Folded in polyhedron.test.ts.
+
+V-153:
+  claim: >-
+    The five solids of the figure have equal sides, equal regular faces and as many at each corner; each opens into a flat net that does not overlap.
+  status: checked
+  how: >-
+    Computed from the coordinates of the corners in polyhedron.test.ts, sides within 1e-9.
+
+V-154:
+  claim: >-
+    Two equal tetrahedra on one face make a solid with six equal equilateral faces, three at two corners and four at the other three.
+  status: checked
+  how: Counted, and measured in polyhedron.test.ts.
+
+V-155:
+  claim: >-
+    Around a corner of the ball the angles make 348°. It has 90 edges, half of 12 · 5 + 20 · 6, and 2 + 90 − 32 = 60 corners.
+  status: checked
+  how: Arithmetic, and counted in polyhedron.test.ts.
+
+V-156:
+  claim: >-
+    Corners, edges and faces: tetrahedron 4, 6, 4; cube 8, 12, 6; square pyramid 5, 8, 5; triangular prism 6, 9, 5; cube with a corner cut 10, 15, 7; dodecahedron 20, 30, 12; icosahedron 12, 30, 20. Each gives 2.
+  status: checked
+  how: Counted in polyhedron.test.ts, and in the lesson by its measures.
+
+V-157:
+  claim: >-
+    Thrown from the middle onto a sphere, the straight edges of a solid become arcs of great circles, and nothing is added or lost.
+  status: checked
+  how: >-
+    An edge and the middle are in one sheet, which cuts the sphere in a great circle. In a convex solid each ray from the middle goes out once.
+
+V-158:
+  claim: >-
+    With all faces cut into triangles, 3F = 2E and 360°·V = 180°·F + 720°, so V − E + F = 2. For the cube: 8 corners, 18 edges, 12 triangles, each with 60° more than 180°.
+  status: checked
+  how: >-
+    F-41 on each triangle; the shares of the sphere add to one. For the cube 360 · 8 = 2880 = 180 · 12 + 720.
+
+V-159:
+  claim: >-
+    A picture frame of four pieces joined at 45° has 16 corners, 32 edges and 16 faces: 0.
+  status: checked
+  how: Counted in polyhedron.test.ts. The joints are edges, though the two faces at each are level.
+
+V-160:
+  claim: >-
+    With n sides to a face and k edges to a corner, 1/k + 1/n = 1/2 + 1/E, which only five pairs from 3 up satisfy.
+  status: checked
+  how: >-
+    2E = nF = kV in V − E + F = 2. If both are 4 or more the left side is 1/2 at most, so one is 3 and the other less than 6.

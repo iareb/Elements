@@ -1,0 +1,262 @@
+# yaml-language-server: $schema=../../schema/lesson.schema.json
+# Corners, sides and faces of a solid: V − E + F = 2, counted, proved on the sphere with Girard's
+# formula, and what a hole does to it. On the sphere A, B, C, D are the corners of a cube above and
+# P, Q, R, S those below them; each face has one diagonal. Text in it.md.
+
+id: euler-formula
+order: 974
+
+entries:
+  - id: euler-formula
+    kind: proposition
+    target: statement
+    sources:
+      - { source: eppstein-euler, at: { it: 'pagina iniziale' }, register: F-194 }
+
+givens: [convex]
+
+assumptions:
+  onto-the-sphere:
+    sources:
+      - { source: eppstein-euler, at: { it: 'dimostrazione 9, Spherical Angles' }, register: F-195 }
+
+scenes:
+  tetrahedron: &one
+    space: solid
+    facing: [22, -65]
+    points: { O: { at: [0, 0, 0] } }
+    objects: { S: { solid: { is: tetrahedron, at: O, size: 2 } } }
+  cube:
+    <<: *one
+    objects: { S: { solid: { is: cube, at: O, size: 2 } } }
+  pyramid:
+    <<: *one
+    objects: { S: { solid: { is: pyramid, at: O, size: 2 } } }
+  prism:
+    <<: *one
+    objects: { S: { solid: { is: prism, at: O, size: 2 } } }
+  cut-cube:
+    <<: *one
+    facing: [28, 30]
+    objects: { S: { solid: { is: cut-cube, at: O, size: 2 } } }
+  dodecahedron:
+    <<: *one
+    objects: { S: { solid: { is: dodecahedron, at: O, size: 2 } } }
+  football:
+    <<: *one
+    objects: { S: { solid: { is: ball, at: O, size: 2 } } }
+  frame:
+    <<: *one
+    facing: [48, -65]
+    objects: { S: { solid: { is: frame, at: O, size: 2 } } }
+  blown:
+    <<: *one
+    counts:
+      air: { at: 0, from: 0, to: 100, as: round, by: 5 }
+    objects: { S: { solid: { is: cube, at: O, size: 2, round: air } } }
+
+  sphere:
+    space: sphere
+    facing: [14, 78]
+    points:
+      A: { at: [35.264389682754654, 45] }
+      B: { at: [35.264389682754654, 135] }
+      C: { at: [35.264389682754654, -135] }
+      D: { at: [35.264389682754654, -45] }
+      P: { at: [-35.264389682754654, 45] }
+      Q: { at: [-35.264389682754654, 135] }
+      R: { at: [-35.264389682754654, -135] }
+      S: { at: [-35.264389682754654, -45] }
+    objects:
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CD: { segment: [C, D] }
+      DA: { segment: [D, A] }
+      PQ: { segment: [P, Q] }
+      QR: { segment: [Q, R] }
+      RS: { segment: [R, S] }
+      SP: { segment: [S, P] }
+      AP: { segment: [A, P] }
+      BQ: { segment: [B, Q] }
+      CR: { segment: [C, R] }
+      DS: { segment: [D, S] }
+      AC: { segment: [A, C] }
+      AQ: { segment: [A, Q] }
+      AS: { segment: [A, S] }
+      BR: { segment: [B, R] }
+      CS: { segment: [C, S] }
+      PR: { segment: [P, R] }
+      ABQ: { polygon: [A, B, Q] }
+      AQP: { polygon: [A, Q, P] }
+      BAC: { angle: [B, A, C] }
+      CAD: { angle: [C, A, D] }
+      DAS: { angle: [D, A, S] }
+      SAP: { angle: [S, A, P] }
+      PAQ: { angle: [P, A, Q] }
+      QAB: { angle: [Q, A, B] }
+      QBA: { angle: [Q, B, A] }
+      BQA: { angle: [B, Q, A] }
+
+sections:
+  - { id: situation, kind: situation, level: 2 }
+  - id: count
+    kind: activity
+    level: 2
+    scene: cube
+    show: [S]
+    questions:
+      - { id: cube-edges, number: { answer: 12 } }
+    register: [V-156]
+  - id: try-others
+    kind: exploration
+    level: 2
+    scenes: [cube, tetrahedron, pyramid, prism, cut-cube]
+    show: [S]
+    measure:
+      - { scene: cube, counted: S, gives: 2 }
+      - { scene: tetrahedron, counted: S, gives: 2 }
+      - { scene: pyramid, counted: S, gives: 2 }
+      - { scene: prism, counted: S, gives: 2 }
+      - { scene: cut-cube, counted: S, gives: 2 }
+    register: [V-156]
+  - id: statement
+    kind: statement
+    level: 2
+    scene: dodecahedron
+    show: [S]
+    measure:
+      - { counted: S, gives: 2 }
+    questions:
+      - { id: icosahedron-corners, number: { answer: 12 } }
+    register: [F-194, V-156]
+  - id: air
+    kind: exploration
+    level: 3
+    scene: blown
+    show: [S]
+    measure:
+      - { counted: S, gives: 2 }
+    register: [F-195, V-157]
+  - id: proof
+    kind: proof
+    level: 4
+    scene: sphere
+    register: [F-195, V-158]
+    steps:
+      - id: blow-up
+        show: [AB, BC, CD, DA, PQ, QR, RS, SP, AP, BQ, CR, DS]
+        quiet: [A, B, C, D, P, Q, R, S]
+        refs: [given.convex, assume.onto-the-sphere]
+      - id: cut
+        show: [AB, BC, CD, DA, PQ, QR, RS, SP, AP, BQ, CR, DS, AC, AQ, AS, BR, CS, PR]
+        quiet: [A, B, C, D, P, Q, R, S]
+        parts: [[AC, AQ, AS, BR, CS, PR]]
+        refs: [step.blow-up]
+      - id: three-sides
+        show: [AB, BC, CD, DA, PQ, QR, RS, SP, AP, BQ, CR, DS, AC, AQ, AS, BR, CS, PR, ABQ, AQP]
+        quiet: [C, D, R, S]
+        parts: [[ABQ], [AQP]]
+        highlight: [AQ]
+        refs: [step.cut]
+      - id: corners
+        show:
+          [
+            AB,
+            BC,
+            CD,
+            DA,
+            PQ,
+            QR,
+            RS,
+            SP,
+            AP,
+            BQ,
+            CR,
+            DS,
+            AC,
+            AQ,
+            AS,
+            BR,
+            CS,
+            PR,
+            BAC,
+            CAD,
+            DAS,
+            SAP,
+            PAQ,
+            QAB,
+          ]
+        quiet: [R]
+        parts: [[BAC, CAD, DAS, SAP, PAQ, QAB]]
+        refs: [step.cut]
+        measure:
+          - { sum: [BAC, CAD, DAS, SAP, PAQ, QAB], equals: 360 }
+      - id: triangles
+        show:
+          [
+            AB,
+            BC,
+            CD,
+            DA,
+            PQ,
+            QR,
+            RS,
+            SP,
+            AP,
+            BQ,
+            CR,
+            DS,
+            AC,
+            AQ,
+            AS,
+            BR,
+            CS,
+            PR,
+            ABQ,
+            QAB,
+            QBA,
+            BQA,
+          ]
+        quiet: [C, D, P, R, S]
+        parts: [[QAB], [QBA], [BQA]]
+        refs: [step.cut, thm.girard]
+        measure:
+          - { values: [QAB, QBA, BQA], total: true }
+          - { values: [ABQ] }
+      - id: put-together
+        show: [AB, BC, CD, DA, PQ, QR, RS, SP, AP, BQ, CR, DS, AC, AQ, AS, BR, CS, PR]
+        quiet: [A, B, C, D, P, Q, R, S]
+        refs: [step.three-sides, step.corners, step.triangles]
+  - id: hole
+    kind: exploration
+    level: 4
+    scene: frame
+    show: [S]
+    measure:
+      - { counted: S, gives: 0 }
+    questions:
+      - { id: with-a-hole, choose: [two, less, more], answer: less, reveal: figure }
+    sources:
+      - { source: mactutor-topology, at: { it: 'A history of Topology' }, register: F-196 }
+    register: [V-159]
+  - id: five-again
+    kind: exploration
+    level: 4
+    register: [V-160]
+  - id: history
+    kind: note
+    level: 3
+    sources:
+      - { source: mactutor-topology, at: { it: 'A history of Topology' }, register: F-196 }
+      - { source: eppstein-euler, at: { it: 'pagina iniziale' }, register: F-194 }
+  - id: football
+    kind: return
+    level: 2
+    scene: football
+    show: [S]
+    questions:
+      - { id: seams, number: { answer: 90 } }
+      - { id: meeting-points, number: { answer: 60 } }
+    sources:
+      - { source: mathworld-ball, at: { it: 'Truncated Icosahedron' }, register: F-193 }
+    register: [V-155]

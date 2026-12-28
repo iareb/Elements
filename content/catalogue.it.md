@@ -27,7 +27,7 @@ Che cosa resta vero, e che cosa cambia, quando lo spazio non è piatto.
 ## area movements
 title: Movimenti e solidi
 
-Muovere una figura senza deformarla: specchi, giri e scorrimenti.
+Muovere una figura senza deformarla, e uscire dal foglio: specchi, giri, e solidi da girare e aprire.
 
 ## area beyond
 title: Più avanti
@@ -98,6 +98,11 @@ Che cosa resta di una figura quando la guardi da un altro posto. Binari che si i
 title: Trasformazioni
 
 Che cosa succede con due specchi uno dopo l’altro, e perché tre bastano sempre. Nel piano, sulla sfera e nel piano iperbolico.
+
+## theme solids
+title: Geometria solida
+
+Dadi, sviluppi da ritagliare e palloni. Perché i solidi regolari sono solo cinque, e un conto con vertici, spigoli e facce che fa sempre 2.
 
 ## theme later
 title: Approfondimenti

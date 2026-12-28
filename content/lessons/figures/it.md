@@ -136,6 +136,8 @@ I trattini evitano di misurare: due lati con lo stesso segno sono uguali. Se un 
 ### more
 Si può guardare anche agli angoli. Un triangolo è **rettangolo** se ha un angolo retto, **ottusangolo** se ne ha uno ottuso, **acutangolo** se sono tutti e tre acuti.
 
+Con dei triangoli equilateri di cartone si costruiscono anche dei solidi. Quanti? [Solo cinque](#/regular-solids), contando quelli con altre facce.
+
 ### names
 ABC: equilatero
 DEF: isoscele

@@ -416,3 +416,8 @@ I punti lontani uguale da P e da Q sono quelli della retta perpendicolare a PQ n
 title: Le diagonali del pentagono
 
 In un pentagono regolare due diagonali che si incrociano si tagliano in due parti. La maggiore è lunga quanto il lato, e la diagonale sta alla maggiore come la maggiore sta alla minore.
+
+## ref thm.girard
+title: La formula di Girard
+
+Sulla sfera gli angoli di un triangolo fanno più di 180°. Il di più è 720° per la parte di sfera che il triangolo copre.

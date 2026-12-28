@@ -38,6 +38,7 @@ themes:
       items: [perspective, points-at-infinity, desargues, shadows, cross-ratio, pascal],
     }
   - { id: transformations, area: movements, items: [two-mirrors, three-mirrors] }
+  - { id: solids, area: movements, items: [regular-solids, euler-formula] }
   - { id: later, area: beyond, items: [parallel-transport, gauss-bonnet, tilings] }
 
 cards:
@@ -47,7 +48,7 @@ cards:
 
   gauss-bonnet:
     levels: [4]
-    start: [i32/other-spaces]
+    start: [i32/other-spaces, euler-formula/proof]
 
   tilings:
     levels: [4]

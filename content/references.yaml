@@ -574,3 +574,10 @@ thm.golden-diagonal:
   lesson: pentagon
   uses: [prop.I.32, prop.VI.4]
   sources: [{ source: petrunin-2025, at: { it: 'Esercizio 19.9, p. 171' }, register: F-187 }]
+
+thm.girard:
+  kind: proposition
+  label: { it: Formula di Girard }
+  lesson: spherical-triangles
+  uses: [prop.I.15]
+  sources: [{ source: petrunin-2025, at: { it: 'Lemma 16.1, pp. 132–133' }, register: F-41 }]

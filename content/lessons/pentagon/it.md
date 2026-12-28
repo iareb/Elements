@@ -54,6 +54,8 @@ Trascina A per girarlo e ingrandirlo.
 
 Anche il pentagono piccolo ha le sue diagonali, che formano un’altra stella, con un pentagono ancora più piccolo. Non si finisce mai. Tienilo a mente: tornerà utile.
 
+Con dodici pentagoni regolari si può chiudere un solido, il dodecaedro: lo trovi in [Solo cinque](#/regular-solids).
+
 ## question corner
 
 Le due diagonali che partono da A dividono il pentagono in tre triangoli. Quanti gradi misura ogni angolo del pentagono?
