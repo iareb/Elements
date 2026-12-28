@@ -48,7 +48,7 @@ scenes:
       AB: { segment: [A, B] }
       CD: { segment: [C, D] }
 
-  # CD carried onto AB from A, as a strip of paper does: FE is the strip
+  # CD carried onto the ray from A through B, as a strip of paper does
   carry:
     space: euclidean
     grid: none
@@ -60,9 +60,8 @@ scenes:
     objects:
       AB: { segment: [A, B] }
       CD: { segment: [C, D] }
-      F: { along: { from: A, direction: [A, B], times: 0 } }
       E: { along: { from: A, direction: [A, B], length: CD } }
-      FE: { segment: [F, E] }
+      AE: { segment: [A, E] }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
       - { when: { coincident: [C, D] }, response: keep-last-valid }
@@ -74,7 +73,7 @@ scenes:
     points:
       A: { at: [0, 0] }
       R: { at: [8, 0] }
-      B: { at: [6, 0], movable: true, on: ruler }
+      B: { at: [6.5, 0], movable: true, on: ruler }
       U: { at: [0, 1.2] }
       V: { at: [1, 1.2] }
       T1: { at: [1, 0.16] }
@@ -221,10 +220,16 @@ scenes:
     points:
       A: { at: [-2, -1], movable: true }
       B: { at: [1, -1], movable: true }
-      C: { at: [-1, 1], movable: true }
+      C: { at: [3, 1], movable: true }
     objects:
       M: { along: { from: B, direction: [B, C], times: 0.5 } }
       D: { turn: { point: A, around: M, by: 180 } }
+      base: { line: [A, B], role: auxiliary }
+      R: { mirror: { point: C, in: [A, B] } }
+      H: { along: { from: C, direction: [C, R], times: 0.5 } }
+      T: { along: { from: H, direction: [A, B], times: 0.25 } }
+      CH: { segment: [C, H], role: auxiliary }
+      CHT: { angle: [C, H, T], right: true }
       AB: { segment: [A, B] }
       BC: { segment: [B, C] }
       CA: { segment: [C, A] }
@@ -274,12 +279,12 @@ sections:
     kind: exploration
     level: 1
     scene: carry
-    show: [AB, CD, FE, E]
-    quiet: [F]
-    equal: [[CD, FE]]
-    arrive: { FE: CD }
+    show: [AB, CD, AE, E]
+    equal: [[CD, AE]]
+    arrive: { AE: CD }
     questions:
       - { id: before-b, choose: [ab, cd], answer: ab }
+    register: [V-165]
   - id: units
     kind: exploration
     level: 1
@@ -290,6 +295,7 @@ sections:
       - { values: [UV, AB] }
     questions:
       - { id: half-unit, number: { answer: 12 } }
+    register: [V-165]
   - id: cover
     kind: exploration
     level: 1
@@ -330,7 +336,8 @@ sections:
       ]
     questions:
       - { id: larger-rug, touch: [rectangle, ell], answer: rectangle, is: largest }
-    register: [F-76, V-32]
+      - { id: more-border, touch: [rectangle, ell], answer: ell }
+    register: [F-76, V-32, V-165]
   - id: fence
     kind: exploration
     level: 1
@@ -366,16 +373,24 @@ sections:
     kind: exploration
     level: 2
     scene: half
-    show: [AB, BC, CA, BD, DC, ABC, turned]
-    quiet: [M, X, Y, Z]
+    show: [base, AB, BC, CA, BD, DC, ABC, turned, M, CH, CHT, H]
+    quiet: [R, T, X, Y, Z]
     equal: [[ABC, turned]]
     arrive: { turned: ABC }
     measure:
       - equal: [ABC, DCB]
       - { sum: [ABC, DCB], equals: ABDC }
     questions:
+      - id: half-turn-pair
+        choose: [swapped, fixed, both-centre]
+        answer: swapped
       - { id: one-half, number: { given: [ABDC], answer: ABC, digits: 1 } }
-    register: [V-34]
+      - id: height-foot
+        choose: [side, perpendicular, base]
+        answer: perpendicular
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 35' }, register: F-75 }
+    register: [F-66, F-76, V-34]
   - id: sliding
     kind: exploration
     level: 2
@@ -386,8 +401,8 @@ sections:
     measure:
       - equal: [ABC, ABP]
     questions:
-      - { id: far-away, choose: [grows, the-same, shrinks], answer: the-same }
-    register: [F-74, F-75]
+      - { id: far-away, choose: [grows, the-same, shrinks], answer: the-same, reveal: measures }
+    register: [F-74, F-75, V-166]
   - id: return
     kind: return
     level: 2

@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**5 of 49 reviewed, 44 remaining.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. First steps is now fully reviewed. Only the sample has been revised.
+**5 of 49 reviewed and revised, 44 remaining.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -10,14 +10,14 @@
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
-## Open findings in First steps
+## Revisions in First steps
 
-1. **High, mathematical validity.** Reproduce the collapsed figures (S3), test the parallelogram and half-turn definitions (S1–S2), and compare congruent positions on the slider (M1).
-2. **High, missing reasoning.** Show the outside height before the triangle formula (M2) and distinguish a maximum from a comparison of two trials (M3).
-3. **Medium.** Revisit the fold direction, isosceles construction and repeated lines (S4–S6). Protect predictions, identify the copied length, build square units and separate equivalence from dissection (M4–M7).
-4. **Low.** Vary the paper cut and the dimensions of the shelf (S7, M8).
+- **S1–S7.** The folds and the half-turn now distinguish the general parallelogram from its special cases. The right-angle marker survives H = Q, and collapsed sides and triangles keep the last valid figure. The marked perpendicular, the triangle made by reflection and the two positions of P on one axis each have a check. The return compares a cut on a crease with a hole through four layers.
+- **M1–M8.** The sliding triangles allow congruent cases and reveal the area after the prediction. The height is drawn to the base line, with H beyond B in the initial `half` scene. The square maximises the fenced area because every other rectangle leaves an unused square. The lesson labels the copy AE, builds partial and square units, compares the rugs' borders and returns to a shelf board scaled in one or two directions.
 
-Both sheets include source follow-ups. For M10.5-C, trace the half-turn from `symmetries/turning` to `measuring/half` and the distinction between congruence and area from `figures/same-figure` through `measuring/sliding` to I.47.
+The source register checks the cut on a crease, the copied length, the units and the slider examples. The Proclus anecdote was omitted from `measuring`. The historical passage in `euler-formula/history` had no Heath citation, so the address now introduces a topological invariant with the frame. The old source notes remain in the register for audit. The figure rigidity claim cites Heath's I.8, and I.32 already cites Heath and MacTutor for the surviving report.
+
+For M10.5-C, trace the half-turn from `symmetries/turning` to `measuring/half` and the distinction between congruence and area from `figures/same-figure` through `measuring/sliding` to I.47. Check the vocabulary route for “altezza” in Consulta alongside that work.
 
 ## How to read the sheets
 

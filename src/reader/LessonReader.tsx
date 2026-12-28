@@ -279,13 +279,14 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     if (to) go({ page: 'lesson', address: to, highlight: false })
   })
 
-  // A measure to work out, or to compare by eye, is not written under the figure meanwhile
+  // Hold back readings while the learner predicts, works them out or compares by eye.
   const workingOut =
     !step &&
     section.questions?.some(
       (q) =>
         !answerTo(q) &&
-        (('number' in q && typeof q.number.answer === 'string') ||
+        (q.reveal === 'measures' ||
+          ('number' in q && typeof q.number.answer === 'string') ||
           ('touch' in q && q.is !== undefined)),
     )
   const measures = workingOut

@@ -317,14 +317,12 @@ Per esempio n = 3 e k = 5: 1/5 + 1/3 = 8/15, e 8/15 − 1/2 = 1/30. Quindi E = 3
 Con n = 3 e k = 6 viene 1/6 + 1/3 = 1/2, e non resta niente per 1/E: sono i sei triangoli che coprono il piano.
 
 ## section history
-title: Una lettera del 1750
+title: Dalle misure alla forma
 
-*Storia documentata.* Leonhard Euler, in italiano Eulero, scrive la formula nel 1750 in una lettera all’amico Christian Goldbach. In un primo articolo ammette di non saperla dimostrare. Nel secondo dà una dimostrazione, che però aveva un difetto.
+Immagina che il [telaio](#/euler-formula/hole) sia di gomma. Allungalo da un lato. Che cosa cambia nelle misure? Che cosa succede invece al passaggio nel mezzo?
 
 ### explain
-Eppstein attribuisce a Legendre, nel 1794, una dimostrazione completa con gli angoli sulla sfera. È l’idea che abbiamo seguito qui.
-
-Nel 1813 Lhuilier si accorge che con i buchi la formula cambia. Da domande così è nata una parte nuova della matematica, la **topologia**, che studia ciò che resta uguale quando una forma si piega e si allunga senza strapparla.
+Le lunghezze e gli angoli possono cambiare. Se deformi la superficie senza strapparla né incollarne parti diverse, il passaggio resta. La **topologia** studia proprietà che si conservano durante trasformazioni di questo tipo. La caratteristica di Eulero è un esempio.
 
 ## section kit
 title: Bastano gli stecchini?

@@ -11,7 +11,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 5 | Numerical claims on random figures | Fixed proof figure and counts checked. Five exit positions tested in the moving section. |
 | 6 | Sources and register | Bloch § 3.1, Eppstein, MacTutor and MathWorld. F-193–F-197, F-199, V-155–V-160 and V-163. |
 | 7 | Departures from Euclid | Not due: the formula is not in Euclid |
-| 8 | History | Yes: Euler’s letter of 1750, Legendre, Lhuilier, marked as documented |
+| 8 | History | No historical claims in the revised note at `history`. It now connects the frame to the Euler characteristic as a topological invariant |
 | 9 | Return to reality | Count football seams before using Euler. Check a kit with two cancelling errors. |
 | 10 | Level | Yes: levels 2–4; the proof at 4 |
 | 11 | Palette and layouts | Violet points, gold edges and rose faces. In Chrome the new section fits all three layouts at 375 × 812 and 1366 × 768. Both sliders reached 100% by keyboard in each layout. Checked both themes at 375 × 812, highlighting from V, E, F and the five counts. The earlier phone trial predates this change. Revised sample checked in Chrome at both sizes in all layouts for horizontal page overflow and the bottom of the essential text |

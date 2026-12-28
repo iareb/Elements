@@ -45,12 +45,14 @@ scenes:
       DQ: { segment: [D, Q] }
       BH: { segment: [B, H], role: auxiliary }
       HD: { segment: [H, D], role: auxiliary }
-      QHB: { angle: [Q, H, B], right: true }
+      T: { along: { from: H, direction: [Q, P], times: 0.25 } }
+      THB: { angle: [T, H, B], right: true }
       half: { polygon: [P, A, B, Q] }
       other: { polygon: [P, C, D, Q] }
     degenerate:
       - { when: { collinear: [P, Q, B] }, response: keep-last-valid }
       - { when: { collinear: [P, Q, A] }, response: keep-last-valid }
+      - { when: { coincident: [A, B] }, response: keep-last-valid }
 
   # A rectangle folded along a diagonal: it does not fall on itself (V-24)
   diagonal:
@@ -136,8 +138,8 @@ scenes:
       BC: { segment: [B, C] }
       CD: { segment: [C, D] }
       DA: { segment: [D, A] }
-      OA: { segment: [O, A] }
-      OC: { segment: [O, C] }
+      AC: { segment: [A, C], role: auxiliary }
+      BD: { segment: [B, D], role: auxiliary }
       shape: { polygon: [A, B, C, D] }
       turned: { polygon: [E, F, G, H] }
     degenerate:
@@ -163,6 +165,7 @@ scenes:
       folded: { polygon: [A, C, B] }
     degenerate:
       - { when: { collinear: [M, N, B] }, response: keep-last-valid }
+      - { when: { collinear: [A, B, C] }, response: keep-last-valid }
 
 sections:
   - { id: situation, kind: situation, level: 1 }
@@ -176,15 +179,16 @@ sections:
     kind: exploration
     level: 1
     scene: fold
-    show: [r, PA, AB, BQ, PC, CD, DQ, BH, HD, QHB, half, other]
-    quiet: [P, Q, H]
+    show: [r, PA, AB, BQ, PC, CD, DQ, BH, HD, THB, half, other, H]
+    quiet: [P, Q, T]
     equal: [[BH, HD]]
     arrive: { other: half }
     measure:
       - equal: [BH, HD]
     questions:
       - { id: where-it-goes, choose: [point-a, point-c, point-d], answer: point-d }
-    register: [V-20]
+      - { id: tilted-fold, choose: [oblique, perpendicular, fixed], answer: perpendicular }
+    register: [F-66, V-20]
   - id: diagonal
     kind: exploration
     level: 1
@@ -219,7 +223,7 @@ sections:
     kind: exploration
     level: 1
     scene: turning
-    show: [AB, BC, CD, DA, turned, O]
+    show: [AB, BC, CD, DA, AC, BD, turned, O]
     quiet: [E, F, G, H]
     arrive: { turned: shape, O: O }
     measure:
@@ -227,7 +231,7 @@ sections:
       - equal: [BC, DA]
     questions:
       - { id: by-turning, choose: [can, cannot], answer: can, reveal: figure }
-    register: [V-24]
+    register: [F-66, V-24]
   - id: isosceles
     kind: exploration
     level: 1
@@ -241,10 +245,11 @@ sections:
       - equal: [ABC, ACB]
     questions:
       - { id: angle-in-b, choose: [on-a, on-c, outside], answer: on-c, reveal: figure }
-    register: [F-52, V-20]
+    register: [F-52, F-66, F-198, V-20]
   - id: return
     kind: return
     level: 1
     questions:
       - { id: two-folds, number: { answer: 4 } }
-    register: [V-25]
+      - { id: on-crease, number: { answer: 2 } }
+    register: [V-25, V-164]

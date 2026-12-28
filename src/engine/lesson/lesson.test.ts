@@ -1267,6 +1267,33 @@ describe('the lesson on symmetries', () => {
       ),
     ).toEqual([1, 2, 0, 2])
   })
+
+  it('keeps the right-angle marker at Q and rejects collapsed figures', () => {
+    const space = spaceOf('euclidean')
+    const at = (name: string, moved: Record<string, { x: number; y: number }>) => {
+      const scene = scenes[name]!
+      return evaluate(space, scene, { ...defaultPositions(space, scene), ...moved })
+    }
+
+    for (const x of [-1, 1]) {
+      const fold = at('fold', { A: { x: 1.1 * x, y: 1.8 }, B: { x, y: -1.8 } })
+      if (!fold.ok) throw new Error(fold.reason)
+      expect(fold.degenerate).toBeUndefined()
+      expect(sizeOf(fold.figure, 'THB')).toBeCloseTo(90, 12)
+      const triangle = at('isosceles', { B: { x, y: -1.2 } })
+      expect(triangle).toMatchObject({ ok: true })
+      if (triangle.ok) expect(triangle.degenerate).toBeUndefined()
+    }
+
+    expect(at('fold', { A: { x: -2, y: 0.5 } })).toMatchObject({
+      ok: true,
+      degenerate: 'keep-last-valid',
+    })
+    expect(at('isosceles', { A: { x: 0, y: -1.2 } })).toMatchObject({
+      ok: true,
+      degenerate: 'keep-last-valid',
+    })
+  })
 })
 
 describe('the lesson on measuring', () => {
@@ -1304,11 +1331,48 @@ describe('the lesson on measuring', () => {
     expect([area(rugs, 'ell'), outline(rugs, 'ell')]).toEqual([11, 16])
   })
 
+  it('carries CD to the oblique ray from A, whether E falls before, at or beyond B', () => {
+    for (const [x, y, length] of [
+      [1.5, 2, 2.5],
+      [3, 4, 5],
+      [4.5, 6, 7.5],
+    ] as const) {
+      const figure = figureOf('carry', {
+        A: { x: 0, y: 0 },
+        B: { x: 3, y: 4 },
+        C: { x: 1, y: 0 },
+        D: { x: 1, y: length },
+      })
+      expect(figure.get('E')).toMatchObject({ kind: 'point', at: { x, y } })
+      expect(sizeOf(figure, 'AE')).toBeCloseTo(sizeOf(figure, 'CD')!, 12)
+    }
+  })
+
   it('encloses most grass with a square', () => {
     const field = (x: number) => area(figureOf('fence', { B: { x, y: 0 } }), 'field')!
     expect(field(1)).toBeCloseTo(5, 12)
     expect(field(3)).toBeCloseTo(9, 12)
+    expect(field(3.5)).toBeCloseTo(8.75, 12)
     for (const x of [0.5, 2, 2.9, 3.1, 4, 5.5]) expect(field(x)).toBeLessThan(9)
+  })
+
+  it('measures an outside height and compares congruent and stretched positions on the slider', () => {
+    const half = figureOf('half', { C: { x: 3, y: 1 } })
+    expect(half.get('H')).toMatchObject({ kind: 'point', at: { x: 3, y: -1 } })
+    expect(sizeOf(half, 'CH')).toBeCloseTo(2, 12)
+    expect(sizeOf(half, 'CHT')).toBeCloseTo(90, 12)
+    expect(area(half, 'ABC')).toBeCloseTo(3, 12)
+    expect(area(half, 'ABDC')).toBeCloseTo(6, 12)
+
+    const at = (x: number) => figureOf('sliding', { P: { x, y: 1 } })
+    const reflected = at(0)
+    expect(sizeOf(reflected, 'AP')).toBeCloseTo(sizeOf(reflected, 'BC')!, 12)
+    expect(sizeOf(reflected, 'BP')).toBeCloseTo(sizeOf(reflected, 'AC')!, 12)
+    expect(area(at(-1), 'ABP')).toBeCloseTo(3, 12)
+    const beyond = at(2)
+    expect(area(beyond, 'ABP')).toBeCloseTo(3, 12)
+    expect(outline(beyond, 'ABP')).toBeGreaterThan(outline(beyond, 'ABC')!)
+    expect(sections.find((s) => s.id === 'sliding')?.questions?.[0]?.reveal).toBe('measures')
   })
 
   it('marks equal areas with the first pattern', () => {

@@ -336,9 +336,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
 
   scene.degenerate?.forEach((rule, i) => {
     const names = 'coincident' in rule.when ? rule.when.coincident : rule.when.collinear
-    for (const n of names)
-      if (!(n in scene.points))
-        report(['degenerate', i, 'when'], `${n} is not a free point of this scene`)
+    for (const n of names) need(['degenerate', i, 'when'], n, ['point'], 'the point')
   })
   return problems
 }

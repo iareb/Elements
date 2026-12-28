@@ -326,7 +326,7 @@ export function evaluate<P>(
   const amount = (n: number | string | undefined, otherwise: number): number =>
     (typeof n === 'string' ? amountOf(scene, n) : n) ?? otherwise
 
-  // Degenerate configurations are judged on the free points, before building on them
+  // Judge a configuration as soon as the points of a rule are available.
   const verdict: { degenerate?: Degenerate } = {}
   const halted = () => verdict.degenerate === 'keep-last-valid'
   const judged = new Set<number>()

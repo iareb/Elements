@@ -262,7 +262,7 @@ export const strings = {
   shareOfSphere: (name: string, value: number) => `${name} = ${decimal.format(value)}% della sfera`,
   area: (name: string) => `area ${name}`,
   degenerateKept:
-    'Così i punti coincidono e la costruzione non si può fare: resta la figura di prima. Sposta il punto altrove.',
+    'In questa posizione la figura si schiaccia o alcuni punti coincidono. Resta la figura di prima. Sposta il punto altrove.',
   measuresSuspended:
     'I punti sono allineati: il triangolo è degenere, e le misure di angoli e area sono sospese.',
   cannotConstruct: 'In questa posizione la costruzione non si può fare: resta la figura di prima.',

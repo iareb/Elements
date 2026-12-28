@@ -343,7 +343,6 @@ sections:
     questions:
       - { id: with-a-hole, choose: [two, less, more], answer: less, reveal: figure }
     sources:
-      - { source: mactutor-topology, at: { it: 'A history of Topology' }, register: F-196 }
       - { source: mathworld-euler, at: { it: 'Formule 1 e 2' }, register: F-199 }
     register: [V-159, V-163]
   - id: five-again
@@ -354,8 +353,11 @@ sections:
     kind: note
     level: 3
     sources:
-      - { source: mactutor-topology, at: { it: 'A history of Topology' }, register: F-196 }
-      - { source: eppstein-euler, at: { it: 'pagina iniziale' }, register: F-194 }
+      - {
+          source: mathworld-euler,
+          at: { it: 'Caratteristica di Eulero e genere, formule 1 e 2' },
+          register: F-199,
+        }
   - id: kit
     kind: activity
     level: 2

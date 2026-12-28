@@ -381,7 +381,7 @@ describe('checking a scene', () => {
         A: { segment: ['A', 'B'] },
         X: { intersection: ['cA', 'cA'], pick: { 'left-of': ['A', 'B'] } },
       },
-      degenerate: [{ when: { coincident: ['A', 'C'] }, response: 'keep-last-valid' }],
+      degenerate: [{ when: { coincident: ['A', 'cA'] }, response: 'keep-last-valid' }],
     })
     expect(checkScene(bad).map((p) => `${p.path.join('.')}: ${p.message}`)).toEqual([
       'objects.C: the curve cA is not defined above',
@@ -389,7 +389,7 @@ describe('checking a scene', () => {
       'objects.AB: the endpoint cA should be a point, but it is a circle',
       'objects.A: the name A is used twice in this scene',
       'objects.X: X is where cA meets itself: name two different curves',
-      'degenerate.0.when: C is not a free point of this scene',
+      'degenerate.0.when: the point cA should be a point, but it is a circle',
     ])
   })
 

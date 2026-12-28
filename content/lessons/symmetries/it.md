@@ -57,15 +57,13 @@ La linea tratteggiata è la piega. Guarda la metà a sinistra: si ribalta e va a
 Trascina A o B: dall’altra parte il punto compagno si muove insieme.
 
 ### explain
-Ogni punto ha un compagno dall’altra parte della piega. Per trovarlo parti dal punto, vai dritto verso la piega, attraversala e prosegui di altrettanto.
+Per trovare il compagno D di B, parti da B e raggiungi la piega ad angolo retto. Il quadratino segna l’angolo retto in H. Prosegui dritto dall’altra parte finché HD è lungo quanto BH, come indicano i trattini.
 
 E i punti che stanno proprio sulla piega? Non si muovono: sono compagni di se stessi.
 
 Trascina A lontano dalla piega: si allontana anche il compagno, dalla parte opposta.
 
 ### more
-Un punto e il suo compagno stanno alla stessa distanza dalla piega. Il segmento che li unisce la attraversa ad angolo retto.
-
 È quello che fa uno specchio: se ti avvicini, la tua immagine si avvicina anche lei.
 
 Più avanti lo specchio farà risparmiare dei conti: [Allo specchio](#/unit-circle/mirrors). E con due pieghe, una dopo l’altra, succede una cosa inattesa: [Due specchi](#/two-mirrors).
@@ -75,22 +73,32 @@ point-a: Su A
 point-c: Su C
 point-d: Su D
 
-Pieghi il foglio lungo la linea tratteggiata. Dove va a finire B?
+Inclina il foglio insieme alla piega. Dove va a finire B se pieghi lungo la linea tratteggiata?
 
 ### answer
-Su D. B e D sono alla stessa altezza e alla stessa distanza dalla piega.
+Su D. Il tratto da B a D attraversa la piega ad angolo retto, e H sta a metà.
+
+## question tilted-fold
+oblique: Dall’altra parte, a distanza BH da H, lungo un tratto obliquo
+perpendicular: Dall’altra parte, a distanza BH da H, lungo la perpendicolare alla piega
+fixed: Resta in B
+
+Su un foglio disegna una piega inclinata. Segna un punto B fuori dalla piega e chiama H il punto dove la perpendicolare da B incontra la piega. Dove arriva B quando pieghi?
+
+### answer
+Sul prolungamento di BH, dall’altra parte, alla stessa distanza da H. Prova anche con un punto sulla piega e guarda come resta fermo.
 
 ## section diagonal
 title: Pieghe che ingannano
 
-Un rettangolo si può piegare a metà in due modi: per il lungo e per il largo. Tutte e due le pieghe sono assi di simmetria.
+Prendi un rettangolo più lungo che largo. Le pieghe a metà per il lungo e per il largo sono assi di simmetria.
 
 C’è anche la diagonale, che unisce due angoli opposti e divide il rettangolo in due triangoli uguali.
 
 ### explain
 Qui c’è una trappola. «Divide in due parti uguali» e «è un asse di simmetria» sembrano la stessa frase, ma non lo sono.
 
-Per un asse non basta che le due parti siano uguali. Devono anche andare una sopra l’altra *piegando*. Guarda la figura grigia, che è il rettangolo piegato: non coincide con quello di partenza.
+Per un asse non basta che le due parti siano uguali. Devono anche andare una sopra l’altra *piegando*. Immagina di ricalcare tutto il rettangolo su carta trasparente e ribaltare il foglietto intorno alla diagonale. Se il contorno grigio della copia esce dall’originale, le due metà non combaciano.
 
 Se il rettangolo fosse un quadrato, invece, la diagonale andrebbe bene.
 
@@ -106,14 +114,14 @@ No. I due triangoli sono uguali, ma piegando non finiscono uno sopra l’altro: 
 ## section square
 title: Una piega che gira
 
-Trascina P: la piega gira intorno al centro del quadrato. La figura grigia è il quadrato piegato.
+Trascina P per far girare la piega intorno al centro del quadrato. Il contorno grigio mostra tutta la copia ribaltata, come il ricalco del rettangolo.
 
-Quando il quadrato piegato va esattamente sopra l’altro, la piega è un asse di simmetria.
+Quando la copia va esattamente sopra l’originale, la piega è un asse di simmetria.
 
 ### explain
 Muovi P piano, e guarda quanto la figura grigia esce dal quadrato. A volte molto, a volte poco. Un asse è una posizione in cui non resta fuori niente, nemmeno un angolino.
 
-Non fermarti al primo che trovi: continua il giro, e tieni il conto.
+Quando trovi una piega che funziona, porta P all’altra estremità della stessa linea. La piega è la stessa. Conta ogni linea una volta sola.
 
 ### more
 E un cerchio? Qualunque piega passi per il centro va bene: i suoi assi sono infiniti.
@@ -140,48 +148,46 @@ E ricorda la trappola di prima: due metà uguali non bastano. Se hai un dubbio r
 Una sola di queste figure non ha nessun asse di simmetria. Qual è?
 
 ### answer
-Il parallelogramma in basso a sinistra. Comunque lo pieghi, qualcosa resta fuori. Il triangolo ha un asse, il rettangolo e il rombo ne hanno due.
+È la figura in basso a sinistra, il parallelogramma con due lati vicini di lunghezze diverse e nessun angolo retto. Quali altre due figure hanno i lati opposti paralleli? Anche il rettangolo e il rombo sono [parallelogrammi](#/figures/quadrilaterals), e qui hanno due assi ciascuno. Il triangolo ne ha uno.
 
 ## section turning
 title: Girare invece di piegare
 
-Il parallelogramma non ha pieghe buone. Ma un foglio si può anche girare, tenendo fermo un punto con un dito.
+La figura inclinata di prima non aveva assi. Prova ora a farla girare intorno al punto O, dove si incrociano le diagonali.
 
 ### explain
 Piegare e girare sono due movimenti diversi. Piegando, il foglio si ribalta, e quello che stava sopra va sotto. Girando, il foglio resta sempre dalla stessa parte.
 
-Il punto che tieni fermo conta molto. Se lo scegli in un angolo, la figura va a finire da un’altra parte. Il punto giusto è quello dove si incrociano le due diagonali.
+O sta a metà tra A e C e tra B e D. Con mezzo giro intorno a O, A e C si scambiano di posto, e così B e D.
+
+Un punto è **centro di simmetria** se, girando la figura di mezzo giro intorno a quel punto, la figura torna su se stessa.
 
 ### more
-Il punto fermo, O, si chiama **centro di simmetria**.
-
 Girare e piegare sono più vicini di quanto sembri: [un giro è fatto di due specchi](#/two-mirrors/crossing).
 
-Altre figure tornano su se stesse con meno di mezzo giro. A un triangolo con i lati tutti uguali basta un terzo di giro, a un quadrato un quarto.
+Prova un quadrato e un triangolo con tre lati uguali. Gira ciascuno intorno al suo centro di mezzo giro. Nel quadrato ogni vertice arriva su quello opposto. Nel triangolo le punte cadono fra quelle di partenza. Un quarto di giro funziona per il quadrato e un terzo per il triangolo.
 
 ## question by-turning
 can: Sì
 cannot: No
 
-Girando un parallelogramma, senza ribaltarlo, lo si può rimettere esattamente sopra se stesso prima di fare un giro intero?
+Mezzo giro intorno a O basta a riportare il parallelogramma esattamente su se stesso?
 
 ### answer
-Sì, con mezzo giro intorno al suo centro O. Ogni lato finisce al posto di quello di fronte. Trascina A o B: funziona con ogni parallelogramma.
+Sì. Ogni lato finisce al posto di quello opposto. Trascina A per raddrizzare la figura fino a ottenere un rettangolo. Compaiono due assi, e il mezzo giro funziona ancora.
 
 ## section isosceles
 title: Un triangolo da piegare
 
-Un triangolo isoscele ha due lati uguali. Qui sono AB e AC. Immagina di piegarlo lungo la linea che parte da A e taglia BC a metà.
+Piega un foglio e segna un punto A sulla piega. Fai un forellino in B, lontano dalla piega, e apri il foglio. Chiama C il secondo foro. Unisci A, B e C. Che cosa succede ad A quando richiudi il foglio?
 
 ### explain
-La piega parte da A, dove si incontrano i due lati uguali. I due lati partono dalla stessa punta, con la stessa inclinazione rispetto alla piega, e sono lunghi uguali. Per questo il lato AB va a coprire AC, e B arriva su C.
-
-Se i due lati fossero diversi, la piega non funzionerebbe: una delle due punte resterebbe fuori.
+A resta fermo sulla piega e B arriva su C, quindi AB si sovrappone ad AC e ha la stessa lunghezza. Un triangolo con almeno due lati uguali si chiama [isoscele](#/figures/triangles). Qui prendiamo BC come base. Se tutti e tre i lati sono uguali, puoi scegliere qualunque lato come base e partire dalla punta di fronte.
 
 ### more
 Trascina A e B: il triangolo cambia, ma i due angoli restano uguali fra loro.
 
-Vederlo con la carta non è ancora una dimostrazione. Quella la trovi nella lezione «Gli angoli alla base», la I.5 di Euclide.
+Ora parti da un triangolo con AB e AC uguali e prova a piegarlo da A al punto medio di BC. Ti aspetti che le punte coincidano? Per la dimostrazione che gli angoli alla base sono uguali, apri [Gli angoli alla base](#/i5/statement).
 
 ## question angle-in-b
 on-a: Sull’angolo in A
@@ -191,21 +197,28 @@ outside: Fuori dal triangolo
 Pieghi lungo quella linea. Dove va a finire l’angolo in B?
 
 ### answer
-Sull’angolo in C, e lo copre esattamente. Quindi i due angoli sono uguali.
+Sull’angolo in C. A resta sulla piega, quindi BA va su CA e BC su CB. I due angoli combaciano.
 
 ## section return
 title: Dove lo ritrovi
 
-La stessa idea serve per i fiocchi di neve di carta. Più volte pieghi il foglio, più copie ottieni con un taglio solo.
+La stessa idea serve per i fiocchi di neve di carta. Il numero di copie dipende dagli strati che tagli e da dove fai il taglio.
 
 ### explain
-Un taglio fatto lontano dalle pieghe passa per tutti gli strati di carta. Un buco fatto proprio su una piega si conta in un altro modo: quando apri, le sue due metà si uniscono in un buco solo.
+Conta gli strati nel punto del taglio. Se il buco attraversa una piega, quando la apri le due metà ai suoi lati formano un solo buco.
 
 Se il risultato non è quello che ti aspettavi, ripiega il foglio e guarda quanti strati c’erano in quel punto.
 
 ## question two-folds
 
-Pieghi un foglio in due, poi ancora in due. Fai un solo buco, lontano dalle pieghe. Quanti buchi trovi quando lo apri?
+Pieghi un foglio a metà e poi ancora a metà, con la seconda piega ad angolo retto rispetto alla prima. Fai un buco nei quattro strati, lontano dalle pieghe. Quanti buchi trovi quando lo apri?
 
 ### answer
 Sono 4: ogni piega raddoppia gli strati di carta, quindi 2 e poi 4.
+
+## question on-crease
+
+Su un altro foglio ripeti le due pieghe. Ritaglia un piccolo semicerchio sul bordo di una sola piega, lontano dall’altra piega e dai bordi liberi. Quanti buchi interi trovi aprendo tutto?
+
+### answer
+Due. Quando apri la piega su cui hai tagliato, due semicerchi vicini si uniscono in un buco. Sull’altra metà del foglio succede lo stesso.

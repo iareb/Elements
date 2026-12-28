@@ -519,11 +519,12 @@ F-74:
 F-75:
   claim: >-
     From I.35 on Euclid calls equal also figures with the same area and not the same form, with no
-    word on the change; he defines equality nowhere. Legendre called such figures equivalent. By
-    I.37 triangles on the same base and in the same parallels are equal in this sense.
+    word on the change; he defines equality nowhere. Legendre called such figures equivalent.
+    By I.35 parallelograms on the same base and in the same parallels are equal in this sense,
+    and by I.37 so are triangles.
   status: checked
   sources:
-    - { source: heath-1908-1, at: 'note on I.35, pp. 327–328; I.37, p. 332' }
+    - { source: heath-1908-1, at: 'I.35 and note, pp. 327–328; I.37, p. 332' }
 
 F-76:
   claim: >-
@@ -1511,6 +1512,8 @@ V-33:
   status: checked
   how: >-
     With one side x the other is 6 − x, and x(6 − x) = 9 − (x − 3)², which is largest for x = 3.
+    Equivalently, cut a 3 by d strip from the square. A piece of length 3 − d from that strip
+    extends the remaining rectangle by d, leaving a d by d square. For d = 0.5 the area is 8.75.
 
 V-34:
   claim: >-
@@ -2838,3 +2841,36 @@ V-163:
   status: checked
   how: >-
     All four rim edges remain on the adjacent faces. For the prism, each of two pentagons contributes five vertices and five edges, with five more edges joining them. The 30 side occurrences require 15 edges. Both 10 − 15 + 7 and 9 − 14 + 7 give 2.
+
+V-164:
+  claim: >-
+    After two perpendicular half-folds, a small semicircular cut centred on just one crease
+    produces two complete holes when the sheet is opened.
+  status: checked
+  how: >-
+    Undo the other fold first. It copies the cut to a second position on the same crease.
+    Opening that crease pairs the two halves at each position. The cut stays clear of the
+    other crease and all free edges, so the two holes stay separate.
+
+V-165:
+  claim: >-
+    The copied segment AE has length CD. Six copies and half a copy of UV measure 6.5 units.
+    A table six pencils long takes twelve pencils half that length.
+    A 3 m by 2 m rectangle contains six squares of side 1 m
+    or twenty-four 0.5 m squares.
+  status: checked
+  how: >-
+    AE is laid off from A in direction AB with the length of CD (compare Heath, I.2–3).
+    A length of six full pencils contains twice as many half-length pencils. Each metre
+    square splits into four half-metre-by-half-metre squares. The same row count gives areas
+    6, 12 and 24 in square units for the three shelf boards.
+
+V-166:
+  claim: >-
+    The sliding triangles at P = (0, 1) and C = (−1, 1) are mirror images. The triangle
+    at P = (2, 1) has the same area and a larger perimeter than the one at C.
+  status: checked
+  how: >-
+    Reflection in x = −0.5 exchanges A with B and C with (0, 1). The base is 3 and the
+    height is 2 throughout. At (2, 1), one sloping side has length sqrt(5), unchanged from
+    one at C, and the other has length sqrt(20) instead of sqrt(8).

@@ -535,8 +535,8 @@ export const questionDef = z.union([
       id,
       choose: z.array(id).min(2),
       answer: id,
-      /** The section's figure appears only once the question is answered */
-      reveal: z.literal('figure').optional(),
+      /** The figure or just its measurements appear once the question is answered */
+      reveal: z.enum(['figure', 'measures']).optional(),
     })
     .superRefine((q, ctx) => {
       if (!q.choose.includes(q.answer))
@@ -647,10 +647,16 @@ export const sectionDef = z
         message: 'use either scene or scenes, not both',
         path: ['scenes'],
       })
-    if (s.questions?.some((q) => q.reveal) && !s.show)
+    if (s.questions?.some((q) => q.reveal === 'figure') && !s.show)
       ctx.addIssue({
         code: 'custom',
         message: 'a question can reveal the figure only in a section that shows one',
+        path: ['questions'],
+      })
+    if (s.questions?.some((q) => q.reveal === 'measures') && (!s.show || !s.measure?.length))
+      ctx.addIssue({
+        code: 'custom',
+        message: 'a question can reveal measurements only in a section that shows them',
         path: ['questions'],
       })
     if ((s.show || s.steps) && !s.scene && !s.scenes)
