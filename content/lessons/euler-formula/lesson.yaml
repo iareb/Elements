@@ -1,12 +1,19 @@
 # yaml-language-server: $schema=../../schema/lesson.schema.json
 # Corners, sides and faces of a solid: V − E + F = 2, counted, proved on the sphere with Girard's
-# formula, and what a hole does to it. On the sphere A, B, C, D are the corners of a cube above and
+# formula, and what a hole does to it. V, E and F are the corners, edges and faces of each solid:
+# violet, gold and rose all along, as are the angles at a corner and in a face in the proof. On the sphere A, B, C, D are the corners of a cube above and
 # P, Q, R, S those below them; each face has one diagonal. Text in it.md.
 
 id: euler-formula
 order: 974
 
 entries:
+  - id: polyhedron-parts
+    kind: definition
+    topic: figures
+    target: three-words
+    sources:
+      - { source: bloch-2015, at: { it: '§ 3.1, figura 3.1.1' }, register: F-197 }
   - id: euler-formula
     kind: proposition
     target: statement
@@ -25,35 +32,83 @@ scenes:
     space: solid
     facing: [22, -65]
     points: { O: { at: [0, 0, 0] } }
-    objects: { S: { solid: { is: tetrahedron, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: tetrahedron, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   cube:
     <<: *one
-    objects: { S: { solid: { is: cube, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: cube, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   pyramid:
     <<: *one
-    objects: { S: { solid: { is: pyramid, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: pyramid, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   prism:
     <<: *one
-    objects: { S: { solid: { is: prism, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: prism, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   cut-cube:
     <<: *one
     facing: [28, 30]
-    objects: { S: { solid: { is: cut-cube, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: cut-cube, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   dodecahedron:
     <<: *one
-    objects: { S: { solid: { is: dodecahedron, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: dodecahedron, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   football:
     <<: *one
-    objects: { S: { solid: { is: ball, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: ball, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   frame:
     <<: *one
     facing: [48, -65]
-    objects: { S: { solid: { is: frame, at: O, size: 2 } } }
+    objects:
+      S: { solid: { is: frame, at: O, size: 2 } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
   blown:
     <<: *one
     counts:
       air: { at: 0, from: 0, to: 100, as: round, by: 5 }
-    objects: { S: { solid: { is: cube, at: O, size: 2, round: air } } }
+    objects:
+      S: { solid: { is: cube, at: O, size: 2, round: air } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
+
+  # The same cube taken to pieces: how far, by a slider
+  loose:
+    <<: *one
+    facing: [26, -62]
+    counts:
+      gap: { at: 0, from: 0, to: 100, as: apart, by: 5 }
+    objects:
+      S: { solid: { is: cube, at: O, size: 2, apart: gap } }
+      V: { pieces: { of: S, are: corners } }
+      E: { pieces: { of: S, are: edges } }
+      F: { pieces: { of: S, are: faces } }
 
   sphere:
     space: sphere
@@ -99,11 +154,21 @@ scenes:
 
 sections:
   - { id: situation, kind: situation, level: 2 }
+  - id: three-words
+    kind: exploration
+    level: 2
+    scene: loose
+    show: [V, E, F]
+    parts: [[V], [E], [F]]
+    questions:
+      - { id: finger, choose: [corner, edge, face], answer: edge }
+    register: [F-197, V-156]
   - id: count
     kind: activity
     level: 2
     scene: cube
-    show: [S]
+    show: [V, E, F]
+    parts: [[V], [E], [F]]
     questions:
       - { id: cube-edges, number: { answer: 12 } }
     register: [V-156]
@@ -111,7 +176,8 @@ sections:
     kind: exploration
     level: 2
     scenes: [cube, tetrahedron, pyramid, prism, cut-cube]
-    show: [S]
+    show: [V, E, F]
+    parts: [[V], [E], [F]]
     measure:
       - { scene: cube, counted: S, gives: 2 }
       - { scene: tetrahedron, counted: S, gives: 2 }
@@ -123,7 +189,8 @@ sections:
     kind: statement
     level: 2
     scene: dodecahedron
-    show: [S]
+    show: [V, E, F]
+    parts: [[V], [E], [F]]
     measure:
       - { counted: S, gives: 2 }
     questions:
@@ -133,7 +200,8 @@ sections:
     kind: exploration
     level: 3
     scene: blown
-    show: [S]
+    show: [V, E, F]
+    parts: [[V], [E], [F]]
     measure:
       - { counted: S, gives: 2 }
     register: [F-195, V-157]
@@ -150,12 +218,12 @@ sections:
       - id: cut
         show: [AB, BC, CD, DA, PQ, QR, RS, SP, AP, BQ, CR, DS, AC, AQ, AS, BR, CS, PR]
         quiet: [A, B, C, D, P, Q, R, S]
-        parts: [[AC, AQ, AS, BR, CS, PR]]
+        parts: [[], [AC, AQ, AS, BR, CS, PR]]
         refs: [step.blow-up]
       - id: three-sides
         show: [AB, BC, CD, DA, PQ, QR, RS, SP, AP, BQ, CR, DS, AC, AQ, AS, BR, CS, PR, ABQ, AQP]
         quiet: [C, D, R, S]
-        parts: [[ABQ], [AQP]]
+        parts: [[], [AQ], [ABQ, AQP]]
         highlight: [AQ]
         refs: [step.cut]
       - id: corners
@@ -218,7 +286,7 @@ sections:
             BQA,
           ]
         quiet: [C, D, P, R, S]
-        parts: [[QAB], [QBA], [BQA]]
+        parts: [[], [], [QAB, QBA, BQA]]
         refs: [step.cut, thm.girard]
         measure:
           - { values: [QAB, QBA, BQA], total: true }
@@ -231,7 +299,8 @@ sections:
     kind: exploration
     level: 4
     scene: frame
-    show: [S]
+    show: [V, E, F]
+    parts: [[V], [E], [F]]
     measure:
       - { counted: S, gives: 0 }
     questions:
@@ -253,7 +322,8 @@ sections:
     kind: return
     level: 2
     scene: football
-    show: [S]
+    show: [V, E, F]
+    parts: [[V], [E]]
     questions:
       - { id: seams, number: { answer: 90 } }
       - { id: meeting-points, number: { answer: 60 } }

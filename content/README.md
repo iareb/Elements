@@ -297,6 +297,16 @@ measure:
 
 The solids are `tetrahedron`, `cube`, `octahedron`, `dodecahedron`, `icosahedron`, `bipyramid`, `pyramid`, `prism`, `cut-cube`, `ball` (pentagons and hexagons) and `frame` (with a hole, so it neither opens nor blows up). `split: true` cuts the faces into triangles.
 
+To take a cube apart, use `apart: gap` on the solid and `gap: { at: 0, from: 0, to: 100, as: apart, by: 5 }` in `counts`. Choose only one of `open`, `round` and `apart`. To colour the pieces separately, define these objects after the solid `S`:
+
+```yaml
+V: { pieces: { of: S, are: corners } }
+E: { pieces: { of: S, are: edges } }
+F: { pieces: { of: S, are: faces } }
+```
+
+Use `show: [V, E, F]` and `parts: [[V], [E], [F]]`. The slider follows the pieces. Measure the whole with `counted: S` and the counts take the colours of the pieces.
+
 Segments, lines, polygons, angles, `along`, `carry` and `intersection` work as in the plane; circles, turns and mirrors do not. A section or a step can say `facing: [height, side]`, or `from-eye: true` to be seen from the eye, where the scene becomes the flat drawing; a button goes in and out. Two measures serve here and in the plane:
 
 ```yaml

@@ -67,6 +67,9 @@ export type Value<P> =
       reach: number
       closed: boolean
       dark: number[]
+      apart?: true
+      /** Only its corners, its sides or its faces */
+      are?: 'corners' | 'edges' | 'faces'
       round?: { edges: { at: P; out: [Vec3, Vec3] }[][]; skin: P[] }
     }
   /** `sides`: the way along each one, when a corner is at infinity */
@@ -178,7 +181,7 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     else if ('ring' in def || 'shadow' in def) kinds.set(name, 'conic')
     else if ('tiles' in def || 'rays' in def) kinds.set(name, 'net')
     else if ('cast' in def) kinds.set(name, kinds.get(def.cast.of) === 'net' ? 'net' : 'point')
-    else if ('solid' in def || 'fan' in def) kinds.set(name, 'solid')
+    else if ('solid' in def || 'fan' in def || 'pieces' in def) kinds.set(name, 'solid')
     else if ('wave' in def) kinds.set(name, 'graph')
     else kinds.set(name, 'polygon')
   }
@@ -241,7 +244,8 @@ export function timesOf(figure: Figure<unknown>, name: string, other: string): n
 export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
   const whole = [scene.radius, scene.roll?.by].filter((n) => n !== undefined)
   const used = names.flatMap((n) => {
-    const def = scene.objects[n]
+    const object = scene.objects[n]
+    const def = object && 'pieces' in object ? scene.objects[object.pieces.of] : object
     if (!def) return []
     const read =
       'row' in def
@@ -255,7 +259,7 @@ export function countsOf(scene: SceneDef, names: readonly string[]): string[] {
               : 'reached' in def
                 ? [def.reached.at]
                 : 'solid' in def
-                  ? [def.solid.open, def.solid.round]
+                  ? [def.solid.open, def.solid.round, def.solid.apart]
                   : 'fan' in def
                     ? [def.fan.count, def.fan.fold]
                     : []
@@ -480,14 +484,18 @@ export function evaluate<P>(
         figure.set(name, { kind: 'net', lines, tiles: [] })
       } else figure.set(name, { kind: 'conic', ...(litBy(v.ring, eye, corners, both) as Lit<P>) })
     } else if ('solid' in def) {
-      const { is, at, size, open, round, split } = def.solid
+      const { is, at, size, open, round, apart, split } = def.solid
       const middle = pointOf(at) as Vec3 | undefined
       if (!middle) continue
-      const shown = { open: amount(open, 0) / 100, round: amount(round, 0) / 100, split }
+      const part = (count?: string) => amount(count, 0) / 100
+      const shown = { open: part(open), round: part(round), apart: part(apart), split }
       figure.set(name, {
         kind: 'solid',
         ...bodyOf(is, middle, size, shown),
       } as Value<unknown> as Value<P>)
+    } else if ('pieces' in def) {
+      const whole = figure.get(def.pieces.of)
+      if (whole?.kind === 'solid') figure.set(name, { ...whole, are: def.pieces.are })
     } else if ('fan' in def) {
       const { sides, count, at, size, fold } = def.fan
       const tip = pointOf(at) as Vec3 | undefined

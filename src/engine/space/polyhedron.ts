@@ -42,6 +42,8 @@ export interface Body {
   closed: boolean
   /** Faces told apart, by their place */
   dark: number[]
+  /** Taken to pieces: each face has sides of its own */
+  apart?: true
   /** Blown up: the edges point by point, each with the way out on its two sides, and points all over */
   round?: { edges: { at: Vec3; out: [Vec3, Vec3] }[][]; skin: Vec3[] }
 }
@@ -296,6 +298,8 @@ export interface Shown {
   round?: number
   /** Its faces cut into triangles */
   split?: boolean
+  /** How far its corners, sides and faces are taken from one another, each away from the middle */
+  apart?: number
 }
 
 /** A solid with its middle in a place, its farthest corners at a distance from it */
@@ -322,6 +326,23 @@ export function bodyOf(name: SolidName, at: Vec3, size: number, shown: Shown = {
     reach: size,
     closed: true,
     dark,
+  }
+  const { apart = 0 } = shown
+  if (apart > 0) {
+    // A corner is farther from the middle than a side, and a side than a face: they come away in this order
+    const away = (ps: Vec3[]): Vec3[] => {
+      const out = minus(mean(ps), at)
+      return ps.map((p) => add(p, out, apart))
+    }
+    return {
+      ...body,
+      corners: body.corners.flatMap((p) => away([p])),
+      edges: body.edges.map((e) => away(e) as [Vec3, Vec3]),
+      faces: body.faces.map(away),
+      reach: size * (1 + apart),
+      closed: false,
+      apart: true,
+    }
   }
   if (!(round > 0)) return body
   const flat = solid.faces.map((f) => f.map((i) => solid.corners[i]!))

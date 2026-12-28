@@ -323,6 +323,16 @@ export function aroundOf(scene: SceneDef, name: string): [number, number] {
   return [n, angleOfRegular(sides)]
 }
 
+/** The names the scene gives to the corners, sides and faces of a solid, in this order */
+export function piecesOf(scene: SceneDef, solid: string): (string | undefined)[] {
+  return (['corners', 'edges', 'faces'] as const).map((are) =>
+    Object.keys(scene.objects).find((n) => {
+      const def = scene.objects[n]!
+      return 'pieces' in def && def.pieces.of === solid && def.pieces.are === are
+    }),
+  )
+}
+
 function close(a: number, b: number): boolean {
   return Math.abs(a - b) <= RELATIVE_TOLERANCE * Math.max(1, Math.abs(a), Math.abs(b))
 }

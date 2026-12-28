@@ -228,7 +228,8 @@ export function draw<P>(
         look,
         state.visible.flatMap((n) => {
           const v = figure.get(n)
-          if (v?.kind === 'solid') return v.round ? [] : (v.faces as unknown as Vec3[][])
+          if (v?.kind === 'solid')
+            return v.round || (v.are && v.are !== 'faces') ? [] : (v.faces as unknown as Vec3[][])
           return v?.kind === 'polygon' && n !== clear ? [v.vertices as unknown as Vec3[]] : []
         }),
       )
@@ -515,9 +516,12 @@ export function draw<P>(
           const className = hue === undefined ? plain : `fill area ${hue}`
           if (d) fills.push({ type: 'path', key: `${name}-${key}`, d, width: 0, className })
         }
+        const has = (what: typeof v.are) => v.are === undefined || v.are === what
         const dot = (p: P, i: number, hidden: boolean) => {
           const { x, y } = place(p)
-          const [r, className] = [SIZES.point * 0.7, hidden ? 'point behind' : 'point']
+          const told = hue === undefined ? '' : ` ${hue}`
+          const className = `point${hidden ? ' behind' : ''}${told}`
+          const r = SIZES.point * (highlighted.has(name) ? 1.5 : told ? 1.1 : 0.7)
           const list = hidden ? behind : points
           list.push({
             type: 'circle',
@@ -540,17 +544,20 @@ export function draw<P>(
               if (last && last.at(-1)!.x === from.x && last.at(-1)!.y === from.y) last.push(end)
               else runs[side].push([from, end])
             })
-          strokes(pathOf(runs.seen), pathOf(runs.hidden))
+          if (has('edges')) strokes(pathOf(runs.seen), pathOf(runs.hidden))
           const outline = hullOf(v.round.skin.map(place))
           const d = `${pathOf([outline])}Z`
-          lines.push({
-            type: 'path',
-            key: `${name}-outline`,
-            d,
-            width: SIZES.rim,
-            className: 'stroke rim',
-          })
-          fill('fill', d)
+          if (has('faces')) {
+            lines.push({
+              type: 'path',
+              key: `${name}-outline`,
+              d,
+              width: SIZES.rim,
+              className: 'stroke rim',
+            })
+            fill('fill', d)
+          }
+          if (!has('corners')) break
           v.corners.forEach((p, i) => {
             const out = v
               .round!.edges.flat()
@@ -559,8 +566,10 @@ export function draw<P>(
           })
           break
         }
-        const { seen, hidden } = straights(v.edges)
-        strokes(seen, hidden)
+        if (has('edges')) {
+          const { seen, hidden } = straights(v.edges)
+          strokes(seen, hidden)
+        }
         // Of a closed solid only what faces the reader; faces laid open show both their sides
         const front = v.faces
           .map((f, i) => ({ f, strong: v.dark.includes(i) }))
@@ -568,13 +577,23 @@ export function draw<P>(
             const s = planeOf(f as unknown as Vec3[])
             return !v.closed || (s !== undefined && inner(s.normal, to) > 0)
           })
-        fill('fill', front.flatMap(({ f, strong }) => (strong ? [] : [flatPiece(f)])).join(''))
-        fill(
-          'dark',
-          front.flatMap(({ f, strong }) => (strong ? [flatPiece(f)] : [])).join(''),
-          true,
-        )
-        if (v.closed)
+        if (has('faces')) {
+          // Faces alone have their outline when they are off the solid, or pointed at from the text
+          if (v.are && (v.apart || state.pointed?.includes(name))) {
+            const sides = front.flatMap(({ f }) =>
+              f.map((p, i): [P, P] => [p, f[(i + 1) % f.length]!]),
+            )
+            const { seen, hidden } = straights(sides)
+            strokes(seen, hidden)
+          }
+          fill('fill', front.flatMap(({ f, strong }) => (strong ? [] : [flatPiece(f)])).join(''))
+          fill(
+            'dark',
+            front.flatMap(({ f, strong }) => (strong ? [flatPiece(f)] : [])).join(''),
+            true,
+          )
+        }
+        if (has('corners') && (v.closed || v.apart))
           v.corners.forEach((p, i) => dot(p, i, isBehind(screens, p as unknown as Vec3)))
         break
       }

@@ -2468,6 +2468,18 @@ a.section-beside:hover {
   fill: var(--ink);
 }
 
+.point.part-1 {
+  fill: var(--part-1);
+}
+
+.point.part-2 {
+  fill: var(--part-2);
+}
+
+.point.part-3 {
+  fill: var(--part-3);
+}
+
 .label {
   fill: var(--ink);
   font-family: var(--book);
@@ -2614,10 +2626,26 @@ a.section-beside:hover {
   stroke-width: 1.5;
 }
 
-.point.behind {
+.point.behind,
+.point.behind[class*='part-'] {
   fill: none;
-  stroke: var(--ink);
   stroke-dasharray: none;
+}
+
+.point.behind {
+  stroke: var(--ink);
+}
+
+.point.behind.part-1 {
+  stroke: var(--part-1);
+}
+
+.point.behind.part-2 {
+  stroke: var(--part-2);
+}
+
+.point.behind.part-3 {
+  stroke: var(--part-3);
 }
 
 /* Questions: predict, then look; work out a number */

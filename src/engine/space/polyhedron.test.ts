@@ -96,6 +96,21 @@ describe('solids with flat faces', () => {
     }
   })
 
+  it('comes to pieces: as many, as large, each moved away from the middle', () => {
+    const [whole, apart] = [bodyOf('cube', O, 2), bodyOf('cube', O, 2, { apart: 0.5 })]
+    expect([apart.corners.length, apart.edges.length, apart.faces.length]).toEqual([8, 12, 6])
+    apart.faces.forEach((f, i) => {
+      expect(isFlat(f)).toBe(true)
+      sidesOf(f).forEach((l, k) => expect(l).toBeCloseTo(sidesOf(whole.faces[i]!)[k]!, 9))
+    })
+    // No corner is left on an edge, and no two faces share one
+    for (const c of apart.corners)
+      for (const p of [...apart.edges.flat(), ...apart.faces.flat()])
+        expect(norm(minus(c, p))).toBeGreaterThan(0.1)
+    for (const p of [...apart.corners, ...apart.edges.flat(), ...apart.faces.flat()])
+      expect(norm(p)).toBeLessThanOrEqual(apart.reach + 1e-9)
+  })
+
   it('blows up onto the sphere', () => {
     const { round, corners } = bodyOf('pyramid', [1, 2, 3], 2, { round: 1 })
     for (const p of [...round!.skin, ...corners, ...round!.edges.flat().map((e) => e.at)])

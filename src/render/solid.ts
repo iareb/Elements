@@ -98,7 +98,7 @@ export function charted(chart: SolidChart, figure: Figure<Vec3>, names: readonly
   const out: Figure<Point> = new Map()
   for (const n of names) {
     const v = figure.get(n)
-    if (v?.kind === 'solid' && v.closed) {
+    if (v?.kind === 'solid' && (v.closed || v.apart)) {
       // The ball that holds it: the view keeps still while it turns
       const c = chart.toChart(v.middle)
       const [r, at] = [v.reach, (x: number, y: number) => ({ x: c.x + x, y: c.y + y })]

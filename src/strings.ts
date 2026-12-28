@@ -226,6 +226,7 @@ export const strings = {
     open: { name: 'Quanto è aperto', value: (n: number) => `${n}%` },
     fold: { name: 'Quanto è chiuso', value: (n: number) => `${n}%` },
     round: { name: 'Quanto è gonfio', value: (n: number) => `${n}%` },
+    apart: { name: 'Quanto è smontato', value: (n: number) => `${n}%` },
     factor: { name: 'Ingrandimento', value: (n: number) => `× ${upToTwo.format(n / 10)}` },
   },
   /** A triangle, its area, how far its angles are from 180°, and the second for each unit of the first */
@@ -236,12 +237,12 @@ export const strings = {
   coordinates: (name: string, x: number, y: number) => `${name} (${signed(x)}; ${signed(y)})`,
   read: (name: string, value: number) => `${name} = ${signed(value)}`,
   /** Of a solid: vertices, sides, faces, and the first less the second plus the third */
-  counted: (v: number, e: number, f: number) => [
-    `vertici ${v}`,
-    `spigoli ${e}`,
-    `facce ${f}`,
-    `${v} − ${e} + ${f} = ${signed(v - e + f)}`,
+  counted: [
+    (n: number) => `vertici ${n}`,
+    (n: number) => `spigoli ${n}`,
+    (n: number) => `facce ${n}`,
   ],
+  gives: (n: number) => ` = ${signed(n)}`,
   around: 'angoli attorno al vertice: ',
   anglesTimes: (count: number, angle: number) =>
     `${count} × ${upToTwo.format(angle)}° = ${upToTwo.format(count * angle)}°`,

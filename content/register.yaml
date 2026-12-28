@@ -2755,6 +2755,14 @@ V-155:
   status: checked
   how: Arithmetic, and counted in polyhedron.test.ts.
 
+F-197:
+  claim: >-
+    A polyhedron is bounded by polygonal faces. Two adjacent faces share an edge,
+    a segment whose endpoints are vertices. The cube has six square faces.
+  status: checked
+  sources:
+    - { source: bloch-2015, at: '§ 3.1, Polyhedra – The Basics, Fig. 3.1.1' }
+
 V-156:
   claim: >-
     Corners, edges and faces: tetrahedron 4, 6, 4; cube 8, 12, 6; square pyramid 5, 8, 5; triangular prism 6, 9, 5; cube with a corner cut 10, 15, 7; dodecahedron 20, 30, 12; icosahedron 12, 30, 20. Each gives 2.

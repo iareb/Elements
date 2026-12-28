@@ -227,6 +227,41 @@ describe('solids with flat faces', () => {
     expect(d(shapes, 'S-outline')).not.toBe('')
   })
 
+  it('draws the corners, the edges and the faces alone, each in its colour', () => {
+    const s = {
+      space: 'solid',
+      points: { O: { at: [0, 0, 0] } },
+      objects: {
+        S: { solid: { is: 'cube', at: 'O', size: 2 } },
+        V: { pieces: { of: 'S', are: 'corners' } },
+        E: { pieces: { of: 'S', are: 'edges' } },
+        F: { pieces: { of: 'S', are: 'faces' } },
+      },
+    } as SceneDef
+    expect(checkScene(s)).toEqual([])
+    const f = figureOf(s)
+    const chart = solidChart(lookAt(s, f, facingTurn(24, -65), 0))
+    const keys = (name: string, parts: Record<string, 1 | 2 | 3>) =>
+      draw(
+        f,
+        {
+          scene: 's',
+          visible: [name],
+          highlighted: [],
+          classes: [],
+          parts,
+          roles: {},
+          labels: {},
+        },
+        { center: { x: 0, y: 0 }, scale: 40 },
+        { width: 400, height: 400 },
+        { space, chart },
+      ).map((x) => ('className' in x ? x.className : ''))
+    expect(keys('V', { V: 1 })).toEqual(Array(8).fill('point part-1'))
+    expect(keys('E', { E: 2 })).toEqual(['stroke part-2'])
+    expect(keys('F', { F: 3 })).toEqual(['fill area part-3'])
+  })
+
   it('refuses to open a solid with a hole', () => {
     const s = {
       space: 'solid',

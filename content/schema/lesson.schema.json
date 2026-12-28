@@ -310,7 +310,8 @@
                     "factor",
                     "open",
                     "fold",
-                    "round"
+                    "round",
+                    "apart"
                   ]
                 },
                 "by": {
@@ -1075,6 +1076,10 @@
                         "split": {
                           "type": "boolean",
                           "const": true
+                        },
+                        "apart": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
                         }
                       },
                       "required": [
@@ -1096,6 +1101,46 @@
                   },
                   "required": [
                     "solid"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "pieces": {
+                      "type": "object",
+                      "properties": {
+                        "of": {
+                          "type": "string",
+                          "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                        },
+                        "are": {
+                          "type": "string",
+                          "enum": [
+                            "corners",
+                            "edges",
+                            "faces"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "of",
+                        "are"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "pieces"
                   ],
                   "additionalProperties": false
                 },

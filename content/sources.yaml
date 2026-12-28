@@ -270,6 +270,12 @@ mactutor-topology:
   year: 1996
   url: https://mathshistory.st-andrews.ac.uk/HistTopics/Topology_in_mathematics/
 
+bloch-2015:
+  author: Ethan D. Bloch
+  title: 'Polygons, Polyhedra, Patterns & Beyond'
+  year: 2015
+  url: https://faculty.bard.edu/bloch/math107_notes.pdf#page=80
+
 eppstein-euler:
   author: D. Eppstein
   title: 'Twenty-one Proofs of Euler’s Formula, in The Geometry Junkyard (University of California, Irvine; read in December 2026)'

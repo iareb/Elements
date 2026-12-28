@@ -166,9 +166,9 @@ export const objectDef = z.union([
     role,
   }),
   /**
-   * In space: a solid with flat faces, its farthest corners at a distance from its middle. `open`
-   * and `round` name counts, in hundredths: how far it is opened into a flat net, and how far it is
-   * blown up onto a sphere. `split` cuts its faces into triangles
+   * In space: a solid with flat faces, its farthest corners at a distance from its middle. `open`,
+   * `round` and `apart` name counts, in hundredths: how far it is opened into a flat net, blown up
+   * onto a sphere, or taken to pieces. `split` cuts its faces into triangles
    */
   z.strictObject({
     solid: z
@@ -179,10 +179,16 @@ export const objectDef = z.union([
         open: objectName.optional(),
         round: objectName.optional(),
         split: z.literal(true).optional(),
+        apart: objectName.optional(),
       })
-      .refine((s) => s.open === undefined || s.round === undefined, {
-        message: 'use either open or round, not both',
+      .refine((s) => [s.open, s.round, s.apart].filter((c) => c !== undefined).length < 2, {
+        message: 'use one of open, round and apart',
       }),
+    role,
+  }),
+  /** The corners, the sides or the faces of a solid alone, to be shown and told apart */
+  z.strictObject({
+    pieces: z.strictObject({ of: objectName, are: z.enum(['corners', 'edges', 'faces']) }),
     role,
   }),
   /**
@@ -372,6 +378,7 @@ export const sceneDef = z.strictObject({
             'open',
             'fold',
             'round',
+            'apart',
           ])
           .optional(),
         /** How far each step of the slider goes */

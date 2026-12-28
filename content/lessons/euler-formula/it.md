@@ -5,6 +5,12 @@ Testo italiano della lezione su vertici, spigoli e facce. Ogni blocco comincia c
 
 # Vertici, spigoli, facce
 
+## entry polyhedron-parts
+title: Vertici, spigoli e facce di un poliedro
+search: vertice; spigolo; faccia; parti del cubo
+
+In un poliedro, un vertice è un punto in cui si incontrano più spigoli. Uno spigolo è il segmento comune a due facce. Una faccia è uno dei poligoni che delimitano il solido.
+
 ## entry euler-formula
 title: Formula di Eulero per i solidi
 search: formula di Eulero; V − E + F; vertici spigoli facce; poliedri; caratteristica di Eulero; relazione di Eulero
@@ -26,17 +32,47 @@ title: Situazione
 
 Vuoi costruire un solido con stecchini e palline di pasta: una pallina per ogni vertice, uno stecchino per ogni spigolo. Quanti stecchini devi comprare?
 
-Contarli su un disegno è facile da sbagliare. Quelli dietro non si vedono, e di qualcuno si perde il conto.
+Prima di contare, prova a indicare su una scatola dove metteresti una pallina, dove uno stecchino e dove un pezzo di carta.
 
 ### explain
-Uno **spigolo** è il lato dove si toccano due facce. Un **vertice** è la punta dove finiscono gli spigoli.
+Le palline segnano i vertici, gli stecchini seguono gli spigoli. Con la carta puoi chiudere le facce.
 
-Esiste un controllo che scopre quasi sempre l’errore. Lo troviamo contando.
+Se dimentichi uno stecchino sul retro, come puoi accorgertene senza ricontare tutto?
+
+## section three-words
+title: Smonta il cubo
+
+Smonta il cubo con il cursore e tocca le lettere.
+
+- Un **vertice** V è un punto in cui si incontrano più spigoli.
+- Uno **spigolo** E è il segmento comune a due facce.
+- Una **faccia** F è uno dei poligoni che delimitano il solido.
+
+### explain
+Rimonta il cubo. Parti da un punto viola e segui un segmento in oro fino al punto successivo. Hai percorso uno spigolo. Ora guarda uno dei due quadrati rosa che lo condividono. La faccia comprende anche tutto l’interno del quadrato.
+
+Guarda come si attaccano, nel cubo:
+
+- ogni spigolo ha 2 vertici, uno per estremità, e sta fra 2 facce;
+- in ogni vertice si incontrano 3 spigoli e 3 facce;
+- ogni faccia ha 4 spigoli e 4 vertici.
+
+Nella formula le lettere indicano **quanti** pezzi ci sono di ciascun tipo. Per gli spigoli usiamo E, dall’inglese «edge».
+
+## question finger
+corner: Un vertice
+edge: Uno spigolo
+face: Una faccia
+
+Passi il dito su un dado, da una punta a quella accanto, seguendo il bordo. Che cosa hai percorso?
+
+### answer
+Uno spigolo. Sei partito da un vertice e sei arrivato a un altro vertice. Ai due lati del dito c’erano due facce.
 
 ## section count
 title: Conta quelli del cubo
 
-Gira il cubo. Gli spigoli nascosti sono punteggiati. Contali senza contare due volte lo stesso.
+Il cubo è di nuovo intero. Conta gli spigoli E, in oro. Quelli nascosti sono punteggiati: gira la figura, e non contare due volte lo stesso.
 
 ### explain
 Un trucco: ogni faccia ha 4 spigoli, e le facce sono 6. Ma così ogni spigolo viene contato due volte, una per ognuna delle due facce che si toccano lì.
@@ -51,12 +87,18 @@ Dodici: 4 sopra, 4 sotto e 4 in piedi. Oppure con il trucco: 6 facce per 4 lati 
 ## section try-others
 title: Prova con altri solidi
 
-Scegli un solido e guarda i tre numeri. Fai questo conto: vertici, meno spigoli, più facce.
+Scegli un solido e guarda i tre numeri, ognuno con il colore dei suoi pezzi. Fai questo conto: vertici V, meno spigoli E, più facce F.
 
 ### explain
 Il cubo ha 8 vertici, 12 spigoli e 6 facce: 8 − 12 + 6 fa **2**. E gli altri?
 
-Guarda il cubo tagliato. Al posto di una punta c’è un triangolino. I vertici sono 2 in più, gli spigoli 3 in più, le facce 1 in più. 2 − 3 + 1 fa 0: **il risultato non cambia**.
+Guarda il cubo tagliato. Al posto di una punta c’è un triangolino.
+
+- Vertici: uno sparisce e ne nascono 3. Sono **2 in più**.
+- Spigoli: nascono i 3 lati del triangolino. Sono **3 in più**.
+- Facce: il triangolino è una faccia nuova. È **1 in più**.
+
+2 − 3 + 1 fa 0: **il risultato non cambia**.
 
 ## scene cube
 title: Cubo
@@ -86,11 +128,13 @@ Un cubo a cui manca una punta.
 ## section statement
 title: La formula
 
-In un solido senza rientranze, chiama V i vertici, E gli spigoli, F le facce. Allora
+In un poliedro senza rientranze, indica con V il numero di vertici, con E quello degli spigoli e con F quello delle facce. Allora
 
 **V − E + F = 2.**
 
 ### explain
+In parole: se metti insieme i vertici e le facce, sono sempre **due in più** degli spigoli. Nel cubo 8 + 6 fa 14, e gli spigoli sono 12.
+
 Si chiama **formula di Eulero**. Non parla di lunghezze né di angoli, ma solo di quanti pezzi ci sono e di come sono attaccati.
 
 Serve a contare di meno. Il dodecaedro ha 12 pentagoni, quindi 12 × 5 : 2 = 30 spigoli. I vertici si trovano senza guardarli: V = 2 + 30 − 12 = 20.
@@ -134,7 +178,7 @@ title: Solo triangoli
 Taglia ogni faccia in triangoli, con delle diagonali. Ogni diagonale aggiunge **uno spigolo e una faccia**. Nel conto V − E + F uno si toglie e l’altro si aggiunge: non cambia niente.
 
 ### explain
-Il cubo ha sei facce, quindi bastano sei diagonali, qui in viola. Ora V = 8, E = 18, F = 12, e 8 − 18 + 12 fa ancora 2.
+Il cubo ha sei facce, quindi bastano sei diagonali, qui in oro come tutti gli spigoli della lezione. Ora V = 8, E = 18, F = 12, e 8 − 18 + 12 fa ancora 2.
 
 ## step three-sides
 title: Tre lati per triangolo
@@ -142,7 +186,7 @@ title: Tre lati per triangolo
 Ogni triangolo ha tre lati, e ogni lato è di due triangoli. Quindi **3 × F = 2 × E**, cioè E = 3F/2.
 
 ### explain
-Lo spigolo AQ è del triangolo ABQ e anche del triangolo AQP. Contando i lati triangolo per triangolo, ognuno si conta due volte.
+Lo spigolo AQ, in oro, è del triangolo ABQ e anche del triangolo AQP. Contando i lati triangolo per triangolo, ognuno si conta due volte.
 
 ## step corners
 title: Gli angoli, vertice per vertice
@@ -226,7 +270,7 @@ Nel 1813 Lhuilier si accorge che con i buchi la formula cambia. Da domande così
 ## section football
 title: Le cuciture di un pallone
 
-Il pallone classico ha 12 pentagoni e 20 esagoni. Fra un pezzo e l’altro c’è una cucitura.
+Il pallone classico ha 12 pentagoni e 20 esagoni. Fra un pezzo e l’altro c’è una cucitura, in oro. Le cuciture si incontrano nei punti viola.
 
 ### explain
 Prova a contarle sulla figura: è quasi impossibile non sbagliare. Con la formula bastano due conti.

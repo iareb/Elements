@@ -8,7 +8,8 @@ import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
-import { defaultPositions, evaluate, spaceOf, type Figure } from './scene.ts'
+import { countsOf, defaultPositions, evaluate, spaceOf, type Figure } from './scene.ts'
+import { namesIn } from './names.ts'
 import { lookupTopic, lessonDef } from './schema.ts'
 import {
   addressOfReference,
@@ -105,6 +106,27 @@ describe('the content', () => {
     for (const n of [1, 2, 3, 4, 5]) {
       expect(ids).toContain(`post.${n}`)
       expect(ids).toContain(`cn.${n}`)
+    }
+  })
+
+  it('keeps the cube sliders and ties all three names to the pieces in Euler’s lesson', () => {
+    const lesson = load().lessons.get('euler-formula')!
+    for (const [id, slider] of [
+      ['three-words', 'gap'],
+      ['air', 'air'],
+    ] as const) {
+      const section = lesson.def.sections.find((s) => s.id === id)!
+      const state = visualState(lesson, section)!
+      const scene = lesson.def.scenes![state.scene]!
+      expect(countsOf(scene, state.visible)).toEqual([slider])
+      if (id === 'three-words') {
+        const text = lesson.texts.it.blocks.get('section three-words')!.body
+        expect(namesIn(text, scene, state).map((n) => [n.objects[0], n.part])).toEqual([
+          ['V', 1],
+          ['E', 2],
+          ['F', 3],
+        ])
+      }
     }
   })
 
@@ -773,7 +795,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, ring, shadow, rays, solid, fan, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, ring, shadow, rays, solid, pieces, fan, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

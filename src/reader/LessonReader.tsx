@@ -21,6 +21,7 @@ import {
   aroundOf,
   claims,
   countedOf,
+  piecesOf,
   readings,
   sayings,
   valueIn,
@@ -877,8 +878,19 @@ function Measures({
           text: 'aligned' in m ? strings.aligned(m.aligned) : strings.concurrent(m.concurrent),
         },
       ])
-    if ('counted' in m)
-      values.push(...strings.counted(...countedOf(scene, m.counted)).map((text) => [{ text }]))
+    if ('counted' in m) {
+      // Each number in the colour its pieces have in the figure, in the sum too
+      const counts = countedOf(scene, m.counted)
+      const tints = piecesOf(scene, m.counted).map((n) => (n ? tintOf(state, n) : {}))
+      values.push(...counts.map((n, i) => [{ text: strings.counted[i]!(n), ...tints[i] }]))
+      values.push([
+        ...counts.flatMap((n, i) => [
+          ...(i ? [{ text: i === 1 ? ' − ' : ' + ' }] : []),
+          { text: `${n}`, ...tints[i] },
+        ]),
+        { text: strings.gives(counts[0] - counts[1] + counts[2]) },
+      ])
+    }
     if ('coordinates' in m)
       for (const n of m.coordinates) {
         const v = figure.get(n)
