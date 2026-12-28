@@ -31,7 +31,7 @@ Lessons have one more gate: a lesson is finished only when the checklist in [pri
 | M7 — The circle and waves | Steps 7.1–7.7 built (Dec 25, 2026): the list of topics on every page; axes, coordinates and waves in the engine; four lessons, coordinates, sine and cosine on a circle, waves, the sum of two angles. The maintainer has read the lessons; tagged `v0.6.0`. To close: the trial on the phone | **0.6** |
 | M8 — Similar shapes and trigonometry | Steps 8.1–8.9 built (Dec 27, 2026): a step that unrolls, four lessons on similar shapes and three on trigonometry; tagged `v0.7.0`, tried on the maintainer's phone. To close: the reading of the lessons | **0.7** |
 | M9 — Projective geometry | Steps 9.1–9.9 built (Dec 27, 2026): six lessons, from a painter's window to Pascal's six points, with figures in space that turn and constructions the reader makes; tried on the maintainer's phone. To close: the reading of the lessons, the tag | **0.8** |
-| M10 — Transformations and solids | In progress: five lessons of geometry before the way to calculus; the first three are written, and wait to be read | **0.9** |
+| M10 — Transformations and solids | Done in 0.9: five lessons of geometry before the way to calculus; they wait to be read | **0.9** |
 | M11 — Radians and slopes | Planned in detail (Dec 27, 2026): the last three lessons before calculus, on the length of a circle, radians and slopes | **0.10** |
 | M12 — English, PWA, polish | | **1.0** |
 
@@ -350,10 +350,10 @@ Five lessons of geometry before the way to calculus, chosen with the maintainer 
 | 10.3 Lesson: three mirrors are enough **(built)** | `three-mirrors`, levels 3–4: every movement that keeps distances is made of three mirrors at most, and the proof is the same in the three spaces. In a box, a geometry as what its movements leave alone, projections included |
 | 10.4 Lesson: the pentagon **(built)** | `pentagon`, levels 3–4: its diagonals cut one another in extreme and mean ratio, by similar triangles; then the reader builds it with straightedge and compass |
 | Pause | The maintainer reads the three lessons before the solids begin. Still to do: the trial on the phone |
-| 10.5 Solids in the engine | Solids with flat faces that turn under the finger, faces hidden and seen, a net that folds up, a solid blown up onto a sphere |
-| 10.6 Lesson: only five | `regular-solids`, levels 2–4: around a corner the angles make less than 360°, so no more than five regular solids are possible; the five are shown |
-| 10.7 Lesson: corners, edges, faces | `euler-formula`, levels 2–4: V − E + F = 2, counted first, then proved on the sphere with the area of a triangle, met in M4. It prepares the card on Gauss–Bonnet |
-| 10.8 Version 0.9 | As in 7.7 |
+| 10.5 Solids in the engine **(built)** | Solids with flat faces that turn under the finger, faces hidden and seen, a net that folds up, a solid blown up onto a sphere |
+| 10.6 Lesson: only five **(built)** | `regular-solids`, levels 2–4: around a corner the angles make less than 360°, so no more than five regular solids are possible; the five are shown |
+| 10.7 Lesson: corners, edges, faces **(built)** | `euler-formula`, levels 2–4: V − E + F = 2, counted first, then proved on the sphere with the area of a triangle, met in M4. It prepares the card on Gauss–Bonnet |
+| 10.8 Version 0.9 **(built)** | As in 7.7: links from earlier lessons, the whole path opened in the three layouts, README, version |
 
 **Their place on the path.** The pentagon goes in "Similitudine", on which it rests. The others go in a new area, "Movimenti e solidi", after the spaces they use, with two stages: "Trasformazioni" and "Geometria solida". The names are to be confirmed by the maintainer.
 
