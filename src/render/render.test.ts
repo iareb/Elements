@@ -206,6 +206,22 @@ describe('drawing a step', () => {
   const shapes = draw(figure, state, fit(boundsOf(figure), SIZE), SIZE)
   const byKey = (k: string) => shapes.find((s) => s.key === k)
 
+  it('fills only a requested disk and keeps its circumference separate', () => {
+    const circles: Figure<ReturnType<typeof point>> = new Map([
+      ['c', { kind: 'circle', center: point(0, 0), radius: 2, disk: true }],
+      ['d', { kind: 'circle', center: point(0, 0), radius: 3 }],
+    ])
+    const drawn = draw(
+      circles,
+      { ...state, visible: ['c', 'd'], classes: [], parts: { c: 1 } },
+      fit(boundsOf(circles), SIZE),
+      SIZE,
+    )
+    expect(drawn.map((s) => s.key)).toEqual(['c-disk', 'c', 'd'])
+    expect(drawn[0]).toMatchObject({ className: 'fill area part-1', width: 0 })
+    expect(drawn[1]).toMatchObject({ className: 'stroke part-1' })
+  })
+
   it('marks each class with its colour and its number of ticks', () => {
     expect(byKey('AB')?.className).toContain('equal-1')
     expect(byKey('AC')?.className).toContain('equal-2')

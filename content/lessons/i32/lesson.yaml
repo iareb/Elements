@@ -51,8 +51,10 @@ scenes:
       CA: { segment: [C, A] }
       D: { along: { from: C, direction: [B, C], times: 0.75 } }
       E: { along: { from: C, direction: [B, A], times: 0.9 } }
+      H: { along: { from: C, direction: [A, B], times: 0.45 } }
       CD: { segment: [C, D], role: auxiliary }
       CE: { segment: [C, E], role: auxiliary }
+      CH: { segment: [C, H], role: auxiliary }
       BAC: { angle: [B, A, C] }
       ABC: { angle: [A, B, C] }
       ACB: { angle: [A, C, B] }
@@ -62,6 +64,29 @@ scenes:
     degenerate:
       - { when: { coincident: [A, B, C] }, response: keep-last-valid }
       - { when: { collinear: [A, B, C] }, response: suspend-measures }
+
+  # A pennant below BC. Intersect the two rays making 53° and 52° with the base.
+  pennant:
+    space: euclidean
+    grid: none
+    points:
+      B: { at: [-2, 0] }
+      C: { at: [1, 0] }
+      D: { at: [2.4, 0] }
+    objects:
+      U: { turn: { point: C, around: B, by: 53, clockwise: true } }
+      W: { turn: { point: B, around: C, by: 52 } }
+      BU: { line: [B, U] }
+      CW: { line: [C, W] }
+      A: { intersection: [BU, CW] }
+      AB: { segment: [A, B] }
+      BC: { segment: [B, C] }
+      CA: { segment: [C, A] }
+      CD: { segment: [C, D], role: auxiliary }
+      BAC: { angle: [B, A, C] }
+      ABC: { angle: [A, B, C] }
+      ACB: { angle: [A, C, B] }
+      ACD: { angle: [A, C, D] }
 
   # The parallel to BC through A, with D on the side of B and E on the side of C
   pythagorean:
@@ -152,6 +177,7 @@ sections:
     labels: { BAC: α, ABC: β, ACB: γ }
     measure:
       - { sum: [BAC, ABC, ACB], equals: 180 }
+    register: [F-34, V-162]
   - id: statement
     kind: statement
     level: 2
@@ -184,6 +210,11 @@ sections:
         labels: { ACD: δ }
         refs: [post.2]
       - id: parallel
+        acts:
+          - show: [AB, BC, CA, CD, ACD]
+            parts: [[ACD]]
+          - show: [AB, BC, CA, CD, ACD, CH, CE]
+            parts: [[ACD], [CH, CE]]
         show: [AB, BC, CA, CD, CE, ACD]
         parts: [[ACD]]
         highlight: [CE]
@@ -191,6 +222,7 @@ sections:
         refs: [prop.I.31, choice.parallel-branch]
       - id: alternate-angles
         show: [AB, BC, CA, CD, CE]
+        highlight: [CA]
         equal: [[BAC, ACE]]
         labels: { BAC: α, ACE: α }
         arrive: { ACE: BAC }
@@ -199,6 +231,7 @@ sections:
           - equal: [BAC, ACE]
       - id: corresponding-angles
         show: [AB, BC, CA, CD, CE]
+        highlight: [BC, CD]
         equal: [[BAC, ACE], [ABC, ECD]]
         labels: { BAC: α, ACE: α, ABC: β, ECD: β }
         arrive: { ECD: ABC }
@@ -233,6 +266,11 @@ sections:
       - equal: [ACB, EAC]
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.32, pp. 317 e 320' }, register: F-50 }
+      - {
+          source: mactutor-pythagoras,
+          at: { it: 'Risultati attribuiti ai pitagorici, punto 1' },
+          register: F-50,
+        }
   - id: other-spaces
     kind: exploration
     level: 4
@@ -250,7 +288,25 @@ sections:
       - { source: petrunin-2025, at: { it: 'Lemma 16.1, pp. 132–133' }, register: F-41 }
       - { source: petrunin-2025, at: { it: 'capitolo 12, p. 93' }, register: F-51 }
       - { source: heath-1908-1, at: { it: 'Libro I, Prop. 29, pp. 311–312' }, register: F-09 }
-    register: [V-08, V-10, V-17]
+      - { source: petrunin-2025, at: { it: 'Teorema 11.10, pp. 86–87' }, register: F-112 }
+      - {
+          source: heath-1908-1,
+          at: { it: 'Nota al quinto postulato, pp. 216–217' },
+          register: F-112,
+        }
+    register: [V-08, V-10, V-17, V-31]
+  - id: reversed
+    kind: activity
+    level: 3
+    scene: pennant
+    show: [AB, BC, CA, CD, BAC, ABC, ACB, ACD]
+    parts: [[ACD], [ABC]]
+    labels: { BAC: α, ACB: γ, ABC: 53°, ACD: 128° }
+    questions:
+      - { id: inside-c, number: { answer: 52 } }
+      - { id: inside-a, number: { answer: 75 } }
+      - { id: why-parallel, choose: [existence, transfer, straight], answer: transfer }
+    register: [F-34, F-09, F-49, V-162]
   - id: again
     kind: return
     level: 2

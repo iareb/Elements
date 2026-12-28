@@ -32,7 +32,7 @@ Se stacchi le tre punte di una bandierina e le metti una accanto all’altra, co
 ### explain
 Una punta stretta e una larga occupano spazi molto diversi. E ogni bandierina ha le sue: sembra che il totale debba cambiare da una all’altra.
 
-Però le tre punte non sono libere. Se ne allarghi una, per chiudere il triangolo devi stringere le altre. La domanda è se le due cose si compensano, e quanto.
+Prova a disegnare una bandierina con una punta molto larga. Che spazio resta per le altre due **insieme**? Potrebbero cambiare entrambe allo stesso modo, oppure una allargarsi e l’altra stringersi?
 
 ## section try-it
 title: Provalo
@@ -64,7 +64,11 @@ title: Dal concreto al disegno
 Ogni punta è un angolo del triangolo. Chiamiamo α quello in A, β quello in B e γ quello in C. Trascina i vertici: i tre angoli cambiano, la loro somma no.
 
 ### explain
-Porta A molto in alto: α si stringe, β e γ si allargano. Abbassalo fin quasi sulla base: α si allarga, e gli altri due diventano sottili. Quello che un angolo guadagna, gli altri lo perdono.
+Lascia B e C al loro posto. Avvicina A al punto di mezzo di BC. Quando è vicino alla base, α è quasi piatto.
+
+Ora porta A a destra di C, un po’ più in alto. Abbassalo verso il prolungamento della base, sempre a destra di C. Questa volta è γ che si avvicina a 180°. Guarda α e β mentre lo fai.
+
+Se un angolo aumenta, diminuisce la **somma** degli altri due. Non occorre che diminuiscano tutti e due.
 
 Il disegno però fa vedere solo i triangoli che provi, e le misure sono arrotondate. Per dire «sempre» ci vuole una ragione che non dipenda dalla figura.
 
@@ -127,20 +131,25 @@ title: Prolunga un lato
 Prolunga BC oltre C, fino a D. Fra CA e il prolungamento si forma l’angolo esterno ACD, che nella figura è δ.
 
 ### explain
-Il prolungamento prepara il posto. In C l’angolo del triangolo occupa solo una parte del mezzo giro che sta sopra la retta BD. La parte che avanza è l’angolo ACD, ed è lì che devono entrare gli altri due.
+Il prolungamento prepara il posto. In C l’angolo del triangolo occupa solo una parte del mezzo giro dalla parte di A rispetto alla retta BD. La parte che avanza è ACD. È lì che cercheremo gli altri due angoli.
 
 ## step parallel
 title: Traccia la parallela
 
-Traccia per C la parallela ad AB, e prendi E dentro l’angolo ACD. Così CE divide δ in due angoli: ACE ed ECD.
+Per C traccia la parallela ad AB. Scegli E dentro ACD. CE divide δ in ACE ed ECD.
 
 ### explain
-Perché proprio parallela ad AB? Perché AB è il lato che tocca tutti e due gli angoli da spostare: quello in A e quello in B. Una retta con la stessa direzione forma gli stessi angoli con gli altri due lati.
+Perché proprio AB? È il lato che tocca entrambi gli angoli che vogliamo ritrovare in C. Fai scorrere la costruzione e fermati quando la parallela si vede da entrambe le parti di C. Quale dei due tratti entra in δ?
 
-Che una parallela si possa tracciare lo dice la I.31.
+La I.31 ci permette di **tracciare** la parallela. Per dire che gli angoli sono **uguali** servirà un altro risultato, la I.29.
 
 ### more
-Che E si possa prendere dentro ACD, Euclide lo legge dalla figura. È vero per ogni triangolo: il passo da B ad A si ottiene andando da B a C e poi da C ad A, cioè muovendosi lungo i due lati dell’angolo ACD.
+Parti da B e vai in C, poi da C vai in A. Il primo passo ha il verso di CD, il secondo quello di CA. Ripeti i due passi partendo da C. Ti sposti nella direzione da B ad A, fra i due lati dell’angolo ACD. Su questa semiretta scegli E.
+
+### acts
+- Cerca δ fra CA e CD.
+- Quale tratto entra in δ, CH o CE?
+- Tieni CE. Divide δ in due angoli.
 
 ## step alternate-angles
 title: Gli angoli alterni
@@ -148,12 +157,9 @@ title: Gli angoli alterni
 AC taglia le due parallele AB e CE. Gli angoli BAC e ACE stanno fra le parallele, da parti opposte di AC: sono angoli alterni, quindi sono uguali. Per questo ACE è un altro α.
 
 ### explain
-Copri con la mano tutto tranne AB, AC e CE. Resta una specie di Z: le due parallele sono i tratti di sopra e di sotto, AC è quello di traverso. I due angoli nelle pieghe della Z sono uguali.
+Segui con il dito il percorso da B ad A, da A a C e da C a E. Forma una specie di Z, anche quando la capovolgi. AC unisce le due parallele. I due angoli nelle pieghe della Z sono uguali.
 
-È la I.29: se le rette sono parallele, gli angoli alterni sono uguali.
-
-### more
-La I.29 vale grazie al quinto postulato. È in questo punto che la dimostrazione ha bisogno del piano euclideo.
+È la I.29. Qui entra in gioco il quinto postulato. Abbiamo usato la I.31 per costruire la parallela, ora la I.29 per riconoscere una copia di α.
 
 ## step corresponding-angles
 title: La seconda coppia
@@ -161,7 +167,7 @@ title: La seconda coppia
 Anche BD taglia le due parallele. L’angolo ECD, esterno, è uguale ad ABC, interno e opposto dalla stessa parte. Per questo ECD è un altro β.
 
 ### explain
-Adesso la retta di traverso è BD. AB parte da B, CE parte da C, e tutte e due salgono con la stessa inclinazione. Se facessi scivolare l’angolo ABC lungo BD, fino a portare B su C, finirebbe sopra ECD.
+Segui il tratto evidenziato da B a D. Le semirette BA e CE puntano nello stesso verso. La I.29 dice che gli angoli corrispondenti sono uguali. Se fai scivolare l’angolo ABC lungo BD fino a portare B su C, arriva su ECD.
 
 Non confondere le due coppie. Per α la retta che taglia è AC, per β è BD.
 
@@ -181,7 +187,7 @@ title: La somma
 Aggiungi γ da tutte e due le parti: δ + γ = α + β + γ. Ma δ e γ, uno accanto all’altro sulla retta BD, fanno 180°. Quindi α + β + γ = 180°.
 
 ### explain
-Guarda la retta BD. Sopra di lei, intorno a C, ci sono tre angoli in fila: prima γ, poi α, poi β. Cominciano da un lato della retta e finiscono dall’altro: è mezzo giro.
+Parti da CB e gira dalla parte di A fino a CD. Intorno a C incontri prima γ, poi α, poi β. Hai fatto mezzo giro. Trascina A dall’altra parte di BD e ripeti il percorso.
 
 Non abbiamo usato nessuna misura, né la forma del triangolo. Per questo il risultato vale per tutti.
 
@@ -193,7 +199,7 @@ Nel testo di Heath, in questo punto, il richiamo è solo alla I.13. La nozione c
 ## section pythagoreans
 title: La strada dei pitagorici
 
-*Storia documentata.* Secondo Eudemo, citato da Proclo, questo teorema l’hanno scoperto i pitagorici, con un’altra dimostrazione.
+*Storia documentata.* Proclo riporta una testimonianza di Eudemo che attribuisce ai pitagorici questa dimostrazione. La testimonianza ci è arrivata. Chi abbia scoperto per primo il teorema resta incerto.
 
 Traccia per A la parallela a BC. Accanto ad α compaiono un angolo uguale a β e uno uguale a γ, perché sono angoli alterni. I tre angoli in A formano mezzo giro, quindi 180°: sono le tre punte di carta, accostate lungo un bordo dritto.
 
@@ -224,11 +230,11 @@ Trascina i vertici in tutti e tre gli spazi e guarda la somma. Nel piano non si 
 
 **Che cosa stai guardando?** Un angolo si misura fra le direzioni in cui partono i due lati. Nel disco gli angoli che vedi sono quelli veri. La sfera invece è vista di fronte, e verso il bordo il disegno li deforma: fidati della misura.
 
-**E la dimostrazione?** Sulla sfera si ferma subito: due cerchi massimi si incontrano sempre, quindi la parallela per C non esiste. Nel piano iperbolico le parallele ci sono, ma la I.29 non vale.
+**Dove si ferma la dimostrazione?** Sulla sfera due cerchi massimi distinti si incontrano sempre. Non puoi [tracciare la parallela](#/i32/proof/parallel) per C. Nel disco le parallele ci sono, ma [gli angoli alterni possono essere diversi](#/i27/in-the-disk). È il passo che usa la I.29 a venire meno.
 
 **Di quanto supera 180°, o quanto gli manca?** Sulla sfera lo dice la formula di Girard: [Triangoli sulla sfera](#/spherical-triangles/statement). Nel piano iperbolico il difetto: [Triangoli iperbolici](#/hyperbolic-triangles/statement). Un numero solo li mette insieme: [La curvatura](#/curvature).
 
-**Senza il quinto postulato, che cosa resta?** Che la somma non supera 180°. La dimostrazione è in [Mai più di 180°](#/at-most-180).
+**Perché la sfera può superare 180°?** Nella geometria neutrale del piano si conserva il resto delle ipotesi e si lascia da parte il quinto postulato. Si dimostra ancora che la somma [non supera 180°](#/at-most-180). La prova usa anche il fatto che una retta si prolunga senza tornare su se stessa. Sulla sfera un cerchio massimo torna al punto di partenza. Ecco [il passo che cade](#/at-most-180/sphere-step).
 
 ## scene plane
 title: Piano
@@ -256,6 +262,35 @@ Disegni un triangolo grande su un pallone, facendo ogni lato lungo il percorso p
 Maggiore di 180°. Parti dal polo nord e scendi dritto fino all’equatore. Percorri un quarto di equatore, poi risali al polo. A ogni vertice l’angolo è retto: in tutto fanno 270°.
 
 Scegli lo spazio qui sopra, trascina i vertici e confronta le somme.
+
+## section reversed
+title: La bandierina capovolta
+
+Questa volta A è sotto la retta BD. L’angolo esterno ACD misura 128° e l’angolo in B misura 53°. Trova i due angoli interni che mancano e spiega come lo sai, senza usare il goniometro.
+
+## question inside-c
+
+Quanto misura γ, accanto all’angolo esterno?
+
+### answer
+Le semirette CB e CD sono opposte. I due angoli insieme formano mezzo giro, quindi γ misura 180° − 128° = 52°.
+
+## question inside-a
+
+Quanto misura α? Prova a ricavarlo direttamente dall’angolo esterno.
+
+### answer
+Per la I.32 l’angolo esterno è la somma degli angoli interni in A e in B. Togli i 53° di B dai 128° esterni. Restano 75° in A. Come controllo, 75° + 53° + 52° = 180°.
+
+## question why-parallel
+existence: Per C posso tracciare una parallela ad AB
+transfer: Le rette parallele formano angoli alterni uguali con AC
+straight: Due angoli adiacenti su una retta formano mezzo giro
+
+Immagina di tracciare per C la parallela ad AB. Quale fatto ti permette di ritrovare proprio α in C?
+
+### answer
+La I.29 dà l’uguaglianza degli angoli alterni tagliati da AC. La I.31 ti permette solo di tracciare la parallela. Sulla sfera, invece, non potresti neppure tracciarla.
 
 ## section again
 title: Dove lo ritrovi

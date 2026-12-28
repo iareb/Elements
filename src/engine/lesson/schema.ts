@@ -90,6 +90,8 @@ export const objectDef = z.union([
         radius: z.union([z.number().positive(), objectName]),
       }),
     ]),
+    /** In the Euclidean plane, show the disk bounded by this circle. */
+    disk: z.literal(true).optional(),
     role,
   }),
   z.strictObject({

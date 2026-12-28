@@ -110,6 +110,29 @@ scenes:
       E: { pieces: { of: S, are: edges } }
       F: { pieces: { of: S, are: faces } }
 
+  # A central section parallel to two cube faces. Move the exit along the right edge.
+  ray:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      A: { at: [-1, -1] }
+      B: { at: [1, -1] }
+      C: { at: [1, 1] }
+      D: { at: [-1, 1] }
+      P: { at: [1, 0.45], movable: true, on: BC }
+    objects:
+      BC: { segment: [B, C] }
+      ABCD: { polygon: [A, B, C, D] }
+      AB: { segment: [A, B] }
+      CD: { segment: [C, D] }
+      DA: { segment: [D, A] }
+      shell: { circle: { center: O, radius: 2 } }
+      X: { along: { from: O, direction: [O, P], times: 0.5 } }
+      Q: { along: { from: O, direction: [O, P], length: 2 } }
+      OP: { segment: [O, P] }
+      PQ: { segment: [P, Q] }
+
   sphere:
     space: sphere
     facing: [14, 78]
@@ -178,6 +201,8 @@ sections:
     scenes: [cube, tetrahedron, pyramid, prism, cut-cube]
     show: [V, E, F]
     parts: [[V], [E], [F]]
+    questions:
+      - { id: clip-corner, choose: [two, three, four], answer: three, reveal: figure }
     measure:
       - { scene: cube, counted: S, gives: 2 }
       - { scene: tetrahedron, counted: S, gives: 2 }
@@ -195,7 +220,19 @@ sections:
       - { counted: S, gives: 2 }
     questions:
       - { id: icosahedron-corners, number: { answer: 12 } }
-    register: [F-194, V-156]
+    register: [F-194, V-156, V-157]
+  - id: ray
+    kind: exploration
+    level: 3
+    scene: ray
+    show: [ABCD, AB, BC, CD, DA, shell, OP, PQ, X]
+    quiet: [A, B, C, D]
+    parts: [[shell], [OP, PQ], [ABCD]]
+    questions:
+      - { id: exit, choose: [inside, border, outer], answer: border }
+    sources:
+      - { source: eppstein-euler, at: { it: 'Dimostrazione 9, Spherical Angles' }, register: F-195 }
+    register: [V-157]
   - id: air
     kind: exploration
     level: 3
@@ -307,17 +344,24 @@ sections:
       - { id: with-a-hole, choose: [two, less, more], answer: less, reveal: figure }
     sources:
       - { source: mactutor-topology, at: { it: 'A history of Topology' }, register: F-196 }
-    register: [V-159]
+      - { source: mathworld-euler, at: { it: 'Formule 1 e 2' }, register: F-199 }
+    register: [V-159, V-163]
   - id: five-again
     kind: exploration
     level: 4
-    register: [V-160]
+    register: [F-189, F-194, V-160]
   - id: history
     kind: note
     level: 3
     sources:
       - { source: mactutor-topology, at: { it: 'A history of Topology' }, register: F-196 }
       - { source: eppstein-euler, at: { it: 'pagina iniziale' }, register: F-194 }
+  - id: kit
+    kind: activity
+    level: 2
+    questions:
+      - { id: kit-check, choose: [enough, missing, excess], answer: missing }
+    register: [F-194, V-163]
   - id: football
     kind: return
     level: 2

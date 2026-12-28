@@ -101,7 +101,9 @@ Le figure rettilinee sono racchiuse da segmenti: tre nei triangoli, quattro nei 
 ## ref def.20
 title: Definizione 20 · Triangolo equilatero, isoscele, scaleno
 
-Un triangolo è equilatero se ha i tre lati uguali, isoscele se ne ha uguali soltanto due, scaleno se i tre lati sono tutti diversi.
+In Elements un triangolo è isoscele se ha almeno due lati uguali, equilatero se ne ha tre, scaleno se sono tutti diversi. Ogni equilatero è anche isoscele.
+
+Euclide chiamava isoscele solo il triangolo con esattamente due lati uguali. Alcuni testi usano ancora questa convenzione.
 
 ## ref def.21
 title: Definizione 21 · Triangolo rettangolo, ottusangolo, acutangolo
@@ -111,9 +113,9 @@ Un triangolo è rettangolo se ha un angolo retto, ottusangolo se ha un angolo ot
 ## ref def.22
 title: Definizione 22 · Quadrato, rettangolo, rombo e altri quadrilateri
 
-Un quadrato ha i lati tutti uguali e gli angoli retti. Un rettangolo ha gli angoli retti, ma non i lati tutti uguali. Un rombo ha i lati tutti uguali, ma non gli angoli retti. Un romboide ha uguali i lati e gli angoli opposti, ma non ha né i lati tutti uguali né gli angoli retti. Gli altri quadrilateri Euclide li chiama trapezi.
+In Elements un rettangolo è un quadrilatero con quattro angoli retti, un rombo ha quattro lati uguali. Un quadrato ha entrambe le proprietà, quindi è sia un rettangolo sia un rombo.
 
-Oggi queste parole si usano in modo un po’ diverso: di solito anche il quadrato conta come rettangolo e come rombo.
+Euclide teneva il quadrato separato dai rettangoli e dai rombi. Chiamava romboide un quadrilatero con i lati e gli angoli opposti uguali, senza angoli retti e con lati consecutivi diversi. Chiamava trapezi i quadrilateri rimasti.
 
 ## ref def.23
 title: Definizione 23 · Rette parallele

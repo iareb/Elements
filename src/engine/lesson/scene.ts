@@ -31,7 +31,7 @@ export type Value<P> =
   | { kind: 'segment'; from: P; to: P; length: number; way?: Way }
   /** The whole line through two points */
   | { kind: 'line'; a: P; b: P }
-  | { kind: 'circle'; center: P; radius: number }
+  | { kind: 'circle'; center: P; radius: number; disk?: true }
   /** A point at infinity of the hyperbolic plane: its direction, and an ordinary point to draw it by */
   | { kind: 'ideal'; direction: Vec3; at: P }
   /** A horocycle or an equidistant of the hyperbolic plane */
@@ -528,7 +528,7 @@ export function evaluate<P>(
         radius = space.distance(c, through) // Postulate 3: the circle with centre c through a point
       } else radius = lengthOf(def.circle.radius)
       if (radius === undefined) continue
-      figure.set(name, { kind: 'circle', center: c, radius })
+      figure.set(name, { kind: 'circle', center: c, radius, disk: def.disk })
     } else if ('intersection' in def) {
       const [n1, n2] = def.intersection
       const [c1, c2] = [curveOf(n1), curveOf(n2)]

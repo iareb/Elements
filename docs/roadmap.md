@@ -373,13 +373,13 @@ Five lessons of geometry before the way to calculus, chosen with the maintainer 
 
 ## M10.5 — Consolidation
 
-Approved December 28, 2026. All steps below are planned. Use **M10.5-A** through **M10.5-H** in the diary and commit notes. Step **10.5** remains the solids engine in M10. Release 0.10 belongs to M11.
+Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** in the diary and commit notes. Step **10.5** remains the solids engine in M10. Release 0.10 belongs to M11.
 
 **Order.** Capture the current experience first. Start A and B together, use C to choose the first repairs, and run the first part of D before changing the sample. E, F and G can then proceed in small, separately tested changes. Return to D with the revised sample and close with H. Record any urgent mathematical correction immediately.
 
 ### M10.5-A — Review all 49 lessons
 
-**3 of 49 reviewed (December 28, 2026).** [Sample sheets, findings and independent tasks](reviews/m10-5-a/README.md) for `figures`, `i32` and `euler-formula`. Paused for the maintainer’s reading before the other 46. Findings are open. The lessons are unchanged.
+**3 of 49 reviewed (December 28, 2026).** [Sample sheets, findings and independent tasks](reviews/m10-5-a/README.md) for `figures`, `i32` and `euler-formula`. The maintainer approved the depth of these reviews for the remaining 46 and asked for the three repairs first. All 17 findings have revisions ready for reading. The original sheets preserve the baseline for comparison. Learner trials are pending.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

@@ -266,6 +266,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
           `${name}: only the plane has corners, with its horizontal and vertical directions`,
         )
     } else if ('circle' in def) {
+      if (def.disk) planeOnly(p, 'a filled disk')
       need(p, def.circle.center, ['point'], 'the centre')
       if ('through' in def.circle) need(p, def.circle.through, ['point'], 'the point')
       else if (typeof def.circle.radius === 'string')

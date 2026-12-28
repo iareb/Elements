@@ -286,6 +286,10 @@ F-50:
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.32, pp. 317 and 320' }
+    - {
+        source: mactutor-pythagoras,
+        at: 'List of attributed results, item (i). The attribution is reported, priority is not established.',
+      }
 
 F-51:
   claim: >-
@@ -2795,3 +2799,42 @@ V-160:
   status: checked
   how: >-
     2E = nF = kV in V − E + F = 2. If both are 4 or more the left side is 1/2 at most, so one is 3 and the other less than 6.
+
+F-198:
+  claim: >-
+    Here a polygon has a simple closed boundary of segments. With inclusive definitions every equilateral triangle is isosceles, and a square is both a rectangle and a rhombus. Both conventions for isosceles occur in books. Compare Euclid’s exclusive definitions in F-02.
+  status: checked
+  sources:
+    - {
+        source: concord-polygons,
+        at: 'Polygons, Classification by Sides and Quadrilaterals, figures 5–8',
+      }
+    - { source: heath-1908-1, at: 'Book I, definitions 20 and 22, p. 154' }
+
+F-199:
+  claim: >-
+    For a closed connected orientable surface of genus g with a polygonal decomposition into disks, V − E + F = 2 − 2g. Removing a face leaves a boundary, outside those hypotheses.
+  status: checked
+  sources:
+    - { source: mathworld-euler, at: 'Equations (1) and (2)' }
+
+V-161:
+  claim: >-
+    An unmarked side need not differ. The two constructed openings in the comparison are both 42°. A radius of 4 gives a diameter of 8.
+  status: checked
+  how: >-
+    In i1/proof/radii-a BC already equals AB by construction but has no tick yet. Both openings are turns by 42 degrees with arms of different lengths. Two radii give 4 + 4 = 8. The scene tests check the classifications and the two angles.
+
+V-162:
+  claim: >-
+    Moving one vertex can decrease two angles at once. With an exterior angle of 128° and a remote interior angle of 53°, the other remote angle is 75° and the adjacent one is 52°.
+  status: checked
+  how: >-
+    In the i32 triangle with B and C fixed, move A from (2.6, 1) to (2.6, 0.1). BAC and ABC both decrease while ACB increases. See lesson.test.ts. By F-34 and I.13 subtract 53 from 128 and 128 from 180.
+
+V-163:
+  claim: >-
+    A cube missing one face has counts 8, 12, 5. A closed convex pentagonal prism has 10 vertices, 15 edges and 7 faces. One fewer edge and one fewer vertex leave the alternating sum unchanged.
+  status: checked
+  how: >-
+    All four rim edges remain on the adjacent faces. For the prism, each of two pentagons contributes five vertices and five edges, with five more edges joining them. The 30 side occurrences require 15 edges. Both 10 − 15 + 7 and 9 − 14 + 7 give 2.

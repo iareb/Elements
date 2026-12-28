@@ -8,7 +8,7 @@ import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
-import { countsOf, defaultPositions, evaluate, spaceOf, type Figure } from './scene.ts'
+import { countsOf, defaultPositions, evaluate, sizeOf, spaceOf, type Figure } from './scene.ts'
 import { namesIn } from './names.ts'
 import { lookupTopic, lessonDef } from './schema.ts'
 import {
@@ -168,6 +168,97 @@ describe('the content', () => {
       ['AB = BC', 'passed', 1000],
       ['AB = AC = BC', 'passed', 1000],
     ])
+  })
+})
+
+describe('M10.5 sample lesson checks', () => {
+  function planeScene(lesson: string, scene: string, moves = {}) {
+    const def = load().lessons.get(lesson)!.def.scenes![scene]!
+    const result = evaluate(E, def, { ...defaultPositions(E, def), ...moves })
+    if (!result.ok) throw new Error(result.reason)
+    expect(result.degenerate).toBeUndefined()
+    return result.figure
+  }
+
+  it('distinguishes the inclusive definitions from Euclid and asks for a unique triangle', () => {
+    const content = load()
+    const at = (term: string, section: string) =>
+      lookup(content, term, 'it').find((entry) => entry.address === 'figures/' + section)!.text
+    expect(at('isoscele', 'triangles')).toContain('almeno due')
+    expect(at('isoscele', 'triangles')).toContain('Euclide')
+    expect(at('rombo', 'quadrilaterals')).toContain('sia un rettangolo sia un rombo')
+    const f = planeScene('figures', 'triangles')
+    const length = (name: string) => sizeOf(f, name)!
+    expect(length('AB')).toBeCloseTo(length('BC'))
+    expect(length('AB')).toBeCloseTo(length('CA'))
+    expect(length('EF')).toBeCloseTo(length('FD'))
+    expect(length('DE')).toBeLessThan(length('EF'))
+    expect(length('KG')).toBeLessThan(length('HK'))
+    expect(length('HK')).toBeLessThan(length('GH'))
+    const lesson = content.lessons.get('figures')!
+    expect(lesson.texts.it.blocks.get('question isosceles-one')!.body).toContain('non equilatero')
+    expect(lesson.def.sections.find((s) => s.id === 'triangles')!.questions![0]).toMatchObject({
+      answer: 'DEF',
+    })
+  })
+
+  it('keeps equal openings on unequal arms and a third equal side without a mark', () => {
+    const arms = planeScene('figures', 'arms')
+    expect(sizeOf(arms, 'OA')).toBeLessThan(sizeOf(arms, 'PC')!)
+    for (const n of ['AOB', 'CPD']) expect(sizeOf(arms, n)).toBeCloseTo(42)
+    const flag = planeScene('figures', 'pennant')
+    for (const n of ['KM', 'LM']) expect(sizeOf(flag, n)).toBeCloseTo(sizeOf(flag, 'KL')!)
+    const { lesson, section } = resolveAddress(load(), 'figures/phone')!
+    expect(visualState(lesson, section)!.classes.map((c) => c.members)).toEqual([['KL', 'KM']])
+  })
+
+  it('lets two angles decrease together beyond C while the sum stays fixed', () => {
+    const at = (y: number) => planeScene('i32', 'triangle', { A: point(2.6, y) })
+    const high = at(1),
+      low = at(0.1)
+    for (const n of ['BAC', 'ABC']) expect(sizeOf(low, n)).toBeLessThan(sizeOf(high, n)!)
+    for (const f of [high, low])
+      expect(['BAC', 'ABC', 'ACB'].reduce((t, n) => t + sizeOf(f, n)!, 0)).toBeCloseTo(180)
+    const reflected = planeScene('i32', 'proof', { A: point(-1.1, -1.8) })
+    expect(sizeOf(reflected, 'ACE')).toBeCloseTo(sizeOf(reflected, 'BAC')!)
+    expect(sizeOf(reflected, 'ECD')).toBeCloseTo(sizeOf(reflected, 'ABC')!)
+  })
+
+  it('checks both answers on the reversed pennant against the constructed angles', () => {
+    const f = planeScene('i32', 'pennant')
+    const { section } = resolveAddress(load(), 'i32/reversed')!
+    expect(sizeOf(f, 'ACD')).toBeCloseTo(128)
+    expect(sizeOf(f, 'ABC')).toBeCloseTo(53)
+    for (const [i, n] of ['ACB', 'BAC'].entries())
+      expect(section.questions![i]).toMatchObject({ number: { answer: Math.round(sizeOf(f, n)!) } })
+  })
+
+  it('projects only the exit of the ray and keeps its image on the outer circle', () => {
+    for (const y of [-1, -0.5, 0, 0.5, 1]) {
+      const f = planeScene('euler-formula', 'ray', { P: point(1, y) })
+      expect(f.get('X')).toMatchObject({ at: point(0.5, y / 2) })
+      expect(sizeOf(f, 'OP')! + sizeOf(f, 'PQ')!).toBeCloseTo(2)
+      const q = f.get('Q')!
+      if (q.kind !== 'point') throw new Error('missing projected point')
+      expect(Math.hypot(q.at.x, q.at.y)).toBeCloseTo(2)
+      expect(q.at.x).toBeGreaterThan(1)
+    }
+  })
+
+  it('keeps the prediction before the counts and rejects a kit that passes Euler alone', () => {
+    const at = (id: string) => resolveAddress(load(), 'euler-formula/' + id)!.section
+    expect(at('try-others').questions![0]).toMatchObject({ answer: 'three', reveal: 'figure' })
+    expect(at('kit').questions![0]).toMatchObject({ answer: 'missing' })
+    const text = readFileSync(join(ROOT, 'lessons/euler-formula/it.md'), 'utf8')
+    const kit = text.match(/(\d+) stecchini e (\d+) palline\. Per (\d+) facce/)
+    if (!kit) throw new Error('Missing kit counts')
+    const edges = Number(kit[1])
+    const vertices = Number(kit[2])
+    const faces = Number(kit[3])
+    expect(vertices - edges + faces).toBe(2)
+    expect(faces).toBe(2 + 5)
+    expect((2 * 5 + 5 * 4) / 2 - edges).toBe(1)
+    expect(2 * 5 - vertices).toBe(1)
   })
 })
 
@@ -534,8 +625,9 @@ describe('sources of a section', () => {
       'Libro I, Def. 15, p. 153',
       'Libro I, Nozione comune 1, p. 155',
       'Libro I, Def. 20, p. 154',
+      'Classificazione dei triangoli per lati',
     ])
-    expect(checks.map((c) => c.id)).toEqual(['F-01', 'F-02', 'F-03', 'F-05'])
+    expect(checks.map((c) => c.id)).toEqual(['F-01', 'F-02', 'F-03', 'F-05', 'F-198'])
   })
 })
 

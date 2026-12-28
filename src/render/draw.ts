@@ -676,6 +676,18 @@ export function draw<P>(
         }
         const c = place(v.center)
         const r = v.radius * view.scale
+        if (v.disk) {
+          const hue = hueOf(name)
+          fills.push({
+            type: 'circle',
+            key: `${name}-disk`,
+            cx: f(c.x),
+            cy: f(c.y),
+            r: f(r),
+            width: 0,
+            className: hue ? `fill area ${hue}` : 'fill',
+          })
+        }
         if (s.halo)
           halos.push({
             type: 'circle',

@@ -69,6 +69,8 @@ Try the link between words and figures in both directions. Picking a part can po
 
 ## Anatomy of a lesson
 
+**Classifying figures (December 28, 2026, P6).** Use inclusive definitions in explanations, questions and Consulta. Every equilateral triangle has at least two equal sides. Every square satisfies both the rectangle and rhombus definitions. This lets a result about a family apply immediately to its special cases. Ask for exactly two equal sides when a task requires them. Where a historical definition changes the answer, identify the convention and cite it (F-02 and F-198). Exclusive usage persists in some books.
+
 One graph of lessons made of **layers**. The study path suggests an order and the depth suited to the level of competence. Whoever looks something up can reach the definition or the statement directly; the essential text comes before figure and further reading.
 
 **Order of the suggested path (concrete → pictorial → abstract, see [principles](principles.md), P1 and P2).** I.32 is the first sample lesson built in this order. The exploratory lessons of the prototype will be realigned when they are rewritten.

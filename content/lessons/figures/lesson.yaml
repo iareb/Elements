@@ -12,6 +12,7 @@ entries:
     target: parts
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 14 e 19, pp. 153–154' }, register: F-02 }
+      - { source: concord-polygons, at: { it: 'Poligoni, figura 5' }, register: F-198 }
 
 scenes:
   parts:
@@ -68,7 +69,39 @@ scenes:
     degenerate:
       - { when: { coincident: [A, P] }, response: keep-last-valid }
 
-  # Equilateral, isosceles, scalene. The apex of the second is on the perpendicular at the middle
+  arms:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [-3, 0] }
+      A: { at: [-1.4, 0] }
+      P: { at: [0, 0] }
+      C: { at: [3, 0] }
+    objects:
+      B: { turn: { point: A, around: O, by: 42 } }
+      D: { turn: { point: C, around: P, by: 42 } }
+      OA: { segment: [O, A] }
+      OB: { segment: [O, B] }
+      PC: { segment: [P, C] }
+      PD: { segment: [P, D] }
+      AOB: { angle: [A, O, B] }
+      CPD: { angle: [C, P, D] }
+
+  # Hide one known equality until the caller supplies the missing information.
+  pennant:
+    space: euclidean
+    grid: none
+    points:
+      K: { at: [1.2, -1.6] }
+      L: { at: [-1.8, -0.5] }
+    objects:
+      M: { turn: { point: L, around: K, by: 60, clockwise: true } }
+      KL: { segment: [K, L] }
+      KM: { segment: [K, M] }
+      LM: { segment: [L, M] }
+      KLM: { polygon: [K, L, M] }
+
+  # Equilateral, isosceles with a shorter base, scalene. The apex of the second is on the perpendicular at the middle
   triangles:
     space: euclidean
     points:
@@ -133,7 +166,7 @@ scenes:
       O: { at: [0, 0] }
       P: { at: [1.7, 1.05], movable: true, on: c }
     objects:
-      c: { circle: { center: O, radius: 2 } }
+      c: { circle: { center: O, radius: 2 }, disk: true }
       Q: { turn: { point: P, around: O, by: 180 } }
       OP: { segment: [O, P] }
       OQ: { segment: [O, Q] }
@@ -199,8 +232,17 @@ sections:
       - { id: two-o-clock, number: { answer: 60 } }
     sources:
       - { source: nist-sp811, at: { it: 'capitolo 5, tabella 6' }, register: F-95 }
-      - { source: mactutor-hipparchus, at: { it: 'Ipparco' }, register: F-96 }
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 32, pp. 316–317' }, register: F-34 }
     register: [V-50, V-73]
+  - id: arms
+    kind: activity
+    level: 1
+    scene: arms
+    show: [OA, OB, PC, PD, AOB, CPD]
+    quiet: [A, B, C, D, O, P]
+    questions:
+      - { id: longer-arms, choose: [left, right, same], answer: same }
+    register: [V-161]
   - id: triangles
     kind: exploration
     level: 1
@@ -212,6 +254,12 @@ sections:
       - { id: isosceles-one, touch: [ABC, DEF, GHK], answer: DEF }
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 20 e 21, p. 154' }, register: F-02 }
+      - {
+          source: concord-polygons,
+          at: { it: 'Classificazione dei triangoli per lati' },
+          register: F-198,
+        }
+    register: [V-161]
   - id: quadrilaterals
     kind: exploration
     level: 1
@@ -224,12 +272,15 @@ sections:
         answer: rhombus
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 22, p. 154' }, register: F-02 }
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 8, pp. 261–262' }, register: F-78 }
+      - { source: concord-polygons, at: { it: 'Quadrilateri, figure 7 e 8' }, register: F-198 }
     register: [V-21]
   - id: circle
     kind: exploration
     level: 1
     scene: circle
     show: [c, OP, OQ]
+    parts: [[c]]
     equal: [[OP, OQ]]
     labels: { OP: r, OQ: r }
     measure:
@@ -238,6 +289,7 @@ sections:
       - { id: plate, number: { answer: 12 } }
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Def. 15–17, pp. 153–154' }, register: F-02 }
+    register: [V-161]
   - id: same-figure
     kind: exploration
     level: 1
@@ -253,4 +305,13 @@ sections:
     questions:
       - { id: what-changes, choose: [slide, turn, stretch], answer: stretch }
     register: [V-20]
+  - id: phone
+    kind: activity
+    level: 1
+    scene: pennant
+    show: [KL, KM, LM, KLM]
+    equal: [[KL, KM]]
+    questions:
+      - { id: blank-side, choose: [shorter, equal, unknown], answer: unknown }
+    register: [F-198, V-161]
   - { id: return, kind: return, level: 1, register: [F-52] }

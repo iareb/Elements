@@ -60,6 +60,8 @@ Every entry says its `kind` (definition, postulate, common notion, proposition):
 
 ## Figures
 
+A Euclidean circle can carry `disk: true` alongside `circle` to shade its interior. Construction and measurements still use the boundary. Name both the region and its boundary in the text.
+
 Besides segments, circles, angles and intersections, a scene can hold:
 
 ```yaml

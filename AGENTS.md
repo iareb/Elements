@@ -38,6 +38,7 @@ A lesson does not say "draw an SVG line", it says "the line through A and B". Th
 These come from the project's goals and from [docs/principles.md](docs/principles.md). Do not break them without updating the design doc in the same change, and changing a principle needs the maintainer's decision.
 
 - **Only true, checked facts, with a source.** Nothing written from memory, nothing invented. Theorems and proofs follow Heath's translation of Euclid (1908). History needs Heath **and** a modern source, and is labelled *documented* or *tradition*. A fact that cannot be checked is not written. Wikipedia is for orientation, never the only source.
+- **Use inclusive definitions.** An equilateral triangle is isosceles. A square is a rectangle and a rhombus. Use the same convention in lessons, answers and lookup. Explain Euclid's narrower usage where it matters, with a source.
 - **No skipped steps.** Every proof step states what is done, why it may be done, and what it rests on (given, definition, postulate, common notion, earlier result, extra assumption).
 - **Build meaning before use (P12).** Introduce each new concept through a motivating example and an action, or link to its introduction. Record the section and an independent task in checklist item 16. Keep direct lookup immediate.
 - **Measured is not proved.** Numbers read off a figure are labelled "Misure della figura" (figure measurements); a check on random figures guards against content errors but is never presented as a proof.
@@ -95,6 +96,7 @@ Single maintainer, no pull requests: work lands directly on `main`. The plan, st
 - The maintainer validates behaviour and mathematics, not code. Prefer evidence they can check without reading code: test results with expected numbers, screenshots, a link to the published page, a proof that reads as text.
 - **A lesson is finished only when the checklist in [docs/principles.md](docs/principles.md) is ticked**, and the ticks are recorded.
 - Every technical choice is a hypothesis until a spike or a test confirms it with a number or something that can be looked at. Every didactic choice is a hypothesis until it is tried with learners.
+- For every M10.5-A review, match the depth of the [sample sheets](docs/reviews/m10-5-a/README.md). Check each step and folded note, test counterexamples and give a fresh transfer task with expected reasoning.
 - A reported mistake in a lesson becomes a test where it can (a claim, a reference, a source field).
 - When a decision in the design doc turns out wrong, update `docs/design.md` in the same change and explain why in plain language.
 - Update this file in the same change that alters architecture, commands or rules.

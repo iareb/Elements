@@ -282,6 +282,24 @@ eppstein-euler:
   year: 2026
   url: https://ics.uci.edu/~eppstein/junkyard/euler/
 
+concord-polygons:
+  author: Concord University
+  title: 'Classifying Polygons (consultato nel 2026)'
+  year: 2026
+  url: https://www.concord.edu/wp-content/uploads/CLASSIFYING-POLYGONS.pdf
+
+mathworld-euler:
+  author: E. W. Weisstein
+  title: 'Euler Characteristic, in MathWorld (Wolfram Research)'
+  year: 2026
+  url: https://mathworld.wolfram.com/EulerCharacteristic.html
+
+mactutor-pythagoras:
+  author: J. J. O’Connor, E. F. Robertson
+  title: 'Pythagoras of Samos, in MacTutor (University of St Andrews)'
+  year: 1999
+  url: https://mathshistory.st-andrews.ac.uk/Biographies/Pythagoras/
+
 mathworld-ball:
   author: E. W. Weisstein
   title: 'Truncated Icosahedron, in MathWorld (Wolfram Research)'
