@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**3 of 49 reviewed (December 28, 2026).** [Sample sheets, findings and independent tasks](reviews/m10-5-a/README.md) for `figures`, `i32` and `euler-formula`. The maintainer approved the depth of these reviews for the remaining 46 and asked for the three repairs first. All 17 findings have revisions ready for reading. The original sheets preserve the baseline for comparison. Learner trials are pending.
+**5 of 49 reviewed.** The [review index](reviews/m10-5-a/README.md) records the sample (`figures`, `i32`, `euler-formula`) and the rest of First steps (`symmetries`, `measuring`). The 17 sample findings have revisions. The next 15 findings are open, including six high priorities. Keep the approved review depth for the remaining 44 lessons. Next are `space` and `foundations`. Learner trials are pending.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

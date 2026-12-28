@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entries "Asse di simmetria" and "Centro di simmetria" open the sections that show them |
+| 16 | Meaning before use (P12) | Partial, M10.5-A at `b64300a`. From two layers in `try-it` to perpendicular pairs in `fold` and a half-turn in `turning`. Recheck items 5 and 15 for collapsed triangles and fixed pivots. Try a decorated card with a centre and no axis. [Review and task](../../../docs/reviews/m10-5-a/symmetries.md) |

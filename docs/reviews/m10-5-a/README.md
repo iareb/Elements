@@ -1,12 +1,23 @@
-# M10.5-A · First three lesson reviews
+# M10.5-A · Lesson reviews
 
-December 28, 2026 · Baseline `0deb782` · **3 of 49 reviewed, 46 to follow at the same depth.** The review covers 30 sections, 12 proof steps and 18 questions. The three linked sheets record the baseline. The maintainer approved this depth for the full review.
+**5 of 49 reviewed, 44 remaining.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. First steps is now fully reviewed. Only the sample has been revised.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
 | First steps | [Figures, sides and angles](figures.md) | Can the learner distinguish a measurement from a mark on the page? |
+| First steps | [Symmetries](symmetries.md) | Can the learner rule out every fold while keeping a half-turn? |
+| First steps | [Measuring and comparing](measuring.md) | Can the learner find an outside height and separate paint from edging? |
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
+
+## Open findings in First steps
+
+1. **High, mathematical validity.** Reproduce the collapsed figures (S3), test the parallelogram and half-turn definitions (S1–S2), and compare congruent positions on the slider (M1).
+2. **High, missing reasoning.** Show the outside height before the triangle formula (M2) and distinguish a maximum from a comparison of two trials (M3).
+3. **Medium.** Revisit the fold direction, isosceles construction and repeated lines (S4–S6). Protect predictions, identify the copied length, build square units and separate equivalence from dissection (M4–M7).
+4. **Low.** Vary the paper cut and the dimensions of the shelf (S7, M8).
+
+Both sheets include source follow-ups. For M10.5-C, trace the half-turn from `symmetries/turning` to `measuring/half` and the distinction between congruence and area from `figures/same-figure` through `measuring/sliding` to I.47.
 
 ## How to read the sheets
 

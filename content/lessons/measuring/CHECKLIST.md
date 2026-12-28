@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Area", "Perimetro" and "Figure equivalenti" open the sections that explain them |
+| 16 | Meaning before use (P12) | Partial, M10.5-A at `b64300a`. From a strip in `carry` to square units in `cover` and height in `cut`. Test a foot beyond the base in `half` and congruent positions in `sliding`. Recheck items 4, 6 and 8. Compare paint and edging for two signs. [Review and task](../../../docs/reviews/m10-5-a/measuring.md) |
