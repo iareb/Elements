@@ -12,6 +12,10 @@
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
+## Development handoff
+
+The [design and implementation proposals](implementation.md) group the open findings into work packages and describe two optional pilots, D01 for exact figure positions and D02 for the role of statements. Use the sheets for local evidence and acceptance cases. Keep this handoff current as reviews and repairs proceed.
+
 ## Open findings in Foundations
 
 1. **High, figure behaviour.** Test the free taxi point (SP4), same-side angles across a drag (EU2) and exact versus rounded equality at 180° (EU3).

@@ -417,6 +417,8 @@ Arrange an independent reading of a sample by a teacher and of advanced proofs b
 
 ### M10.5-E — Repair explanations and try active reasoning
 
+See [the development handoff](reviews/m10-5-a/implementation.md) for proposed Foundations repairs and pilot D02 on definitions, assumptions and conclusions. The pilots are hypotheses to evaluate.
+
 Fix the highest-priority findings from A, C and D first. For each change, keep a before-and-after example and check the same learning goal. Pilot these four tasks in existing lessons, one change at a time:
 
 | Task | What the reader does | What to check |
@@ -429,6 +431,8 @@ Fix the highest-priority findings from A, C and D first. For each change, keep a
 Explain plausible mistakes, allow retry and skipping, and give no grades. Check keyboard, touch and direct links. Use D to decide which tasks to extend.
 
 ### M10.5-F — Connect figures, words and operations
+
+[Proposals D01 and D02](reviews/m10-5-a/implementation.md) describe trials of exact figure positions and visible reasoning cues. Check their impact on free exploration, prediction and reading space before extending either treatment.
 
 Audit clutter, semantic colour and non-colour cues across the sheets. On Euler’s cube, pick an edge to locate its name, E in the formula, its endpoints and adjacent faces. Try showing only vertices, edges or faces, then restore the whole. Verify both directions with keyboard and touch, in greyscale and in both themes. Recheck a crowded proof.
 
