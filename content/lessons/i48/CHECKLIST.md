@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the converse opens the statement, "Terna pitagorica" the triangle of string |
+| 16 | Meaning before use (P12) | Review open. Count rope intervals in `try-it` and test the hinge in `open-and-close`. The final task still gives the right angle. Independently justify the two decisions for 8, 15, 17 and 8, 15, 18. [Review and task](../../../docs/reviews/m10-5-a/i48.md) |

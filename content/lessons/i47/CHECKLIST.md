@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the theorem, and "Ipotenusa e cateti", open the statement |
+| 16 | Meaning before use (P12) | Review open. Compare one fixed set of pieces in `one-hole` and `two-holes`. The move from square area to length in `again` needs a check. Independently explain 144 and 12 for a rectangle with diagonal 13 m and side 5 m. [Review and task](../../../docs/reviews/m10-5-a/i47.md) |

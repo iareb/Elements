@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the theorem opens the statement, Def. 18 the section that names the semicircle |
+| 16 | Meaning before use (P12) | Review open. Trace the paper exits in `try-it` and the radius pairs in `why`. The converse in `centre` needs justification. Independently diagnose two reversed copies of one diameter and choose a useful third trace. [Review and task](../../../docs/reviews/m10-5-a/iii31.md) |
