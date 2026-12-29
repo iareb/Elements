@@ -18,6 +18,7 @@ F-01:
   sources:
     - { source: heath-1908-1, at: 'Book I, pp. 153–155' }
     - { source: heath-1908-1, at: 'notes on the common notions, pp. 221–225 and 232' }
+    - { source: derisi-2020, at: 'Introduction and § 2' }
   note: >-
     Corrected on December 15, 2026: the entry said that Proclus too recognises only the first
     three and that Heiberg brackets the fourth and the fifth. The axioms Heiberg brackets are
@@ -113,6 +114,7 @@ F-13:
         source: heath-1908-1,
         at: 'note on Postulate 5, pp. 202–220; Gauss and Beltrami on p. 219, the alternatives on p. 220',
       }
+    - { source: cannon-1997, at: '§ 1, pp. 60–62, including Saccheri, Lambert and Beltrami' }
 
 F-14:
   claim: >-
@@ -155,8 +157,9 @@ F-34:
 F-35:
   claim: >-
     A metric space is a nonempty set with a distance between any two points: never negative,
-    zero only between a point and itself, symmetric, with the triangle inequality. The distance
-    that is 1 between any two different points is an example.
+    zero from each point to itself and positive between distinct points, symmetric, with the
+    triangle inequality. The distance that is 1 between different points and 0 on the diagonal
+    is an example. The constant 1 fails the zero condition.
   status: checked
   sources:
     - { source: petrunin-2025, at: 'Definition 1.1, p. 10; examples, p. 11' }
@@ -230,9 +233,10 @@ F-44:
 
 F-45:
   claim: >-
-    Postulate 1 also implies that the segment joining two points is unique, and Postulate 2 that
-    it can be produced in one way only at either end, so that two straight lines cannot have a
-    common segment. Postulate 3 removes any restriction on the size of the circle.
+    In Heath's reading Euclid takes for granted that the segment joining two distinct points
+    is unique and that it can be produced in only one way at either end. These uniqueness
+    assumptions are implicit in the use of Postulates 1 and 2. Postulate 3 removes restrictions
+    on the size of the circle.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'notes on Postulates 1 to 3, pp. 195–196 and 199–200' }
@@ -363,10 +367,14 @@ F-57:
 F-58:
   claim: >-
     Hilbert proves that all right angles are congruent (Theorem 15) from his axioms of connection,
-    order and congruence, and says that Euclid was wrong to hold it an axiom.
+    order and congruence. In introducing the theorem, Hilbert gives his opinion that Euclid
+    was wrong to list it among the axioms. The same theorem has number 15 in the 1899 German
+    edition and the 1902 Townsend translation.
   status: checked
   sources:
+    - { source: hilbert-1899, at: 'chapter I, § 7, Satz 15' }
     - { source: hilbert-1902, at: 'chapter I, § 7, Theorem 15, pp. 13–14' }
+    - { source: heath-1908-1, at: 'note on Postulate 4, pp. 200–201' }
 
 F-59:
   claim: >-
@@ -1342,8 +1350,8 @@ V-14:
     at its four vertices.
   status: checked
   how: >-
-    In each quadrant x + y = 2 (with signs) is a segment between two vertices. Where x + y = 2
-    and x² + y² = 4 both hold, 2xy = 0, so one coordinate is zero.
+    In each quadrant |x| + |y| = 2 gives a segment between two vertices. Where |x| + |y| = 2
+    and x² + y² = 4 both hold, 2|xy| = 0, so one coordinate is zero.
 
 V-15:
   claim: >-
@@ -1353,8 +1361,9 @@ V-15:
   how: >-
     Through two points passes one line, which goes on without end both ways; circles exist with
     any centre and radius; every right angle goes to every other by an isometry. Two lines
-    through P that do not meet a given line (F-48) contradict the fifth. The model is built from
-    the Euclidean plane, so it is as consistent as that is.
+    through P that do not meet a given line (F-48) contradict uniqueness of a parallel.
+    With the other assumptions of neutral geometry this rule is equivalent to the fifth.
+    The model is built from the Euclidean plane, so it is as consistent as that is.
 
 V-16:
   claim: >-
@@ -2874,3 +2883,37 @@ V-166:
     Reflection in x = −0.5 exchanges A with B and C with (0, 1). The base is 3 and the
     height is 2 throughout. At (2, 1), one sloping side has length sqrt(5), unchanged from
     one at C, and the other has length sqrt(20) instead of sqrt(8).
+
+V-167:
+  claim: >-
+    With horizontal and vertical changes of 4 and 3, the Euclidean and taxi distances are 5
+    and 7. A longer walk leaves both unchanged. A corner stop uses 7 in both metrics, and
+    a change of length unit scales every route by the same factor. A leg can be zero.
+  status: checked
+  how: >-
+    Count 4 + 3 or apply I.47. For any axial trip, the sum of absolute changes in each
+    direction is at least the absolute net change, with equality in the absence of
+    backtracking. At (1, 0.5), (1.5, 0.5), (1.5, 1) the taxi sums are 1.5, 2 and 2.5.
+    In the detour scene, moving the midpoint up by 0.01 increases the length strictly,
+    although both readings still round to 4.03. See the lesson tests.
+
+V-168:
+  claim: >-
+    With P = (−1.5, 1), Q = (−1.5, −1), S = (1, −0.5) and R on x = 1, the selected
+    interior pair stays to the right of PQ. The lines meet to the right below y.R = 1.5,
+    are distinct and parallel at 1.5, and meet to the left above it.
+  status: checked
+  how: >-
+    The slopes are (y.R − 1)/2.5 and 0.5/2.5. At y.R = 1.4999 the right-hand angle sum
+    rounds to 180.00 degrees and the intersection still has x about 49,998.5.
+    The tests evaluate the authored positions and project leftward moves onto the track.
+
+V-169:
+  claim: >-
+    The two starting lines through P in the disk are distinct and miss AB. Placing C at A
+    makes one cross AB, placing C at D duplicates one line, and placing C on the vertical
+    diameter through P draws a diameter.
+  status: checked
+  how: >-
+    Use the disk evaluator and compare both candidate lines, with C at A, D and (0, 0.7).
+    Two points on the same diameter determine it. A duplicate counts once. See lesson.test.ts.

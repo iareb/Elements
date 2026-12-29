@@ -846,8 +846,8 @@ function checkSection(
           return kind && asLong(kind)
         }),
       )
-      // Values are only shown, so lengths and angles can stand side by side
-      if (kinds.size > 1 && !('values' in m))
+      // Separate values can have different units, but a total cannot.
+      if (kinds.size > 1 && (!('values' in m) || m.total))
         report(p, `a measure compares ${[...kinds].map((k) => plural(k ?? '')).join(' with ')}`)
     })
 

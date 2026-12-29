@@ -1805,6 +1805,79 @@
               ]
             }
           },
+          "examples": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string",
+                    "enum": [
+                      "it"
+                    ]
+                  },
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "required": [
+                    "it"
+                  ]
+                },
+                "points": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "anyOf": [
+                      {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          },
+                          {
+                            "type": "number"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "label",
+                "points"
+              ],
+              "additionalProperties": false
+            }
+          },
           "degenerate": {
             "type": "array",
             "items": {
@@ -2179,6 +2252,9 @@
                     "total": {
                       "type": "boolean",
                       "const": true
+                    },
+                    "threshold": {
+                      "type": "number"
                     }
                   },
                   "required": [
@@ -2676,6 +2752,9 @@
                           "total": {
                             "type": "boolean",
                             "const": true
+                          },
+                          "threshold": {
+                            "type": "number"
                           }
                         },
                         "required": [

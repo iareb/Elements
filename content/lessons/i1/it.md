@@ -118,12 +118,12 @@ AB è l’unica cosa che ci viene data. Può essere lungo o corto, dritto o incl
 ## step circle-a
 title: Cerchio di centro A
 
-Traccia la circonferenza di centro A e raggio AB. Su di essa stanno le posizioni che hanno la distanza richiesta da A.
+Il postulato 3 permette di tracciare la circonferenza di centro A e raggio AB. Su di essa stanno le posizioni che hanno la distanza richiesta da A.
 
 ### explain
 Perché proprio il raggio AB? Perché il lato che partirà da A deve essere lungo come la base. Un raggio diverso darebbe un triangolo con due lati uguali e la base no.
 
-Il postulato 3 permette di tracciare un cerchio se si conoscono il centro e un raggio. Qui li abbiamo tutti e due.
+Il centro e il raggio sono entrambi dati dal segmento AB.
 
 ## step circle-b
 title: Cerchio di centro B
@@ -139,7 +139,7 @@ AB e BA indicano la lunghezza dello stesso segmento.
 ## step intersection
 title: Intersezione
 
-Scegli un punto comune alle due circonferenze. C soddisfa entrambi i vincoli.
+Qui serve un’ipotesi in più. Le due circonferenze hanno un punto comune. Scegline uno e chiamalo C.
 
 ### explain
 C sta sul primo cerchio, quindi ha la distanza giusta da A. Sta anche sul secondo, quindi ha la distanza giusta da B. È il punto che cercavamo per la punta della cornice.
@@ -147,7 +147,7 @@ C sta sul primo cerchio, quindi ha la distanza giusta da A. Sta anche sul second
 I punti comuni sono due. Prendi quello che vuoi: con l’altro il triangolo viene uguale, solo capovolto.
 
 ### more
-Che il punto comune esista è un'ipotesi: Euclide la usa senza enunciarla. La nota critica mostra quando due cerchi si incontrano e quando no.
+Euclide usa questa ipotesi senza enunciarla. Nella [nota critica](#/i1/critical-note) puoi provare quando due cerchi si incontrano.
 
 ## step sides
 title: Congiungi i lati
@@ -162,7 +162,7 @@ Adesso i cerchi non servono più per disegnare. Servono per ragionare: AC e BC s
 ## step radii-a
 title: Raggi di A
 
-AC = AB, perché sono raggi della stessa circonferenza di centro A.
+La definizione di circonferenza dà AC = AB. Sono raggi della stessa circonferenza di centro A.
 
 ### explain
 Non serve misurare. Un cerchio è fatto apposta così: tutti i suoi punti hanno la stessa distanza dal centro. B e C stanno tutti e due sul cerchio di centro A, quindi AB e AC sono uguali.
@@ -178,7 +178,7 @@ Attenzione a non usare il cerchio sbagliato. AC è un raggio del primo cerchio, 
 ## step conclusion
 title: Conclusione
 
-AC e BC sono uguali alla stessa lunghezza AB, quindi sono uguali fra loro. Il triangolo ABC è equilatero.
+Per la prima nozione comune, AC e BC sono uguali fra loro perché entrambi sono uguali ad AB. I tre lati sono quindi uguali e il triangolo ABC è equilatero per definizione.
 
 ### explain
 Non abbiamo mai confrontato AC e BC direttamente. Li abbiamo confrontati tutti e due con AB. È la prima nozione comune: cose uguali a una stessa cosa sono uguali fra loro.

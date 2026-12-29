@@ -252,6 +252,15 @@ export const strings = {
   measuresNote: 'Misurate su questa figura: non sono una prova.',
   /** Which space to draw, in a section that compares several */
   chooseScene: 'Spazio',
+  figureExamples: 'Prova questi casi',
+  figureExampleApplied: (label: string) => `Esempio selezionato. ${label}.`,
+  resetPositions: 'Posizione iniziale',
+  positionsReset: 'Figura riportata alla posizione iniziale.',
+  threshold: (name: string, relation: string, value: number, degrees: boolean) =>
+    `${name} ${relation} ${upToTwo.format(value)}${degrees ? '°' : ''}`,
+  roundedThreshold: 'Il totale visualizzato è arrotondato.',
+  roundedToThreshold: (value: number, threshold: number) =>
+    decimal.format(value) === decimal.format(threshold),
   length: (name: string, value: number) => `${name} = ${decimal.format(value)}`,
   degrees: (name: string, value: number) => `${name} = ${decimal.format(value)}°`,
   kilometres: (name: string, value: number) => `${name} = ${kilometres.format(value)} km`,

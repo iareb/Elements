@@ -6,6 +6,12 @@ id: foundations
 order: 52
 
 entries:
+  - id: roles
+    kind: definition
+    topic: spaces
+    target: definitions
+    sources:
+      - { source: heath-1908-1, at: { it: 'Introduzione, pp. 117–119' }, register: F-46 }
   - id: point
     kind: definition
     euclid: def.1
@@ -54,6 +60,7 @@ entries:
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Post. 4, p. 154' }, register: F-03 }
       - { source: heath-1908-1, at: { it: 'nota al Post. 4, pp. 200–201' }, register: F-12 }
+      - { source: hilbert-1899, at: { it: 'Capitolo I, § 7, teorema 15' }, register: F-58 }
       - { source: hilbert-1902, at: { it: 'Teorema 15, pp. 13–14' }, register: F-58 }
   - id: postulate-5
     kind: postulate
@@ -76,6 +83,7 @@ entries:
           at: { it: 'note alle Nozioni comuni, pp. 221–232' },
           register: F-01,
         }
+      - { source: derisi-2020, at: { it: 'Introduzione e § 2' }, register: F-01 }
 
 scenes:
   # MC stands on AB and makes equal angles on its two sides
@@ -155,9 +163,11 @@ scenes:
     points:
       P: { at: [-1.5, 1] }
       Q: { at: [-1.5, -1] }
-      R: { at: [1, 0.3], movable: true }
+      R: { at: [1, 0.3], movable: true, on: track }
       S: { at: [1, -0.5] }
     objects:
+      T: { along: { from: P, direction: [Q, S] } }
+      track: { line: [S, T], role: auxiliary }
       t: { line: [P, Q] }
       r: { line: [P, R] }
       s: { line: [Q, S] }
@@ -165,7 +175,20 @@ scenes:
       PQS: { angle: [P, Q, S] }
       X: { intersection: [r, s], optional: true }
     degenerate:
-      - { when: { coincident: [P, R] }, response: keep-last-valid }
+      - { when: { collinear: [P, Q, R] }, response: keep-last-valid }
+    examples:
+      below:
+        label: { it: 'Meno di 180°' }
+        points: { R: [1, 0.3] }
+      equal:
+        label: { it: '180°' }
+        points: { R: [1, 1.5] }
+      above:
+        label: { it: 'Più di 180°' }
+        points: { R: [1, 1.6] }
+      rounded:
+        label: { it: 'Somma quasi 180°' }
+        points: { R: [1, 1.4999] }
 
   # The line through Q takes the direction of PR, so the two angles make two right angles
   parallels:
@@ -244,14 +267,15 @@ sections:
   - id: try-it
     kind: activity
     level: 1
-    sources:
-      - { source: heath-1908-1, at: { it: 'Introduzione, pp. 117–119' }, register: F-46 }
+    register: [F-01, F-03, F-46]
   - id: definitions
     kind: statement
     level: 2
     sources:
       - { source: heath-1908-1, at: { it: 'Introduzione, p. 119' }, register: F-46 }
-    register: [F-01]
+    register: [F-01, F-03]
+    questions:
+      - { id: which-role, choose: [definition, postulate, theorem, common], answer: definition }
   - id: right-angle
     kind: statement
     level: 2
@@ -293,11 +317,13 @@ sections:
     level: 2
     scene: fifth-postulate
     show: [t, r, s, RPQ, PQS, X]
+    quiet: [T]
     labels: { RPQ: α, PQS: β }
     measure:
-      - { values: [RPQ, PQS], total: true }
+      - { values: [RPQ, PQS], total: true, threshold: 180 }
     questions:
-      - { id: which-side, choose: [right, left, nowhere], answer: left }
+      - { id: which-side, choose: [right, left, nowhere], answer: left, reveal: figure }
+    register: [F-09, V-168]
   - id: parallels
     kind: statement
     level: 2
@@ -306,6 +332,8 @@ sections:
     labels: { RPQ: α, PQS: β }
     measure:
       - { sum: [RPQ, PQS], equals: 180 }
+    questions:
+      - { id: threshold-proof, choose: [fifth, forward, backward], answer: forward }
   - id: common-notions
     kind: statement
     level: 2
@@ -327,22 +355,32 @@ sections:
       - { sum: [NC, CS], equals: [NB, BS] }
     sources: [{ source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }]
     register: [V-05, V-08]
+    questions:
+      - { id: how-many-polar-paths, choose: [none, one, many], answer: many }
   - id: in-the-disk
     kind: exploration
     level: 4
     scene: disk
     show: [a, m, n, X, Y]
     sources: [{ source: petrunin-2025, at: { it: 'Affermazione 12.20, p. 101' }, register: F-48 }]
-    register: [V-15]
+    register: [F-09, F-13, V-15, V-169]
+    questions:
+      - { id: why-not-sphere, choose: [round, distance, uniqueness], answer: uniqueness }
   - id: history
     kind: note
     level: 3
     sources:
       - { source: heath-1908-1, at: { it: 'nota al Post. 5, pp. 202–220' }, register: F-13 }
-      - { source: heath-1908-1, at: { it: 'Introduzione, p. 124' }, register: F-08 }
+      - {
+          source: cannon-1997,
+          at: { it: 'Sezione 1, tentativi e teoria iperbolica' },
+          register: F-13,
+        }
   - id: return
     kind: return
     level: 2
     questions:
       - { id: which-postulate, choose: [first, second, third], answer: third }
-    register: [F-04, F-12]
+      - { id: same-length, choose: [draw, definition, common], answer: common }
+      - { id: existence-of-w, choose: [guaranteed, requires-proof], answer: requires-proof }
+    register: [F-01, F-02, F-03, F-04, F-12, V-06]

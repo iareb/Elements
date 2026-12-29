@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**7 of 49 reviewed, 5 revised, 42 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`.
+**7 of 49 reviewed and revised, 42 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -14,15 +14,14 @@
 
 ## Development handoff
 
-The [design and implementation proposals](implementation.md) group the open findings into work packages and describe two optional pilots, D01 for exact figure positions and D02 for the role of statements. Use the sheets for local evidence and acceptance cases. Keep this handoff current as reviews and repairs proceed.
+The [implementation handoff](implementation.md) records the six Foundations work packages, their checks and the scope of pilots D01 and D02. Use the sheets for baseline evidence and acceptance cases.
 
-## Open findings in Foundations
+## Revisions in Foundations
 
-1. **High, figure behaviour.** Test the free taxi point (SP4), same-side angles across a drag (EU2) and exact versus rounded equality at 180° (EU3).
-2. **High, meaning and reasoning.** Establish the minimum, zero condition and scope of the triangle inequality (SP1–SP3). Separate definitions, assumptions and conclusions (EU1). Explain why the hyperbolic example addresses the angle form of the fifth postulate (EU4).
-3. **Medium.** Build coordinates, preserve valid lengths at alignment and qualify changes of metric (SP5–SP7). Separate existence from uniqueness, cover diameters and revisit the two circles (EU5–EU7).
+- **SP1–SP7.** Compare a minimum with a longer walk, a zero distance with a positive one, and one stop under both metrics. At alignment the valid lengths stay visible. The detour examples distinguish exact equality from the two readings of 4.03. The taxi figure leaves the point free and compares fractional moves with the boundary.
+- **EU1–EU7.** Separate the roles of the starting rules and an intersection assumption in I.1. The transversal keeps the marked angles on one side and the threshold uses the unrounded total. Test existence and uniqueness at the poles, then examine two lines through P in the disk against the equivalent parallel rule.
 
-For M10.5-C, follow the equality case from `space/detour` into `space/statement`, and the difference between assumption and consequence from `space/euclids-road` through `foundations` into `i1/proof/intersection`. Recheck the historical source gaps on both sheets before publication.
+For M10.5-C, follow the equality case from `space/detour` into `space/statement`, and the difference between assumption and consequence from `space/euclids-road` through `foundations` into `i1/proof/intersection`. The historical source decisions and the pending pilot checks are recorded in the handoff.
 
 ## Revisions in First steps
 

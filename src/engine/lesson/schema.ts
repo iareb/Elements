@@ -54,10 +54,14 @@ export const citation = z.strictObject({
 
 const pair = z.tuple([objectName, objectName])
 const role = z.enum(['given', 'constructed', 'auxiliary', 'conclusion']).optional()
+const position = z.union([
+  z.tuple([z.number(), z.number()]),
+  z.tuple([z.number(), z.number(), z.number()]),
+])
 
 export const pointDef = z.strictObject({
   /** In space three numbers, the third upward */
-  at: z.union([z.tuple([z.number(), z.number()]), z.tuple([z.number(), z.number(), z.number()])]),
+  at: position,
   movable: z.boolean().optional(),
   /** Stays on a segment, a line, a circle or ring or, in space, a sheet of the scene, at the place nearest to where it is put */
   on: objectName.optional(),
@@ -402,6 +406,8 @@ export const sceneDef = z.strictObject({
     .optional(),
   points: named(pointDef),
   objects: named(objectDef),
+  /** Named positions for all movable points, applied together without changing the construction. */
+  examples: named(z.strictObject({ label: localized, points: named(position) })).optional(),
   degenerate: z
     .array(
       z.strictObject({
@@ -435,12 +441,16 @@ export const measureDef = z.union([
       `a sum needs exactly one of: ${COMPARISONS.join(', ')}`,
     ),
   /** No claim: values the reader watches while moving the figure */
-  z.strictObject({
-    scene: id.optional(),
-    values: z.array(objectName).min(1),
-    /** Their sum as well */
-    total: z.literal(true).optional(),
-  }),
+  z
+    .strictObject({
+      scene: id.optional(),
+      values: z.array(objectName).min(1),
+      /** Their sum as well */
+      total: z.literal(true).optional(),
+      /** Compare the sum with a threshold in the same units, before rounding. */
+      threshold: z.number().optional(),
+    })
+    .refine((m) => m.threshold === undefined || m.total, 'a threshold needs a total'),
   /**
    * No claim: of a triangle, its area, how far its angle sum is from 180°, and the second for
    * each unit of the first, which is the curvature of the space

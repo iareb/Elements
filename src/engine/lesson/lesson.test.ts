@@ -6,7 +6,7 @@ import { jsonSchemas } from '../../../scripts/schemas.ts'
 import { point } from '../plane.ts'
 import { euclidean as E } from '../space/euclidean.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
-import { checkMeasures, readings } from './measure.ts'
+import { checkMeasures, compareThreshold, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
 import { countsOf, defaultPositions, evaluate, sizeOf, spaceOf, type Figure } from './scene.ts'
 import { namesIn } from './names.ts'
@@ -646,7 +646,7 @@ describe('readable problems in broken content', () => {
     const hidden = problemsAfter((f) => {
       const l = plane(f)
       l.yaml.text = l.yaml.text.replace(
-        /(id: plane[\s\S]*?show: )\[AH, HB, AB, AHB\]/,
+        /(id: plane[\s\S]*?show: )\[AH, HB, AB, AHB, OU\]/,
         '$1[AH, AB]',
       )
       // A part would bring it back
@@ -679,8 +679,8 @@ describe('readable problems in broken content', () => {
       problemsAfter((f) => {
         const l = f.lessons.find((x) => x.yaml.text.includes('\nid: space'))!
         l.yaml.text = l.yaml.text.replace(
-          /(id: plane[\s\S]*?)(\n\s+)(show: )\[AH, HB, AB, AHB\]/,
-          `$1$2times: ${times}$2$3[AH, HB, AB, AHB]`,
+          /(id: plane[\s\S]*?)(\n\s+)(show: )\[AH, HB, AB, AHB, OU\]/,
+          `$1$2times: ${times}$2$3[AH, HB, AB, AHB, OU]`,
         )
       }).map((p) => p.message)
     expect(after('{ AB: AH }')).toEqual([])
@@ -1229,6 +1229,123 @@ describe('parallels in the hyperbolic plane', () => {
       }
     }
     expect(close).toBeGreaterThan(0)
+  })
+})
+
+describe('the foundations review figures', () => {
+  const sceneFor = (lesson: string, scene: string) =>
+    load().lessons.get(lesson)!.def.scenes![scene]!
+  const straight = (lesson: string, name: string, moved = {}, example?: string) => {
+    const scene = sceneFor(lesson, name)
+    const result = evaluate(E, scene, { ...defaultPositions(E, scene, example), ...moved })
+    if (!result.ok) throw new Error(result.reason)
+    return result
+  }
+
+  it('distinguishes all six fifth-postulate cases and restores a valid position after a move', () => {
+    const sum = (figure: Figure<unknown>) => sizeOf(figure, 'RPQ')! + sizeOf(figure, 'PQS')!
+    for (const [example, expected, side] of [
+      ['below', '<', 1],
+      ['rounded', '<', 1],
+      ['equal', '=', undefined],
+      ['above', '>', -1],
+    ] as const) {
+      const { figure, degenerate } = straight('foundations', 'fifth-postulate', {}, example)
+      expect(degenerate).toBeUndefined()
+      expect(compareThreshold(sum(figure), 180)).toBe(expected)
+      const x = figure.get('X')
+      if (side === undefined) expect(x).toBeUndefined()
+      else {
+        if (x?.kind !== 'point') throw new Error(`missing intersection for ${example}`)
+        expect(Math.sign(x.at.x + 1.5)).toBe(side)
+      }
+      if (example === 'rounded') {
+        expect(sum(figure).toFixed(2)).toBe('180.00')
+        if (x?.kind !== 'point') throw new Error('missing distant intersection')
+        expect(x.at.x).toBeCloseTo(49998.5, 3)
+      }
+    }
+
+    for (const attempted of [point(-2.5, 0), point(-1.5, 0)]) {
+      const { figure, degenerate } = straight('foundations', 'fifth-postulate', { R: attempted })
+      expect(degenerate).toBeUndefined()
+      expect(figure.get('R')).toMatchObject({ kind: 'point', at: point(1, 0) })
+      expect(figure.get('X')).toMatchObject({ kind: 'point' })
+      expect(compareThreshold(sum(figure), 180)).toBe('<')
+    }
+    const back = straight('foundations', 'fifth-postulate', { R: point(1, 1.5) })
+    expect(compareThreshold(sum(back.figure), 180)).toBe('=')
+    expect(back.figure.has('X')).toBe(false)
+  })
+
+  it('keeps all lengths at alignment or coincidence and leaves the undefined corner out', () => {
+    for (const [B, lengths] of [
+      [point(2, -1), [4, 0, 4]],
+      [point(-2, 2), [0, 3, 3]],
+      [point(-2, -1), [0, 0, 0]],
+    ] as const) {
+      const { figure, degenerate } = straight('space', 'right-triangle', { B })
+      expect(degenerate).toBe('suspend-measures')
+      expect(figure.has('AHB')).toBe(false)
+      expect(['AH', 'HB', 'AB'].map((name) => sizeOf(figure, name))).toEqual(lengths)
+    }
+  })
+
+  it('preserves free fractional motion in the taxi figure and distinguishes the two detours', () => {
+    for (const [P, distance, relation] of [
+      [point(1, 0.5), 1.5, '<'],
+      [point(1.5, 0.5), 2, '='],
+      [point(1.5, 1), 2.5, '>'],
+    ] as const) {
+      const { figure } = straight('space', 'taxicab-circle', { P })
+      expect(figure.get('P')).toMatchObject({ kind: 'point', at: P })
+      const total = sizeOf(figure, 'OH')! + sizeOf(figure, 'HP')!
+      expect(total).toBe(distance)
+      expect(compareThreshold(total, 2)).toBe(relation)
+    }
+    const streets = straight('space', 'streets', { B: point(-4, -2) }).figure
+    expect(['AP', 'PQ', 'QB'].map((name) => sizeOf(streets, name))).toEqual([1, 1, 1])
+    for (const example of ['halfway', 'nearby']) {
+      const { figure } = straight('space', 'detour', {}, example)
+      const direct = sizeOf(figure, 'AB')!
+      const via = sizeOf(figure, 'AM')! + sizeOf(figure, 'MB')!
+      expect(via.toFixed(2)).toBe(direct.toFixed(2))
+      expect(compareThreshold(via, direct)).toBe(example === 'halfway' ? '=' : '>')
+    }
+  })
+
+  it('checks a crossing, a doubled line and a diameter in the disk', () => {
+    const scene = sceneFor('foundations', 'disk')
+    const space = spaceOf(scene.space)
+    const start = defaultPositions(space, scene)
+    const show = (C: unknown) => {
+      const result = evaluate(space, scene, { ...start, C })
+      if (!result.ok) throw new Error(result.reason)
+      return result.figure
+    }
+    const initial = show(start.C)
+    expect(initial.has('X')).toBe(false)
+    expect(initial.has('Y')).toBe(false)
+    const crossing = show(start.A).get('X')
+    if (crossing?.kind !== 'point') throw new Error('missing intersection at A')
+    expect(space.distance(crossing.at, start.A)).toBeCloseTo(0, 10)
+    const doubled = show(start.D)
+    expect(doubled.get('m')).toEqual(doubled.get('n'))
+    const diameter = show(space.fromScene([0, 0.7])).get('m')
+    if (diameter?.kind !== 'line') throw new Error('missing diameter')
+    expect(space.side(diameter.a, diameter.b, space.fromScene([0, 0]))).toBe(0)
+  })
+
+  it('keeps the metric and starting rules available through Consulta', () => {
+    const content = load()
+    const result = lookup(content, 'spazio metrico', 'it')[0]
+    expect(result?.text).toContain(
+      'Vale zero fra un punto e se stesso ed è positiva fra punti distinti',
+    )
+    expect(lookup(content, 'teorema', 'it').map((match) => match.address)).toContain(
+      'foundations/definitions',
+    )
+    expect(resolveAddress(content, 'i1/proof/intersection')).toBeDefined()
   })
 })
 

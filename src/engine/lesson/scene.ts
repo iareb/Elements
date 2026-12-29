@@ -632,6 +632,7 @@ export function evaluate<P>(
       const [a, b] = [wayOf(def.angle[0], v), wayOf(def.angle[2], v)]
       if (a === undefined || b === undefined) continue
       const smaller = (space.angle(v, a, b) * 180) / Math.PI
+      if (!Number.isFinite(smaller)) continue
       const degrees = def.whole && space.side(v, a, b) < 0 ? 360 - smaller : smaller
       figure.set(name, {
         kind: 'angle',
@@ -899,8 +900,13 @@ function collinear<P>(space: Space<P>, a: P, b: P, c: P): boolean {
 }
 
 /** The positions written in the scene file. */
-export function defaultPositions<P>(space: Space<P>, scene: SceneDef): Record<string, P> {
+export function defaultPositions<P>(
+  space: Space<P>,
+  scene: SceneDef,
+  example?: string,
+): Record<string, P> {
+  const overrides = example ? scene.examples?.[example]?.points : undefined
   return Object.fromEntries(
-    Object.entries(scene.points).map(([n, p]) => [n, space.fromScene(p.at)]),
+    Object.entries(scene.points).map(([n, p]) => [n, space.fromScene(overrides?.[n] ?? p.at)]),
   )
 }

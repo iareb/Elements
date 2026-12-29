@@ -79,6 +79,17 @@ objects:
 
 A free point can be bound to a segment, a line or a circle: `P: { at: [1, 2], movable: true, on: c }` stays at the place of `c` nearest to where it is put.
 
+Use `examples` in a scene when a precise position is needed for comparison with a nearby case. Each example has a stable key, a localised `label` and `points` with coordinates for every movable point. The build checks that the positions satisfy the scene's constraints. Buttons apply all positions together. A move clears the selection, and a separate button restores the positions in `points` at the scene level.
+
+```yaml
+examples:
+  midpoint:
+    label: { it: 'Tappa a metà' }
+    points: { A: [-2, 0], B: [2, 0], M: [0, 0] }
+```
+
+In a measure such as `{ values: [RPQ, PQS], total: true, threshold: 180 }`, the panel compares the sum with the threshold before formatting the reading. The units are the same as for the total. Use this to show when two readings can round to the same number on opposite sides of a boundary.
+
 A row of equal triangles is as long as the reader makes it, with two buttons under the figure. The number is a `count` of the scene, and keeps its value from one scene to another with the same name:
 
 ```yaml

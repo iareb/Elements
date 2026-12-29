@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** This is the handoff from review to development. The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22` and give the smallest repair for each finding. This document groups work that crosses sections and describes two optional prototypes for M10.5-E and F. Neither prototype has been adopted or tested with learners.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The table records the repairs to those findings. D01 and D02 are implemented as limited pilots. Adoption across the catalogue awaits learner evidence.
 
 ## Reading and updating this document
 
@@ -12,20 +12,26 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 ## Foundations work packages
 
-Each row can be developed and checked independently except where the text relies on an earlier change. The two prototypes below are optional. The lesson repairs can proceed with existing controls and text.
-
-| Work and status | Findings | First implementation | Evidence to return |
+| Work and status | Findings | Change and addresses | Verification |
 |---|---|---|---|
-| A · Open | [EU2–EU3](foundations.md#findings) | Keep R on the intended side of PQ, handle the coincident transversal and explain the threshold. Distinguish an intersection outside the view from parallel lines. | Replay the six R positions in the sheet. Include the rounded case and a move back to a valid position. |
-| B · Open | [SP4, SP6](space.md#findings) | Preserve free movement. Ask for taxi distances below, at and above 2. At alignment retain valid lengths and omit the undefined angle. | Supply keyboard and touch examples, a zero leg and a detour whose rounded lengths match. |
-| C · Open | [SP1–SP3, SP5, SP7](space.md#findings) | Build the minimum from the library trip. State both zero conditions in the lesson and Consulta. Introduce coordinates from the displayed example. Compare equality under two metrics and a change of units. | Show the 500 m, 700 m and 900 m cases, the all-ones counterexample and the same stop evaluated twice. Check the source register. |
-| D · Open | [EU1, EU7](foundations.md#findings) | Introduce the need for assumptions before the list of postulates. Use the existing two-circle construction to distinguish drawing, defining, assuming and inferring. | Present the independent task with and without W supplied. Check direct access through Consulta and the I.1 links. |
-| E · Open | [EU4–EU6](foundations.md#findings) | Separate existence from uniqueness on the sphere. Explain the equivalent parallel rule before using the disk. Include a diameter, a crossing and two coincident candidates. | Show which hypothesis fails in each space and why the sphere alone cannot establish independence. |
-| F · Open | [Space sources](space.md#reproducible-checks), [Foundations sources](foundations.md#reproducible-checks) | Check the flagged historical passages against P5 and the source register before retaining them. Keep source records for audit. | Record the passage, exact source location and decision. Check that the source panel reaches the relevant evidence. |
+| A · Implemented | [EU2–EU3](foundations.md#findings) | In `foundations/postulate-5`, R previously crossed PQ. It now slides along a vertical track on the right. The prediction precedes the figure. `foundations/parallels` tests I.28 and explains the converse I.29. | All six inputs from the review were evaluated. The two attempts on or to the left of PQ project onto the track. At y = 1.4999 the sum rounds to 180.00° and X is about 49,998.5 horizontally. At y = 1.5 there is no X. |
+| B · Implemented | [SP4, SP6](space.md#findings) | `space/taxicab-circle` now asks for an inside, boundary and outside position while keeping P free. `space/distance` and `space/plane` keep the lengths and omit the undefined angle when a leg vanishes. `space/detour` has two positions that display 4.03. | Tests give taxi sums 1.5, 2 and 2.5. The aligned readings are 4, 0, 4 and 0, 3, 3. Coincidence gives three zeros. Only the exact midpoint attains equality. |
+| C · Implemented | [SP1–SP3, SP5, SP7](space.md#findings) | `space/situation`, `statement`, `plane`, `taxicab`, `return` and `euclids-road` build the minimum, name both zero conditions, contrast strict I.20 with the metric rule and distinguish changing units from changing the metric. | V-167 checks the 500 m and 700 m minima, the stop and the fractional positions. The 900 m walk is longer than either minimum. A lookup test checks the zero condition. The left-and-down street scene gives three unit legs. |
+| D · Implemented | [EU1, EU7](foundations.md#findings) | `foundations/try-it`, `definitions`, `postulate-3` and `return` distinguish starting rules and conclusions. With W supplied the reader uses the circle definition twice and common notion 1. The next question removes W. I.1 puts the extra assumption in the essential step. | Lookup reaches `foundations/definitions`. The links to I.1 resolve. V-06 records the construction in the Euclidean model. The independent task awaits learner trials. |
+| E · Implemented | [EU4–EU6](foundations.md#findings) | `foundations/postulate-1` and `on-the-sphere` distinguish existence and uniqueness. `in-the-disk` starts with the equivalent parallel rule and says why the geometry of the sphere also breaks a retained assumption. | The disk test checks the initial two lines, a crossing at A, a duplicate at D and a diameter. V-15 states what the model must preserve for the independence argument. |
+| F · Implemented | [Space sources](space.md#reproducible-checks), [Foundations sources](foundations.md#reproducible-checks) | Historical claims were narrowed or sourced as recorded below. | Source and register IDs resolve in the lesson validation. |
+
+### Source decisions
+
+- **F-44, `space/euclids-road`.** Retain the strict statement of I.20 on Heath pp. 286–287. Omit the Epicurean anecdote from the revised passage and retain Heath's report in the register for audit.
+- **F-46, `foundations/try-it`.** Heath, Introduction IX § 3, pp. 117–119, supports the discussion of premises and definitions. The activity now illustrates the need for shared starting rules and omits the named attribution to Aristotle.
+- **F-01, `foundations/common-notions`.** Retain the qualified discussion of the fourth and fifth common notions. De Risi reviews the same question in the introduction and § 2 alongside Heath's commentary, pp. 221–225 and 232. [De Risi, Foundations of Science](https://doi.org/10.1007/s10699-020-09694-w)
+- **F-58, `foundations/postulate-4`.** The 1899 German § 7 and the 1902 Townsend pp. 13–14 each give theorem 15. Heath, pp. 200–201, records Hilbert's assessment. The reader now sees the change of assumptions without the judgement about Euclid. [Hilbert, 1899, § 7](https://geometor.github.io/hilbert/grundlagen/chapter_01/sec_07/de.html)
+- **F-13, `foundations/history`.** Retain Saccheri, Lambert and Beltrami with Heath's note pp. 202–220 and Cannon et al. § 1, pp. 60–62. The lesson drops the priority and dating claims about Gauss and the attribution to Playfair. The register keeps the older account. [Cannon et al., Hyperbolic Geometry](https://library.slmath.org/books/Book31/files/cannon.pdf)
 
 ## D01 · Author-selected figure positions
 
-**Status:** Proposed for M10.5-F. Pilot at `foundations/postulate-5` after package A. Related findings [EU2–EU3](foundations.md#findings) and [SP4, SP6](space.md#findings).
+**Status:** Implemented as a pilot at `foundations/postulate-5` and `space/detour`. The fourth button in the postulate goes directly to the rounded case so it can be compared deliberately. The detour uses the same controls for the midpoint and the nearby position. Both scenes keep their original starting positions and free movement. Broad adoption awaits the check below. Related findings [EU2–EU3](foundations.md#findings) and [SP4, SP6](space.md#findings).
 
 **Learner goal.** Reach an exact boundary case deliberately, then explain why a nearby case with the same displayed number behaves differently.
 
@@ -47,7 +53,7 @@ Use the unchanged P, Q and S from [the scene check](foundations.md#reproducible-
 | (1, 1.5) | Exactly parallel by construction, no X |
 | (1, 1.6) | Sum above 180°, intersection on the left even if outside the view |
 | (1, 1.4999) | A two-decimal display can read 180.00°. The lines still intersect on the right. |
-| (−2.5, 0) or (−1.5, 0) | Prevent an invalid same-side comparison and explain the restriction. |
+| (−2.5, 0) or (−1.5, 0) | Both project to (1, 0). The text explains the vertical movement restriction. |
 
 ### Implementation boundary
 
@@ -59,7 +65,7 @@ Use the unchanged P, Q and S from [the scene check](foundations.md#reproducible-
 
 ## D02 · Make the role of a statement visible
 
-**Status:** Proposed for M10.5-E and F. Pilot in `foundations/definitions` and the existing proof of I.1 after package D. Related findings [EU1, EU4, EU5, EU7](foundations.md#findings) and [SP3](space.md#findings).
+**Status:** Implemented as an editorial pilot in `foundations/definitions`, the existing proof of I.1 and the distinction between observations and I.20 in `space`. The prose uses the existing reference roles, which avoids introducing a second label or schema. Adoption across other proofs awaits the unaided task and the I.32 reading. Related findings [EU1, EU4, EU5, EU7](foundations.md#findings) and [SP3](space.md#findings).
 
 **Learner goal.** Explain what a statement entitles the reader to do and what still requires justification. A correct label alone is insufficient.
 
@@ -85,3 +91,5 @@ Use a short typographic label beside the relevant sentence or existing citation.
 For each prototype compare the existing reader and the trial in all three layouts at 375 × 812 and 1366 × 768. Check both themes, greyscale, keyboard, touch, reduced motion, focus after redraw, reset, direct links and back navigation. Verify that controls remain reachable and predictions stay meaningful. Use the project checks in [AGENTS.md](../../../AGENTS.md). Record skipped checks explicitly.
 
 Return a short before-and-after example, a reproducible test or screenshot, outstanding limitations and the proposed decision. Keep untested hypotheses marked as such. Add later proposals below with new IDs so older links and implementation notes remain usable.
+
+The project checks passed, including type checking, lint, formatting, 49 lessons, 554 tests and the production build. The browser tool returned a connection timeout for the local Vite preview. Live keyboard and touch behaviour, viewport and theme checks, focus and reduced motion remain to be verified in the reader, alongside the learner adoption checks.

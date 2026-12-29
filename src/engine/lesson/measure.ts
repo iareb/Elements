@@ -271,6 +271,13 @@ export function readings(measures: readonly MeasureDef[]): string[][] {
   })
 }
 
+/** Compare unrounded readings, allowing for floating-point noise in a constructed equality. */
+export function compareThreshold(total: number, threshold: number): '<' | '=' | '>' {
+  const difference = total - threshold
+  if (Math.abs(difference) <= 64 * Number.EPSILON * Math.max(1, Math.abs(threshold))) return '='
+  return difference < 0 ? '<' : '>'
+}
+
 /** How far from one line points in a row may be for rounding, as a part of how far apart they are */
 const ON_LINE = 1e-6
 

@@ -5,6 +5,12 @@ Testo italiano della lezione su definizioni, postulati e nozioni comuni. Ogni bl
 
 # Le regole di partenza di Euclide
 
+## entry roles
+title: Definizioni, postulati e teoremi
+search: teorema; ipotesi; dimostrazione; regole di partenza
+
+Una definizione fissa il significato di un termine. Un postulato è una regola geometrica accettata in partenza. Una nozione comune è una regola che vale anche per altre grandezze. Un teorema è una conclusione dimostrata a partire dalle ipotesi.
+
 ## entry point
 title: Punto
 search: punti; definizione di punto
@@ -103,8 +109,9 @@ Un esempio di come può andare. Un quadrato è una figura con quattro lati ugual
 
 Prima o poi le parole finiscono, o ritorna una che hai già usato. Non è colpa tua: succede anche ai dizionari. Vuol dire che qualche parola va presa come punto di partenza.
 
-### more
-Con le dimostrazioni succede la stessa cosa: ogni ragione ne chiede un’altra. Per Aristotele una scienza deve partire da principi che non si dimostrano, altrimenti i passi non finirebbero mai. Euclide mette i suoi all’inizio del Libro I, divisi in tre gruppi: definizioni, postulati e nozioni comuni.
+Ora prendi un segmento UV. Vuoi disegnare una circonferenza intorno a U che passi per V. Chiediti prima che cosa ti permette di disegnarla, poi che cosa ti permette di dire che due suoi raggi sono uguali.
+
+Anche per giustificare un passo bisogna avere un punto di partenza. Euclide chiama **postulati** le regole geometriche accettate in partenza. Le **nozioni comuni** valgono anche per altre grandezze. Il risultato che si ottiene dimostrando qualcosa a partire dalle ipotesi si chiama **teorema**.
 
 ## section definitions
 title: Definizioni
@@ -120,6 +127,8 @@ Una definizione dice che cosa significa una parola. Il Libro I ne ha 23. Tre del
 Una definizione non garantisce che la cosa esista. Posso spiegarti che cos’è un triangolo con i lati uguali; che se ne possa costruire uno, va dimostrato.
 
 ### explain
+Riprendi la circonferenza di centro U. Il postulato permette di tracciarla con il raggio UV. La definizione spiega perché un altro punto sulla circonferenza dista da U quanto V. Per confrontare due lunghezze entrambe uguali a UV puoi usare la prima nozione comune. La [costruzione del triangolo equilatero](#/i1/statement) mette insieme questi passi in una dimostrazione.
+
 Un punto, per Euclide, dice solo *dove*. Quello che fai con la matita è una macchiolina, e se la guardi con una lente ha una larghezza. La linea che disegni, anche.
 
 Il disegno serve per pensare. Il ragionamento però parla del punto senza parti e della linea senza larghezza. Per questo le dimostrazioni valgono anche se la figura è un po’ storta.
@@ -128,6 +137,17 @@ Il disegno serve per pensare. Il ragionamento però parla del punto senza parti 
 La definizione di linea retta è difficile da capire: Heath ne discute molte letture e non ne trova una del tutto soddisfacente. Che cosa si può fare con le rette lo dicono i postulati.
 
 Euclide chiama «linea retta» anche quella finita. In queste lezioni diciamo *segmento* quando ha due estremi e *retta* quando è prolungata senza fine.
+
+## question which-role
+definition: Una definizione
+postulate: Un postulato
+theorem: Un teorema
+common: Una nozione comune
+
+«Un triangolo è equilatero se ha tre lati uguali.» Che ruolo ha questa frase? Spiega che cosa puoi già dire, e che cosa ti manca per costruirne uno su UV.
+
+### answer
+È una definizione. Puoi usarla per riconoscere un triangolo se hai già stabilito che i lati sono uguali. Per costruirlo ti servono le regole che permettono di tracciare cerchi e segmenti, e una ragione per cui puoi trovare il terzo vertice.
 
 ## section right-angle
 title: Angolo retto
@@ -157,7 +177,7 @@ Sembra poco, ma dice due cose importanti. Vale per due punti *qualsiasi*: vicini
 È la regola che permette di usare la riga. Una riga senza numeri: serve a unire, non a misurare.
 
 ### more
-Euclide scrive soltanto che il segmento si può tracciare. Però lo usa come se fosse l’unico con quegli estremi, e Heath osserva che anche questo fa parte del postulato. Non è un dettaglio: sulla sfera ci sono punti uniti da infinite «rette», come mostra una sezione più avanti.
+Il testo del postulato dice che il segmento esiste. Nell’uso che ne fa Euclide è sottintesa una seconda ipotesi, l’**unicità** del segmento con quegli estremi. In [Sulla sfera](#/foundations/on-the-sphere) puoi provare separatamente le due ipotesi.
 
 ## section postulate-2
 title: Postulato 2
@@ -181,7 +201,7 @@ Si può descrivere un cerchio con qualsiasi centro e qualsiasi distanza.
 
 Un cerchio è una figura piana delimitata da una sola linea, tale che tutti i segmenti condotti da un punto interno, il centro, fino alla linea sono uguali fra loro.
 
-**A che cosa serve:** a riportare la stessa lunghezza in ogni direzione attorno a un punto. Nella figura OP e OQ sono raggi, quindi uguali: r li indica tutti e due.
+Il postulato permette di tracciare il cerchio con centro O e distanza OP. Per la definizione, se Q è sulla circonferenza, OQ ha la stessa lunghezza di OP. Nella figura la lettera r indica la lunghezza comune.
 
 ### explain
 Trascina P o il centro O: il cerchio cambia posto e grandezza, ma OP e OQ restano uguali. Con due dati, un centro e una distanza, il cerchio è deciso.
@@ -191,7 +211,7 @@ Nelle dimostrazioni il cerchio serve a poco come figura rotonda. Serve perché d
 ### more
 «Qualsiasi distanza» toglie ogni limite: il cerchio può essere piccolo o grande quanto vuoi.
 
-C’è però una cosa che il postulato non permette: prendere una distanza in un posto e usarla in un altro. È come avere un compasso che si chiude appena lo stacchi dal foglio. Che una lunghezza si possa trasportare, Euclide lo dimostra nelle proposizioni I.2 e I.3.
+Per riportare in un altro punto una lunghezza lontana dal centro serve un passaggio ulteriore. Le proposizioni I.2 e I.3 spiegano come farlo.
 
 ## section postulate-4
 title: Postulato 4
@@ -210,38 +230,30 @@ Sembra ovvio, ma dice qualcosa sullo spazio. Per confrontare due angoli retti bi
 
 Viene prima del quinto per una ragione: il quinto usa «due angoli retti» come misura, e una misura deve essere sempre la stessa.
 
-*Storia documentata.* Nel 1899 David Hilbert ha riscritto i punti di partenza della geometria. Fra i suoi assiomi questo non c’è: lo dimostra, e osserva che Euclide ha sbagliato a metterlo fra i postulati. Che cos’altro cambia posto: [Gli assiomi di Hilbert](#/hilbert/now-theorems).
+Con altre ipotesi di partenza, l’uguaglianza degli angoli retti si può dimostrare. Negli assiomi di Hilbert diventa il teorema 15. Il risultato dipende dalle regole che si scelgono in partenza. [Gli assiomi di Hilbert](#/hilbert/now-theorems)
 
 ## section postulate-5
 title: Postulato 5
 
 Se una retta, incontrando altre due rette, forma dalla stessa parte angoli interni la cui somma è minore di due angoli retti, le due rette, prolungate indefinitamente, si incontrano da quella parte.
 
-Nella figura la retta per P e Q incontra le altre due. Gli angoli interni a destra sono α e β: finché α + β è minore di 180°, le due rette si incontrano a destra, nel punto X. Trascina R, restando a destra di P.
-
 ### explain
-È la regola più lunga. Conviene leggerla a pezzi.
+La retta per P e Q taglia le altre due. Gli angoli interni α e β stanno a destra di PQ. R scorre in verticale su quel lato, così durante il trascinamento i due angoli restano dalla stessa parte.
 
-**Che cosa hai.** Due rette, e una terza che le taglia tutte e due.
-
-**Che cosa guardi.** I due angoli che stanno fra le due rette, dalla stessa parte: α e β.
-
-**Che cosa ottieni.** Se insieme fanno meno di 180°, le due rette sono inclinate una verso l’altra da quella parte, e prima o poi si incontrano.
-
-La parte difficile è «prima o poi». Gli angoli li misuri qui, l’incontro può essere dove nessuno riesce a controllare.
+Prova i casi sotto la figura e poi muovi R liberamente lungo la sua guida. Se α + β è sotto 180°, X è a destra. Se è sopra 180°, X è a sinistra. A 180° esatti le rette sono parallele per la I.28. Il quinto postulato parla del caso in cui la somma è minore di due angoli retti.
 
 ### more
-**A che cosa serve:** a sapere che due rette si incontrano senza doverle seguire fino in fondo. Se la somma è appena sotto i 180°, X può essere lontanissimo, fuori dalla figura: rimpicciolisci la vista per cercarlo.
+Confronta «180°» e «Somma quasi 180°». Il numero arrotondato può essere lo stesso. Nel secondo caso la somma è sotto 180° e X è a destra, anche se può essere troppo lontano per comparire nella vista. La relazione sotto il totale usa la misura prima dell’arrotondamento.
 
 ## question which-side
 right: Ancora a destra, ma più lontano
 left: A sinistra
 nowhere: Da nessuna parte
 
-Solleva R finché la somma dei due angoli supera 180°. Dove si incontrano adesso le due rette?
+Immagina che i due angoli interni a destra della retta che fa da taglio superino insieme 180°. Dove si incontrano le altre due rette?
 
 ### answer
-A sinistra. I quattro angoli interni, due per parte, fanno insieme 360°. Se i due a destra fanno più di 180°, i due a sinistra ne fanno meno, e il postulato vale da quella parte.
+A sinistra. In P l’angolo a destra e quello a sinistra stanno lungo una stessa retta e fanno 180°. In Q succede lo stesso. I quattro angoli insieme fanno 360°. Se i due a destra superano 180°, i due a sinistra stanno sotto 180° e il quinto postulato dà l’incontro a sinistra.
 
 ## section parallels
 title: Rette parallele
@@ -257,8 +269,20 @@ Non dice che restano alla stessa distanza. Nel piano euclideo succede anche ques
 
 È importante anche «dello stesso piano». Una strada e il cavalcavia che le passa sopra non si incontrano, ma non sono parallele.
 
+Se la somma degli angoli interni dalla stessa parte è 180°, la I.28 conclude che le rette sono parallele, usando le proposizioni precedenti. Il quinto postulato lascia aperto questo caso. Se sai invece che le rette sono parallele, la I.29 usa il quinto postulato per concludere che la somma è 180°.
+
 ### more
-Ci sono due affermazioni diverse. Se la somma è 180°, le rette sono parallele: Euclide lo dimostra nella I.28, senza il quinto postulato. Se le rette sono parallele, la somma è 180°: è la I.29, e lì il quinto postulato serve, per la prima volta nel Libro I.
+Per vedere che cosa rende necessario il quinto postulato nella seconda direzione, apri [Gli angoli nel disco](#/i27/in-the-disk).
+
+## question threshold-proof
+fifth: Il quinto postulato da solo
+forward: La I.28, dalla somma al parallelismo
+backward: La I.29, dal parallelismo alla somma
+
+Sai che la somma degli angoli interni è esattamente 180°. Quale risultato ti permette di concludere che le due rette sono parallele?
+
+### answer
+La I.28. La I.29 parte già dal parallelismo. Il quinto postulato dà un incontro quando gli angoli interni da una parte sommano meno di 180°.
 
 ## section common-notions
 title: Nozioni comuni
@@ -283,7 +307,7 @@ Se due persone hanno la stessa cifra e ricevono lo stesso regalo, alla fine hann
 ### more
 Valgono per lunghezze, angoli e aree, ma anche per numeri, velocità e durate.
 
-Sulle ultime due c’è un dubbio: forse non le ha scritte Euclide. Erone ne riporta solo tre, Proclo tutte e cinque. Per Heath le prime tre erano già nel testo di Euclide, mentre la quarta e la quinta sono più probabilmente aggiunte successive.
+*Storia documentata.* Heath e lo storico Vincenzo De Risi considerano probabili aggiunte la quarta e la quinta nozione. L’edizione seguita qui riporta tutte e cinque.
 
 Le nozioni comuni sono spesso chiamate *assiomi*.
 
@@ -302,12 +326,12 @@ title: Sulla sfera
 
 Sulla sfera il ruolo delle rette lo hanno i cerchi massimi, quelli che la dividono a metà, come l’equatore. Cambia lo spazio, e non tutte le regole resistono.
 
-Qui tre percorsi vanno dal polo N al polo S: ognuno è mezzo cerchio massimo, e sono lunghi uguali. Trascina A, B e C: ne trovi quanti vuoi. Fra due punti opposti la «retta» non è una sola.
+Qui tre percorsi vanno dal polo N al polo S. Ognuno è un arco lungo mezzo cerchio massimo. Trascina A, B e C e trova almeno due percorsi distinti. Se due punti intermedi finiscono sullo stesso arco, le due tracce si sovrappongono.
 
 ### explain
 Una formica che cammina dritta su un pallone, senza mai girare né a destra né a sinistra, percorre un cerchio massimo. Per lei è una retta.
 
-Rileggi il primo postulato pensando a lei. Per andare da un polo all’altro può partire in qualsiasi direzione: tutte le strade sono dritte, e tutte sono lunghe uguali. Se i due punti non sono opposti, invece, la strada più corta è una sola.
+Da un polo all’altro può partire lungo meridiani diversi, tutti della stessa lunghezza. Fra due punti distinti e non opposti, per esempio N e un punto sull’equatore, c’è invece un solo arco più corto. Il percorso è un tratto di cerchio massimo. Il cerchio massimo intero si ottiene continuando oltre l’arrivo fino a tornare al punto di partenza.
 
 ### more
 Se segui un cerchio massimo non trovi mai una fine, ma dopo un giro torni al punto di partenza: la linea non ha estremi, eppure la sua lunghezza è finita.
@@ -316,35 +340,49 @@ E le parallele non ci sono: due cerchi massimi diversi si incontrano sempre, in 
 
 Sui cerchi massimi c'è una lezione intera: [La strada più breve sulla sfera](#/great-circles/statement).
 
+## question how-many-polar-paths
+none: Nessuno
+one: Uno solo
+many: Ne esiste più di uno
+
+Fra i due poli, esiste un arco più breve lungo un cerchio massimo? Se esiste, è unico?
+
+### answer
+Esiste, e puoi indicarne più di uno. Scegli due meridiani diversi. Da N a S lungo ciascuno percorri mezzo cerchio massimo. Qui viene meno l’unicità sottintesa nel primo postulato, mentre l’esistenza si conserva.
+
 ## section in-the-disk
 title: Nel piano iperbolico
 
-Questo disco è una mappa di un altro spazio, il piano iperbolico. Le sue rette appaiono come archi che arrivano al bordo ad angolo retto, e il bordo è infinitamente lontano.
+Nel piano euclideo, per un punto fuori da una retta passa una sola parallela. Sotto le altre ipotesi della geometria neutrale, questa regola è [equivalente al quinto postulato](#/fifth-postulate/equivalent). Accettandola puoi ricavare il quinto, e accettando il quinto puoi ricavare la regola.
 
-Per P passano due rette, e nessuna delle due incontra la retta per A e B. Trascina C e D: ne trovi altre. Nel piano euclideo, per un punto fuori da una retta, di parallele ce n’è una sola.
+Nel disco, la mappa del piano iperbolico, cerca due rette distinte per P che non incontrano AB. Nella figura iniziale le rette per C e per D fanno proprio questo. Si incontrano in P e ciascuna evita AB.
 
 ### explain
-Una mappa cambia l’aspetto delle cose. Anche nelle carte geografiche una strada dritta può sembrare curva. Qui gli archi sono le rette di questo spazio: è la mappa che le piega.
+Le rette del disco si disegnano come archi di cerchio che arrivano al bordo ad angolo retto, oppure come diametri. Porta C sulla verticale per P e per il centro del disco per provare un diametro. Il bordo è fuori dallo spazio.
 
-Le lunghezze sul disegno ingannano ancora di più. Vicino al bordo un tratto piccolo sulla mappa è lunghissimo nello spazio vero. Per questo al bordo non si arriva mai.
+Porta C su A. Adesso la retta per C incontra AB in A. Poi porta C su D. Le due rette per P ora coincidono e ne stai mostrando una sola.
 
-Guarda la retta per C e quella per D. Tutte e due passano per P e, finché non le sposti troppo, nessuna tocca l’altra retta.
+Confronta due piccoli tratti della stessa lunghezza sulla mappa, uno vicino al centro e uno vicino al bordo. Quello vicino al bordo rappresenta uno spostamento iperbolico più lungo. Il [dizionario del disco](#/consistency/dictionary) spiega come leggere la distanza.
 
 ### more
-Qui valgono i primi quattro postulati, ma non il quinto. Per questo il quinto non si può ricavare dagli altri: se ne fosse una conseguenza, varrebbe anche qui.
-
-E se questo spazio, un giorno, si contraddicesse? La risposta è in [Perché ci si può fidare](#/consistency).
-
-Se trascini C o D verso il basso, la retta per P finisce per incontrare quella per A e B: il punto d’incontro si chiama X oppure Y.
+Nel disco due punti distinti individuano una retta. Le rette si prolungano senza un estremo raggiungibile, ci sono cerchi di ogni raggio e gli angoli retti sono uguali. Il modello verifica anche le altre ipotesi della geometria neutrale. Le due rette distinte per P che evitano AB contraddicono la regola della parallela unica e, per l’equivalenza, anche il quinto postulato. Se il quinto seguisse dalle altre ipotesi, varrebbe anche in questo modello. [Come si controllano gli altri postulati](#/consistency/the-others)
 
 Su questo spazio c’è una lezione intera: [Il piano iperbolico](#/hyperbolic-plane).
+
+## question why-not-sphere
+round: Perché il foglio è piatto
+distance: Perché bisogna cambiare l’unità di misura
+uniqueness: Perché sulla sfera cade anche l’unicità della retta per due punti
+
+Perché l’esempio della sfera da solo non basta a stabilire che il quinto postulato è indipendente?
+
+### answer
+Ai poli fallisce già l’ipotesi che per due punti distinti passi una sola retta. Per stabilire l’indipendenza serve un modello in cui valgono tutte le ipotesi che vuoi conservare e il quinto è falso.
 
 ## section history
 title: Un po’ di storia
 
-*Storia documentata.* Il quinto postulato è lungo e somiglia a un teorema. Per questo, per più di duemila anni, molti hanno provato a dimostrarlo: Tolomeo e Proclo nell’antichità, poi Saccheri, Lambert e Legendre.
-
-Non c’è riuscito nessuno, perché non si può. Gauss se ne disse convinto nel 1816, e Beltrami lo provò nel 1868.
+*Storia documentata.* Tra i tentativi sul quinto postulato, Saccheri e Lambert studiarono che cosa succede nei quadrilateri se si cambia una delle ipotesi sugli angoli. Nel 1868 Beltrami costruì modelli della geometria non euclidea.
 
 ### explain
 Perché insistere tanto? Perché gli altri postulati si capiscono guardando una figura piccola, e questo parla di un incontro che può essere lontanissimo. Sembrava una cosa da dimostrare, non da accettare.
@@ -352,9 +390,7 @@ Perché insistere tanto? Perché gli altri postulati si capiscono guardando una 
 Per far vedere che una regola *non* segue dalle altre, non basta non riuscirci. Bisogna trovare uno spazio dove le altre valgono e lei no. È quello che hai visto con il disco.
 
 ### more
-Molti, senza accorgersene, usavano al suo posto una frase equivalente. La più nota dice che due rette che si incontrano non possono essere tutte e due parallele a una stessa retta. Si chiama assioma di Playfair, ma si trova già in Proclo. Altre frasi così, messe alla prova in altri spazi: [Il quinto travestito](#/fifth-postulate).
-
-Un’altra idea molto diffusa è che i postulati servano a dichiarare riga e compasso come unici strumenti ammessi. Per Heath non ha alcun fondamento.
+Quando una dimostrazione usa senza dichiararla una regola equivalente al quinto, assume già ciò che vuole dimostrare. Puoi mettere alla prova alcune di queste regole in [Il quinto travestito](#/fifth-postulate).
 
 ## section return
 title: Dove lo ritrovi
@@ -377,3 +413,22 @@ Per costruire quel triangolo si parte da un segmento AB e si cercano i punti che
 
 ### answer
 Il terzo. I punti che distano da A quanto B formano la circonferenza di centro A che passa per B. Il primo postulato serve più avanti, per congiungere A e B al punto trovato.
+
+## question same-length
+draw: Il postulato che permette di tracciare i cerchi
+definition: La definizione di circonferenza, applicata a un cerchio solo
+common: La prima nozione comune, dopo aver confrontato i due raggi con UV
+
+Traccia un cerchio di centro U per V e uno di centro V per U. Supponi che W sia su tutti e due. Dopo aver stabilito che UW = UV e VW = VU, quale regola collega i due risultati?
+
+### answer
+La prima nozione comune. La definizione di circonferenza dà le due uguaglianze, e UV e VU sono lo stesso segmento. Quindi UW e VW sono entrambi uguali a quella lunghezza e sono uguali fra loro.
+
+## question existence-of-w
+guaranteed: Il terzo postulato dà anche W
+requires-proof: Il punto comune richiede una giustificazione ulteriore
+
+Ora togli l’ipotesi che W sia su tutti e due i cerchi. Tracciare le due circonferenze basta, da solo, a garantire un punto comune?
+
+### answer
+Il terzo postulato permette di costruire ciascun cerchio. Per scegliere W serve anche l’esistenza di un punto comune. Nella [I.1](#/i1/proof/intersection) puoi vedere dove entra questa ipotesi.

@@ -20,6 +20,7 @@ import { parseFormula } from '../engine/lesson/formula.ts'
 import {
   aroundOf,
   claims,
+  compareThreshold,
   countedOf,
   piecesOf,
   readings,
@@ -108,6 +109,10 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
   // How many triangles are in a row: one number for the whole lesson, so spaces can be compared
   const [counts, setCounts] = useState<Record<string, number>>({})
   const [message, setMessage] = useState<{ scene: string; text: string } | undefined>()
+  const [exampleMessage, setExampleMessage] = useState<
+    { scene: string; text: string } | undefined
+  >()
+  const [pickedExamples, setPickedExamples] = useState<Record<string, string | undefined>>({})
   const progress = useProgress()
   const stepBar = useRef<HTMLOListElement>(null)
   const textPane = useRef<HTMLElement>(null)
@@ -224,11 +229,29 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     if (building && !building.on(result.figure))
       return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     setPositions((p) => ({ ...p, [kept]: moved }))
+    if (pickedExamples[kept]) setPickedExamples((p) => ({ ...p, [kept]: undefined }))
+    if (exampleMessage) setExampleMessage(undefined)
     setMessage(
       result.degenerate === 'suspend-measures'
         ? { scene: sceneName, text: strings.measuresSuspended }
         : undefined,
     )
+  }
+
+  const applyExample = (id?: string) => {
+    if (!scene || !space || !sceneName || !kept) return
+    const next = defaultPositions(space, scene, id)
+    const result = evaluate(space, scene, next)
+    if (!result.ok || result.degenerate === 'keep-last-valid')
+      return setMessage({ scene: sceneName, text: strings.cannotConstruct })
+    setPositions((p) => ({ ...p, [kept]: next }))
+    setPickedExamples((p) => ({ ...p, [kept]: id }))
+    const label = id && scene.examples?.[id]?.label[LANG]
+    setMessage(undefined)
+    setExampleMessage({
+      scene: sceneName,
+      text: label ? strings.figureExampleApplied(label) : strings.positionsReset,
+    })
   }
 
   const sectionBlock = block(`section ${section.id}`)
@@ -422,6 +445,31 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
             <p className="figure-message" role="status">
               {message?.scene === sceneName ? message?.text : ''}
             </p>
+            {scene?.examples && kept && (
+              <div
+                className="options scene-choice"
+                role="group"
+                aria-label={strings.figureExamples}
+              >
+                <span className="visually-hidden" role="status">
+                  {exampleMessage?.scene === sceneName ? exampleMessage?.text : ''}
+                </span>
+                {Object.entries(scene.examples).map(([id, example]) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className={pickedExamples[kept] === id ? 'option chosen' : 'option'}
+                    aria-pressed={pickedExamples[kept] === id}
+                    onClick={() => applyExample(id)}
+                  >
+                    {example.label[LANG]}
+                  </button>
+                ))}
+                <button className="option" type="button" onClick={() => applyExample()}>
+                  {strings.resetPositions}
+                </button>
+              </div>
+            )}
             {building && <BuildBar building={building} />}
             {acts && (
               <ActsBar unrolling={unrolling} last={acts.length} lines={actLinesOf(stepBlock)} />
@@ -771,6 +819,11 @@ function Measures({
 }) {
   const { labels } = state
   const shown = readings(measures)
+  const thresholds = new Map(
+    measures.flatMap((m) =>
+      'values' in m && m.threshold !== undefined ? [[m.values.join('+'), m.threshold]] : [],
+    ),
+  )
   // Two equal angles share their letter in the figure: here each needs its own name
   const letters = [...new Set(shown.flat())].map((n) => labels[n])
   const callOf = (n: string) => {
@@ -858,7 +911,16 @@ function Measures({
             : sphere && scene.earth
               ? strings.kilometres
               : strings.length
-    return [tinted(names, (called) => write(called, total))]
+    const reading = tinted(names, (called) => write(called, total))
+    const threshold = thresholds.get(names.join('+'))
+    if (threshold === undefined) return [reading]
+    const relation = compareThreshold(total, threshold)
+    const comparison = tinted(names, (called) =>
+      strings.threshold(called, relation, threshold, unit === 'degrees'),
+    )
+    return strings.roundedToThreshold(total, threshold) && relation !== '='
+      ? [reading, comparison, [{ text: strings.roundedThreshold }]]
+      : [reading, comparison]
   })
   for (const m of measures) {
     const v = 'curvature' in m && !suspended ? figure.get(m.curvature) : undefined

@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**7 of 49 reviewed, 5 revised.** The [review index](reviews/m10-5-a/README.md) records the revised sample and First steps. Foundations adds 14 open findings, eight high and six medium. Continue at the approved depth with Triangles (`i1`, `i4`, `i5`, `i15`, `i16`). There are 42 lessons left to review. Learner trials are pending.
+**7 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) records the revised sample, First steps and Foundations. The 14 Foundations findings have repairs, with two pilots awaiting learner evidence. Continue at the approved depth with Triangles (`i1`, `i4`, `i5`, `i15`, `i16`). There are 42 lessons left to review.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

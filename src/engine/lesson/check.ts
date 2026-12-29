@@ -2,8 +2,8 @@
 // where it is used, and is of the right kind; points lie where their space allows.
 // The messages are for whoever writes the lesson, so they name the object and say what to do.
 
-import { degreesOf, kindsOf, type Value } from './scene.ts'
-import type { SceneDef } from './schema.ts'
+import { defaultPositions, degreesOf, evaluate, kindsOf, spaceOf, type Value } from './scene.ts'
+import { LANGUAGES, type SceneDef } from './schema.ts'
 
 export type Path = (string | number)[]
 
@@ -338,5 +338,40 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     const names = 'coincident' in rule.when ? rule.when.coincident : rule.when.collinear
     for (const n of names) need(['degenerate', i, 'when'], n, ['point'], 'the point')
   })
+  const validScene = problems.length === 0
+  for (const [id, example] of Object.entries(scene.examples ?? {})) {
+    const path = ['examples', id]
+    const problemsBefore = problems.length
+    for (const lang of LANGUAGES)
+      if (!example.label[lang]) report([...path, 'label', lang], `missing label for ${lang}`)
+    for (const [name, point] of Object.entries(scene.points))
+      if (point.movable && !(name in example.points))
+        report([...path, 'points'], `missing position for movable point ${name}`)
+    for (const [name, at] of Object.entries(example.points)) {
+      if (!scene.points[name]?.movable) report([...path, 'points', name], `${name} is not movable`)
+      else if (at.length !== scene.points[name].at.length)
+        report(
+          [...path, 'points', name],
+          `${name} needs ${scene.points[name].at.length} coordinates`,
+        )
+      else if (
+        (sphere && (Math.abs(at[0]) > 90 || Math.abs(at[1]) > 180)) ||
+        (scene.space === 'poincare-disk' && Math.hypot(at[0], at[1]) >= 1)
+      )
+        report([...path, 'points', name], `${name} lies outside the space`)
+    }
+    if (!validScene || problems.length > problemsBefore) continue
+    const space = spaceOf(scene.space)
+    const positions = defaultPositions(space, scene, id)
+    const result = evaluate(space, scene, positions)
+    if (!result.ok || result.degenerate === 'keep-last-valid')
+      report(path, 'this example cannot be constructed')
+    else
+      for (const name of Object.keys(example.points)) {
+        const point = result.figure.get(name)
+        if (point?.kind !== 'point' || space.distance(point.at, positions[name]) > 1e-8)
+          report([...path, 'points', name], `${name} does not meet its movement constraints`)
+      }
+  }
   return problems
 }

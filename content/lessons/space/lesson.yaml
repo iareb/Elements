@@ -33,12 +33,17 @@ scenes:
     points:
       A: { at: [-2, -1], movable: true }
       B: { at: [2, 2], movable: true }
+      O: { at: [0, 0] }
+      U: { at: [1, 0] }
     objects:
       H: { corner: [A, B] }
       AH: { segment: [A, H], role: auxiliary }
       HB: { segment: [H, B], role: auxiliary }
       AB: { segment: [A, B] }
+      OU: { segment: [O, U], role: auxiliary }
       AHB: { angle: [A, H, B], right: true }
+    degenerate:
+      - { when: { collinear: [A, H, B] }, response: suspend-measures }
 
   # Going from A to B by way of M
   detour:
@@ -51,6 +56,13 @@ scenes:
       AB: { segment: [A, B] }
       AM: { segment: [A, M] }
       MB: { segment: [M, B] }
+    examples:
+      halfway:
+        label: { it: 'Tappa a metà' }
+        points: { A: [-2, -0.5], B: [2, 0], M: [0, -0.25] }
+      nearby:
+        label: { it: 'Tappa appena fuori' }
+        points: { A: [-2, -0.5], B: [2, 0], M: [0, -0.24] }
 
   # A block of streets between A and B, with one more street halfway
   streets:
@@ -113,6 +125,9 @@ sections:
     parts: [[HB], [AH]]
     measure:
       - { sum: [AH, HB], at-least: AB }
+    sources:
+      - { source: heath-1908-1, at: { it: 'Libro I, Prop. 47, pp. 349–350' }, register: F-52 }
+    register: [V-12, V-13, V-167]
   - id: detour
     kind: exploration
     level: 2
@@ -123,25 +138,26 @@ sections:
       - { sum: [AM, MB], at-least: AB }
     questions:
       - { id: when-equal, choose: [never, between, line], answer: between }
-    register: [V-13]
+    register: [V-13, V-167]
   - id: statement
     kind: statement
     level: 3
-    scene: detour
-    show: [AB, AM, MB]
-    parts: [[AM, MB]]
-    measure:
-      - { sum: [AM, MB], at-least: AB }
+    questions:
+      - { id: all-ones, choose: [yes, zero, order], answer: zero }
+    register: [F-35, V-167]
   - id: plane
     kind: statement
     level: 3
     scene: right-triangle
-    show: [AH, HB, AB, AHB]
+    show: [AH, HB, AB, AHB, OU]
+    quiet: [U]
     parts: [[HB], [AH]]
     # With the bars: A and B can be dragged past each other, and a length is never negative
     labels: { A: '(x₁, y₁)', B: '(x₂, y₂)', H: '(x₂, y₁)', AH: '|x₂ − x₁|', HB: '|y₂ − y₁|' }
     measure:
       - { sum: [AH, HB], at-least: AB }
+      - { coordinates: [A, B, H] }
+    register: [F-36, V-12]
   - id: taxicab
     kind: exploration
     level: 3
@@ -153,23 +169,25 @@ sections:
       - { sum: [AH, HB], at-least: AB }
     questions:
       - { id: which-path, choose: [one-turn, two-turns, same], answer: same, reveal: figure }
-    register: [V-05]
+    register: [F-36, V-05, V-167]
   - id: taxicab-circle
     kind: exploration
     level: 3
     scene: taxicab-circle
     show: [round, NE, ES, SW, WN, OH, HP]
     measure:
-      - { values: [OH, HP], total: true }
+      - { values: [OH, HP], total: true, threshold: 2 }
     questions:
       - { id: what-shape, choose: [round, flat, tilted], answer: tilted, reveal: figure }
-    register: [V-14]
+    register: [V-14, V-167]
   - id: return
     kind: return
     level: 2
     sources: [{ source: petrunin-2025, at: { it: 'capitolo 16, p. 132' }, register: F-37 }]
+    register: [F-36, V-167]
   - id: euclids-road
     kind: note
     level: 3
     sources:
       - { source: heath-1908-1, at: { it: 'Libro I, Prop. 20, pp. 286–287' }, register: F-44 }
+    register: [V-13]
