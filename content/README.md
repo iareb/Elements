@@ -79,6 +79,8 @@ objects:
 
 A free point can be bound to a segment, a line or a circle: `P: { at: [1, 2], movable: true, on: c }` stays at the place of `c` nearest to where it is put.
 
+An intersection with `pick: { only: true }` selects a meeting only when the two curves have exactly one. Use it with `optional: true` to name a tangency separately from the two branches selected with `left-of` and `right-of`.
+
 Use `examples` in a scene when a precise position is needed for comparison with a nearby case. Each example has a stable key, a localised `label` and `points` with coordinates for every movable point. The build checks that the positions satisfy the scene's constraints. Buttons apply all positions together. A move clears the selection, and a separate button restores the positions in `points` at the scene level.
 
 ```yaml

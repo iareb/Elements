@@ -541,7 +541,11 @@ export function evaluate<P>(
           return { ok: false, reason: `${name}: ${n} has no length, so it has no line` }
       let found: P | undefined
       let where = ''
-      if (def.pick) {
+      if (def.pick && 'only' in def.pick) {
+        const meetings = space.meet(c1, c2)
+        if (meetings.length === 1) found = meetings[0]
+        where = ' at exactly one point'
+      } else if (def.pick) {
         const [side, by] =
           'left-of' in def.pick
             ? (['left', def.pick['left-of']] as const)

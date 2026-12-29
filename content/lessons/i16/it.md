@@ -17,9 +17,9 @@ title: il triangolo
 Un triangolo ABC, con il lato BC prolungato fino a D.
 
 ## assumption inside
-title: F è dentro δ
+title: La copia è dentro l’angolo
 
-La dimostrazione ha bisogno che F cada dentro l’angolo esterno ACD, che nella figura è δ. Euclide lo legge dalla figura, senza dirlo.
+La dimostrazione usa l’ordine dei raggi nel piano. CF cade strettamente dentro ACD nella prima costruzione. CN cade strettamente dentro BCG nella seconda. Euclide si serve di questa posizione senza enunciarla.
 
 ## section situation
 title: Situazione
@@ -58,15 +58,15 @@ Sì, sempre, e avanza spazio. Succede con tutte e due le punte lontane. Con la t
 ## section statement
 title: Enunciato
 
-Se si prolunga un lato di un triangolo, l’angolo esterno è maggiore di ciascuno dei due angoli interni lontani da lui. Nella figura δ è maggiore di α, ed è maggiore di β.
+Nel piano, se si prolunga un lato di un triangolo, l’angolo esterno è maggiore di ciascuno dei due angoli interni lontani da lui. Nella figura δ è maggiore di α, ed è maggiore di β.
 
 ### explain
-Per ogni vertice ci sono un angolo interno e uno esterno, uno accanto all’altro: insieme fanno 180°. Gli altri due angoli del triangolo sono quelli **lontani**, ed è di loro che parla l’enunciato.
+In C puoi prolungare BC fino a D oppure AC fino a G. Ottieni ACD e BCG, due angoli esterni opposti al vertice. Ciascuno fa 180° con l’angolo interno in C. Gli altri due angoli interni sono quelli **lontani**.
 
 L’enunciato non dice di quanto δ è maggiore. Dice solo che né α né β possono raggiungerlo. Trascina i vertici: la differenza può diventare piccola, ma non sparisce.
 
 ### more
-Euclide li chiama «interni e opposti». L’angolo interno vicino, quello in C, qui non c’entra: può essere più grande o più piccolo di δ.
+Euclide li chiama «interni e opposti». L’angolo interno vicino può essere più grande, più piccolo o uguale a δ. Se l’interno è retto, anche l’esterno misura 90°.
 
 ## section proof
 title: Perché vale
@@ -116,7 +116,7 @@ Il secondo triangolo è il primo girato di mezzo giro intorno a E. Premi «Rived
 ## step part-of-it
 title: Una parte sola
 
-CF passa dentro δ, quindi α ne occupa solo una parte. Il tutto è maggiore della parte: δ è maggiore di α.
+Usiamo qui un’ipotesi sull’ordine dei raggi. CF passa strettamente dentro δ. Perciò la copia di α ne occupa solo una parte e, per la quinta nozione comune, δ è maggiore di α.
 
 ### explain
 L’angolo δ va dal lato CD al lato CA. La copia di α parte dallo stesso lato CA, ma si ferma prima, su CF. Quello che avanza è l’angolo fra CF e CD.
@@ -126,15 +126,29 @@ L’angolo δ va dal lato CD al lato CA. La copia di α parte dallo stesso lato 
 ### more
 Che CF passi dentro δ, Euclide non lo dice: lo dà per visto. Nel piano è vero. L’ultima parte della lezione mostra uno spazio dove non lo è.
 
+## step middle-of-bc
+title: A metà di BC
+
+Per confrontare β, segna M a metà di BC per la I.10. Unisci A a M e prolunga AM oltre M abbastanza per ricavarne MN = AM con la I.3. Unisci C a N e prolunga AC oltre C fino a G.
+
+### explain
+Il punto medio M prepara due coppie, BM = MC e AM = MN. Il postulato 1 permette di unire i punti e il postulato 2 di prolungare i segmenti.
+
+## step copy-beta
+title: Porta β in C
+
+Nei triangoli BAM e CNM, i lati uguali sono BM e CM, AM e NM. Gli angoli compresi BMA e CMN sono opposti al vertice, perciò sono uguali per la I.15. Per la I.4, l’angolo ABM è uguale a MCN.
+
+### explain
+La corrispondenza è B ↔ C, A ↔ N, M ↔ M. La semiretta BM punta verso C, quindi ABM è proprio β.
+
 ## step the-other
 title: L’altro angolo
 
-Per β si fa lo stesso, partendo dal punto di mezzo di BC e prolungando AC. Si trova che BCG è maggiore di β. Ma BCG e δ sono opposti al vertice, quindi uguali: δ è maggiore anche di β.
+Usiamo la stessa condizione sull’ordine dei raggi di prima, scambiando i ruoli di A e B. CN è strettamente fra CB e CG, quindi MCN è solo una parte di BCG. Per la quinta nozione comune BCG è maggiore di MCN, cioè β. BCG e δ sono opposti al vertice e uguali per la I.15. Perciò δ è maggiore di β.
 
 ### explain
-Perché serve un altro angolo esterno? Perché adesso il lato da dividere a metà è BC, e la copia di β finisce fra BC e il prolungamento di AC. Quell’angolo è BCG.
-
-Per fortuna in C gli angoli esterni sono due, e sono uguali: si formano allo stesso incrocio, uno di fronte all’altro. Quello che vale per uno vale per l’altro.
+Ruota il disegno. La copia MCN parte ancora verso B e si ferma prima del raggio CG. Se CN coincidesse con CG, la copia occuperebbe l’intero angolo e il confronto stretto non seguirebbe.
 
 ## section without-parallels
 title: A che cosa serve
@@ -159,25 +173,23 @@ La costruzione è la stessa, e funziona. F cade sempre dentro l’angolo esterno
 ### explain
 Segui i passi uno per uno. Il punto di mezzo c’è. BE si può prolungare di altrettanto. Gli angoli in E sono opposti al vertice, e la I.4 vale anche qui. Nessun passo ha chiesto una parallela.
 
-I lati appaiono come archi, ma sono le rette di questo spazio. Trascina i vertici e leggi le misure: l’angolo esterno in C resta il più grande.
+I lati appaiono come archi, ma sono le rette di questo spazio. Trascina i vertici e confronta l’angolo esterno con ciascuno dei due angoli lontani. Il confronto con l’angolo adiacente è un’altra domanda.
 
 ### more
-Qui però l’angolo esterno non è la loro somma: è più grande. La I.32 non vale, la I.16 sì.
+La I.16 dà due confronti separati. Per confrontare δ con la somma occorre anche il [difetto angolare](#/hyperbolic-triangles/statement). In un triangolo iperbolico non degenere, α + β + ACB = 180° − difetto, con difetto positivo. Per la I.13, δ + ACB = 180°. Sottraendo ACB si ottiene δ = α + β + difetto.
 
 ## section on-the-sphere
 title: Sulla sfera
 
-Parti da un triangolo con A sul polo e con B e C sull’equatore. Rifai la stessa costruzione: punto di mezzo, prolungamento, unione.
+Tieni A al polo nord e B fisso sull’equatore. Fai scorrere C sull’equatore. Nella stessa costruzione, confronta δ sia con α sia con β.
 
 ### explain
-Le costruzioni riescono ancora, e anche la I.4 vale. I due triangoli sono uguali, e in C c’è una copia dell’angolo in A. Quello che può mancare è l’ultima cosa: che la copia stia *dentro* l’angolo esterno.
+I due triangoli della costruzione sono congruenti per la I.4 con archi più brevi. Il passaggio che può fallire è l’ultimo. La copia di α può arrivare sul bordo dell’angolo esterno oppure superarlo.
 
 Il motivo è che sulla sfera prolungare non vuol dire allontanarsi per sempre. Un cerchio massimo torna indietro. Se il tratto BF è abbastanza lungo, F va a finire dall’altra parte.
 
 ### more
-Il punto debole è il quarto passo. Qui BF è lungo mezzo giro della sfera, e F finisce proprio sulla retta per B e C: CF non passa più dentro l’angolo, ma lungo il suo lato.
-
-Se allontani ancora i vertici, F cade fuori, e l’angolo esterno diventa **minore** di quello in A. Nei triangoli piccoli invece va tutto bene: per questo in un giardino la regola non sbaglia mai.
+Nella posizione iniziale, con C a longitudine 10°, BE è un quarto di cerchio massimo. Il percorso B–E–F è mezzo cerchio massimo e F è opposto a B. CF segue il bordo dell’angolo esterno, che vale 90° come α. Prova C a −20°, a 10° e a 40°. α passa da 60° a 90° e poi a 120°. β e δ restano 90°. Anche quando δ supera α, il confronto con β rimane un’uguaglianza.
 
 C’è un’altra dimostrazione che cade per lo stesso motivo: [Mai più di 180°](#/at-most-180/sphere-step).
 
@@ -190,7 +202,7 @@ not-always: No, non sempre
 Anche sulla sfera l’angolo esterno è sempre maggiore dei due lontani?
 
 ### answer
-No, non sempre. In questo triangolo l’angolo esterno in C è di 90°, e anche l’angolo in A è di 90°: sono uguali. Trascina C lontano da B e guarda che cosa succede.
+No. Nella posizione iniziale δ, α e β misurano tutti 90°. Sposta C lungo l’equatore e confronta separatamente le tre letture.
 
 ## section again
 title: Dove lo ritrovi
@@ -202,12 +214,23 @@ La I.16 ti dà un limite: l’angolo di cui giri deve superare tutti e due gli a
 
 Un limite sembra poco, ma spesso basta: serve a scartare le risposte che non ci arrivano.
 
+## question rejected-turns
+smallest: Solo 45°
+under-bound: 45° e 55°
+all-but-largest: 45°, 55° e 95°
+
+Tra 45°, 55°, 95° e 110°, quali valori puoi scartare usando soltanto la I.16?
+
+### answer
+45° e 55°. L’angolo esterno deve superare 50° e 60°. Sia 95° sia 110° passano questo controllo, che dà solo un limite.
+
 ## question which-turn
 small: 45°
 middling: 55°
+possible: 95°
 large: 110°
 
-Uno solo di questi può essere l’angolo di cui giri. Quale?
+Ora usa la I.32 nel piano euclideo. Qual è la misura esatta dell’angolo di cui giri?
 
 ### answer
 110°. Deve essere maggiore di 50° e anche di 60°, quindi 45° e 55° non vanno bene. Con la I.32 si trova anche il numero esatto: 50° + 60° = 110°.

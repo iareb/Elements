@@ -6,12 +6,12 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 |---|---|---|
 | 1 | Concrete situation | Yes: a pair of scissors, whose blades and handles open together (`situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: two pencils crossed on a sheet (`try-it`), two angles side by side on the figure, then the statement |
-| 3 | An action before the explanation | Yes: four questions, each before its answer; one keeps the figure hidden until then |
+| 3 | An action before the explanation | Predict the scissor opening, identify the angle shared by both sums and compare extending one wall with extending both |
 | 4 | What, why, what it rests on | Yes: every step of the proof cites I.13 and the common notions |
 | 5 | Numerical claims on random figures | Yes: both pairs, and the sums along each line, on 1,000 figures in the plane; both pairs also in the disk and on the sphere |
 | 6 | Sources and register | Yes: Heath (1908), I.13 and I.15 with its note; F-49, F-52, F-71, V-28 |
 | 7 | Departures from Euclid | Yes: degrees instead of right angles, said in the first step; the half turn is ours and is given as a way to see it, not as the proof |
-| 8 | History | Yes: Thales, as tradition, from Eudemus through Proclus |
+| 8 | History | The report about Thales is marked as tradition and checked against both Heath and Molinsky |
 | 9 | Return to reality | Yes: the angle between two walls, measured from outside (`again`) |
 | 10 | Level | Yes: level 1 for scissors and pencils, 2 for the statement and the return, 3 for the proof and the note, 4 for other spaces |
 | 11 | Palette and layouts | Yes: two classes of angles, with one arc and two. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
@@ -19,4 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry "Angoli opposti al vertice (I.15)" opens the statement |
-| 16 | Meaning before use (P12) | Partial at `9976d79`. Track opposite rays from `half-turn` through `proof/same-sum`. Try unequal arms and a single extension. Recheck the spherical crossing. [Review and task](../../../docs/reviews/m10-5-a/i15.md) |
+| 16 | Meaning before use (P12) | `half-turn` contrasts arbitrary neighbours with a straight pair, using unequal arms. `proof/other-pair` asks for the opening to cancel before marking the equality. `other-spaces` shows both local strokes through E. Independently recover the angles in an off-centre crossing, then explain which relations survive erasing one arm. [Review and task](../../../docs/reviews/m10-5-a/i15.md) |

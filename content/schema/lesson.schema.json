@@ -645,6 +645,19 @@
                             "right-of"
                           ],
                           "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "only": {
+                              "type": "boolean",
+                              "const": true
+                            }
+                          },
+                          "required": [
+                            "only"
+                          ],
+                          "additionalProperties": false
                         }
                       ]
                     },

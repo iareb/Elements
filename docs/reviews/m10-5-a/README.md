@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**12 of 49 reviewed, 7 revised, 37 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`.
+**12 of 49 reviewed and revised, 37 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -19,13 +19,13 @@
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the six Foundations work packages, their checks and the scope of pilots D01 and D02. Use the sheets for baseline evidence and acceptance cases. The [Triangles work packages](implementation.md#triangles-work-packages) include the D03 proposal.
+The [implementation handoff](implementation.md) records the Foundations and Triangles work packages, their checks and the scope of pilots D01–D03. Use the sheets for baseline evidence and acceptance cases.
 
-## Open findings in Triangles
+## Revisions in Triangles
 
-- **High (10).** Contact and radius choice (T1.1–2), alignment and space assumptions (T4.1–3), inclusive bases and the taxi counterexample (T5.1–2), spherical paths (T15.1), the missing second construction and the controlled spherical comparison (T16.1–2).
-- **Medium (12).** T1.3–4, T4.4, T5.3–5, T15.2–4 and T16.3–5. Prioritise the premises of I.3 and the distinction between bounds and sums before I.27.
-- **Low (1).** T15.5 on the right-angle exception. Historical source follow-ups remain separate from this count.
+- **I.1.** Distinguish two intersections, one contact and separation. Name both candidates and follow the two radius comparisons to the conclusion.
+- **I.4 and I.5.** Choose the side of the ray when aligning a triangle, choose the base even in an equilateral triangle and follow the two angle subtractions. Test the taxi examples using ordinary angles and taxi lengths.
+- **I.15 and I.16.** Follow the arms through the spherical crossing, carry out both cancellations and both exterior-angle constructions, and separate a strict lower bound from an exact angle sum.
 
 For M10.5-C, add local reminders of I.3, I.10 and I.13 where used. Test these before moving full lessons forward from M12. The next review should trace I.16 into I.27 and compare the prior I.32 sheet.
 

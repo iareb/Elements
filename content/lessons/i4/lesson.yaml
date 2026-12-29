@@ -89,9 +89,10 @@ scenes:
       AB: { segment: [A, B] }
       BC: { segment: [B, C] }
       BD: { segment: [B, D] }
+      BG: { segment: [B, G], role: auxiliary }
       AC: { segment: [A, C] }
       AD: { segment: [A, D] }
-      ABC: { angle: [A, B, C] }
+      ABG: { angle: [A, B, G] }
 
   disk:
     space: poincare-disk
@@ -145,8 +146,12 @@ scenes:
       EDF: { angle: [E, D, F] }
       DEF: { angle: [D, E, F] }
       DFE: { angle: [D, F, E] }
+      oppositeA: { antipode: A }
+      oppositeB: { antipode: B }
     degenerate:
       - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      - { when: { coincident: [oppositeA, B, C] }, response: keep-last-valid }
+      - { when: { coincident: [oppositeB, C] }, response: keep-last-valid }
       - { when: { collinear: [A, B, C] }, response: suspend-measures }
 
   # Two right angles between sides of taxicab length 2; the third sides measure 4 and 2 (V-04)
@@ -258,13 +263,20 @@ sections:
         measure:
           - equal: [ABC, DEF]
           - equal: [ACB, DFE]
+  - id: given-ray
+    kind: activity
+    level: 3
+    scene: not-between
+    show: [AB, BG, ABG]
+    labels: { ABG: β }
+    register: [V-22]
   - id: not-between
     kind: exploration
     level: 3
     scene: not-between
-    show: [AB, BC, AC, AD, ABC]
+    show: [AB, BG, BC, BD, AC, AD, ABG]
     equal: [[AC, AD]]
-    labels: { ABC: β }
+    labels: { ABG: β }
     arrive: { AD: AC }
     measure:
       - equal: [AC, AD]
@@ -282,7 +294,6 @@ sections:
           at: { it: 'commenti alla nozione comune 4 e a I.4, pp. 224–226 e 249–250' },
           register: F-14,
         }
-      - { source: heath-1908-1, at: { it: 'commento a I.4, p. 249' }, register: F-63 }
       - { source: hilbert-1902, at: { it: '§ 6, pp. 10–11' }, register: F-60 }
       - { source: petrunin-2025, at: { it: 'Assioma IV, p. 19' }, register: F-64 }
   - id: other-spaces
@@ -315,7 +326,7 @@ sections:
       - { id: third-side, choose: [equal, different], answer: different, reveal: figure }
     sources:
       - { source: hilbert-1902, at: { it: '§ 11, pp. 20–21' }, register: F-60 }
-    register: [V-04]
+    register: [V-04, V-170]
   - id: again
     kind: return
     level: 2

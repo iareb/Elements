@@ -9,7 +9,7 @@ Testo italiano della lezione I.5. Ogni blocco comincia con "## <tipo> <id>", com
 title: Angoli alla base (I.5)
 search: triangolo isoscele; teorema del triangolo isoscele; ponte degli asini; pons asinorum; I.5
 
-In un triangolo isoscele i due angoli alla base sono uguali.
+Scelti due lati uguali di un triangolo isoscele, anche equilatero, gli angoli alle estremità del terzo lato sono uguali.
 
 ## given equal-sides
 title: i lati uguali
@@ -55,12 +55,12 @@ La dimostrazione più breve nasce proprio da qui.
 ## section statement
 title: Enunciato
 
-In un triangolo isoscele i due angoli alla base sono uguali: nella figura AB = AC, quindi i due angoli β sono uguali.
+Scelti due lati uguali di un triangolo isoscele, anche equilatero, gli angoli alle estremità del terzo lato sono uguali. Qui AB = AC e il terzo lato è BC, quindi i due angoli β sono uguali.
 
 Se si prolungano i lati uguali, sono uguali anche i due angoli sotto la base, δ.
 
 ### explain
-«Alla base» vuol dire sul lato che non è uguale agli altri due: qui BC. L’angolo in A, fra i lati uguali, non c’entra e può essere qualsiasi.
+La base è il lato che resta dopo aver scelto i due lati uguali. Se tutti e tre i lati sono uguali puoi scegliere qualsiasi base. Nella figura puoi cambiare l’apertura in A perché la lunghezza di BC è libera. Fissando anche BC, l’apertura non sarebbe più libera.
 
 Trascina i punti. C resta alla stessa distanza da A di B: è l’unica cosa che abbiamo imposto. L’uguaglianza degli angoli viene da sola.
 
@@ -72,7 +72,9 @@ Vale anche il contrario: se in un triangolo due angoli sono uguali, sono uguali 
 ## section pappus
 title: La strada breve
 
-Una dimostrazione in tre passi, senza disegnare niente di nuovo. Proclo la attribuisce a Pappo di Alessandria.
+Questa dimostrazione in tre passi stabilisce l’uguaglianza degli angoli interni alla base. Per gli angoli sotto la base serve un passaggio ulteriore.
+
+*Storia documentata.* Proclo riporta questa dimostrazione attribuendola a Pappo di Alessandria.
 
 ### explain
 È il cartoncino ribaltato, detto a parole. Di solito la I.4 confronta due triangoli diversi. Qui ne confronta uno con se stesso, letto in due versi.
@@ -80,15 +82,19 @@ Una dimostrazione in tre passi, senza disegnare niente di nuovo. Proclo la attri
 ## step twice
 title: Guardalo due volte
 
-Guarda il triangolo ABC di fronte. Poi immagina di guardarlo da dietro, come su un foglio trasparente: adesso leggi ACB. È lo stesso triangolo, ma lo contiamo come due.
+Leggi la stessa figura in due ordini, ABC e ACB, come se la guardassi prima da un lato e poi dall’altro di un foglio trasparente. Quale vertice del secondo nome corrisponde a B nel primo?
 
 ### explain
 Sembra un trucco, ma è permesso: la I.4 parla di due triangoli, e non chiede che stiano in posti diversi.
 
-L’ordine delle lettere dice come si abbinano i vertici. In ABC e ACB il vertice A va con se stesso, B va con C, e C va con B.
-
 ### more
-Heath suggerisce questa immagine per chi comincia: uno è il triangolo visto davanti, l’altro è lo stesso visto da dietro.
+Segui i due nomi, una posizione alla volta.
+
+- Prima lettera: A corrisponde ad A.
+- Seconda lettera: B corrisponde a C.
+- Terza lettera: C corrisponde a B.
+
+Seguendo le prime due coppie, AB corrisponde ad AC.
 
 ## step same-parts
 title: Che cosa è uguale
@@ -101,7 +107,7 @@ Controlla le tre cose che chiede la I.4: un lato, l’altro lato, l’angolo fra
 ## step base-angles
 title: Lato, angolo, lato
 
-Due lati uguali e l’angolo compreso uguale: per la I.4 i due triangoli sono uguali in tutto. L’angolo in B del primo corrisponde all’angolo in C del secondo. Quindi sono uguali.
+Per la I.4, i due lati corrispondenti e l’angolo compreso danno la congruenza. Nell’ordine ABC → ACB la seconda lettera passa da B a C, quindi l’angolo ABC è uguale all’angolo ACB.
 
 ### explain
 La I.4 dà uguali gli angoli che si corrispondono. Se avessimo confrontato il triangolo ABC con ABC avremmo scoperto solo che ogni angolo è uguale a se stesso. Scambiando B e C, invece, otteniamo quello che cercavamo.
@@ -116,16 +122,13 @@ Il piano è questo. Prima una coppia di triangoli grandi, che hanno in comune l�
 
 In tutta la figura quello che c’è a sinistra ha il suo gemello a destra. Se ti perdi, cerca il gemello.
 
-### more
-A che cosa serve quella seconda parte? Negli Elementi quasi a niente. Secondo Proclo, Euclide l’ha messa per rispondere in anticipo a un’obiezione contro la I.7, e Heath pensa che abbia ragione.
-
 ## step produce
 title: Prolunga i lati
 
-Prolunga AB oltre B fino a un punto F, scelto a piacere. Poi prolunga AC e prendi G in modo che AG = AF.
+Scegli F oltre B sulla prosecuzione di AB. Prolunga AC fino a J abbastanza lontano perché AJ sia maggiore di AF. Applica la I.3 al segmento più lungo AJ e ritaglia AG = AF.
 
 ### explain
-F può stare dove vuoi, ma G no: deve stare alla stessa distanza da A. Così AF e AG sono un’altra coppia di segmenti uguali, più lunghi di AB e AC.
+La figura mostra una scelta di F. L’unica condizione è che sia oltre B. Allora AF > AB = AC, quindi anche AG > AC e G sta oltre C. J serve a mettere a disposizione il segmento più lungo richiesto dalla I.3.
 
 Che i lati si possano prolungare lo dice il postulato 2. Che si possa riportare una lunghezza lo dice la I.3.
 
@@ -161,10 +164,10 @@ Da AF togli AB, da AG togli AC. Hai tolto parti uguali da segmenti uguali, quind
 ## step narrow-pair
 title: La seconda coppia
 
-Confronta i triangoli BFC e CGB. BF = CG, FC = GB, e gli angoli in F e in G sono uguali. Di nuovo per la I.4 sono uguali in tutto. Così sono uguali anche i due angoli sotto la base, FBC e GCB.
+Confronta BFC e CGB. Per la I.4 ottieni entrambe le coppie che servono. Gli angoli FBC e GCB sono uguali e stanno sotto la base. Gli angoli CBG e BCF sono uguali e serviranno nella sottrazione.
 
 ### explain
-Tutto quello che serve arriva dai passi di prima. BF = CG l’abbiamo appena trovato. FC = GB e gli angoli in F e in G vengono dalla prima coppia. L’angolo in F è proprio quello fra BF e FC, quindi la I.4 si può usare.
+BF = CG viene dalla sottrazione dei segmenti. FC = GB e gli angoli AFC e AGB vengono dalla prima coppia. Da F, le semirette FA e FB coincidono. Da G, GA e GC coincidono. Perciò quegli angoli sono proprio gli angoli compresi fra i lati che stiamo confrontando.
 
 La parte sugli angoli sotto la base è già dimostrata, prima di quella principale.
 
@@ -174,22 +177,17 @@ title: Togli e confronta
 Gli angoli ABG e ACF sono uguali, per la prima coppia. Togli CBG dall’uno e BCF dall’altro, uguali per la seconda: restano i due angoli β, uguali.
 
 ### explain
-Guarda in B. L’angolo ABG è fatto di due pezzi: quello alla base, β, e CBG. In C succede lo stesso: ACF è fatto di β e di BCF. Gli interi sono uguali, i pezzi tolti sono uguali, quindi sono uguali anche quelli che restano.
+Segui le lettere anche se ruoti il disegno. In B fai **ABG − CBG = ABC**. In C fai **ACF − BCF = ACB**. Quale nozione comune garantisce che i resti siano uguali? La terza, perché gli interi e i pezzi tolti sono uguali a coppie.
 
 Confronta con la strada breve: lì sono bastati tre passi, perché la I.4 si usa una volta sola.
 
 ## section who-proved-it
-title: Chi l’ha dimostrato
+title: Due dimostrazioni
 
-*Tradizione.* Secondo Proclo il primo a scoprirlo fu Talete, che però chiamava gli angoli «simili», non «uguali».
-
-*Storia documentata.* Prima di Euclide circolava un’altra dimostrazione. La ricorda Aristotele, e usava angoli fra un segmento e un cerchio. Per questo Heath pensa che quella degli Elementi sia di Euclide.
+Le due strade arrivano alla stessa uguaglianza degli angoli alla base. Prova a individuare che cosa ottiene in più la strada di Euclide.
 
 ### explain
 Una stessa proposizione può avere più dimostrazioni, e non è uno spreco: ognuna si appoggia su cose diverse e fa vedere un motivo diverso. Quella di Pappo mostra che il triangolo è uguale a se stesso ribaltato. Quella di Euclide mostra gli angoli alla base come quello che resta di due angoli uguali.
-
-### more
-In inglese e in altre lingue questa proposizione ha un soprannome latino, *pons asinorum*, il ponte degli asini. Perché si chiami così non è chiaro. Forse la figura di Euclide sembra un ponte, forse chi comincia a studiare si fermava qui.
 
 ## section other-spaces
 title: In altri spazi
@@ -197,7 +195,7 @@ title: In altri spazi
 La dimostrazione breve usa solo la I.4. Il quinto postulato non serve.
 
 ### explain
-Dove vale «lato, angolo, lato», valgono anche gli angoli alla base: basta guardare lo stesso triangolo due volte.
+Dove vale «lato, angolo, lato», confronta lo stesso triangolo nei due ordini per ottenere l’uguaglianza degli angoli interni alla base. Sulla sfera questo ragionamento usa archi più brevi fra vertici distinti e non antipodali. L’uguaglianza degli angoli esterni adiacenti si ricava poi sottraendo gli interni uguali da due mezzi giri.
 
 Nel disco i due lati uguali possono sembrare diversi, perché la mappa rimpicciolisce verso il bordo. Gli angoli invece si vedono come sono.
 
@@ -227,21 +225,21 @@ Sì, in tutti e due, perché in tutti e due vale «lato, angolo, lato». Scegli 
 ## section taxicab
 title: Con la distanza del taxi
 
-Nella città a isolati si conta solo quanto ti sposti in orizzontale e in verticale, e «lato, angolo, lato» non vale.
+Usa le lunghezze della [distanza del taxi](#/space/taxicab) e gli angoli ordinari del disegno. Scegli AB e AC come lati uguali, quindi BC come base. Quali angoli devi confrontare?
 
 ### explain
 AB è lungo 4: quattro passi in orizzontale. AC è lungo 2 + 2, e anche BC.
 
-Nel piano euclideo un triangolo con tre lati uguali ha tre angoli uguali. Qui no. La dimostrazione breve usa la I.4, e in questa città la I.4 non vale: caduto quel gradino, cade anche quello che ci sta sopra.
+La base scelta decide quali angoli confrontare. Cerca una coppia diversa che avrebbe come base un altro lato.
 
 ## question three-equal-sides
 equal: Per forza uguali
 different: Possono essere diversi
 
-In questa città un triangolo ha i tre lati lunghi uguali, 4 isolati ciascuno. Come sono i suoi angoli?
+AB e AC misurano entrambi 4 isolati. Gli angoli alle estremità della base BC devono essere uguali?
 
 ### answer
-Possono essere diversi: questo triangolo ha due angoli di 45° e uno di 90°, anche se i tre lati sono lunghi uguali.
+Possono essere diversi. L’angolo in B misura 45° e quello in C 90°. È questa coppia a smentire la regola per BC. Se scegli invece CA e CB come lati uguali, gli angoli alla base AB misurano entrambi 45°.
 
 ## section again
 title: Dove lo ritrovi
@@ -263,4 +261,4 @@ unknown: Non si può sapere
 Un triangolo ha i tre lati uguali. Come sono i suoi angoli?
 
 ### answer
-Tutti e tre uguali. Prendi come base prima un lato e poi un altro: ogni volta i due angoli alla base sono uguali, quindi lo sono tutti e tre.
+Tutti e tre uguali. Prendi prima BC come base. Ottieni l’uguaglianza in B e C. Scegli poi AC. Ottieni l’uguaglianza in A e C. Come controllo, la figura dà 60° per ciascun angolo interno e 120° per ciascun angolo sotto la prima base.

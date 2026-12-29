@@ -101,9 +101,13 @@ export const objectDef = z.union([
   z.strictObject({
     /** Two circles, or lines, or segments standing for their whole lines */
     intersection: pair,
-    /** Which of two points; two lines meet in one point at most (not on the sphere), so they need no pick */
+    /** Choose a side or require exactly one meeting. Two Euclidean lines need no pick. */
     pick: z
-      .union([z.strictObject({ 'left-of': pair }), z.strictObject({ 'right-of': pair })])
+      .union([
+        z.strictObject({ 'left-of': pair }),
+        z.strictObject({ 'right-of': pair }),
+        z.strictObject({ only: z.literal(true) }),
+      ])
       .optional(),
     optional: z.boolean().optional(),
     role,

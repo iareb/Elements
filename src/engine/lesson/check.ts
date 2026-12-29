@@ -280,8 +280,10 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       if (def.intersection[0] === def.intersection[1])
         report(p, `${name} is where ${def.intersection[0]} meets itself: name two different curves`)
       if (def.pick) {
-        const by = 'left-of' in def.pick ? def.pick['left-of'] : def.pick['right-of']
-        by.forEach((n) => need(p, n, ['point'], 'the point'))
+        if (!('only' in def.pick)) {
+          const by = 'left-of' in def.pick ? def.pick['left-of'] : def.pick['right-of']
+          by.forEach((n) => need(p, n, ['point'], 'the point'))
+        }
       } else if (
         scene.space === 'sphere' ||
         def.intersection.some((n) => ['circle', 'cycle'].includes(kinds.get(n) ?? ''))

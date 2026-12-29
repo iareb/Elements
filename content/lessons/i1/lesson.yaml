@@ -33,6 +33,7 @@ scenes:
       cA: { circle: { center: A, through: B } }
       cB: { circle: { center: B, through: A } }
       C: { intersection: [cA, cB], pick: { left-of: [A, B] } }
+      C2: { intersection: [cA, cB], pick: { right-of: [A, B] } }
       AC: { segment: [A, C] }
       BC: { segment: [B, C] }
       ABC: { polygon: [A, B, C] }
@@ -72,9 +73,20 @@ scenes:
       c2: { circle: { center: Q, radius: 1 } }
       X: { intersection: [c1, c2], pick: { left-of: [P, Q] }, optional: true }
       Y: { intersection: [c1, c2], pick: { right-of: [P, Q] }, optional: true }
+      T: { intersection: [c1, c2], pick: { only: true }, optional: true }
     degenerate:
       - when: { coincident: [P, Q] }
         response: keep-last-valid
+    examples:
+      below:
+        label: { it: 'Appena meno di 2' }
+        points: { P: [0, 0], Q: [1.9999, 0] }
+      at:
+        label: { it: 'Esattamente 2' }
+        points: { P: [0, 0], Q: [2, 0] }
+      above:
+        label: { it: 'Appena più di 2' }
+        points: { P: [0, 0], Q: [2.0001, 0] }
 
 sections:
   - { id: situation, kind: situation, level: 2 }
@@ -88,7 +100,7 @@ sections:
     kind: exploration
     level: 2
     scene: construction
-    show: [AB, cA, cB, C]
+    show: [AB, cA, cB, C, C2]
   - id: your-turn
     kind: activity
     level: 2
@@ -134,15 +146,15 @@ sections:
           - equal: [AB, AC]
       - id: radii-b
         show: [AB, cA, cB, AC, BC]
-        equal: [[AB, AC, BC]]
-        refs: [def.15, step.radii-a]
+        equal: [[AB, BC]]
+        refs: [def.15]
         measure:
           - equal: [AB, BC]
       - id: conclusion
         show: [AB, cA, cB, AC, BC, ABC]
         equal: [[AB, AC, BC]]
         highlight: [ABC]
-        refs: [cn.1, def.20]
+        refs: [step.radii-a, step.radii-b, cn.1, def.20]
         measure:
           - equal: [AB, AC, BC]
   - { id: again, kind: return, level: 2, register: [V-11] }
@@ -151,4 +163,6 @@ sections:
     level: 3
     register: [F-05, V-71]
     scene: circles-meet
-    show: [PQ, c1, c2, X, Y]
+    show: [PQ, c1, c2, X, Y, T]
+    measure:
+      - { values: [PQ], total: true, threshold: 2 }

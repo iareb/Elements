@@ -257,7 +257,7 @@ Se due triangoli hanno due lati uguali, ciascuno a ciascuno, e uguali gli angoli
 ## ref prop.I.5
 title: Proposizione I.5 · Triangoli isosceli
 
-Nei triangoli isosceli gli angoli alla base sono uguali fra loro; e, se si prolungano i lati uguali, sono uguali fra loro anche gli angoli sotto la base.
+Scelti due lati uguali di un triangolo isoscele, anche equilatero, gli angoli alle estremità del terzo lato sono uguali. Se si prolungano i lati uguali, sono uguali anche i due angoli sotto la base.
 
 ## ref prop.I.6
 title: Proposizione I.6 · Due angoli uguali, due lati uguali
@@ -272,7 +272,7 @@ Se due rette si tagliano, formano angoli opposti al vertice uguali fra loro.
 ## ref prop.I.16
 title: Proposizione I.16 · L’angolo esterno è maggiore
 
-In ogni triangolo, se si prolunga un lato, l’angolo esterno è maggiore di ciascuno dei due angoli interni e opposti.
+Nel piano, se si prolunga un lato di un triangolo, l’angolo esterno è maggiore di ciascuno dei due angoli interni lontani da lui.
 
 ## ref prop.I.14
 title: Proposizione I.14

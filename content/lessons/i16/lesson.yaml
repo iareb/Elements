@@ -49,6 +49,18 @@ scenes:
       AEB: { angle: [A, E, B] }
       CEF: { angle: [C, E, F] }
       BCG: { angle: [B, C, G] }
+      M: { along: { from: B, direction: [B, C], times: 0.5 } }
+      N: { along: { from: M, direction: [A, M], times: 1 } }
+      BM: { segment: [B, M] }
+      MC: { segment: [M, C] }
+      AM: { segment: [A, M], role: auxiliary }
+      MN: { segment: [M, N], role: auxiliary }
+      CN: { segment: [C, N], role: auxiliary }
+      BAM: { polygon: [B, A, M] }
+      CNM: { polygon: [C, N, M] }
+      BMA: { angle: [B, M, A] }
+      CMN: { angle: [C, M, N] }
+      MCN: { angle: [M, C, N] }
       part: { polygon: [A, B, E] }
       turned: { polygon: [C, F, E] }
     degenerate:
@@ -76,6 +88,7 @@ scenes:
       ABC: { angle: [A, B, C] }
       ACD: { angle: [A, C, D] }
       ECF: { angle: [E, C, F] }
+      ACB: { angle: [A, C, B] }
     degenerate:
       - { when: { coincident: [A, B, C] }, response: keep-last-valid }
       - { when: { collinear: [A, B, C] }, response: suspend-measures }
@@ -86,10 +99,13 @@ scenes:
     space: sphere
     facing: [30, -35]
     points:
-      A: { at: [90, 0], movable: true }
-      B: { at: [0, -80], movable: true }
-      C: { at: [0, 10], movable: true }
+      A: { at: [90, 0] }
+      B: { at: [0, -80] }
+      C: { at: [0, 10], movable: true, on: equatorTrack }
+      U: { at: [0, -35] }
+      V: { at: [0, 55] }
     objects:
+      equatorTrack: { segment: [U, V], role: auxiliary }
       D: { along: { from: C, direction: [B, C], times: 0.5 } }
       E: { along: { from: A, direction: [A, C], times: 0.5 } }
       F: { along: { from: E, direction: [B, E], times: 1 } }
@@ -107,6 +123,16 @@ scenes:
     degenerate:
       - { when: { coincident: [A, B, C] }, response: keep-last-valid }
       - { when: { collinear: [A, B, C] }, response: suspend-measures }
+    examples:
+      sixty:
+        label: { it: 'Longitudine −20°' }
+        points: { C: [0, -20] }
+      ninety:
+        label: { it: 'Longitudine 10°' }
+        points: { C: [0, 10] }
+      oneTwenty:
+        label: { it: 'Longitudine 40°' }
+        points: { C: [0, 40] }
 
 sections:
   - { id: situation, kind: situation, level: 1 }
@@ -120,11 +146,12 @@ sections:
     kind: statement
     level: 2
     scene: plane
-    show: [AB, BC, AC, CD, BAC, ABC, ACD]
-    equal: [[BAC], [ABC]]
-    labels: { BAC: α, ABC: β, ACD: δ }
+    show: [AB, BC, AC, CD, CG, BAC, ABC, ACD, BCG]
+    equal: [[BAC], [ABC], [ACD, BCG]]
+    labels: { BAC: α, ABC: β, ACD: δ, BCG: δ }
     measure:
       - greater: [ACD, BAC, ABC]
+      - equal: [ACD, BCG]
   - id: proof
     kind: proof
     level: 3
@@ -162,14 +189,29 @@ sections:
         measure:
           - greater: [ACD, ECF]
           - greater: [ACD, BAC]
+      - id: middle-of-bc
+        show: [AB, BC, AC, CG, AM, MN, CN]
+        equal: [[BM, MC], [AM, MN]]
+        highlight: [M, N]
+        refs: [given.triangle, prop.I.10, post.2, prop.I.3, post.1]
+      - id: copy-beta
+        show: [AB, BC, AC, CG, AM, MN, CN, BAM, CNM]
+        equal: [[BM, MC], [AM, MN], [BMA, CMN], [ABC, MCN]]
+        labels: { ABC: β, MCN: β }
+        arrive: { CNM: BAM }
+        refs: [step.middle-of-bc, prop.I.15, prop.I.4]
+        measure:
+          - equal: [BMA, CMN]
+          - equal: [ABC, MCN]
       - id: the-other
-        show: [AB, BC, AC, CD, CG, ABC]
-        equal: [[ACD, BCG]]
-        labels: { ACD: δ, BCG: δ, ABC: β }
-        refs: [prop.I.10, step.part-of-it, prop.I.15]
+        show: [AB, BC, AC, CD, CG, AM, MN, CN, ABC, MCN, BCG, ACD]
+        equal: [[ACD, BCG], [ABC, MCN]]
+        labels: { ACD: δ, BCG: δ, ABC: β, MCN: β }
+        refs: [step.copy-beta, assume.inside, cn.5, prop.I.15]
         measure:
           - equal: [ACD, BCG]
-          - greater: [BCG, ABC]
+          - greater: [BCG, MCN, ABC]
+          - greater: [ACD, ABC]
   - id: without-parallels
     kind: note
     level: 3
@@ -187,22 +229,29 @@ sections:
     show: [AB, BC, AC, CD, BE, EF, FC, BAC, ACD, ECF]
     measure:
       - greater: [ACD, BAC, ABC]
-    register: [V-30]
+      - { sum: [ACD, ACB], equals: 180 }
+    register: [F-40, F-49, V-30]
   - id: on-the-sphere
     kind: exploration
     level: 4
     scene: sphere
-    show: [AB, BC, AC, CD, BE, EF, FC, BAC, ACD]
+    show: [AB, BC, AC, CD, BE, EF, FC, BAC, ABC, ACD]
+    labels: { BAC: α, ABC: β, ACD: δ }
     measure:
       - { values: [ACD, BAC, ABC] }
     questions:
       - { id: on-a-ball, choose: [always, not-always], answer: not-always, reveal: figure }
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.16, p. 280' }, register: F-10 }
-    register: [V-18, V-29]
+    register: [V-18, V-29, V-171]
   - id: again
     kind: return
     level: 2
     questions:
-      - { id: which-turn, choose: [small, middling, large], answer: large }
-    register: [F-52]
+      - {
+          id: rejected-turns,
+          choose: [smallest, under-bound, all-but-largest],
+          answer: under-bound,
+        }
+      - { id: which-turn, choose: [small, middling, possible, large], answer: large }
+    register: [F-34, F-52]

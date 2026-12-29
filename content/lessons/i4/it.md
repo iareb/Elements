@@ -126,7 +126,7 @@ title: Uno sopra l’altro
 Metti il triangolo ABC sopra DEF: A su D, e il lato AB lungo DE. Se serve ribaltalo, così C cade dalla stessa parte di F.
 
 ### explain
-Possiamo scegliere noi dove appoggiare A e in che direzione mettere AB. Sono le due sole scelte. Da qui in poi non decidiamo più niente: dove cadono B e C lo dicono i dati.
+Mettere A su D e orientare AB lungo DE lascia ancora due possibilità. Uno specchio lungo DE lascia fermi D e la semiretta DE, ma sposta C dall’altra parte. Prevedi quale delle due semirette a distanza angolare α da DE può raggiungere F. Scegli il ribaltamento solo se C è dalla parte opposta.
 
 ### more
 Il ribaltamento lo aggiungiamo noi: Euclide non ne parla. Trascina A oltre il lato BC e premi «Rivedi»: il triangolo si piega come una pagina.
@@ -142,7 +142,7 @@ Servono tutte e due le cose: la stessa direzione e la stessa lunghezza. Se AB fo
 ## step second-side
 title: C cade su F
 
-Gli angoli in A e in D sono uguali, quindi anche AC si appoggia lungo DF. E AC è lungo come DF, quindi C cade su F.
+AC e DF fanno lo stesso angolo con DE e sono dalla stessa parte di DE grazie alla scelta del ribaltamento. Partono quindi lungo la stessa semiretta. Poiché AC e DF hanno anche la stessa lunghezza, C cade su F.
 
 ### explain
 È qui che serve l’angolo. Il lato AB è già al suo posto: se l’angolo in A è uguale a quello in D, il secondo lato parte nella direzione giusta. Con un angolo più grande o più piccolo, AC finirebbe di fianco a DF.
@@ -162,7 +162,6 @@ Se fra due punti ci fossero due segmenti diversi, il ragionamento si romperebbe 
 ### more
 Che il segmento fra due punti sia uno solo, Euclide lo intende nel postulato 1.
 
-Nel testo greco c’è anche una frase che lo ricorda, ma per gli studiosi è un’aggiunta di altri, finita nel testo più tardi.
 
 ## step all-the-rest
 title: Tutto il resto
@@ -173,6 +172,13 @@ I tre vertici combaciano e i tre lati anche. Combaciano quindi anche gli altri d
 Gli angoli sono fatti dai lati: se i lati si sovrappongono, si sovrappongono anche le aperture.
 
 Quando usi questo teorema, abbina bene gli angoli. Sono uguali quelli che stanno di fronte a lati uguali: l’angolo in B è di fronte ad AC, l’angolo in E è di fronte a DF.
+
+## section given-ray
+title: Una direzione data
+
+Su carta quadrettata parti da B. La semiretta BG va verso destra. Per trovare la direzione di BA vai di tre quadretti a destra e quattro in alto. Segna A a distanza 3 da B su quella direzione. L’angolo β è fissato dal disegno, senza arrotondarlo.
+
+Il terzo vertice deve stare sulla semiretta BG e distare 2,65 da A. Prima di aprire la figura successiva, prova a cercarlo col compasso.
 
 ## section not-between
 title: Perché «compreso»
@@ -192,7 +198,7 @@ one: Uno solo
 two: Due
 many: Quanti ne voglio
 
-Di un triangolo conosci due lati e un angolo: AB è lungo 3, AC è lungo 2,65 e l’angolo in B misura circa 53°. Quell’angolo non sta fra AB e AC. Quanti triangoli diversi puoi fare?
+Usa la semiretta BG e l’angolo della [figura precedente](#/i4/given-ray). AB misura 3 e il vertice cercato deve distare 2,65 da A. Quanti punti sulla semiretta soddisfano la richiesta?
 
 ### answer
 Due: i triangoli ABC e ABD. AC e AD sono lunghi uguali, e l’angolo in B è lo stesso, ma BC è molto più lungo di BD. Quindi la parola «compreso» serve: due lati e un angolo qualsiasi non bastano.
@@ -202,7 +208,6 @@ title: Nota critica
 
 Spostare un triangolo e appoggiarlo su un altro sembra innocuo. Ma nessun postulato di Euclide dice che una figura si possa spostare, né che spostandola resti la stessa.
 
-Per Heath, Euclide usava questo metodo controvoglia: dove poteva, lo evitava.
 
 ### explain
 Perché è un problema? Perché una dimostrazione dovrebbe appoggiarsi solo su regole dette prima. Che spostando una figura le sue misure non cambino ci sembra ovvio, perché è così che si comportano gli oggetti di tutti i giorni. Ma è una proprietà dello spazio, e va detta. Più avanti in questa lezione vedrai una città in cui non vale.
@@ -212,14 +217,12 @@ Perché è un problema? Perché una dimostrazione dovrebbe appoggiarsi solo su r
 E che cos’è, in fondo, spostare una figura? Bastano al massimo tre specchi: [Tre specchi bastano](#/three-mirrors).
 
 ### more
-La nozione comune 4, «cose che coincidono sono uguali», sembra messa lì apposta per giustificarlo. Per Heath, però, è più probabile che l’abbia aggiunta qualcun altro.
-
-L’obiezione è vecchia. Nel 1557 Jacques Peletier osservava che, se bastasse sovrapporre le figure, tutta la geometria sarebbe piena di dimostrazioni così.
+La nozione comune 4 permette di concludere che due figure che coincidono sono uguali. Per arrivare a farle coincidere, serve anche una regola che giustifichi lo spostamento.
 
 ## section other-spaces
 title: In altri spazi
 
-La dimostrazione non usa mai il quinto postulato. Usa due cose: che una figura si possa spostare senza cambiarla, e che fra due punti ci sia un segmento solo.
+La dimostrazione usa movimenti che conservano lunghezze e angoli e l’unicità di ogni lato una volta fissati i suoi estremi. Sulla sfera scegli come lati gli archi più brevi fra vertici distinti e non opposti.
 
 ### explain
 Per sapere se un teorema vale altrove non serve rifarlo da capo. Basta guardare che cosa usa la dimostrazione, e chiedersi se nel nuovo spazio c’è ancora. Qui c’è.
@@ -227,7 +230,7 @@ Per sapere se un teorema vale altrove non serve rifarlo da capo. Basta guardare 
 La somma degli angoli, invece, cambia da uno spazio all’altro.
 
 ### more
-Sulla sfera c’è un’eccezione da conoscere: fra due punti opposti, come i due poli, i percorsi più brevi sono infiniti. Nei triangoli di questa figura non capita, perché due vertici non sono mai opposti.
+Sulla sfera confronta un punto all’equatore e il polo con la coppia dei due poli. Nel primo caso gli estremi fissano un arco più breve. Fra poli opposti ce ne sono infiniti. Se B ed E coincidono dopo lo spostamento, e così C e F, il passo sul terzo lato usa proprio il fatto che l’arco più breve fra gli estremi è unico. La figura esclude le coppie antipodali.
 
 Che cosa resta vero sulla sfera, e che cosa no: [Euclide sulla sfera](#/euclid-on-the-sphere/what-stays); nel piano iperbolico: [Euclide nel piano iperbolico](#/euclid-in-the-hyperbolic-plane/up-to-28).
 
@@ -254,12 +257,12 @@ Vale in tutti e due. Anche lì una figura si può spostare senza cambiarla. Sceg
 ## section taxicab
 title: Con la distanza del taxi
 
-Torna nella città a isolati, dove una distanza è la somma di quanto ti sposti in orizzontale e in verticale. Vale ancora «lato, angolo, lato»?
+Torna alla [distanza del taxi](#/space/taxicab). Le lunghezze contano gli spostamenti orizzontale e verticale senza segno. Per gli angoli usiamo le aperture ordinarie del disegno sul piano. Con queste due convenzioni, vale ancora «lato, angolo, lato»?
 
 ### explain
 I numeri nella figura sono distanze del taxi. DE, per esempio, è un isolato in orizzontale più uno in verticale: 2. BC è due isolati più due: 4.
 
-Che cosa si rompe? In questa città non puoi girare una figura come vuoi. Se giri il primo triangolo di 45°, i suoi lati cambiano lunghezza. E allora metterlo sopra l’altro non serve più.
+Prova a ruotare di 45° un solo segmento orizzontale lungo 2. Dopo la rotazione le componenti orizzontale e verticale valgono entrambe √2, quindi la lunghezza del taxi diventa 2√2. Una traslazione, invece, mantiene le stesse componenti. I due triangoli disegnati sono un altro confronto: hanno i due lati richiesti di lunghezza 2, ma basi di lunghezza 4 e 2.
 
 È proprio la proprietà che la nota critica chiedeva di dire apertamente.
 

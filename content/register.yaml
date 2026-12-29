@@ -135,6 +135,7 @@ F-15:
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.5, p. 254' }
+    - { source: joyce-1998, at: "guide to I.5, Pappus' proof" }
 
 F-17:
   claim: >-
@@ -496,6 +497,7 @@ F-71:
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.15, p. 278' }
+    - { source: molinsky-2015, at: 'Other Contributions to Geometry, Proposition 15' }
 
 F-72:
   claim: >-
@@ -1909,7 +1911,8 @@ V-70:
 V-71:
   claim: >-
     Two circles of the same radius, with different centres, have common points as long as the centres
-    are no farther apart than twice the radius. In I.1 the distance is the radius, so they meet.
+    are no farther apart than twice the radius. At equality there is exactly one contact on
+    the line of centres. In I.1 the distance is the radius, so there are two crossings.
   status: checked
   how: >-
     A common point lies on the perpendicular bisector of the centres, at height h with
@@ -2917,3 +2920,26 @@ V-169:
   how: >-
     Use the disk evaluator and compare both candidate lines, with C at A, D and (0, 0.7).
     Two points on the same diameter determine it. A duplicate counts once. See lesson.test.ts.
+
+V-170:
+  claim: >-
+    A Euclidean equilateral triangle has three 60-degree interior angles and two 120-degree
+    exterior angles at either chosen base. The taxi length of a horizontal segment of length 2
+    becomes 2√2 after a 45-degree rotation. A translation preserves that length.
+  status: checked
+  how: >-
+    Choose two different bases in I.5 to identify all three interior angles. The sum is 180
+    by I.32, and I.13 gives each supplement. For the taxi rotation each absolute component is
+    √2. A translation leaves both coordinate differences unchanged.
+
+V-171:
+  claim: >-
+    The local arms in I.15 can be drawn through E even when the shortest arc between the ends
+    misses E. In the equatorial I.16 comparison with the pole fixed, α takes the values
+    60, 90 and 120 degrees while β and δ stay 90 degrees.
+  status: checked
+  how: >-
+    On the sphere each separate arm in I.15 is a shortest arc ending or starting at E.
+    In the 120-degree example the shortest arc between the two outer ends has length 120
+    and passes through the antipode of E. I.16 uses two meridians perpendicular to the
+    equator. The angle at the pole equals the separation in longitude. See lesson.test.ts.

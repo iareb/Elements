@@ -5,6 +5,7 @@ import { readContentFiles } from '../../../scripts/content-files.ts'
 import { jsonSchemas } from '../../../scripts/schemas.ts'
 import { point } from '../plane.ts'
 import { euclidean as E } from '../space/euclidean.ts'
+import { circleThrough } from '../space/space.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, compareThreshold, readings } from './measure.ts'
 import { rightTouch } from './question.ts'
@@ -995,8 +996,8 @@ describe('readable problems in questions', () => {
   it('measures only angles, segments and areas of the scene, and asks a question once', () => {
     const problems = yamlAndText([
       [
-        '    show: [AB, cA, cB, C]\n',
-        '    show: [AB, cA, cB, C]\n    questions:\n      - { id: where, number: { given: [cA, AX], answer: AB } }\n      - { id: where, number: { answer: 3 } }\n',
+        '    show: [AB, cA, cB, C, C2]\n',
+        '    show: [AB, cA, cB, C, C2]\n    questions:\n      - { id: where, number: { given: [cA, AX], answer: AB } }\n      - { id: where, number: { answer: 3 } }\n',
       ],
     ])
     expect(problems).toContain(
@@ -1181,7 +1182,7 @@ describe('saying that something is greater', () => {
   it('is checked against each of the others', () => {
     const claims = checkMeasures(i16(), 200)
     expect(claims.find((c) => c.claim === 'ACD > BAC, ABC')).toMatchObject({ status: 'passed' })
-    const wrong = checkMeasures(i16(['greater: [BCG, ABC]', 'greater: [ABC, BCG]']), 200)
+    const wrong = checkMeasures(i16(['greater: [BCG, MCN, ABC]', 'greater: [ABC, BCG]']), 200)
     expect(wrong.find((c) => c.claim === 'ABC > BCG')).toMatchObject({ status: 'failed' })
   })
 
@@ -1229,6 +1230,152 @@ describe('parallels in the hyperbolic plane', () => {
       }
     }
     expect(close).toBeGreaterThan(0)
+  })
+})
+
+describe('the triangle review figures', () => {
+  const sceneFor = (lesson: string, scene: string) =>
+    load().lessons.get(lesson)!.def.scenes![scene]!
+  const run = (
+    lesson: string,
+    name: string,
+    moved: Record<string, [number, number]> = {},
+    example?: string,
+  ) => {
+    const scene = sceneFor(lesson, name)
+    const space = spaceOf(scene.space)
+    const positions = defaultPositions(space, scene, example)
+    for (const [id, at] of Object.entries(moved)) positions[id] = space.fromScene(at)
+    const result = evaluate(space, scene, positions)
+    if (!result.ok) throw new Error(result.reason)
+    return { ...result, space }
+  }
+
+  it('distinguishes two crossings, one contact and separation without duplicating T', () => {
+    const points = (example: string) => {
+      const { figure } = run('i1', 'circles-meet', {}, example)
+      return ['X', 'Y', 'T'].filter((n) => figure.has(n))
+    }
+    expect(points('below')).toEqual(['X', 'Y'])
+    expect(points('at')).toEqual(['T'])
+    expect(run('i1', 'circles-meet', {}, 'at').figure.get('T')).toMatchObject({
+      at: point(1, 0),
+    })
+    expect(points('above')).toEqual([])
+    expect(run('i1', 'circles-meet', { P: [0, 0], Q: [0, 0] }).degenerate).toBe('keep-last-valid')
+
+    const { figure } = run('i1', 'construction', { A: [-1, 0], B: [-1, 2] })
+    expect(figure.get('C')).toMatchObject({ at: { y: 1 } })
+    const choice = figure.get('C')
+    if (choice?.kind !== 'point') throw new Error('missing left-hand crossing')
+    expect((choice.at as { x: number }).x).toBeLessThan(-1)
+    const other = figure.get('C2')
+    if (other?.kind !== 'point') throw new Error('missing right-hand crossing')
+    expect((other.at as { x: number }).x).toBeGreaterThan(-1)
+
+    const centreA = circleThrough(E, point(0, 0), point(3, 0))
+    const centreB = circleThrough(E, point(2, 0), point(4, 0))
+    expect(E.meet(centreA, centreB)).toHaveLength(2)
+    expect(E.meet(circleThrough(E, point(0, 0), point(5, 0)), centreB)).toHaveLength(0)
+  })
+
+  it('checks the reflected tile, the two vertices on one ray and the equilateral bases', () => {
+    const tile = run('i4', 'triangles', { A: [-3.2, -2] }).figure
+    expect(sizeOf(tile, 'BC')).toBeCloseTo(2.9)
+    expect(sizeOf(tile, 'EF')).toBeCloseTo(2.9)
+    for (const n of ['BAC', 'EDF']) expect(sizeOf(tile, n)).toBeCloseTo(103.57, 2)
+    const ray = run('i4', 'not-between').figure
+    expect(sizeOf(ray, 'AC')).toBeCloseTo(2.65)
+    expect(sizeOf(ray, 'AD')).toBeCloseTo(2.65)
+    expect(sizeOf(ray, 'BC')).toBeCloseTo(2.924, 3)
+    expect(sizeOf(ray, 'BD')).toBeCloseTo(0.676, 3)
+    const eq = run('i5', 'equilateral').figure
+    for (const n of ['AB', 'AC', 'BC']) expect(sizeOf(eq, n)).toBeCloseTo(1)
+    for (const n of ['BAC', 'ABC', 'ACB']) expect(sizeOf(eq, n)).toBeCloseTo(60)
+    for (const n of ['FBC', 'GCB']) expect(sizeOf(eq, n)).toBeCloseTo(120)
+    const extended = run('i5', 'produced').figure
+    expect(sizeOf(extended, 'GJ')).toBeGreaterThan(0)
+    expect(sizeOf(extended, 'AG')).toBeCloseTo(sizeOf(extended, 'AF')!)
+    expect(sceneFor('i5', 'triangle').objects).toMatchObject({
+      front: { polygon: ['A', 'B', 'C'] },
+      behind: { polygon: ['A', 'C', 'B'] },
+    })
+  })
+
+  it('checks every labelled taxi length independently of the ordinary angles', () => {
+    const lengths = (figure: Figure<unknown>, names: string[]) =>
+      names.map((name) => {
+        const segment = figure.get(name)
+        if (segment?.kind !== 'segment') throw new Error(`missing ${name}`)
+        const from = segment.from as { x: number; y: number }
+        const to = segment.to as { x: number; y: number }
+        return Math.abs(from.x - to.x) + Math.abs(from.y - to.y)
+      })
+    const sas = run('i4', 'taxicab').figure
+    expect(lengths(sas, ['AB', 'AC', 'BC', 'DE', 'DF', 'EF'])).toEqual([2, 2, 4, 2, 2, 2])
+    expect(sizeOf(sas, 'BAC')).toBeCloseTo(90)
+    expect(sizeOf(sas, 'EDF')).toBeCloseTo(90)
+    const base = run('i5', 'taxicab').figure
+    expect(lengths(base, ['AB', 'AC', 'BC'])).toEqual([4, 4, 4])
+    expect(sizeOf(base, 'ABC')).toBeCloseTo(45)
+    expect(sizeOf(base, 'ACB')).toBeCloseTo(90)
+  })
+
+  it('guards antipodal sides and keeps long spherical crossings on the arms through E', () => {
+    for (const lesson of ['i4', 'i5'])
+      expect(run(lesson, 'sphere', { A: [0, 0], B: [0, 180] }).degenerate).toBe('keep-last-valid')
+    for (const longitude of [45, 90, 120]) {
+      const { figure, space } = run('i15', 'sphere', {
+        E: [0, 0],
+        A: [0, longitude],
+        C: [36.86989765, 0],
+      })
+      const e = figure.get('E')
+      if (e?.kind !== 'point') throw new Error('missing crossing')
+      for (const [name, end] of [
+        ['AE', 'to'],
+        ['EB', 'from'],
+        ['CE', 'to'],
+        ['ED', 'from'],
+      ] as const) {
+        const arm = figure.get(name)
+        if (arm?.kind !== 'segment') throw new Error(`missing ${name}`)
+        expect(space.distance(arm[end], e.at)).toBeCloseTo(0, 10)
+      }
+      expect(sizeOf(figure, 'AE')).toBeCloseTo((longitude * Math.PI) / 180)
+      expect(sizeOf(figure, 'EB')).toBeCloseTo((longitude * Math.PI) / 180)
+      expect(sizeOf(figure, 'AEC')).toBeCloseTo(90)
+      expect(sizeOf(figure, 'DEB')).toBeCloseTo(90)
+    }
+    expect(run('i15', 'sphere', { E: [0, 0], A: [0, 180] }).degenerate).toBe('keep-last-valid')
+    const right = run('i15', 'crossing', { E: [0, 0], A: [-1, 0], C: [0, 1] }).figure
+    for (const n of ['AEC', 'DEB', 'CEB', 'AED']) expect(sizeOf(right, n)).toBeCloseTo(90)
+  })
+
+  it('checks both exterior comparisons in a reversed drawing and the three equatorial cases', () => {
+    const configurations: Record<string, [number, number]>[] = [
+      { A: [0.7, 1] },
+      { A: [1.3, -1] },
+      { A: [-1.7, -1], B: [0.9, -2.4], C: [0.9, 0.7] },
+    ]
+    for (const moved of configurations) {
+      const { figure } = run('i16', 'plane', moved)
+      expect(sizeOf(figure, 'MCN')).toBeCloseTo(sizeOf(figure, 'ABC')!)
+      expect(sizeOf(figure, 'BCG')).toBeCloseTo(sizeOf(figure, 'ACD')!)
+      expect(sizeOf(figure, 'ACD')).toBeGreaterThan(sizeOf(figure, 'BAC')!)
+      expect(sizeOf(figure, 'ACD')).toBeGreaterThan(sizeOf(figure, 'ABC')!)
+    }
+    for (const [example, alpha] of [
+      ['sixty', 60],
+      ['ninety', 90],
+      ['oneTwenty', 120],
+    ] as const) {
+      const { figure } = run('i16', 'sphere', {}, example)
+      expect(sizeOf(figure, 'BAC')).toBeCloseTo(alpha)
+      expect(sizeOf(figure, 'ABC')).toBeCloseTo(90)
+      expect(sizeOf(figure, 'ACD')).toBeCloseTo(90)
+    }
+    expect(resolveAddress(load(), 'i16/proof/the-other')?.step?.show).toContain('CN')
   })
 })
 

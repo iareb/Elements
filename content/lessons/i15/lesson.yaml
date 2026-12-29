@@ -17,7 +17,7 @@ entries:
 givens: [crossing-lines]
 
 scenes:
-  # B and D are as far from E as A and C, on the other side: only A, C and E are free
+  # The paired rays are opposite even though E is not the midpoint of either stroke.
   crossing:
     space: euclidean
     points:
@@ -25,8 +25,8 @@ scenes:
       C: { at: [-2.2, 1.2], movable: true }
       E: { at: [0, 0], movable: true }
     objects:
-      B: { along: { from: E, direction: [A, E], times: 1 } }
-      D: { along: { from: E, direction: [C, E], times: 1 } }
+      B: { along: { from: E, direction: [A, E], times: 0.7 } }
+      D: { along: { from: E, direction: [C, E], times: 1.15 } }
       AB: { segment: [A, B] }
       CD: { segment: [C, D] }
       AEC: { angle: [A, E, C] }
@@ -46,8 +46,10 @@ scenes:
     objects:
       B: { along: { from: E, direction: [A, E], times: 1 } }
       D: { along: { from: E, direction: [C, E], times: 1 } }
-      AB: { segment: [A, B] }
-      CD: { segment: [C, D] }
+      AE: { segment: [A, E] }
+      EB: { segment: [E, B] }
+      CE: { segment: [C, E] }
+      ED: { segment: [E, D] }
       AEC: { angle: [A, E, C] }
       DEB: { angle: [D, E, B] }
       CEB: { angle: [C, E, B] }
@@ -65,14 +67,18 @@ scenes:
     objects:
       B: { along: { from: E, direction: [A, E], times: 1 } }
       D: { along: { from: E, direction: [C, E], times: 1 } }
-      AB: { segment: [A, B] }
-      CD: { segment: [C, D] }
+      AE: { segment: [A, E] }
+      EB: { segment: [E, B] }
+      CE: { segment: [C, E] }
+      ED: { segment: [E, D] }
       AEC: { angle: [A, E, C] }
       DEB: { angle: [D, E, B] }
       CEB: { angle: [C, E, B] }
       AED: { angle: [A, E, D] }
+      oppositeE: { antipode: E }
     degenerate:
       - { when: { coincident: [A, E, C] }, response: keep-last-valid }
+      - { when: { coincident: [oppositeE, A, C] }, response: keep-last-valid }
       - { when: { collinear: [A, E, C] }, response: suspend-measures }
 
 sections:
@@ -104,7 +110,7 @@ sections:
     measure:
       - equal: [AEC, DEB]
       - equal: [CEB, AED]
-    register: [V-28]
+    register: [V-28, V-171]
   - id: proof
     kind: proof
     level: 3
@@ -141,10 +147,15 @@ sections:
         measure:
           - equal: [AEC, DEB]
       - id: other-pair
+        show: [AB, CD, AEC, CEB, AED]
+        parts: [[AEC], [CEB, AED]]
+        labels: { AEC: α, CEB: β, AED: '?' }
+        refs: [given.crossing-lines, prop.I.13, cn.1]
+      - id: other-pair-result
         show: [AB, CD]
         equal: [[AEC, DEB], [CEB, AED]]
         labels: { AEC: α, DEB: α, CEB: β, AED: β }
-        refs: [prop.I.13, cn.1, cn.3]
+        refs: [step.other-pair, cn.3]
         measure:
           - equal: [CEB, AED]
   - id: who-proved-it
@@ -152,11 +163,16 @@ sections:
     level: 3
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.15, p. 278' }, register: F-71 }
+      - {
+          source: molinsky-2015,
+          at: { it: 'Altri contributi alla geometria, I.15' },
+          register: F-71,
+        }
   - id: other-spaces
     kind: exploration
     level: 4
     scenes: [disk, sphere]
-    show: [AB, CD]
+    show: [AE, EB, CE, ED]
     equal: [[AEC, DEB], [CEB, AED]]
     measure:
       - { scene: disk, equal: [AEC, DEB] }
@@ -170,10 +186,11 @@ sections:
           answer: everywhere,
           reveal: figure,
         }
-    register: [V-28]
+    register: [V-28, V-171]
   - id: again
     kind: return
     level: 2
     questions:
       - { id: corner-of-a-house, number: { answer: 105 } }
-    register: [F-52]
+      - { id: one-cord, number: { answer: 75 } }
+    register: [F-49, F-52]

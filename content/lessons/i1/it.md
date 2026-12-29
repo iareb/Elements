@@ -55,7 +55,7 @@ many: Più di due
 Le due circonferenze, una con centro in ciascun estremo e raggio uguale alla base, in quanti punti si incontrano?
 
 ### answer
-Si incontrano in due punti, uno da ciascuna parte della base: sono simmetrici rispetto alla retta che passa per gli estremi. Per questo sulla stessa base stanno due triangoli equilateri, uno sopra e uno sotto. Che due circonferenze non possano avere più di due punti comuni, Euclide lo dimostra solo più avanti, nel terzo libro.
+Si incontrano in due punti simmetrici, uno da ciascuna parte della retta che contiene la base. Ognuno può fare da punta. Per costruire una cornice te ne basta uno. Euclide dimostra solo nel Libro III che due circonferenze distinte hanno al massimo due punti comuni.
 
 ## section to-the-drawing
 title: Dal concreto al disegno
@@ -65,7 +65,7 @@ A e B rappresentano gli estremi della base. Ogni circonferenza raccoglie le posi
 ### explain
 Lo spago teso è diventato il raggio, e il giro dello spago una circonferenza. Dove le due linee si tagliano, tutte e due le distanze sono giuste: lì può stare la punta.
 
-Se allontani A da B crescono anche i cerchi, perché il raggio è proprio AB. Per questo la figura cambia grandezza ma non forma.
+C e C2 sono le due possibilità. Metti la base in verticale. Resta un punto da ciascuna parte della sua retta. Quale dei due ti basta scegliere per ottenere un triangolo?
 
 ## section your-turn
 title: Adesso tocca a te
@@ -92,7 +92,7 @@ title: Enunciato
 Su un segmento dato di estremi distinti, nel piano euclideo, si può costruire un triangolo equilatero: un triangolo che ha i tre lati uguali.
 
 ### explain
-Questo enunciato non dice che una cosa è vera: dice che una cosa si può fare. Euclide ne ha di tutti e due i tipi. Per uno come questo servono due parti: le istruzioni per costruire la figura, e la prova che la figura costruita è proprio quella richiesta.
+Questo enunciato afferma che la costruzione è possibile su ogni segmento con estremi distinti. Basta trovare un vertice adatto e provare che il triangolo ottenuto ha tutti e tre i lati uguali. Contare tutte le possibilità è un’altra domanda.
 
 Le istruzioni usano solo la riga e il compasso, cioè i postulati 1 e 3. Con la riga si uniscono due punti, ma non si misura.
 
@@ -121,7 +121,7 @@ title: Cerchio di centro A
 Il postulato 3 permette di tracciare la circonferenza di centro A e raggio AB. Su di essa stanno le posizioni che hanno la distanza richiesta da A.
 
 ### explain
-Perché proprio il raggio AB? Perché il lato che partirà da A deve essere lungo come la base. Un raggio diverso darebbe un triangolo con due lati uguali e la base no.
+La distanza da A alla punta sarà AC e deve essere uguale ad AB. Perciò il primo raggio deve essere AB. Un altro raggio darebbe AC di lunghezza diversa, se le due circonferenze avessero ancora un punto comune.
 
 Il centro e il raggio sono entrambi dati dal segmento AB.
 
@@ -144,7 +144,7 @@ Qui serve un’ipotesi in più. Le due circonferenze hanno un punto comune. Sceg
 ### explain
 C sta sul primo cerchio, quindi ha la distanza giusta da A. Sta anche sul secondo, quindi ha la distanza giusta da B. È il punto che cercavamo per la punta della cornice.
 
-I punti comuni sono due. Prendi quello che vuoi: con l’altro il triangolo viene uguale, solo capovolto.
+Basta scegliere un punto comune. La punta dalla parte opposta darebbe la cornice riflessa.
 
 ### more
 Euclide usa questa ipotesi senza enunciarla. Nella [nota critica](#/i1/critical-note) puoi provare quando due cerchi si incontrano.
@@ -165,7 +165,7 @@ title: Raggi di A
 La definizione di circonferenza dà AC = AB. Sono raggi della stessa circonferenza di centro A.
 
 ### explain
-Non serve misurare. Un cerchio è fatto apposta così: tutti i suoi punti hanno la stessa distanza dal centro. B e C stanno tutti e due sul cerchio di centro A, quindi AB e AC sono uguali.
+B e C stanno sulla circonferenza di centro A. Tutti i punti della circonferenza hanno la stessa distanza dal centro, quindi AB e AC sono uguali.
 
 ## step radii-b
 title: Raggi di B
@@ -181,7 +181,7 @@ title: Conclusione
 Per la prima nozione comune, AC e BC sono uguali fra loro perché entrambi sono uguali ad AB. I tre lati sono quindi uguali e il triangolo ABC è equilatero per definizione.
 
 ### explain
-Non abbiamo mai confrontato AC e BC direttamente. Li abbiamo confrontati tutti e due con AB. È la prima nozione comune: cose uguali a una stessa cosa sono uguali fra loro.
+Riprendi le due uguaglianze. Dal primo cerchio hai AC = AB. Dal secondo hai BC = BA, e BA è lo stesso segmento di AB. Qual è la lunghezza comune che permette di applicare la prima nozione?
 
 Così i tre lati sono uguali, ed è la definizione di triangolo equilatero. Nessun passo dipende da quanto è lungo AB: vale per ogni segmento.
 
@@ -203,7 +203,9 @@ title: Nota critica
 Heath segnala che Euclide assume, senza dirlo, che le due circonferenze si incontrino. Avvicina e allontana i centri di due circonferenze con lo stesso raggio e guarda quando i punti comuni ci sono e quando spariscono.
 
 ### explain
-Con due raggi uguali i cerchi si incontrano finché la distanza fra i centri non supera il doppio del raggio. Nella nostra costruzione quella distanza è uguale al raggio, quindi i punti comuni ci sono.
+Con raggi uguali e centri distinti, prova le tre distanze. Sotto il doppio del raggio ci sono due incroci. Alla distanza esatta di due raggi trovi solo T, il punto di tangenza. T è sulla retta dei centri e darebbe una cornice piatta. Oltre quella distanza le circonferenze sono separate. La posizione con i centri coincidenti viene esclusa perché le circonferenze si sovrapporrebbero per intero.
+
+Nella costruzione della I.1 la distanza fra i centri è uguale al raggio. Resta da giustificare, con un’ipotesi adatta, che esista almeno un punto comune.
 
 Il disegno lo mostra bene. Ma un disegno non è una ragione: bisogna dire da quale regola di partenza segue, e fra i postulati di Euclide questa regola non c’è.
 

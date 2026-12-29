@@ -31,7 +31,7 @@ Quindi l’angolo davanti e quello dietro cambiano insieme. Resta da capire se s
 ## section try-it
 title: Provalo
 
-Metti due matite una sull’altra, a croce, sopra un foglio. Tienile ferme con un dito dove si incrociano, e segna i bordi. Hai quattro angoli.
+Metti due aste diritte a croce sopra un foglio. Segna il punto in cui si incrociano e traccia una sola linea lungo il centro di ogni asta. Le due linee formano quattro angoli.
 
 Gira una matita: due angoli si allargano, gli altri due si stringono.
 
@@ -48,17 +48,17 @@ more: Più di 40°
 Immagina forbici fatte di due aste dritte. Le lame formano un angolo di 40°. Che angolo formano i manici?
 
 ### answer
-40°, lo stesso. Le aste sono dritte, quindi se una gira di un po’ da una parte, gira di altrettanto dall’altra.
+40°. Un mezzo giro intorno al perno porta ciascuna semiretta della lama sulla semiretta opposta del manico, e conserva l’apertura. Disegna ora un manico piegato di lato. Quale coppia di semirette smette di essere opposta?
 
 ## section half-turn
 title: Due angoli vicini
 
-Guarda i due angoli segnati. Stanno dalla stessa parte di AB, uno accanto all’altro: insieme formano mezzo giro.
+Due aperture vicine di 30° e 40° possono condividere un lato, ma insieme fanno solo 70°. Se i lati liberi sono opposti, come nella figura, la seconda apertura deve essere 150° e insieme fanno mezzo giro.
 
 ### explain
 AB è dritto. Se ti metti in E, guardi verso A e poi ti giri fino a guardare verso B, hai fatto mezzo giro. Il segmento EC spezza quel mezzo giro in due parti: i due angoli segnati.
 
-Trascina C. Una parte cresce, l’altra cala, ma la somma resta la stessa. Per questo basta conoscerne una.
+Le estremità possono stare a distanze diverse da E. Trascina C e guarda che cosa conta per la I.13: EA ed EB proseguono in versi opposti sulla stessa retta.
 
 ## question neighbour
 
@@ -75,9 +75,9 @@ Se due rette si incrociano, gli angoli che stanno uno di fronte all’altro sono
 Puoi vederlo girando la figura di mezzo giro intorno a E: ogni retta torna su se stessa, e ogni angolo finisce su quello di fronte.
 
 ### explain
-Quattro angoli, ma due sole misure. Anzi, una: se conosci α conosci anche β, perché insieme fanno mezzo giro. Un solo angolo decide tutto l’incrocio.
+Quattro angoli, con al massimo due misure. Se conosci α conosci anche β, perché insieme fanno mezzo giro.
 
-Attenzione a non confondere le coppie. Due angoli **vicini** fanno insieme 180°, e di solito sono diversi. Due angoli **opposti** sono uguali. Le due cose coincidono solo quando le rette si incrociano ad angolo retto.
+In questo incrocio gli angoli vicini hanno i lati liberi opposti e fanno 180°. Gli angoli opposti al vertice sono uguali. Se l’incrocio è perpendicolare, tutti e quattro valgono 90°. I segni distinguono le coppie confrontate anche quando le misure sono tutte uguali.
 
 ### more
 Trascina A o C: gli angoli cambiano, ma restano uguali a due a due.
@@ -136,17 +136,20 @@ Non importa quanto è grande β. Per questo il risultato vale per ogni incrocio.
 ## step other-pair
 title: L’altra coppia
 
-Con lo stesso ragionamento, partendo da un altro angolo, sono uguali anche i due β.
+Confronta CEB e AED. Uno è β, l’altro è ancora da trovare. Quale apertura puoi togliere da entrambi i mezzi giri?
 
 ### explain
-Adesso l’angolo in comune è un α. Insieme a uno dei due β fa mezzo giro, e insieme all’altro anche. Togli α dalle due somme, e restano i due β, uguali.
+CEB con AEC riempie il mezzo giro lungo AB. AED con AEC riempie quello lungo CD. Le somme sono uguali per la I.13 e hanno in comune proprio AEC.
 
-Non è una dimostrazione nuova: è la stessa, con le lettere scambiate.
+## step other-pair-result
+title: Togli AEC
+
+Togli l’angolo AEC da entrambe le somme. Per la terza nozione comune, i resti CEB e AED sono uguali.
 
 ## section who-proved-it
-title: Chi l’ha dimostrato
+title: Una testimonianza antica
 
-*Tradizione.* Secondo Eudemo, citato da Proclo, il primo a scoprire questo teorema fu Talete. La dimostrazione rigorosa però la dà Euclide.
+*Tradizione.* Proclo riferisce un’attribuzione a Talete che fa risalire a Eudemo. Il racconto tramanda un’attribuzione, mentre la dimostrazione che stai seguendo è quella degli Elementi.
 
 ### more
 È un buon esempio della differenza fra accorgersi di una cosa e dimostrarla. Con le forbici in mano lo vedono tutti; per dire perché succede sempre servono la I.13 e le nozioni comuni.
@@ -174,7 +177,7 @@ Le rette del piano iperbolico appaiono come archi. Nel punto E gli angoli di fro
 ## scene sphere
 title: Sfera
 
-Due cerchi massimi si incrociano in E. Anche qui gli angoli di fronte sono uguali.
+Due cerchi massimi si incrociano in E. Ogni traccia è disegnata in due tratti che arrivano a E. L’arco più breve fra due estremità lontane potrebbe passare dall’altra parte della sfera, quindi per il confronto contano i quattro tratti che partono da E.
 
 ## question where-it-holds
 everywhere: In tutti e due
@@ -202,3 +205,10 @@ Oltre lo spigolo le due corde formano un angolo di 105°. Quanti gradi misura l�
 
 ### answer
 105°. Le corde proseguono dritte i due muri, quindi i due angoli sono opposti al vertice. Nessuno ha dovuto entrare.
+
+## question one-cord
+
+Se prolunghi una sola corda e misuri ancora 105° fra il prolungamento e l’altro muro, quanto misura l’angolo interno?
+
+### answer
+75°. L’angolo misurato e quello interno sono vicini e i due lati liberi sono opposti. Per la I.13 insieme valgono 180°, quindi calcoli 180° − 105°.

@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The table records the repairs to those findings. D01 and D02 are implemented as limited pilots. Adoption across the catalogue awaits learner evidence. Triangles adds the open packages below against `9976d79`.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`. The tables record the repairs. D01, D02 and D03 are limited pilots pending learner evidence.
 
 ## Reading and updating this document
 
@@ -16,16 +16,18 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 | Package · Status | Scope | Behaviour and acceptance check |
 |---|---|---|
-| T-A · Open | [I.1, T1.1–4](i1.md#findings) | Correct the radius argument, separate one solution from counting all and delay the final comparison. Use D01 for centre distances just below, at and above 2 with unit radii. Return one named contact in the equality case. Inspect optional left/right branch selection before changing shared intersection semantics. Preserve both construction goals and reject coincident centres. |
-| T-B · Open | [I.4, T4.1 and T4.4](i4.md#findings), [I.5, T5.1 and T5.3–5](i5.md#findings) | Make the reflection choice and chosen base explicit. Check a reflected tile, a fixed non-included angle with two solutions and an equilateral triangle with two base choices. Supply a long enough extension for I.3. Name both angle pairs before subtraction. |
-| T-C · Open | [T4.3](i4.md#findings), [T5.2](i5.md#findings) | State that angles use the ordinary plane drawing while lengths count horizontal and vertical travel. Verify all labelled sides from absolute coordinate differences. Preserve the predictions. Require a specific unequal pair for I.5. Link back to `space/taxicab`. |
-| T-D · Open | [T4.2](i4.md#findings), [T15.1](i15.md#reproducible-sphere-check), [T16.2](i16.md#reproducible-checks) | Specify shortest-arc conditions for I.4 and I.5. Check the actual path through E in I.15. Try drawing the four local arms without redefining spherical distance. For I.16 compare three equatorial positions with the pole fixed. Preserve free exploration and distinguish initial values from live values. |
-| T-E · Open | [T15.2–5](i15.md#findings), [T16.1 and T16.3–5](i16.md#findings) | Contrast adjacent with supplementary, then reuse cancellation on the second pair. Reconstruct the second exterior comparison, retaining `the-other` and direct jumps. Check both inequalities with a rotated diagram and test the weaker conclusion before revealing I.32. Source the disk sum claim separately. |
-| T-F · Open | Source notes in [I.4](i4.md), [I.5](i5.md) and [I.15](i15.md) | Record modern corroboration alongside Heath for each historical attribution or omit unsupported details. Keep named proof methods distinguishable from claims about priority. Preserve the evidence history and check the language in Consulta. |
+| T-A · Implemented | [I.1, T1.1–4](i1.md#findings) | `to-the-drawing` names both candidates on a vertical base too. `circle-a` explains the required radius, and `conclusion` cites the two radius results separately. `critical-note` previously lost the contact at distance 2, and now shows T alone there. Tests cover two crossings at 1.9999, no crossing at 2.0001, coincident centres and first radii 3 and 5 with second radius 2. The two learner construction goals retain their original branches. |
+| T-B · Implemented | [T4.1, T4.4](i4.md#findings), [T5.1, T5.3–5](i5.md#findings) | `i4/proof/lay` and `second-side` distinguish alignment from choice of side. The reflected fixture gives equal 2.9 bases. `given-ray` fixes the angle before the prediction at `not-between`, whose two solutions give bases about 2.924 and 0.676. In I.5, `statement` and `again` allow two choices of base in an equilateral triangle. `euclid/produce` supplies AJ for I.3, `narrow-pair` names both results and `subtract` follows both remainders. |
+| T-C · Implemented | [T4.3](i4.md#findings), [T5.2](i5.md#findings) | Both `taxicab` sections state how lengths and angles are measured before the prediction. The tests recompute every labelled side from coordinate changes. I.4 has bases 4 and 2. I.5 compares 45° at B with 90° at C for the chosen base BC, while the other choice gives two 45° angles. |
+| T-D · Implemented | [T4.2](i4.md#findings), [T15.1](i15.md#reproducible-sphere-check), [T16.2](i16.md#reproducible-checks) | I.4 and I.5 state and enforce the non-antipodal shortest-arc conditions. In `i15/other-spaces`, each stroke is drawn in two parts with E as a shared endpoint. Tests cover arms of 45°, 90° and 120°. In `i16/on-the-sphere`, C moves along the equator. Three exact positions give α = 60°, 90° and 120° while β and δ stay 90°. |
+| T-E · Implemented | [T15.2–5](i15.md#findings), [T16.1, T16.3–5](i16.md#findings) | I.15 uses centre lines, unequal arms, opposite rays and a second cancellation before marking both equalities. The perpendicular case gives four 90° angles. I.16 draws the second construction in `middle-of-bc` and `copy-beta`; `the-other` remains a complete direct-jump state. The comparisons pass on a right, obtuse and rotated fixture. `again` separates the I.16 bound from the I.32 answer, and `in-the-disk` derives the sum using the sourced defect. |
+| T-F · Implemented | Source notes in [I.4](i4.md), [I.5](i5.md) and [I.15](i15.md) | I.4 keeps the mathematical assumption about moving figures and omits the Peletier anecdote and textual priority claims. I.5 keeps Pappus' method with Heath p. 254 and Joyce's guide to I.5. The first-discovery and earlier-proof claims stay in the evidence register. I.15 labels the transmitted report as tradition, citing Heath p. 278 and Molinsky's discussion of I.15. The theorem statements and conditions remain directly available in Consulta. |
+
+[Joyce, guide to Proposition I.5](https://mathcs.clarku.edu/~djoyce/elements/bookI/propI5.html) · [Molinsky, Some Original Sources for Modern Tales of Thales](https://scholarworks.umf.maine.edu/facscholarship/12/)
 
 ## D03 · Follow a correspondence through a proof
 
-**Status.** Proposed for M10.5-E/F. Start in `i5/pappus/twice` and `i5/pappus/base-angles`. Related findings T4.1, T5.1, T5.4 and T16.1. D02 identifies the reason. D03 asks which objects the reason connects.
+**Status.** Implemented as a text pilot in `i5/pappus/twice` and `i5/pappus/base-angles`. The optional explanation reads the pairs explicitly after a prediction. The scene keeps separate authored polygon orders `[A, B, C]` and `[A, C, B]` on the same vertices, with no new reader control. The direct jump to the last step states the correspondence in place. Extend only after the learner check below.
 
 **Learner goal.** Explain why comparing ABC with ACB yields new information while comparing ABC with ABC yields only identities.
 
@@ -59,6 +61,8 @@ For each new review, put local corrections, examples and acceptance cases in the
 ## D01 · Author-selected figure positions
 
 **Status:** Implemented as a pilot at `foundations/postulate-5` and `space/detour`. The fourth button in the postulate goes directly to the rounded case so it can be compared deliberately. The detour uses the same controls for the midpoint and the nearby position. Both scenes keep their original starting positions and free movement. Broad adoption awaits the check below. Related findings [EU2–EU3](foundations.md#findings) and [SP4, SP6](space.md#findings).
+
+The Triangles repairs reuse the controls for three precise positions at `i1/critical-note` and `i16/on-the-sphere`. They compare the same construction at a boundary and on either side while keeping the point movable for exploration.
 
 **Learner goal.** Reach an exact boundary case deliberately, then explain why a nearby case with the same displayed number behaves differently.
 
@@ -119,4 +123,4 @@ For each prototype compare the existing reader and the trial in all three layout
 
 Return a short before-and-after example, a reproducible test or screenshot, outstanding limitations and the proposed decision. Keep untested hypotheses marked as such. Add later proposals below with new IDs so older links and implementation notes remain usable.
 
-The project checks passed, including type checking, lint, formatting, 49 lessons, 554 tests and the production build. The browser tool returned a connection timeout for the local Vite preview. Live keyboard and touch behaviour, viewport and theme checks, focus and reduced motion remain to be verified in the reader, alongside the learner adoption checks.
+The Foundations implementation passed the project checks with 554 tests. The Triangles pass checked all 49 lessons, 559 tests and the production build. Its regression cases are in `src/engine/lesson/lesson.test.ts`. The browser tool returned a connection timeout for the local Vite preview in both passes. Live keyboard and touch behaviour, viewport and theme checks, focus and reduced motion remain to be verified in the reader, alongside the learner adoption checks.
