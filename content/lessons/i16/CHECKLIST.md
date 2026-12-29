@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry "L’angolo esterno è maggiore (I.16)" opens the statement, and says it is for the plane |
+| 16 | Meaning before use (P12) | Partial at `9976d79`. Fit a remote corner in `try-it`, justify containment in `proof/part-of-it` and reconstruct the second comparison. Separate a bound from an exact turn. [Review and task](../../../docs/reviews/m10-5-a/i16.md) |

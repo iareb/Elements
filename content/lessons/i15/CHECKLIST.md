@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry "Angoli opposti al vertice (I.15)" opens the statement |
+| 16 | Meaning before use (P12) | Partial at `9976d79`. Track opposite rays from `half-turn` through `proof/same-sum`. Try unequal arms and a single extension. Recheck the spherical crossing. [Review and task](../../../docs/reviews/m10-5-a/i15.md) |
