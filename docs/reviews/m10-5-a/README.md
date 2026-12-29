@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**7 of 49 reviewed and revised, 42 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`.
+**12 of 49 reviewed, 7 revised, 37 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -9,12 +9,27 @@
 | First steps | [Measuring and comparing](measuring.md) | Can the learner find an outside height and separate paint from edging? |
 | Foundations | [What is a space?](space.md) | Can the learner justify a minimum and test a stop under two distances? |
 | Foundations | [Euclid’s starting rules](foundations.md) | Can the learner say which rule permits a construction and what remains to prove? |
+| Triangles | [I.1](i1.md) | Can the learner separate existence from equal radii? |
+| Triangles | [I.4](i4.md) | Which side of the ray fixes the match? |
+| Triangles | [I.5](i5.md) | Can the learner change the base and reverse the correspondence? |
+| Triangles | [I.15](i15.md) | Which opening belongs to both half-turns? |
+| Triangles | [I.16](i16.md) | Can the learner justify both strict comparisons without I.32? |
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the six Foundations work packages, their checks and the scope of pilots D01 and D02. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the six Foundations work packages, their checks and the scope of pilots D01 and D02. Use the sheets for baseline evidence and acceptance cases. The [Triangles work packages](implementation.md#triangles-work-packages) include the D03 proposal.
+
+## Open findings in Triangles
+
+- **High (10).** Contact and radius choice (T1.1–2), alignment and space assumptions (T4.1–3), inclusive bases and the taxi counterexample (T5.1–2), spherical paths (T15.1), the missing second construction and the controlled spherical comparison (T16.1–2).
+- **Medium (12).** T1.3–4, T4.4, T5.3–5, T15.2–4 and T16.3–5. Prioritise the premises of I.3 and the distinction between bounds and sums before I.27.
+- **Low (1).** T15.5 on the right-angle exception. Historical source follow-ups remain separate from this count.
+
+For M10.5-C, add local reminders of I.3, I.10 and I.13 where used. Test these before moving full lessons forward from M12. The next review should trace I.16 into I.27 and compare the prior I.32 sheet.
+
+**Checks.** At this baseline the first lookup result for each proposition number opened its statement. A Chrome pass at 375 × 812 with reduced motion opened all 76 section and proof addresses. No horizontal page overflow or essential text below the viewport was detected at rest. This limited check leaves label collisions, other layouts, assistive technology and learner trials open.
 
 ## Revisions in Foundations
 
