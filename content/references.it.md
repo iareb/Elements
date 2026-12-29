@@ -342,7 +342,7 @@ Se un quadrilatero ha i vertici su un cerchio, due angoli opposti fanno insieme 
 ## ref prop.III.31
 title: Proposizione III.31 · L’angolo nel semicerchio
 
-In un cerchio l’angolo nel semicerchio è retto: se unisci un punto della circonferenza ai due estremi di un diametro, i due segmenti formano un angolo retto.
+Se unisci un punto della circonferenza, distinto dai due estremi di un diametro, a entrambi gli estremi, ottieni un angolo retto.
 
 ## ref prop.IV.5
 title: Proposizione IV.5 · Il cerchio per tre vertici

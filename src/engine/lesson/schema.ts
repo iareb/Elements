@@ -619,7 +619,7 @@ export const questionDef = z.union([
       /** How far from the answer a reply may be: by default one unit of the last digit for a measured answer, none for a number */
       tolerance: z.number().min(0).optional(),
     }),
-    reveal: z.literal('figure').optional(),
+    reveal: z.enum(['figure', 'measures']).optional(),
   }),
 ])
 

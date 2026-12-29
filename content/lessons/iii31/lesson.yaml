@@ -93,13 +93,16 @@ scenes:
       QW: { segment: [Q, W] }
       XY: { segment: [X, Y], role: auxiliary }
       ZW: { segment: [Z, W], role: auxiliary }
+      M: { intersection: [XY, ZW], optional: true }
       XPY: { angle: [X, P, Y], right: true }
       ZQW: { angle: [Z, Q, W], right: true }
       sheetP: { polygon: [X, P, Y] }
       sheetQ: { polygon: [Z, Q, W] }
     degenerate:
       - { when: { coincident: [P, X] }, response: keep-last-valid }
+      - { when: { coincident: [P, Y] }, response: keep-last-valid }
       - { when: { coincident: [Q, Z] }, response: keep-last-valid }
+      - { when: { coincident: [Q, W] }, response: keep-last-valid }
 
   disk:
     space: poincare-disk
@@ -126,8 +129,8 @@ scenes:
     space: sphere
     facing: [20, 0]
     points:
-      B: { at: [5, -50], movable: true }
-      C: { at: [5, 50], movable: true }
+      B: { at: [5, -50] }
+      C: { at: [5, 50] }
       A: { at: [50, -15], movable: true, on: c }
     objects:
       E: { along: { from: B, direction: [B, C], times: 0.5 } }
@@ -160,7 +163,7 @@ sections:
     measure:
       - { values: [BAC] }
     questions:
-      - { id: how-it-changes, choose: [narrower, never, wider], answer: never }
+      - { id: how-it-changes, choose: [narrower, never, wider], answer: never, reveal: measures }
     register: [F-52]
   - id: statement
     kind: statement
@@ -214,7 +217,7 @@ sections:
           - { sum: [ABE, ACE], equals: FAC }
       - id: so-right
         show: [c, BC, AB, AC, AF, right, outer]
-        refs: [step.whole-angle, step.outside, def.10]
+        refs: [step.whole-angle, step.outside, cn.1, def.10]
         measure:
           - equal: [BAC, FAC]
   - id: inside-outside
@@ -235,7 +238,9 @@ sections:
     level: 2
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.32, pp. 317–319' }, register: F-17 }
+      - { source: molinsky-2015, at: { it: 'Other Contributions to Geometry' }, register: F-17 }
       - { source: heath-1908-2, at: { it: 'commento a III.31, p. 63' }, register: F-86 }
+      - { source: iwata-2021, at: { it: 'pp. 374–376, 388–389' }, register: F-86 }
   - id: other-spaces
     kind: exploration
     level: 4
@@ -254,8 +259,11 @@ sections:
     kind: return
     level: 2
     scene: plate
-    show: [c, sheetP, sheetQ, PX, PY, QZ, QW, XY, ZW, XPY, ZQW]
+    show: [c, sheetP, sheetQ, PX, PY, QZ, QW, XY, ZW, XPY, ZQW, M]
     quiet: [O, X, Y, Z, W]
     questions:
       - { id: how-many, number: { answer: 2 } }
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro III, Prop. 16 e 31' }, register: F-201 }
+      - { source: petrunin-2025, at: { it: 'Cap. 5 e corollario 9.8' }, register: F-201 }
     register: [F-87]

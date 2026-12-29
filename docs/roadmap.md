@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**16 of 49 reviewed, 13 revised.** The [review index](reviews/m10-5-a/README.md) includes Pythagoras. [Pythagoras work packages](reviews/m10-5-a/implementation.md#pythagoras-work-packages) cover 17 open findings in I.47, I.48 and III.31. D01–D04 await learner evidence. D05 is proposed. Next review coordinates, the unit circle, waves and angle addition. There are 33 unreviewed lessons.
+**16 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes Pythagoras. [Pythagoras work packages](reviews/m10-5-a/implementation.md#pythagoras-work-packages) record repairs for 17 findings in I.47, I.48 and III.31. D01–D05 await learner evidence. Next review coordinates, the unit circle, waves and angle addition. There are 33 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

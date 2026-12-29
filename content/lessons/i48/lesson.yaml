@@ -56,8 +56,10 @@ scenes:
       CA: { segment: [C, A] }
       BC: { segment: [B, C] }
       BAC: { angle: [B, A, C] }
-      D: { turn: { point: B, around: C, by: 90 } }
-      E: { turn: { point: C, around: B, by: 90, clockwise: true } }
+      # The direction from A to its reflection points to the exterior of BC.
+      R: { mirror: { point: A, in: [B, C] } }
+      D: { along: { from: C, direction: [A, R], length: BC } }
+      E: { along: { from: B, direction: [A, R], length: BC } }
       CD: { segment: [C, D] }
       DE: { segment: [D, E] }
       BE: { segment: [B, E] }
@@ -127,7 +129,7 @@ sections:
     measure:
       - { values: [BAC, onBC] }
     questions:
-      - { id: twenty-five, number: { answer: 90, tolerance: 2 } }
+      - { id: twenty-five, number: { answer: 90 }, reveal: measures }
     sources:
       - { source: heath-1908-1, at: { it: 'II.12 e II.13, pp. 403–406' }, register: F-85 }
   - id: statement
@@ -145,7 +147,7 @@ sections:
       - id: another-triangle
         show: [AB, AC, BC, AD, DC, DAC]
         equal: [[AB, AD]]
-        refs: [prop.I.11, prop.I.3, post.1]
+        refs: [prop.I.11, post.2, prop.I.3, post.1]
         measure:
           - equal: [AB, AD]
       - id: same-squares
@@ -180,10 +182,12 @@ sections:
     kind: note
     level: 2
     sources:
-      - { source: heath-1908-1, at: { it: 'commento a I.47, p. 352' }, register: F-84 }
+      - { source: huffman-2024, at: { it: 'sezione 5' }, register: F-80 }
+    register: [V-37]
   - id: again
     kind: return
     level: 2
     questions:
       - { id: true-corner, number: { answer: 100 } }
+      - { id: exact-distances, choose: [hundred, hundred-one, both], answer: hundred }
     register: [V-37]

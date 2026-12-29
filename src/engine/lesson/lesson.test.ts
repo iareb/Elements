@@ -8,7 +8,7 @@ import { euclidean as E } from '../space/euclidean.ts'
 import { circleThrough } from '../space/space.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, compareThreshold, readings } from './measure.ts'
-import { rightTouch } from './question.ts'
+import { judgeNumber, rightTouch } from './question.ts'
 import { countsOf, defaultPositions, evaluate, sizeOf, spaceOf, type Figure } from './scene.ts'
 import { namesIn } from './names.ts'
 import { lookupTopic, lessonDef } from './schema.ts'
@@ -1773,6 +1773,49 @@ describe('the lesson on Pythagoras', () => {
   const scene = lesson.def.scenes!.frame!
   const space = spaceOf('euclidean')
 
+  it.each([
+    [3, 25, 9, 16],
+    [3.5, 24.5, 12.25, 12.25],
+    [4, 25, 16, 9],
+  ])(
+    'keeps the uncovered area when the pieces at P = %s are rearranged',
+    (x, hole, small, large) => {
+      const result = evaluate(E, scene, { ...defaultPositions(E, scene), P: point(x, 0) })
+      if (!result.ok) throw new Error(result.reason)
+      expect(sizeOf(result.figure, 'hole')).toBeCloseTo(hole)
+      expect(sizeOf(result.figure, 'small')).toBeCloseTo(small)
+      expect(sizeOf(result.figure, 'large')).toBeCloseTo(large)
+    },
+  )
+
+  it('keeps both area correspondences on direct proof steps with equal or unequal legs', () => {
+    const proof = lesson.def.sections.find((s) => s.id === 'proof')!
+    const euclid = lesson.def.scenes!.euclid!
+    const right = visualState(
+      lesson,
+      proof,
+      proof.steps!.find((s) => s.id === 'right-side')!,
+    )!
+    expect(right.visible).toEqual(expect.arrayContaining(['CE', 'CK', 'AL', 'AH', 'onAC', 'partC']))
+    expect(right.classes.map((c) => c.members)).toContainEqual(['onAC', 'partC'])
+    const positions = defaultPositions(E, euclid)
+    for (const [B, C] of [
+      [positions.B!, positions.C!],
+      [point(-1.2, -1.6), point(0.72, -0.54)],
+      [point(-0.9, -1.2), point(1.2, -0.9)],
+    ]) {
+      const result = evaluate(E, euclid, { ...positions, B, C })
+      if (!result.ok) throw new Error(result.reason)
+      const area = (id: string) => sizeOf(result.figure, id)!
+      expect(2 * area('ABD')).toBeCloseTo(area('partB'))
+      expect(2 * area('FBC')).toBeCloseTo(area('onAB'))
+      expect(2 * area('ACE')).toBeCloseTo(area('partC'))
+      expect(2 * area('KCB')).toBeCloseTo(area('onAC'))
+      expect(area('partB')).toBeCloseTo(area('onAB'))
+      expect(area('partC')).toBeCloseTo(area('onAC'))
+    }
+  })
+
   it('slides the triangles of the frame, without turning or stretching them', () => {
     const e = evaluate(space, scene, defaultPositions(space, scene))
     if (!e.ok) throw new Error(e.reason)
@@ -1802,6 +1845,119 @@ describe('the lesson on Pythagoras', () => {
     expect(after(two, `${two}, t2: d²`)).toEqual([
       't2 has a label but is not shown: add it to show',
     ])
+  })
+})
+
+describe('the converse of Pythagoras and the angle in a semicircle', () => {
+  it('requires an exact answer and constructs the hinge square externally in either orientation', () => {
+    const { def } = load().lessons.get('i48')!
+    const hinge = def.scenes!.hinge!
+    const question = def.sections.find((s) => s.id === 'open-and-close')!.questions![0]!
+    if (!('number' in question)) throw new Error('Expected the exact angle question')
+    expect(question.reveal).toBe('measures')
+    expect([88, 90, 92].map((n) => judgeNumber(question, {}, n).correct)).toEqual([
+      false,
+      true,
+      false,
+    ])
+    const positions = defaultPositions(E, hinge)
+    const draw = (C: typeof positions.C) => evaluate(E, hinge, { ...positions, C: C! })
+    const aligned = draw(point(3, 0))
+    expect(aligned).toMatchObject({ ok: true, degenerate: 'keep-last-valid' })
+    for (const orientation of [1, -1]) {
+      const result = draw(point(0, 3 * orientation))
+      if (!result.ok) throw new Error(result.reason)
+      const { figure } = result
+      const at = (id: string) => {
+        const value = figure.get(id)
+        if (value?.kind !== 'point') throw new Error(`Missing point ${id}`)
+        return value.at
+      }
+      const side = (id: string) => E.side(at('B'), at('C'), at(id))
+      expect(side('A') * side('D')).toBeLessThan(0)
+      expect(side('A') * side('E')).toBeLessThan(0)
+      expect(sizeOf(figure, 'onBC')).toBeCloseTo(25)
+    }
+    const almostRight = 89.999 * (Math.PI / 180)
+    const rounded = draw(point(3 * Math.cos(almostRight), 3 * Math.sin(almostRight)))
+    if (!rounded.ok) throw new Error(rounded.reason)
+    expect(sizeOf(rounded.figure, 'onBC')).not.toBe(25)
+    expect(sizeOf(rounded.figure, 'onBC')?.toFixed(2)).toBe('25.00')
+  })
+
+  it('shows DAC as the constructed right angle after a half turn of the proof', () => {
+    const { def } = load().lessons.get('i48')!
+    const scene = def.scenes!.proof!
+    const proof = def.sections.find((s) => s.id === 'proof')!
+    for (const step of proof.steps!.slice(0, -1)) {
+      expect(step.show).toContain('DAC')
+      expect(step.show).not.toContain('found')
+    }
+    const result = evaluate(E, scene, { A: point(1.1, 0), C: point(-0.9, 0), D: point(1.1, 1.5) })
+    if (!result.ok) throw new Error(result.reason)
+    expect(sizeOf(result.figure, 'DAC')).toBeCloseTo(90)
+    expect(sizeOf(result.figure, 'BC')).toBeCloseTo(2.5)
+    expect(sizeOf(result.figure, 'DC')).toBeCloseTo(2.5)
+  })
+
+  it('blocks both endpoints of each paper corner but allows coincident diameter lines', () => {
+    const plate = load().lessons.get('iii31')!.def.scenes!.plate!
+    const positions = defaultPositions(E, plate)
+    for (const [corner, exit, angle] of [
+      ['P', 'X', 'XPY'],
+      ['Q', 'Z', 'ZQW'],
+    ] as const) {
+      const { x, y } = positions[exit]!
+      for (const sign of [1, -1]) {
+        const invalid = evaluate(E, plate, { ...positions, [corner]: point(sign * x, sign * y) })
+        expect(invalid).toMatchObject({ ok: true, degenerate: 'keep-last-valid' })
+        if (invalid.ok) expect(invalid.figure.has(angle)).toBe(false)
+      }
+    }
+    const draw = (Z: NonNullable<typeof positions.Z>) => {
+      const result = evaluate(E, plate, { ...positions, Z })
+      if (!result.ok) throw new Error(result.reason)
+      expect(result.degenerate).toBeUndefined()
+      expect(sizeOf(result.figure, 'XPY')).toBeCloseTo(90)
+      expect(sizeOf(result.figure, 'ZQW')).toBeCloseTo(90)
+      return result.figure
+    }
+    const { x, y } = positions.X!
+    expect(draw(point(x, y)).has('M')).toBe(false)
+    expect(draw(point(-x, -y)).has('M')).toBe(false)
+    const meeting = draw(positions.Z!).get('M')
+    if (meeting?.kind !== 'point') throw new Error('Distinct diameters must meet')
+    expect(E.distance(meeting.at, point(0, 0))).toBeCloseTo(0)
+  })
+
+  it('keeps the III.31 prediction movable and the lookup statement immediately available', () => {
+    const content = load()
+    const { def } = content.lessons.get('iii31')!
+    const running = def.sections.find((s) => s.id === 'running-point')!
+    expect(running.questions?.[0]?.reveal).toBe('measures')
+    expect(running.show).toContain('BAC')
+    expect(running.show).not.toContain('right')
+    const result = lookup(content, 'III.31', 'it')[0]
+    expect(result).toMatchObject({ address: 'iii31/statement' })
+    expect(result?.text).toContain('distinto dai due estremi')
+    const scene = def.scenes!.circle!
+    const positions = defaultPositions(E, scene)
+    for (const end of [positions.B!, positions.C!]) {
+      expect(evaluate(E, scene, { ...positions, A: end })).toMatchObject({
+        ok: true,
+        degenerate: 'keep-last-valid',
+      })
+    }
+    expect(lookup(content, 'terna pitagorica', 'it')[0]?.text).toContain('interi positivi')
+  })
+
+  it('distinguishes inside, on and outside the circle for the same diameter', () => {
+    const scene = load().lessons.get('iii31')!.def.scenes!.depth!
+    const result = evaluate(E, scene, { ...defaultPositions(E, scene), A: point(0, 2) })
+    if (!result.ok) throw new Error(result.reason)
+    expect(sizeOf(result.figure, 'BGC')).toBeCloseTo(116.565)
+    expect(sizeOf(result.figure, 'BAC')).toBeCloseTo(90)
+    expect(sizeOf(result.figure, 'BHC')).toBeCloseTo(63.435)
   })
 })
 

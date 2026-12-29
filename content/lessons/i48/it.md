@@ -15,7 +15,7 @@ Se in un triangolo il quadrato su un lato è uguale ai quadrati sugli altri due,
 title: Terna pitagorica
 search: terne pitagoriche; 3 4 5; 5 12 13; numeri interi
 
-Tre numeri interi, come 3, 4 e 5, in cui il quadrato del maggiore è la somma dei quadrati degli altri due. Un triangolo con i lati lunghi così ha un angolo retto.
+Tre numeri interi positivi, come 3, 4 e 5, in cui il quadrato del maggiore è la somma dei quadrati degli altri due. Un triangolo con queste lunghezze ha un angolo retto.
 
 ## given squares
 title: i quadrati
@@ -64,7 +64,7 @@ Quando i tre lati sono decisi il triangolo non può più cambiare forma. Puoi gi
 Per questo tre lunghezze possono dirci qualcosa sugli angoli, anche senza goniometro.
 
 ### more
-Di triangoli così ce ne sono altri: 6, 8 e 10, oppure 5, 12 e 13. Tre numeri interi di questo tipo si chiamano **terna pitagorica**.
+Prova 6, 8 e 10 oppure 5, 12 e 13. In entrambi i casi il quadrato del numero più grande è la somma degli altri due. Tre interi positivi con questa proprietà formano una **terna pitagorica**. Lo zero farebbe sparire un lato.
 
 ## question right-one
 
@@ -81,17 +81,17 @@ Due lati sono lunghi 3 e 4, ma si aprono e si chiudono come un compasso. Trascin
 ### explain
 I due lati fissi non cambiano mai, e nemmeno i loro quadrati. Cambia solo l’apertura. Più apri, più il terzo lato si allunga, e il suo quadrato cresce.
 
-A ogni apertura corrisponde quindi un solo quadrato, e a ogni quadrato una sola apertura. Se sai l’area, sai l’angolo.
+A ogni apertura corrisponde quindi una sola area. Trascina C e fai una previsione. Dopo la risposta puoi continuare a muoverlo e confrontare le misure.
 
 ### more
 Se il quadrato su BC è più grande di 25, l’angolo in A è ottuso. Se è più piccolo, è acuto. Lo dimostra Euclide nel Libro II.
 
 ## question twenty-five
 
-I quadrati sugli altri due lati sono 9 e 16, e insieme fanno 25. Trascina C finché anche il quadrato su BC ha area 25. Quanti gradi misura l’angolo in A?
+I quadrati sui due lati fissi hanno area 9 e 16. Se il quadrato su BC ha area **esattamente** 25, quanti gradi misura l’angolo in A?
 
 ### answer
-Misura 90°. Con due lati di 3 e 4 c’è una sola apertura che dà 25, ed è quella dell’angolo retto.
+Misura 90° per la I.48, perché 9 + 16 = 25. Ora cerca quella posizione. Una lettura arrotondata a 25 può venire anche da un’apertura appena diversa da 90°.
 
 ## section statement
 title: Enunciato
@@ -103,7 +103,7 @@ Quello che sappiamo riguarda solo i lati. Quello che ricaviamo riguarda un angol
 
 L’angolo retto sta sempre di fronte al lato più lungo, quello il cui quadrato è uguale agli altri due insieme. Nella figura quel lato è BC, e l’angolo è in A.
 
-Si controlla con un conto. Lati 5, 6 e 8: 25 + 36 = 61, e 8 × 8 = 64. Non sono uguali, quindi quel triangolo non ha un angolo retto.
+Prendi i lati 5, 6 e 8. Se ci fosse un angolo retto, 8 sarebbe l’ipotenusa e la I.47 imporrebbe 25 + 36 = 64. La somma invece è 61, quindi scartiamo l’ipotesi dell’angolo retto. Qui si usa la I.47 per assurdo.
 
 ### more
 È il teorema di Pitagora letto al contrario. Là si parte dall’angolo retto e si arriva ai quadrati; qui si parte dai quadrati e si arriva all’angolo retto.
@@ -121,12 +121,12 @@ Allora costruiamo un triangolo di confronto. Ha due lati uguali a quelli del pri
 ## step another-triangle
 title: Un secondo triangolo
 
-Da A traccia AD ad angolo retto con AC, dalla parte opposta a B, e lunga come AB. Poi unisci D con C.
+Da A alza la perpendicolare ad AC dalla parte opposta a B (I.11). Prolungala quanto basta per segnare AD = AB (I.3), poi unisci D con C.
 
 ### explain
 Il lato AC serve a tutti e due i triangoli. AD è lungo come AB. Mancano da confrontare solo BC e DC.
 
-Nella figura anche l’angolo di sopra sembra retto. Non lasciarti convincere: per ora è retto solo quello di sotto, perché l’abbiamo costruito così.
+Per ora sappiamo che DAC è retto perché l’abbiamo costruito così. BAC è l’angolo ancora da dimostrare.
 
 ## step same-squares
 title: Quadrati uguali
@@ -146,7 +146,7 @@ Nel triangolo DAC l’angolo in A è retto. Quindi il quadrato su DC è la somma
 ### explain
 Qui l’angolo retto c’è, quindi il teorema di Pitagora si può usare. Il lato di fronte all’angolo retto è DC.
 
-Per il triangolo di sopra non possiamo dire lo stesso. Su BC sappiamo soltanto quello che ci è stato dato.
+Per BAC l’angolo retto è ancora da dimostrare. Su BC sappiamo soltanto quello che ci è stato dato.
 
 ## step third-side
 title: Il terzo lato
@@ -163,14 +163,14 @@ Metti in fila quello che sappiamo:
 Le due somme sono uguali, quindi lo sono anche i quadrati su BC e DC. E due quadrati uguali hanno lati uguali: se un lato fosse più lungo, il suo quadrato sarebbe più grande.
 
 ## step so-right
-title: Tre lati uguali
+title: Tre coppie di lati uguali
 
-I due triangoli hanno i tre lati uguali. Per la I.8 sono uguali anche gli angoli in A. Quello di sotto è retto, quindi lo è anche BAC.
+I due triangoli hanno tre coppie di lati uguali. La I.8 dà BAC = DAC. Sappiamo dalla costruzione che DAC è retto, quindi lo è anche BAC.
 
 ### explain
 I tre lati si corrispondono: AB con AD, BC con DC, e AC con se stesso. L’angolo in A sta in tutti e due i triangoli di fronte al lato che abbiamo appena confrontato.
 
-Se pieghi la figura lungo AC, il triangolo di sotto va a coprire quello di sopra. L’angolo retto che avevamo costruito finisce sull’angolo che volevamo conoscere.
+Se pieghi lungo AC, il triangolo DAC va a coprire BAC. La piega mostra la corrispondenza D con B, A con A e C con C.
 
 ## section two-ways
 title: Andata e ritorno
@@ -184,14 +184,17 @@ Le due proposizioni servono in momenti diversi. Se *sai* che l’angolo è retto
 
 Non è un giro vizioso usare l’andata per dimostrare il ritorno. L’andata è già dimostrata, e la usiamo su un altro triangolo.
 
+Lo stesso cambio di direzione c’è fra [la I.27 e la I.29](#/i27/converse). Quale parte dall’uguaglianza degli angoli e quale parte dalle parallele?
+
 E se l’angolo non è retto? C’è una correzione da fare, e si sa quanto vale: è il [teorema del coseno](#/cosines/statement).
 
 ## section whose
 title: Il triangolo 3, 4, 5
 
-*Tradizione.* Vitruvio, architetto romano, racconta che Pitagora insegnava a fare un angolo retto con tre aste lunghe 3, 4 e 5.
+Con uno spago puoi rifare il triangolo 3, 4, 5 in qualsiasi scala. Il conto 3 × 3 + 4 × 4 = 5 × 5 stabilisce l’angolo retto con la I.48.
 
-Si legge spesso che lo facessero già gli Egizi, con una corda. È un’ipotesi dello storico Moritz Cantor, non un fatto documentato.
+### more
+*Storia documentata.* Le tavolette babilonesi testimoniano calcoli con terne pitagoriche. Il [racconto storico](#/i47/whose) distingue questi calcoli da una dimostrazione generale.
 
 ## section again
 title: Un angolo da controllare
@@ -203,7 +206,7 @@ Per il triangolo di spago i lati erano 3, 4 e 5. Qui puoi scegliere due distanze
 
 Conviene prenderle lunghe. Un errore di mezzo centimetro pesa molto su un triangolo piccolo, poco su uno grande.
 
-Se la distanza fra i due punti è maggiore di quella calcolata, i muri si aprono più di un angolo retto. Se è minore, si chiudono.
+Con i muri veri tutte e tre le misure hanno un margine d’errore. Nei due quesiti qui sotto le distanze sono esatte.
 
 ## question true-corner
 
@@ -211,3 +214,13 @@ Su un muro segni un punto a 60 centimetri dall’angolo, sull’altro uno a 80. 
 
 ### answer
 Ce ne sono 100: 60 × 60 + 80 × 80 = 3600 + 6400 = 10 000, cioè 100 × 100. È il triangolo 3, 4, 5, ingrandito venti volte.
+
+## question exact-distances
+hundred: Solo con 100 cm
+hundred-one: Solo con 101 cm
+both: In entrambi i casi
+
+Ora conosci le tre distanze esatte. Due sono 60 e 80 cm. Con quale terza distanza puoi concludere che l’angolo è retto?
+
+### answer
+Con 100 cm, perché l’uguaglianza dei quadrati è il dato che permette di applicare la I.48. Con 101 cm, un angolo retto obbligherebbe ad avere 101² = 60² + 80² per la I.47. I due valori sono 10 201 e 10 000, quindi l’angolo non è retto.

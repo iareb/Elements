@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**16 of 49 reviewed, 13 revised, 33 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`.
+**16 of 49 reviewed and revised, 33 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -23,13 +23,13 @@
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the Foundations, Triangles Parallels and Pythagoras work packages, their checks and the scope of pilots D01–D05. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the Foundations, Triangles, Parallels and Pythagoras work packages, their checks and the scope of pilots D01–D05. Use the sheets for baseline evidence and acceptance cases.
 
-## Pythagoras review · repairs open
+## Revisions in Pythagoras
 
-[Work packages](implementation.md#pythagoras-work-packages) cover 17 findings (10 high, 6 medium, 1 low). First resolve the exact answer in I.48, the missing converse and invalid corners in III.31 and the second area comparison in I.47. Keep the local vocabulary bridge in III.31 for M10.5-C. D05 is a proposal.
+[Work packages](implementation.md#pythagoras-work-packages) record repairs for all 17 findings. I.48 uses exact answers and draws the exterior square in both orientations. III.31 guards both ends of each diameter and proves the converse for the paper corner. I.47 explains both area comparisons and tries the editorial D05 pilot. Learner evidence is pending.
 
-Chrome opened all 47 section and proof addresses at 375 × 812 and 1366 × 768 with reduced motion. No horizontal page overflow appeared at rest. Only the essential block at `i47/proof/two-halves` extended below the smaller viewport. This checks initial layout only. Physical devices, accessibility, learner trials and fresh source readings remain open.
+At the baseline, Chrome opened all 47 section and proof addresses at 375 × 812 and 1366 × 768 with reduced motion. The mobile issue at `i47/proof/two-halves` prompted a shorter first reading. The revised layout awaits a live check because the local preview timed out.
 
 ## Revisions in Parallels
 

@@ -9,7 +9,7 @@ BC è il diametro, E il centro, A il punto sulla circonferenza; α e β sono gli
 title: L’angolo nel semicerchio (III.31)
 search: semicerchio; angolo retto; diametro; Talete; teorema di Talete; triangolo inscritto; III.31
 
-Se unisci un punto di una circonferenza ai due estremi di un diametro, ottieni un angolo retto.
+Se unisci un punto della circonferenza, distinto dai due estremi di un diametro, a entrambi gli estremi, ottieni un angolo retto.
 
 ## given diameter
 title: il diametro
@@ -33,7 +33,7 @@ title: Provalo
 
 Prendi un piatto di carta. Appoggia un foglio in modo che un suo angolo stia proprio sul bordo.
 
-I due lati del foglio attraversano il piatto e ne escono in due punti. Segnali, poi uniscili con la riga.
+Segui ciascun lato del foglio dentro il piatto fino al punto in cui esce. Segna le due uscite X e Y e uniscile con la riga. Il segmento XY è una **corda**: unisce due punti del bordo.
 
 ### explain
 Conta una cosa sola: la punta del foglio deve stare *sul* bordo del piatto, non dentro e non fuori. Come giri il foglio non importa, purché i due lati attraversino il piatto.
@@ -48,14 +48,14 @@ anywhere: Ogni volta in un posto diverso
 Da dove passa la linea che hai disegnato?
 
 ### answer
-Dal centro, ogni volta. Quella linea è un diametro. Prova con un altro angolo del foglio, in un altro punto del bordo.
+Dal centro. La corda che passa per il centro si chiama [diametro](#/figures/circle). Prova a cambiare anche le uscite. Più avanti vedrai perché funziona.
 
 ## section running-point
 title: Un punto che corre
 
-BC è un diametro del cerchio. Il punto A sta sulla circonferenza, unito a B e a C.
+BC è un diametro. Ripassa con il dito il bordo da B a C da una parte, poi dall’altra. Ciascun tratto di circonferenza è un **arco**. Sul piatto, colora la regione fra uno di questi archi e BC: è un **semicerchio**.
 
-Trascina A lungo il bordo e guarda l’angolo.
+Trascina A lungo uno dei due archi e confronta le aperture prima di leggere la misura.
 
 ### explain
 Quando A corre lungo il bordo, un lato si accorcia e l’altro si allunga. Le due direzioni cambiano tutte e due.
@@ -63,8 +63,6 @@ Quando A corre lungo il bordo, un lato si accorcia e l’altro si allunga. Le du
 Per capire che cosa succede all’angolo non guardare quanto sono lunghi i lati: guarda solo l’apertura fra loro.
 
 ### more
-Il diametro divide il cerchio in due metà uguali: ognuna si chiama **semicerchio**. A può stare sull’una o sull’altra.
-
 Un altro punto che corre su un cerchio, seguito questa volta con i numeri: [Un punto che gira](#/unit-circle).
 
 ## question how-it-changes
@@ -80,17 +78,15 @@ Non cambia mai: misura sempre 90°. I due lati si inclinano, ma si inclinano ins
 ## section statement
 title: Enunciato
 
-Se unisci un punto di una circonferenza ai due estremi di un diametro, ottieni un angolo retto.
+Se unisci un punto della circonferenza, distinto dai due estremi di un diametro, a entrambi gli estremi, ottieni un angolo retto.
 
 Si dice che l’angolo è **nel semicerchio**, perché il diametro e i due lati stanno in una delle due metà del cerchio.
 
 ### explain
-Le condizioni sono due. BC deve passare dal centro, cioè essere un diametro. E A deve stare sulla circonferenza. Se ne manca una, l’angolo in generale non è retto.
-
-Non importa invece *dove* sta A, né quanto è grande il cerchio. Trascina A: i due lati cambiano, l’angolo retto resta.
+BC deve essere un diametro. A può stare su entrambi gli archi. Se A raggiunge B o C, uno dei lati scompare e non c’è un angolo da misurare. Il disegno conserva l’ultima posizione valida.
 
 ### more
-Euclide aggiunge che cosa succede se BC non è un diametro. Se A sta sull’arco più lungo l’angolo è acuto, se sta su quello più corto è ottuso.
+Euclide confronta anche una corda BC che non passa dal centro. Dal bordo puoi andare da B a C per un arco più lungo o per uno più corto. Se A sta sul più lungo l’angolo è acuto, se sta sul più corto è ottuso.
 
 Però anche allora, finché A resta sullo stesso arco, l’angolo [non cambia](#/sines/running).
 
@@ -147,7 +143,7 @@ title: L’angolo intero
 L’angolo BAC è fatto di un α e di un β. È quindi uguale agli angoli in B e in C, presi insieme.
 
 ### explain
-Il raggio EA cade fra i due lati, e divide l’angolo BAC in due parti. Una è uguale ad α, che si trova anche in B. L’altra è uguale a β, che si trova anche in C.
+E è fra B e C, quindi AE passa all’interno dell’angolo BAC. Sommiamo le due parti per la seconda nozione comune. Una è uguale ad α in B e l’altra a β in C.
 
 L’angolo in A vale quindi quanto gli altri due insieme. È una proprietà rara: in un triangolo qualsiasi non succede.
 
@@ -167,7 +163,7 @@ title: Due angoli uguali
 Gli angoli BAC e FAC sono uguali e stanno uno accanto all’altro, sulla retta BF. Per definizione sono retti.
 
 ### explain
-Due cose uguali alla stessa cosa sono uguali fra loro. Qui la cosa in comune è la somma degli angoli in B e in C.
+La prima nozione comune dà l’uguaglianza perché i due angoli valgono la stessa somma. AB e AF sono semirette opposte e AC è il lato comune. Per la definizione di angolo retto, le due aperture adiacenti uguali sono rette.
 
 L’angolo dentro e quello fuori si dividono la retta BF in parti uguali: ognuno è metà di mezzo giro. Se vuoi dirlo in gradi, 180 diviso 2 fa 90.
 
@@ -179,12 +175,10 @@ Sulla stessa linea che parte da B ci sono tre punti: G è dentro il cerchio, A �
 ### explain
 I tre angoli guardano tutti lo stesso segmento, BC. Cambia solo il posto da cui lo guardano: più vicino, sul bordo, più lontano.
 
-Finora abbiamo dimostrato che dal bordo l’angolo è retto. Resta da sapere se può esserlo anche da un altro posto. Se fosse così, il trucco del foglio non sarebbe sicuro.
+Qui il diametro BC è già noto. Cerca che cosa cambia passando da G ad A e poi a H. Nel problema del foglio, invece, conoscerai l’angolo e dovrai ancora stabilire se la corda è un diametro.
 
 ### more
-G sta fra B e A. L’angolo BGC è esterno al triangolo GAC, quindi è maggiore dell’angolo in A (I.16), che è retto. Per H è il contrario.
-
-Quindi l’angolo è retto **solo** sul bordo. È per questo che l’angolo del foglio trova sempre un diametro.
+Nell’ordine B, G, A, H, l’angolo BGC è esterno al triangolo GAC. Per la I.16 è maggiore dell’angolo GAC, che coincide con BAC ed è retto. Nel triangolo AHC è invece BAC l’angolo esterno. Per la stessa I.16 supera AHC, che coincide con BHC. Perciò in H l’angolo è acuto. Il confronto richiede triangoli con tre punti distinti e non allineati.
 
 ## question obtuse-one
 
@@ -196,10 +190,10 @@ Quello in G, dentro il cerchio. Quello in A è retto, e quello in H, fuori, è a
 ## section whose
 title: È di Talete?
 
-*Tradizione.* Si racconta che il primo a scoprirlo sia stato Talete. Ma lo dice solo Panfila, circa 700 anni dopo di lui. Altri lo attribuivano a Pitagora, e per Heath il nome di Talete è più che dubbio.
+*Tradizione.* Una testimonianza tarda attribuita a Panfila lega il risultato a Talete. Le fonti antiche tramandano anche un’attribuzione a Pitagora. Heath e Molinsky discutono l’incertezza del racconto.
 
 ### more
-*Storia documentata.* Il teorema è più antico di Euclide: ne parla già Aristotele, che chiede due volte *perché* l’angolo nel semicerchio è retto.
+*Storia documentata.* Aristotele discute perché l’angolo nel semicerchio è retto nella `Metafisica` e negli `Analitici secondi`. Iwata esamina i due passi e le loro possibili letture.
 
 ## section other-spaces
 title: In altri spazi
@@ -224,12 +218,12 @@ obtuse: Maggiore di 90°
 Sulla sfera la somma degli angoli di un triangolo supera 180°. Com’è allora l’angolo in A?
 
 ### answer
-Maggiore di 90°: è la metà della somma, che supera 180°. Trascina i punti e controlla. Poi guarda il disco, dove succede il contrario.
+Maggiore di 90°: è la metà della somma, che supera 180°. Trascina A e controlla. Poi guarda il disco, dove succede il contrario.
 
 ## scene sphere
 title: Sfera
 
-Il cerchio è disegnato sulla sfera, con il diametro lungo un cerchio massimo. α e β insieme superano 90°.
+Il cerchio è disegnato sulla sfera. Usiamo il tratto più breve del cerchio massimo da B a C, con E fra i due estremi e B e C non agli antipodi. α e β insieme superano 90°.
 
 ## scene disk
 title: Disco
@@ -239,19 +233,23 @@ La mappa del piano iperbolico. Qui gli angoli in B e in C, presi insieme, non ar
 ## section centre
 title: Il centro del tavolo
 
-L’angolo del foglio, appoggiato sul bordo, dà un diametro. Qui ci sono due fogli: trascina P e Q.
+Qui ci sono due fogli. Trascina P o Q per spostare una punta lasciando fisse le sue uscite. Trascina X o Z per cambiare la coppia di uscite e la direzione del diametro.
 
 ### explain
-Qui l’enunciato si usa al contrario. Non partiamo da un diametro per trovare un angolo retto: partiamo dall’angolo retto del foglio, con la punta sul bordo, e troviamo un diametro.
+Sul piatto conosciamo l’angolo retto XPY. Dimostriamo che XY è un diametro. Servono due uscite distinte dalla punta: se P coincide con X o Y, uno dei lati dell’angolo manca e il disegno conserva l’ultima posizione valida. Lo stesso vale per Q con Z e W.
 
-Un diametro passa dal centro, ma da solo non dice in quale punto. Bisogna sapere dove, lungo la linea.
+Prova a sovrapporre i due diametri. Anche scambiando le uscite, la stessa retta non individua un incrocio unico. Cerca invece due direzioni per far comparire M, il centro.
 
 ### more
-Funziona con un piatto, un tavolo, un’aiuola rotonda. Se il cerchio è troppo grande per un foglio, l’angolo retto si può fare con la corda del 3, 4, 5.
+**Perché la corda è un diametro.** Per ragionare, immagina il diametro che parte da X e chiama Y′ il suo altro estremo. Se Y′ fosse P, la perpendicolare a XP per P toccherebbe il bordo solo in P (III.16). Il lato PY invece ha una seconda uscita.
+
+Con P distinto da X e Y′, la III.31 dà l’angolo retto XPY′. Per P passa una sola retta perpendicolare a XP: sullo stesso lato di XP due direzioni rette coinciderebbero (altrimenti una sarebbe una parte dell’altra pur avendo la stessa apertura), e sui due lati sono opposte. Dunque PY e PY′ stanno sulla stessa retta. Questa incontra il bordo al massimo due volte. Una volta è P, quindi Y e Y′ coincidono. La corda XY è proprio quel diametro. Nel [confronto con G e H](#/iii31/inside-outside) il diametro era un dato, qui è la conclusione.
+
+Se puoi costruire un punto medio, basta anche un solo diametro. Se il cerchio è troppo grande per il foglio, puoi costruire l’angolo retto con la [corda del 3, 4, 5](#/i48/cord).
 
 ## question how-many
 
-Il centro sta su ogni diametro. Quanti diametri diversi devi disegnare, come minimo, per trovarlo?
+Se puoi soltanto intersecare le rette dei diametri, quanti diametri distinti ti servono per trovare il centro?
 
 ### answer
-Ne bastano 2: il centro è il punto in cui si incrociano.
+Ne servono 2. Ogni diametro passa per il centro e due rette distinte hanno al massimo un punto in comune: il loro incrocio è proprio il centro.

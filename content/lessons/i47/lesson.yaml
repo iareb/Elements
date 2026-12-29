@@ -224,7 +224,7 @@ sections:
     parts: [[a1, a2], [b1, b2]]
     quiet: [I, J, K, L, Q, R, T]
     equal: [[t1, t2, t3, t4]]
-    labels: { a1: a, b1: b, a2: a, b2: b, PQ: c, QR: c, RT: c, TP: c, hole: c² }
+    labels: { a1: a, b1: b, a2: a, b2: b, PQ: c, QR: c, RT: c, TP: c }
     questions:
       - { id: hole-angle, number: { answer: 90 } }
     register: [F-34, V-35]
@@ -252,7 +252,7 @@ sections:
     show: [AB, AC, BC, BAC, BD, DE, CE, BF, FG, GA, AH, HK, CK, onAB, onAC, onBC]
     parts: [[AB, onAB], [AC, onAC], [BC, onBC]]
     quiet: [D, E, F, G, H, K]
-    labels: { onAB: a², onAC: b², onBC: c² }
+    labels: { AB: a, AC: b, BC: c, onAB: a², onAC: b², onBC: c² }
     measure:
       - { sum: [onAB, onAC], equals: onBC }
   - id: proof
@@ -282,7 +282,7 @@ sections:
         show: [AB, AC, BC, onAB, onAC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AL, partB, partC, M]
         equal: [[onAB], [onAC]]
         highlight: [AL]
-        refs: [prop.I.31]
+        refs: [step.squares, prop.I.31, prop.I.29, prop.I.32]
       - id: two-triangles
         show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AL, AD, FC, M, ABD, turned]
         quiet: [X, Y, Z]
@@ -334,11 +334,13 @@ sections:
         measure:
           - equal: [onAB, partB]
       - id: right-side
-        show: [AB, AC, BC, BD, DE, CE, AH, HK, CK, AL, AE, BK, M]
-        equal: [[ACE, KCB]]
-        refs: [step.left-side, prop.I.4, prop.I.41]
+        show: [AB, AC, BC, BD, DE, CE, AH, HK, CK, AL, AE, BK, M, onAC, partC]
+        equal: [[ACE, KCB], [onAC, partC]]
+        refs: [step.squares, step.parallel, prop.I.14, cn.2, prop.I.4, prop.I.41]
         measure:
           - equal: [ACE, KCB]
+          - { sum: [ACE, ACE], equals: partC }
+          - { sum: [KCB, KCB], equals: onAC }
           - equal: [onAC, partC]
       - id: together
         show: [AB, AC, BC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AL, M]
@@ -382,4 +384,6 @@ sections:
     level: 2
     questions:
       - { id: ladder, number: { answer: 5 } }
+      - { id: wall-square, choose: [height, square, diagonal], answer: square }
+      - { id: wall-height, number: { answer: 8 } }
     register: [V-12, V-37]

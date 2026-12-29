@@ -141,12 +141,12 @@ F-15:
 
 F-17:
   claim: >-
-    The attribution to Thales of the angle in a semicircle rests on Pamphile, who lived some 700
-    years after him and is the only one to refer it to Thales; others said Pythagoras. For Heath
-    the attribution is more than doubtful.
+    Ancient tradition attributes the right angle in the semicircle to Thales in a late account
+    ascribed to Pamphile, and also to Pythagoras. Heath and Molinsky discuss the uncertainty.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.32, pp. 317–319' }
+    - { source: molinsky-2015, at: 'Other Contributions to Geometry' }
 
 F-34:
   claim: >-
@@ -578,9 +578,9 @@ F-78:
 
 F-79:
   claim: >-
-    The tradition refers I.47 to Pythagoras, with the sacrifice of an ox, in late witnesses that go
-    back to two lines of verse. Proclus, who reports it, marvels more at the author of the Elements
-    for his proof. There is no evidence of a proof by Pythagoras.
+    Late witnesses link the Pythagorean result to Pythagoras and recount an ox sacrifice.
+    Proclus distinguishes the result from the proof in the Elements. The tradition does not
+    document a proof by Pythagoras. The reported number of animals varies.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.47, pp. 350–352' }
@@ -630,9 +630,10 @@ F-84:
   claim: >-
     Vitruvius says that Pythagoras taught how to make a right angle with three lengths of 3, 4 and
     5. That the Egyptians knew it is an inference of Cantor's, which Heath finds probable.
-  status: checked
+  status: checked-with-reserve
   sources:
     - { source: heath-1908-1, at: 'note on I.47, p. 352' }
+  note: The lesson omits both attributions. The use of a rope follows from I.48.
 
 F-85:
   claim: >-
@@ -644,18 +645,18 @@ F-85:
 
 F-86:
   claim: >-
-    The theorem is older than Euclid: Aristotle refers to it twice, asking why the angle in a
-    semicircle is right, and one passage points to a proof by the angle sum of a triangle, on the
-    middle point of the semicircle. Euclid's text goes on to the angles in segments greater and less
-    than a semicircle, less and greater than a right angle.
+    Aristotle uses the angle in a semicircle in Metaphysics IX.9 and Posterior Analytics II.11.
+    The reconstruction of his argument in Metaphysics is discussed by Iwata. Euclid's III.31
+    also compares angles in the greater and lesser segments with a right angle.
   status: checked
   sources:
     - { source: heath-1908-2, at: 'III.31 and its note, pp. 61–64' }
+    - { source: iwata-2021, at: 'pp. 374–376, 388–389' }
 
 F-87:
   claim: >-
-    Given a circle of diameter AB, a triangle ABC has a right angle at C if and only if C is on the
-    circle.
+    Given a circle of diameter AB and a nondegenerate triangle ABC, its angle at C is right
+    if and only if C is on the circle.
   status: checked
   sources:
     - { source: petrunin-2025, at: 'Corollary 9.8, p. 67' }
@@ -2961,6 +2962,19 @@ F-200:
   sources:
     - { source: levin-2025, at: 'Proofs, Proof by Contradiction and Summary of Proof Styles' }
     - { source: heath-1908-1, at: 'I.27, pp. 307–308; I.29, pp. 311–312' }
+
+F-201:
+  claim: >-
+    For a right angle XPY cut by the rim, with all three points distinct, XY is a
+    diameter. The diameter through X ends at Y′. If P equals Y′, the perpendicular
+    to PX at P is tangent and cannot meet Y. Otherwise III.31 makes XPY′ right.
+    Uniqueness of the perpendicular through P and the two-point bound for a line
+    and circle identify Y with Y′.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'I.Def.10 and I.11' }
+    - { source: heath-1908-2, at: 'III.16 and III.31' }
+    - { source: petrunin-2025, at: 'Chapter 5, circle and line intersections; Corollary 9.8' }
 
 V-172:
   claim: >-

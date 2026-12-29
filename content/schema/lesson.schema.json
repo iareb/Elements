@@ -3201,7 +3201,10 @@
                     },
                     "reveal": {
                       "type": "string",
-                      "const": "figure"
+                      "enum": [
+                        "figure",
+                        "measures"
+                      ]
                     }
                   },
                   "required": [

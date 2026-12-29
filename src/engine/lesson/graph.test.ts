@@ -18,7 +18,8 @@ describe('what a lesson rests on', () => {
   it('goes through a result with no lesson of its own to those it rests on', () => {
     const i47 = restsOn(content, 'i47')
     expect(i47.get('measuring')).toEqual(['prop.I.41'])
-    expect(i47.get('i27')?.sort()).toEqual(['prop.I.31', 'prop.I.46'])
+    expect(i47.get('i27')?.sort()).toEqual(['prop.I.29', 'prop.I.31', 'prop.I.46'])
+    expect(i47.get('i32')).toEqual(['prop.I.32'])
   })
 
   it('is never the lesson itself, though its steps cite its own results', () => {
@@ -81,7 +82,7 @@ describe('the map of the lessons', () => {
   it('draws no line that other lines already imply, and loses no tie', () => {
     const lines = new Map<string, string[]>(map.nodes.map((n) => [n.id, []]))
     for (const e of map.edges) lines.get(e.to)!.push(e.from)
-    expect(lines.get('i47')!.sort()).toEqual(['i27', 'measuring'])
+    expect(lines.get('i47')!.sort()).toEqual(['i32', 'measuring'])
     for (const n of map.nodes) expect(ancestors(lines, n.id)).toEqual(ancestors(parents, n.id))
   })
 
@@ -124,7 +125,7 @@ describe('the path', () => {
   it('names only the nearest lessons a lesson comes after, all of them earlier', () => {
     const at = new Map(items.map((i) => [i.id, i.number]))
     const i47 = items.find((i) => i.id === 'i47')!
-    expect(i47.after).toEqual([at.get('measuring'), at.get('i27')].sort((a, b) => a! - b!))
+    expect(i47.after).toEqual([at.get('measuring'), at.get('i32')].sort((a, b) => a! - b!))
     for (const i of items) for (const n of i.after) expect(n).toBeLessThan(i.number)
     // What is named leads to all the rest
     const near = nearest(parents)

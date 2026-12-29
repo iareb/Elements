@@ -9,7 +9,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 3 | An action before the explanation | Yes: six questions, each before its answer. The figure on the sphere stays hidden until then, and so do the measures of the angles to compare |
 | 4 | What, why, what it rests on | Yes: five steps, each with what it rests on. `why` gives the reason in degrees first, at level 2 |
 | 5 | Numerical claims on random figures | Yes: the radii, the equal angles, their sums, the right angles, inside against outside, on 1,000 figures each; the last section also on the sphere and in the disk |
-| 6 | Sources and register | Yes: Heath (1908), III.31 and the notes on it and on I.32; Petrunin, Corollary 9.8; F-17, F-34, F-52, F-86, F-87, V-38, V-39 |
+| 6 | Sources and register | Heath (1908), III.16, III.31 and the notes on it and on I.32. Petrunin supports the line and circle bound and the converse. Molinsky and Iwata cover the history with Heath. See F-17, F-34, F-52, F-86, F-87, F-201, V-38 and V-39 |
 | 7 | Departures from Euclid | Yes: the argument in degrees comes first; the proof follows his for the semicircle. The other two segments are told, not proved |
 | 8 | History | Yes: Thales as tradition, with Heath's doubt; Aristotle's two passages as documented |
 | 9 | Return to reality | Yes: two sheets on the table find its centre (`centre`) |
@@ -19,4 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the theorem opens the statement, Def. 18 the section that names the semicircle |
-| 16 | Meaning before use (P12) | Review open. Trace the paper exits in `try-it` and the radius pairs in `why`. The converse in `centre` needs justification. Independently diagnose two reversed copies of one diameter and choose a useful third trace. [Review and task](../../../docs/reviews/m10-5-a/iii31.md) |
+| 16 | Meaning before use (P12) | `try-it` names the chord from the two paper exits. `running-point` traces both arcs and shades a semicircle on the plate before the prediction. `inside-outside` fixes a diameter and `centre` deduces one from a right angle. Independently diagnose two reversed copies of one diameter and choose a useful third trace. [Review and task](../../../docs/reviews/m10-5-a/iii31.md) |

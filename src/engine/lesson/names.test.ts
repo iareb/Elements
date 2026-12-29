@@ -74,7 +74,7 @@ describe('names of the figure in a text', () => {
   })
 
   it('knows a figure by its corners, an angle by its vertex, an area by what is written in it', () => {
-    expect(found('Il rettangolo CELM', 'right-side')).toEqual(['CELM → partC'])
+    expect(found('Il rettangolo CELM', 'right-side')).toEqual(['CELM → partC 2'])
     expect(found('un angolo retto più ABC', 'two-triangles')).toEqual(['ABC → ABC'])
     expect(found('a² e b²', 'together')).toEqual(['a² → onAB 1', 'b² → onAC 2'])
   })

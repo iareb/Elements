@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, and the Parallels review records the baseline at `2d8b515`. The tables record the repairs. D01–D04 are limited pilots pending learner evidence. Pythagoras records `7eb6345`. Repairs and D05 are proposed.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, the Parallels review records `2d8b515`, and Pythagoras records `7eb6345`. The tables record the repairs. D01–D05 are limited pilots pending learner evidence.
 
 ## Reading and updating this document
 
@@ -12,21 +12,21 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 ## Pythagoras work packages
 
-**Open.** Use [I.47](i47.md), [I.48](i48.md) and [III.31](iii31.md) for reproduction and interview prompts. Preserve section and step addresses, including direct arrival with the proof closed elsewhere.
+**Implemented.** [I.47](i47.md), [I.48](i48.md) and [III.31](iii31.md) preserve the baseline and the independent interview prompts. The proof and section addresses remain stable.
 
-| Order and findings | Smallest change to try | Acceptance evidence |
+| Order and findings | Change and addresses | Acceptance evidence |
 |---|---|---|
-| 1 · P48.1–3, C31.1, C31.3 | Tighten the triple and endpoint definitions in both entry and lesson. Use the existing exact numeric answer for 90. Select the outer square by orientation. Guard both endpoints for each paper corner. | Test 88, 90, 92, rounded 25, both orientations, all four collisions and a valid move afterwards. A collision never leaves a fresh angle reading. |
-| 2 · C31.2, C31.4–6 | Introduce chord, arc and semicircle with the two exits. Reuse prediction reveal. Distinguish the fixed-diameter comparison from the converse, then require distinct lines for intersection. | Source one complete converse before publication. Test the same diameter twice, reversed exits, a new line and the separate midpoint solution. |
-| 3 · P47.1–2, P47.4–6 | Fix the ladder distances and separate resizing from rearranging. Preserve both proofs. Name each area pair, justify the foot and expand the comparison at C in the existing step. | Follow both halves in monochrome, including equal legs. Read the two bases on a phone. Check the right comparison by direct jump and after going back. |
-| 4 · P48.4–5 | Use the triangle letters through the fold and distinguish I.47, I.48 and contradiction. Use the existing proof explanation before considering any extra UI. | Rotate the construction. Ask why I.47 is available on DAC and what exact distances 100 and 101 imply. |
-| 5 · P47.3 | Try D05 in ordinary text first. Keep the final task independent of the pilot. | Record area, length and explanation separately. |
+| 1 · P48.1–3, C31.1, C31.3 | `i48/cord` and Consulta require positive integers. `open-and-close` puts the square outside BC and asks for an exact angle before displaying the readings. The III.31 entry excludes the diameter endpoints and `centre` guards all four collisions. | At baseline 88 and 92 both passed and the reflected hinge put the square inside. Tests accept only 90 among those three answers and check both orientations and the rounded 25 case. Before the plate fix the two missed collisions read 93.65° and 81.38°. All four now keep the previous state. A valid position again reads 90°. |
+| 2 · C31.2, C31.4–6 | `try-it` and `running-point` introduce chord, arc and semicircle before the prediction. `inside-outside` gives both I.16 comparisons. `centre` proves the converse using III.16, III.31 and the line and circle intersection bound (F-201). One diameter suffices if its midpoint can be constructed. | The opening stays visible before the prediction, with readings held back. The two valid corner angles stay right when exit pairs coincide or are reversed. M is absent there and appears at the centre for two distinct lines. Consulta returns the condition on A at the statement. |
+| 3 · P47.1–2, P47.4–6 | `situation` fixes the horizontal offset at 3 m. `one-hole` labels the side before naming the area. `two-holes` compares the same pieces at fixed P. `parallel` justifies M's position. `right-side` gives the congruence, both bases and parallels and both area halves. `two-halves` leads with the two bases. | At the three review positions the equal uncovered areas are 25, 24.5 and 25. Tests check the right step's drawing on direct arrival, both area pairs, the rotated fixture and equal legs. The mobile layout and reverse navigation await a live check. |
+| 4 · P48.4–5 | The proof names BAC and DAC through the fold. `statement` uses I.47 by contradiction for the unequal squares. `again` first predicts 100 cm, then uses I.48 at exactly 100 cm and I.47 at 101 cm. | After a half turn, DAC is the constructed angle, and BC and DC are both 2.5. Intermediate states mark only DAC as right. |
+| 5 · P47.3 | `statement` links the named sides to the squares. `again` asks what the 64 m² measures before asking for the length. | The text gives the positive root and multiplication check. The separate 13 m and 5 m task remains available for learner trials. |
 
-**Dependencies.** Keep a short reminder of equal heights and I.41 at `two-halves`. Link I.32 for the hole and I.8 for the rope. For III.31 use `figures/circle` and a local action before arc vocabulary. Leave the systematic study of chords, loci and circle theorems in M13. If the converse needs an unfamiliar lemma, explain and source it at use. Check F-79, F-80, F-84, F-17 and F-86 claim by claim for Heath and modern historical coverage. Keep unsupported historical material out of revised lessons.
+**Sources and dependencies.** I.47 links equal heights and I.41 at `two-halves` and I.32 at the corner count. I.48 keeps I.8 for the comparison triangle. III.31 links `figures/circle` and introduces vocabulary through paper exits. F-79 describes the sacrifice as a tradition. F-80 records evidence of numerical examples. F-84 records Vitruvius and Cantor with reserve, and I.48 uses a reproducible string activity. F-17 pairs Heath with Molinsky. F-86 pairs Heath with Iwata for Aristotle's two passages.
 
 ## D05 From side to area and back
 
-**Proposed · P47.3, P47.5, P48.5.** Can a learner explain why taking a square root returns a length? Keep the short statement in Consulta. Start with the existing side and square pairs in `i47/statement` and the missing leg in `i47/again`.
+**Implemented as an editorial pilot · P47.3, P47.5, P48.5.** `i47/statement` identifies sides and squares by name. `i47/again` uses a fixed worked example with a link back to the figure, then asks what the area measures and which length produces it. Adoption awaits the unaided task. The notation comparison stays in M10.5-G.
 
 1. Focus a side by name or touch. Outline it and name its length. Focus its square and show the patterned region with the area in square units. Keep both names readable without interaction.
 2. With a hypotenuse of 10 m and one leg of 6 m, ask what remains after subtracting the smaller square from the large one. Associate 100 m² − 36 m² = 64 m² with the unknown leg’s square.
@@ -182,4 +182,6 @@ For each prototype compare the existing reader and the trial in all three layout
 
 Return a short before-and-after example, a reproducible test or screenshot, outstanding limitations and the proposed decision. Keep untested hypotheses marked as such. Add later proposals below with new IDs so older links and implementation notes remain usable.
 
-The Foundations implementation passed the project checks with 554 tests. The Triangles pass checked all 49 lessons, 559 tests and the production build. The Parallels pass checked types, lint, formatting, all 49 lessons, 564 tests and the production build. Lesson regression cases are in `src/engine/lesson/lesson.test.ts`. The local preview timed out in the browser in all three passes, including a retry in the desktop browser for Parallels. Viewport and theme checks, keyboard and touch behaviour, focus and reduced motion remain to be verified for the revised reader. Learner adoption checks are pending separately.
+The Foundations implementation passed the project checks with 554 tests. The Triangles pass checked all 49 lessons, 559 tests and the production build. The Parallels pass checked types, lint, formatting, all 49 lessons, 564 tests and the production build. Pythagoras passed the project checks, all 49 lessons, 573 tests and the production build. Its dependency map now includes I.32 as the nearest prerequisite for I.47 together with measuring. The direct links to the parallel criteria remain available through the citations.
+
+The local preview timed out in these passes, including a desktop browser retry at the IPv4 loopback address for Pythagoras. Viewport and theme checks, keyboard and touch behaviour, focus and reduced motion remain to be verified for the revised reader. Learner adoption checks are pending separately.

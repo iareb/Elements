@@ -25,7 +25,7 @@ Un triangolo ABC, con l’angolo retto in A.
 ## section situation
 title: Situazione
 
-Una finestra è a 4 metri da terra. Sotto c’è un’aiuola larga 3 metri, e la scala va appoggiata al di là dei fiori.
+Una finestra è a 4 metri da terra, su un muro verticale. Su terreno orizzontale, l’aiuola arriva a 3 metri dal muro. Metti il piede della scala sul bordo più lontano.
 
 Quanto deve essere lunga?
 
@@ -61,7 +61,7 @@ title: Un buco
 
 I triangoli hanno i lati corti a e b e il lato lungo c. Il buco ha quattro lati lunghi c.
 
-Trascina P: cambia il triangolo, ma la figura resta fatta così.
+Trascina P per scegliere un’altra forma dei quattro triangoli uguali. Prova anche quando a e b hanno la stessa lunghezza.
 
 ### explain
 Perché ogni lato della cornice è a + b? Guarda il lato in basso: P lo divide in due pezzi, uno lungo a e uno lungo b, che appartengono a due triangoli diversi. Sugli altri tre lati è lo stesso.
@@ -73,12 +73,12 @@ Un quadrilatero con quattro lati uguali non è per forza un quadrato: potrebbe e
 In P tre angoli stanno in fila su una linea dritta: i due angoli stretti del triangolo, che insieme fanno 90°, e quello del buco. Quanti gradi ha l’angolo del buco?
 
 ### answer
-Ne ha 90: una linea dritta vale 180°, e 180 − 90 = 90. I due angoli stretti fanno 90° perché i tre angoli di un triangolo fanno 180°, e uno è retto.
+Ne ha 90. La [I.32](#/i32/statement) dà 180° per il triangolo. Tolto l’angolo retto, i due angoli acuti fanno 90°. In P la linea dritta dà 180°, quindi al buco restano 180° − 90° = 90°. Lo stesso conto vale agli altri tre vertici. Il buco ha quattro lati c e quattro angoli retti: è un quadrato di area c².
 
 ## section two-holes
 title: Gli stessi triangoli, spostati
 
-La cornice è quella di prima, e i triangoli anche. Adesso li facciamo scivolare, senza girarli, finché due a due formano un rettangolo.
+Lascia P fermo per confrontare le due disposizioni. Nella stessa cornice facciamo scivolare gli stessi quattro triangoli finché due a due formano un rettangolo.
 
 ### explain
 I due buchi sono i quadrati di lato a e di lato b. Prima restava scoperto c², adesso a² e b²: quindi **a² + b² = c²**.
@@ -87,7 +87,7 @@ Tutto si regge su un’idea semplice: se da due cornici uguali togli gli stessi 
 
 Prova con i numeri 3 e 4. La cornice ha il lato di 7, quindi l’area è 49. Ogni triangolo vale 6, e quattro ne coprono 24. Resta scoperto 25: una volta in un pezzo solo, l’altra in due pezzi da 9 e 16.
 
-Trascina P: i triangoli cambiano, ma il ragionamento resta lo stesso. Per questo vale per ogni triangolo rettangolo.
+Se trascini P, scegli una nuova serie di pezzi. Confronta di nuovo le due disposizioni tenendo P fermo.
 
 ## question uncovered
 more: Di più
@@ -102,12 +102,12 @@ Tanta quanta prima: la cornice è la stessa, e i triangoli coprono sempre la ste
 ## section statement
 title: Enunciato
 
-In un triangolo rettangolo il quadrato sul lato più lungo è grande quanto i quadrati sugli altri due, presi insieme.
+In un triangolo rettangolo il quadrato sull’ipotenusa è uguale ai quadrati sui due cateti, presi insieme.
 
 Il lato più lungo sta di fronte all’angolo retto e si chiama **ipotenusa**. Gli altri due sono i **cateti**.
 
 ### explain
-Con i cateti di 3 e 4 si può contare: 9 quadretti e 16 quadretti fanno 25. Trascina B e C: vale sempre a² + b² = c². Se conosci due lati trovi il terzo. Così si calcola anche [quanto sono lontani due punti](#/coordinates/distance), se ne conosci le coordinate.
+Nella figura AB e AC formano l’angolo retto. Individua AB, lungo a, e il suo quadrato, di area a². Fai lo stesso con AC e b². Di fronte ad A trovi BC, lungo c, e il quadrato di area c². Con i cateti di 3 e 4 puoi contare 9 e 16 quadretti, per un totale di 25. Trascina B e C per cambiare le lunghezze.
 
 Tre errori sono facili.
 
@@ -160,12 +160,12 @@ Sembra un dettaglio, perché nel disegno si vede. Ma il disegno potrebbe inganna
 ## step parallel
 title: Il quadrato in due parti
 
-Da A traccia la parallela a BD. Taglia BC in M e DE in L, e divide il quadrato grande in due rettangoli.
+Da A traccia la parallela a BD (I.31). Incontra BC in M e DE in L. ML divide il quadrato grande in due rettangoli.
 
 ### explain
 Quale rettangolo spetta a quale quadrato? Quello dalla parte di B, BDLM, sarà uguale al quadrato su AB. Quello dalla parte di C sarà uguale al quadrato su AC.
 
-La linea AL è parallela a BD, quindi incontra BC ad angolo retto. Per questo i due pezzi sono proprio rettangoli. Trascina B e C: la linea si sposta, e la divisione segue la grandezza dei due quadrati piccoli.
+Per la I.29, la parallela a BD incontra BC ad angolo retto. Gli angoli del triangolo in B e in C sono acuti per la I.32. Se M coincidesse con B o C, lì ci sarebbe un altro angolo retto. Se M cadesse oltre B o C, all’estremo superato l’angolo di ABC sarebbe supplementare a un angolo acuto di un triangolo rettangolo, quindi ottuso. M è dunque fra B e C. I lati opposti del quadrato sono paralleli: L è fra D ed E e i due pezzi sono BDLM e CELM.
 
 ## step two-triangles
 title: Un quarto di giro
@@ -182,10 +182,10 @@ Euclide lo dice senza muovere niente, con la I.4: due lati uguali, e uguale l’
 ## step two-halves
 title: Due metà
 
-ABD ha la base BD del rettangolo BDLM, fra le stesse parallele: ne è la metà. Allo stesso modo FBC è la metà del quadrato ABFG, con la base FB.
+ABD e BDLM hanno base BD e vertici sulla parallela ML. FBC e ABFG hanno base FB e vertici sulla parallela GA. Per la I.41 ciascun triangolo ha metà dell’area della figura sulla stessa base.
 
 ### explain
-L’idea è della I.41. Un triangolo con la stessa base di un rettangolo, e il vertice sulla retta del lato opposto, ne è la metà. Il vertice può stare in qualunque punto di quella retta, anche fuori dal rettangolo.
+L’idea è della I.41. Un triangolo con la stessa base di un rettangolo e il vertice sulla retta del lato opposto ha metà della sua area. Spostare il vertice lungo quella retta mantiene la stessa altezza. Puoi provare lo stesso confronto in [Figure che scorrono](#/measuring/sliding).
 
 **ABD e il rettangolo.** La base è BD. Il vertice A sta su AL, la retta del lato di fronte.
 
@@ -220,12 +220,12 @@ Siamo a metà strada, e questo risultato vale già da solo: dice esattamente qua
 ## step right-side
 title: Il secondo quadrato
 
-Dall’altra parte è lo stesso, con i triangoli ACE e KCB: il quadrato su AC è grande quanto il rettangolo CELM.
+I triangoli ACE e KCB sono congruenti per la I.4. Con base CE, ACE ha metà dell’area di CELM. Con base KC, KCB ha metà dell’area del quadrato ACKH. Raddoppiando, CELM e ACKH hanno la stessa area.
 
 ### explain
-Non è una scorciatoia: si rifanno gli stessi passi, scambiando B con C. Il quarto di giro è intorno a C e porta KCB su ACE. Il quadrato su AC e il rettangolo CELM sono i loro doppi.
+CA = CK e CE = CB perché sono coppie di lati degli stessi quadrati. Gli angoli ACE e KCB si ottengono aggiungendo ad ACB un angolo retto. La I.4 fa corrispondere A con K, C con C ed E con B.
 
-Serve anche che B, A e H siano su una sola retta. Il motivo è quello del passo 2: in A ci sono altri due angoli retti vicini, BAC e CAH.
+Per la base CE il vertice A sta sulla parallela ML, a cui appartiene anche il lato opposto del rettangolo. Per la base KC il vertice B sta sulla parallela HA. Infatti BAC e CAH sono retti adiacenti, quindi B, A e H stanno sulla stessa retta per la I.14. La I.41 dà le due metà, e la seconda nozione comune permette di raddoppiarle.
 
 ## step together
 title: Insieme
@@ -259,7 +259,7 @@ title: Di chi è il teorema?
 
 *Storia documentata.* Molto prima di Pitagora i Babilonesi conoscevano la regola e la usavano nei calcoli. Lo mostrano tavolette di più di 3.600 anni fa.
 
-*Tradizione.* Si racconta che Pitagora, per la scoperta, abbia sacrificato un bue. Non c’è però nessuna prova che l’abbia dimostrata.
+*Tradizione.* Fonti tarde legano il nome di Pitagora al risultato e raccontano di un sacrificio di buoi. Il racconto non documenta una dimostrazione di Pitagora.
 
 ### explain
 Conoscere una regola e dimostrarla sono due cose diverse. Se provi con tanti triangoli e il conto torna sempre, hai buone ragioni per fidarti. Ma i triangoli rettangoli sono infiniti, e non puoi provarli tutti. Una dimostrazione li tratta tutti insieme.
@@ -267,7 +267,7 @@ Conoscere una regola e dimostrarla sono due cose diverse. Se provi con tanti tri
 Dei Babilonesi ci restano calcoli che usano la regola, non una dimostrazione. Di Pitagora ci resta il nome. La dimostrazione che hai letto in questa lezione è quella degli *Elementi*.
 
 ### more
-Il racconto del bue viene da autori vissuti molti secoli dopo di lui. Uno è Proclo, che aggiunge: ammira chi vide per primo che il teorema è vero, ma ancora di più chi scrisse gli *Elementi*, per la sua dimostrazione.
+Proclo, nel passo discusso da Heath, distingue la scoperta del risultato dalla dimostrazione negli *Elementi*.
 
 ## section on-the-sphere
 title: Su una palla
@@ -301,8 +301,6 @@ Torna alla finestra. Il muro, il terreno e la scala formano un triangolo rettang
 ### explain
 Prima di fare il conto, chiediti sempre due cose. C’è un angolo retto? Qui sì, se il muro è verticale e il terreno è piano. E quale lato manca? È quello di fronte all’angolo retto, quindi è l’ipotenusa: i quadrati dei cateti si sommano.
 
-Se invece mancasse un cateto, dovresti sottrarre. Con una scala di 10 metri e il piede a 6 metri dal muro, l’altezza si trova da 100 − 36 = 64: sono 8 metri.
-
 Allo stesso modo si trovano la diagonale di uno schermo, la lunghezza di una rampa, la strada più corta attraverso un campo. E un punto che gira ha sempre un triangolo rettangolo con sé: [Pitagora, di nuovo](#/unit-circle/pythagoras).
 
 ## question ladder
@@ -310,4 +308,21 @@ Allo stesso modo si trovano la diagonale di uno schermo, la lunghezza di una ram
 La finestra è a 4 metri di altezza e il piede della scala a 3 metri dal muro. Quanti metri è lunga la scala?
 
 ### answer
-È lunga 5 metri: 3 × 3 + 4 × 4 = 9 + 16 = 25, e 25 = 5 × 5.
+Il quadrato sulla scala ha area 9 m² + 16 m² = 25 m². La scala è lunga 5 m, perché 5 m × 5 m = 25 m².
+
+## question wall-square
+height: L’altezza sul muro
+square: L’area del quadrato sul lato verticale
+diagonal: L’area del quadrato sulla scala
+
+Ora conosci la lunghezza della scala, 10 m, e la distanza del piede dal muro, 6 m. Togli dal quadrato sulla scala quello sul tratto di terreno. A che cosa corrispondono i 64 m² rimasti?
+
+### answer
+Sul [disegno dei tre quadrati](#/i47/statement), pensa ad AC lungo il terreno, BC lungo la scala e AB sul muro. Da 100 m² − 36 m² restano 64 m²: è l’area del quadrato su AB.
+
+## question wall-height
+
+Quale lunghezza positiva, moltiplicata per se stessa, dà 64 m²? Rispondi in metri.
+
+### answer
+√(64 m²) = 8 m. La lunghezza è positiva e puoi controllarla tornando al quadrato: 8 m × 8 m = 64 m².
