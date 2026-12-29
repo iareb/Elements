@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry "Lato, angolo, lato (I.4)" opens the statement, with the same conditions |
+| 16 | Meaning before use (P12) | Partial at `9976d79`. Connect the hinge in `opening` to the side choice in `proof/lay`. Reconstruct a reflected tile and identify the included angle. [Review and task](../../../docs/reviews/m10-5-a/i4.md) |

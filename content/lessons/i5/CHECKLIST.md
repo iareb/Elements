@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry "Angoli alla base (I.5)" opens the statement |
+| 16 | Meaning before use (P12) | Partial at `9976d79`. Choose the base in `statement`, reverse the correspondence in `pappus` and subtract the correct pair in `euclid`. Try an equilateral example with a new base. [Review and task](../../../docs/reviews/m10-5-a/i5.md) |
