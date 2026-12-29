@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: three entries, I.27 and I.28 on the statement, I.29 on its converse. The citations of I.32 and of the foundations open them |
+| 16 | Meaning before use (P12) | Partial at `2d8b515`. From the set square to the angle pairs in `names`, keep the given through `proof` and reverse the implication in `converse`. Try the 64° task on both sides. Recheck items 4, 5, 6, 8 and 15. [Review and task](../../../docs/reviews/m10-5-a/i27.md) |

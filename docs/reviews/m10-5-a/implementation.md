@@ -2,13 +2,44 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`. The tables record the repairs. D01, D02 and D03 are limited pilots pending learner evidence.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`. The tables record the repairs. D01, D02 and D03 are limited pilots pending learner evidence. The Parallels review records new findings at `2d8b515`. D04 is a proposal.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Parallels work packages
+
+[Baseline and proof audit](i27.md) · 8 open findings. Keep the existing proof addresses. The repairs do not depend on adopting D04.
+
+| Package · Status | Related findings | Delivery and verification |
+|---|---|---|
+| PA-A · Open | P27.3, P27.5 | Name the transversal and pairs from their rays. Reproduce the four disk positions in the sheet. Test side membership as well as angle values, guard coincidence with the transversal and distinguish a current intersection from the initial counterexample. Retain the prediction gate, keyboard control and free exploration within the intended domain. |
+| PA-B · Open | P27.1, P27.2, P27.6 | Separate the conditional diagram from the given. Retain the same angle names through each argument. Complete the other-side reasoning and both I.28 reductions, including the final invocation of I.27. Complete the corresponding and same-side consequences of I.29. Test isolated step links, replay and reverse navigation. |
+| PA-C · Open | P27.4, P27.7 | State the Euclidean scope in the lesson and Consulta. Contrast the criterion and its converse, then the converse and the negation. Try a rotated set square and an exact versus rounded pair. Keep the 70° calculation but ask which implication applies. Check I.31’s external point and the links from I.32. |
+| PA-D · Open | P27.8 and [lookup checks](i27.md#prerequisites-and-lookup) | Review F-73 under P5 and the I.28 branch in F-09. Test exact results for I.27–I.29 ahead of incidental keyword matches with topical results still available. Keep I.31 distinct from III.31. Compare the direct links to the statement and converse. |
+
+## D04 Proof by contradiction
+
+**Status.** Proposed editorial pilot for M10.5-E. First use at `i27/proof`, then test transfer at `i27/fifth-postulate`. The earlier Italian lessons through I.16 do not explicitly name this method. The existing proof introduction already explains its purpose. Build on that explanation before adding a new lesson or interface.
+
+**Learner goal.** Keep the given while rejecting a temporary supposition. Identify exactly which earlier result forces the conflict. Distinguish the role of a temporary supposition from a standing extra assumption such as the circle intersection in I.1.
+
+| Working Italian cue | I.27 | I.29 |
+|---|---|---|
+| Che cosa sappiamo? | Gli angoli alterni sono uguali. | Le rette sono parallele. |
+| Che cosa supponiamo per un momento? | Le rette si incontrano. | Gli angoli alterni sono diversi. |
+| Che cosa ne seguirebbe? | La I.16 renderebbe un angolo maggiore dell’altro. | Da una parte la somma sarebbe minore di 180°. Per il quinto postulato le rette si incontrerebbero. |
+| Quale fatto lo esclude? | L’uguaglianza data. | Le parallele non hanno punti in comune. |
+| Che cosa possiamo concludere? | Le rette non si incontrano. | Gli angoli alterni sono uguali. |
+
+**Sequence.** Use the cues one at a time in the existing steps. Keep the given and the temporary claim available together. In the first proof, explicitly say the picture shows what meeting would entail. Ask which claim to withdraw before changing the drawing. In I.29 withhold the scaffold on the first attempt and offer it on request. Do not present the entire comparison table before the task. Supply the precise opposite-side reasoning from the [proof audit](i27.md#proof-audit).
+
+**Smallest implementation.** Start with authored prose, existing references and optional explanation. Keep the schematic angles distinguishable by position and name even without colour. A direct jump to a contradiction must restate the given and identify the temporary claim. Do not encode the latter as a permanent mathematical assumption. Reuse D02’s distinction between why a claim is available and what the picture shows. Try “dimostrazione per assurdo” and “contraddizione” as lookup terms pointing to the method, with a sourced definition if added. Preserve the existing meaning of a consistency search.
+
+**Adoption check.** With the lesson closed, use the 64° task on the sheet. Record whether the reader preserves the given, names the incompatible consequences, rejects the correct claim and locates Postulate 5 only in I.29. Test later with `diagonal` before proposing a reusable component or dedicated lesson. An answer inferred from a missing intersection on screen is insufficient. Report learner evidence separately from layout checks.
 
 ## Triangles work packages
 

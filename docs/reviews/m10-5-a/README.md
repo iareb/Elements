@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**12 of 49 reviewed and revised, 37 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`.
+**13 of 49 reviewed, 12 revised, 36 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -14,12 +14,19 @@
 | Triangles | [I.5](i5.md) | Can the learner change the base and reverse the correspondence? |
 | Triangles | [I.15](i15.md) | Which opening belongs to both half-turns? |
 | Triangles | [I.16](i16.md) | Can the learner justify both strict comparisons without I.32? |
+| Parallels | [I.27–I.29](i27.md) | Which given survives the contradiction, and which direction requires Postulate 5? |
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
 The [implementation handoff](implementation.md) records the Foundations and Triangles work packages, their checks and the scope of pilots D01–D03. Use the sheets for baseline evidence and acceptance cases.
+
+## Open findings in Parallels
+
+The [Parallels work packages](implementation.md#parallels-work-packages) cover four high priorities (P27.1–4, contradictory givens and figures, both sides, disk controls and converse scope) and four medium priorities (P27.5–8, vocabulary, proof closure, transfer and historical evidence). [D04](implementation.md#d04-proof-by-contradiction) proposes an editorial trial of proof by contradiction.
+
+For M10.5-C keep the path I.16 → I.27 → I.31 distinct from the I.29 angle transfer in I.32. Start with a reminder of I.31 at the point of use. Decide on a separate methods lesson after testing unaided transfer.
 
 ## Revisions in Triangles
 
