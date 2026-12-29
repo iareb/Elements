@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**13 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes the complete Parallels stage. [Parallels work packages](reviews/m10-5-a/implementation.md#parallels-work-packages) record repairs for eight findings in I.27–I.29. D01–D04 await learner evidence. Next are I.47, I.48 and III.31. There are 36 unreviewed lessons.
+**16 of 49 reviewed, 13 revised.** The [review index](reviews/m10-5-a/README.md) includes Pythagoras. [Pythagoras work packages](reviews/m10-5-a/implementation.md#pythagoras-work-packages) cover 17 open findings in I.47, I.48 and III.31. D01–D04 await learner evidence. D05 is proposed. Next review coordinates, the unit circle, waves and angle addition. There are 33 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
@@ -441,6 +441,8 @@ Prioritise controllable animations where an operation needs explaining. Compare 
 ### M10.5-G — Introduce KaTeX
 
 Start with one existing trigonometric ratio and compare it with the current notation. Support inline and displayed formulas, local fonts, accessible mathematical output and build-time errors with lesson addresses. Preserve the palette, marks and interaction between symbols and figures. Check “Consulta”, citations, mobile overflow, text enlargement, keyboard, screen reader and both themes. Test fractions, roots, powers and subscripts before extending to limits, sums and integrals. Measure the extra download against B and decide when to load it. Keep simple notation readable without a wholesale conversion.
+
+After the ratio, use the [D05 comparison](reviews/m10-5-a/implementation.md#d05-from-side-to-area-and-back) in I.47 to test powers, roots and units.
 
 ### M10.5-H — Decide what goes into M11
 

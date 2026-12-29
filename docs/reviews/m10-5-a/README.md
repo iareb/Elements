@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**13 of 49 reviewed and revised, 36 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once.
+**16 of 49 reviewed, 13 revised, 33 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -16,11 +16,20 @@
 | Triangles | [I.16](i16.md) | Can the learner justify both strict comparisons without I.32? |
 | Parallels | [I.27–I.29](i27.md) | Which given survives the contradiction, and which direction requires Postulate 5? |
 | Parallels | [I.32](i32.md) | Can the learner justify copying an angle and say where that argument fails? |
+| Pythagoras | [I.47](i47.md) | What stays fixed when the pieces move, and which number measures an area? |
+| Pythagoras | [I.48](i48.md) | Which theorem rules out a right angle when the squares disagree? |
+| Pythagoras | [III.31](iii31.md) | Why do the two exits determine a diameter? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the Foundations, Triangles and Parallels work packages, their checks and the scope of pilots D01–D04. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the Foundations, Triangles Parallels and Pythagoras work packages, their checks and the scope of pilots D01–D05. Use the sheets for baseline evidence and acceptance cases.
+
+## Pythagoras review · repairs open
+
+[Work packages](implementation.md#pythagoras-work-packages) cover 17 findings (10 high, 6 medium, 1 low). First resolve the exact answer in I.48, the missing converse and invalid corners in III.31 and the second area comparison in I.47. Keep the local vocabulary bridge in III.31 for M10.5-C. D05 is a proposal.
+
+Chrome opened all 47 section and proof addresses at 375 × 812 and 1366 × 768 with reduced motion. No horizontal page overflow appeared at rest. Only the essential block at `i47/proof/two-halves` extended below the smaller viewport. This checks initial layout only. Physical devices, accessibility, learner trials and fresh source readings remain open.
 
 ## Revisions in Parallels
 

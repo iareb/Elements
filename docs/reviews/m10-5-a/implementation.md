@@ -2,13 +2,41 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, and the Parallels review records the baseline at `2d8b515`. The tables record the repairs. D01–D04 are limited pilots pending learner evidence.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, and the Parallels review records the baseline at `2d8b515`. The tables record the repairs. D01–D04 are limited pilots pending learner evidence. Pythagoras records `7eb6345`. Repairs and D05 are proposed.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Pythagoras work packages
+
+**Open.** Use [I.47](i47.md), [I.48](i48.md) and [III.31](iii31.md) for reproduction and interview prompts. Preserve section and step addresses, including direct arrival with the proof closed elsewhere.
+
+| Order and findings | Smallest change to try | Acceptance evidence |
+|---|---|---|
+| 1 · P48.1–3, C31.1, C31.3 | Tighten the triple and endpoint definitions in both entry and lesson. Use the existing exact numeric answer for 90. Select the outer square by orientation. Guard both endpoints for each paper corner. | Test 88, 90, 92, rounded 25, both orientations, all four collisions and a valid move afterwards. A collision never leaves a fresh angle reading. |
+| 2 · C31.2, C31.4–6 | Introduce chord, arc and semicircle with the two exits. Reuse prediction reveal. Distinguish the fixed-diameter comparison from the converse, then require distinct lines for intersection. | Source one complete converse before publication. Test the same diameter twice, reversed exits, a new line and the separate midpoint solution. |
+| 3 · P47.1–2, P47.4–6 | Fix the ladder distances and separate resizing from rearranging. Preserve both proofs. Name each area pair, justify the foot and expand the comparison at C in the existing step. | Follow both halves in monochrome, including equal legs. Read the two bases on a phone. Check the right comparison by direct jump and after going back. |
+| 4 · P48.4–5 | Use the triangle letters through the fold and distinguish I.47, I.48 and contradiction. Use the existing proof explanation before considering any extra UI. | Rotate the construction. Ask why I.47 is available on DAC and what exact distances 100 and 101 imply. |
+| 5 · P47.3 | Try D05 in ordinary text first. Keep the final task independent of the pilot. | Record area, length and explanation separately. |
+
+**Dependencies.** Keep a short reminder of equal heights and I.41 at `two-halves`. Link I.32 for the hole and I.8 for the rope. For III.31 use `figures/circle` and a local action before arc vocabulary. Leave the systematic study of chords, loci and circle theorems in M13. If the converse needs an unfamiliar lemma, explain and source it at use. Check F-79, F-80, F-84, F-17 and F-86 claim by claim for Heath and modern historical coverage. Keep unsupported historical material out of revised lessons.
+
+## D05 From side to area and back
+
+**Proposed · P47.3, P47.5, P48.5.** Can a learner explain why taking a square root returns a length? Keep the short statement in Consulta. Start with the existing side and square pairs in `i47/statement` and the missing leg in `i47/again`.
+
+1. Focus a side by name or touch. Outline it and name its length. Focus its square and show the patterned region with the area in square units. Keep both names readable without interaction.
+2. With a hypotenuse of 10 m and one leg of 6 m, ask what remains after subtracting the smaller square from the large one. Associate 100 m² − 36 m² = 64 m² with the unknown leg’s square.
+3. Before revealing the length ask “Quale lato ha un quadrato di 64 m²?” Return focus to the side. Show √(64 m²) = 8 m and check by multiplication. Keep the positive-length reason visible. Use a fixed worked example with its own labels so dragging an unrelated triangle cannot contradict the numbers.
+
+Use existing part highlighting and text first. Keep the example readable on a direct jump and with motion disabled. If the return has no figure, use the named square and a link back to the statement. Avoid adding a new engine operation or parsing rendered mathematics to find targets.
+
+**M10.5-G.** Start with the sine ratio in `right-triangle/statement`. Then compare the same I.47 example in ordinary notation and KaTeX with local fonts. Keep units under the radical and test that the spoken expression includes them exactly once. Check narrow screens, enlarged text, keyboard focus, both themes, build errors with addresses and download cost against M10.5-B.
+
+**Decision.** Ask the 13 m and 5 m task without the lesson, then offer the neutral prompt. Record which region the learner identifies, units, positive root and multiplication check unaided and after help. Keep the interaction only if it helps explain the change of quantity without requiring colour or touch. Evaluate notation separately. Defer wider conversion if reading or navigation worsens.
 
 ## Parallels work packages
 
