@@ -225,7 +225,10 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     const result = evaluate(space, scene, moved)
     if (!result.ok) return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     if (result.degenerate === 'keep-last-valid')
-      return setMessage({ scene: sceneName, text: strings.degenerateKept })
+      return setMessage({
+        scene: sceneName,
+        text: result.blockedSide ? strings.oppositeSidesKept : strings.degenerateKept,
+      })
     if (building && !building.on(result.figure))
       return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     setPositions((p) => ({ ...p, [kept]: moved }))

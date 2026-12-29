@@ -67,6 +67,13 @@ mactutor-2000:
   url: https://mathshistory.st-andrews.ac.uk/HistTopics/Babylonian_Pythagoras/
 
 # An edition on the web with notes of its own; all rights reserved. Cited for a fact, nothing is copied.
+levin-2025:
+  author: O. Levin
+  title: 'Discrete Mathematics: An Open Introduction (4th edition)'
+  publisher: Chapman & Hall
+  year: 2025
+  url: https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html
+
 joyce-1998:
   author: D. E. Joyce
   title: "Euclid's Elements (Clark University)"

@@ -56,7 +56,7 @@ Every lesson has its place in one theme of `catalogue.yaml`, also before it is w
 
 A card has the id, and so the address, that its lesson will have. When the lesson is written the card is removed, as `pnpm lessons` asks, and every link to it opens the lesson.
 
-Every entry says its `kind` (definition, postulate, common notion, proposition): the heading "Consulta" lists it under. A definition also says what it is about, with a `topic` (lines, angles, triangles, figures, circle, symmetry, spaces) or with the definition of Euclid it is (`euclid: def.10`), which gives it its topic and its place in his order.
+Every entry says its `kind` (definition, postulate, common notion, proposition), which determines its heading in "Consulta". A definition also has a `topic` (lines, angles, triangles, figures, circle, symmetry, spaces, reasoning) or an equivalent definition in Euclid (`euclid: def.10`), which gives it its topic and place in order.
 
 ## Figures
 
@@ -78,6 +78,8 @@ objects:
 ```
 
 A free point can be bound to a segment, a line or a circle: `P: { at: [1, 2], movable: true, on: c }` stays at the place of `c` nearest to where it is put.
+
+Use `when: { not-opposite: [E, F, A, D] }` with `response: keep-last-valid` when A and D must stay on opposite sides of the line EF. A move onto the line or to the same side keeps the last valid figure and explains the restriction.
 
 An intersection with `pick: { only: true }` selects a meeting only when the two curves have exactly one. Use it with `optional: true` to name a tangency separately from the two branches selected with `left-of` and `right-of`.
 

@@ -216,6 +216,7 @@ export const LOOKUP_TOPICS: readonly LookupTopic[] = [
   'circle',
   'symmetry',
   'spaces',
+  'reasoning',
 ]
 
 /** How the definitions are sorted: by topic, by name, or in Euclid's order with the others after */
@@ -319,6 +320,16 @@ export function lookup(
 ): LookupResult[] {
   const q = normalize(query)
   const { entries, references } = lookupItems(content, lang)
+  const exactProposition = references.find(
+    (item) => item.result.group === 'proposition' && item.terms[0] === q,
+  )
+  const hasNumber = (term: string) => term.split(/[^\p{L}\p{N}.]+/u).includes(q)
+  const canonical = (item: Item) =>
+    exactProposition !== undefined &&
+    (item === exactProposition ||
+      (Boolean(exactProposition.result.address) &&
+        item.result.address === exactProposition.result.address &&
+        item.terms.some(hasNumber)))
   const collect = (rank: (item: Item) => number | undefined) => {
     const ranked = (items: Item[]) =>
       items.flatMap((item) => {
@@ -336,7 +347,10 @@ export function lookup(
       )
     return [...found, ...ranked(references).filter(({ item }) => !said(item))]
   }
-  let found = q === '' ? collect(() => 0) : collect((item) => rankOf(item.terms, q))
+  let found =
+    q === ''
+      ? collect(() => 0)
+      : collect((item) => rankOf(exactProposition ? item.terms.filter(hasNumber) : item.terms, q))
   if (found.length === 0)
     found = collect((item) => (normalize(item.result.text).includes(q) ? 0 : undefined))
   const group = (item: Item) => LOOKUP_GROUPS.indexOf(item.result.group)
@@ -350,6 +364,7 @@ export function lookup(
   return found
     .sort(
       (a, b) =>
+        Number(canonical(b.item)) - Number(canonical(a.item)) ||
         group(a.item) - group(b.item) ||
         a.rank - b.rank ||
         (a.item.result.group === 'definition'

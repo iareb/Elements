@@ -131,7 +131,7 @@ export type Evaluation<P> =
    * the last valid figure and says why. With suspend-measures the figure is complete,
    * but angles and areas are not to be read off it.
    */
-  | { ok: true; figure: Figure<P>; degenerate?: Degenerate }
+  | { ok: true; figure: Figure<P>; degenerate?: Degenerate; blockedSide?: true }
   /** The construction cannot be carried out here, for the reason given */
   | { ok: false; reason: string }
 
@@ -327,21 +327,32 @@ export function evaluate<P>(
     (typeof n === 'string' ? amountOf(scene, n) : n) ?? otherwise
 
   // Judge a configuration as soon as the points of a rule are available.
-  const verdict: { degenerate?: Degenerate } = {}
+  const verdict: { degenerate?: Degenerate; blockedSide?: true } = {}
   const halted = () => verdict.degenerate === 'keep-last-valid'
   const judged = new Set<number>()
   const judge = () =>
     scene.degenerate?.forEach((rule, i) => {
-      const names = 'coincident' in rule.when ? rule.when.coincident : rule.when.collinear
+      const names = Object.values(rule.when)[0]! // Each rule has exactly one condition.
       const pts = names.map(pointOf)
       if (judged.has(i) || pts.some((p) => p === undefined)) return
       judged.add(i)
       const ps = pts as P[]
+      const [a, b, p, q] = ps as [P, P, P, P]
+      const wrongSide =
+        'not-opposite' in rule.when &&
+        (collinear(space, a, b, p) ||
+          collinear(space, a, b, q) ||
+          space.side(a, b, p) * space.side(a, b, q) >= 0)
       const hit =
         'coincident' in rule.when
           ? ps.some((p, i) => ps.some((q, j) => j > i && space.distance(p, q) < DEGENERATE_EPSILON))
-          : collinear(space, ps[0]!, ps[1]!, ps[2]!)
-      if (hit && !halted()) verdict.degenerate = rule.response
+          : 'collinear' in rule.when
+            ? collinear(space, a, b, p)
+            : wrongSide
+      if (hit && !halted()) {
+        verdict.degenerate = rule.response
+        if (wrongSide) verdict.blockedSide = true
+      }
     })
   judge()
   if (halted()) return { ok: true, figure, ...verdict }

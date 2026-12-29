@@ -272,6 +272,8 @@ export const strings = {
   area: (name: string) => `area ${name}`,
   degenerateKept:
     'In questa posizione la figura si schiaccia o alcuni punti coincidono. Resta la figura di prima. Sposta il punto altrove.',
+  oppositeSidesKept:
+    'I due punti devono stare da parti opposte della retta. Resta la figura di prima.',
   measuresSuspended:
     'I punti sono allineati: il triangolo è degenere, e le misure di angoli e area sono sospese.',
   cannotConstruct: 'In questa posizione la costruzione non si può fare: resta la figura di prima.',
@@ -377,6 +379,7 @@ export const strings = {
     circle: 'Cerchio',
     symmetry: 'Simmetrie',
     spaces: 'Spazi e distanze',
+    reasoning: 'Ragionamento e dimostrazioni',
   },
   lookupCount: (n: number) => (n === 1 ? '1 voce' : `${n} voci`),
   noResults: 'Nessuna voce corrisponde. Prova con un’altra parola.',

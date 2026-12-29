@@ -335,7 +335,7 @@ prop.I.28:
   kind: proposition
   label: { it: I.28 }
   lesson: i27
-  uses: [prop.I.27, prop.I.13]
+  uses: [prop.I.27, prop.I.13, prop.I.15]
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 28, pp. 309–310' }, register: F-09 }]
 
 prop.I.29:

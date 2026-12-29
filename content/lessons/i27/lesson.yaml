@@ -24,6 +24,12 @@ entries:
     target: converse
     sources:
       [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 29, pp. 311–312' }, register: F-09 }]
+  - id: contradiction
+    kind: definition
+    topic: reasoning
+    target: proof
+    sources:
+      - { source: levin-2025, at: { it: 'Proofs, dimostrazione per assurdo' }, register: F-200 }
 
 givens: [equal-alternates, equal-corresponding, two-right-angles, parallel-lines]
 
@@ -64,6 +70,8 @@ scenes:
       L: { along: { from: E, direction: [F, D], length: 1.9 } }
       KL: { segment: [K, L] }
       KEF: { angle: [K, E, F] }
+      LEF: { angle: [L, E, F] }
+      PEL: { angle: [P, E, L] }
     degenerate:
       - { when: { coincident: [E, F, G] }, response: keep-last-valid }
       - { when: { collinear: [E, F, G] }, response: suspend-measures }
@@ -92,7 +100,7 @@ scenes:
       - { when: { coincident: [E, F, A] }, response: keep-last-valid }
       - { when: { collinear: [E, F, A] }, response: suspend-measures }
 
-  # The line AB does not meet CD, and yet its alternate angles are not equal (V-31)
+  # Initially the lines do not meet. Keep EA on the side opposite FD as A moves.
   disk:
     space: poincare-disk
     points:
@@ -110,6 +118,14 @@ scenes:
       X: { intersection: [m, n], optional: true }
     degenerate:
       - { when: { coincident: [A, E] }, response: keep-last-valid }
+      - { when: { not-opposite: [E, F, A, D] }, response: keep-last-valid }
+    examples:
+      initial:
+        label: { it: 'Posizione del controesempio' }
+        points: { A: [-0.5, 0.2] }
+      crossing:
+        label: { it: 'Posizione con incrocio' }
+        points: { A: [-0.5, -0.35] }
 
 sections:
   - { id: situation, kind: situation, level: 1 }
@@ -125,7 +141,7 @@ sections:
     scene: meeting
     show: [AE, EB, CF, FD, PE, EF, FQ, AEF, PEB, BEF, EFC, EFD]
     highlight: [AEF]
-    quiet: [P, Q]
+    quiet: [Q]
     labels: { AEF: α }
     questions:
       - { id: alternate-one, touch: [PEB, BEF, EFC, EFD], answer: EFD }
@@ -135,9 +151,9 @@ sections:
     level: 2
     scene: parallel
     show: [AB, CD, PQ, BEF]
-    quiet: [P, Q]
+    quiet: [Q]
     equal: [[AEF, EFD, PEB]]
-    labels: { AEF: α, EFD: α, PEB: α, BEF: β }
+    labels: { AEF: α, EFD: φ, BEF: β }
     measure:
       - equal: [AEF, EFD, PEB]
       - { sum: [BEF, EFD], equals: 180 }
@@ -149,7 +165,7 @@ sections:
       - id: suppose
         show: [AE, EG, CF, FG, EF, AEF, EFD]
         highlight: [G]
-        labels: { AEF: α, EFD: α }
+        labels: { AEF: α, EFD: φ }
         refs: [given.equal-alternates]
       - id: a-triangle
         show: [AE, EG, CF, FG, EF, AEF, EFD, triangle]
@@ -161,7 +177,7 @@ sections:
       - id: impossible
         show: [KL, CF, FD, EF]
         equal: [[KEF, EFD]]
-        labels: { KEF: α, EFD: α }
+        labels: { KEF: α, EFD: φ }
         refs: [step.suppose, step.a-triangle, def.23]
         measure:
           - equal: [KEF, EFD]
@@ -172,18 +188,18 @@ sections:
     steps:
       - id: corresponding
         show: [AB, CD, PQ]
-        quiet: [P, Q]
+        quiet: [Q]
         equal: [[PEB, EFD, AEF]]
-        labels: { PEB: α, EFD: α, AEF: α }
-        refs: [given.equal-corresponding, prop.I.15, prop.I.27]
+        labels: { EFD: φ, AEF: α }
+        refs: [given.equal-corresponding, prop.I.15, cn.1, prop.I.27]
         measure:
           - equal: [PEB, AEF]
       - id: same-side
         show: [AB, CD, PQ, BEF]
         quiet: [P, Q]
         equal: [[AEF, EFD]]
-        labels: { AEF: α, EFD: α, BEF: β }
-        refs: [given.two-right-angles, prop.I.13, cn.3, prop.I.27]
+        labels: { AEF: α, EFD: φ, BEF: β }
+        refs: [given.two-right-angles, prop.I.13, cn.1, cn.3, prop.I.27]
         measure:
           - { sum: [BEF, EFD], equals: 180 }
           - { sum: [AEF, BEF], equals: 180 }
@@ -192,12 +208,18 @@ sections:
     level: 2
     scene: parallel
     show: [AB, CD, PQ, BEF]
-    quiet: [P, Q]
+    quiet: [Q]
     equal: [[AEF, EFD, PEB]]
-    labels: { AEF: α, EFD: α, PEB: α, BEF: β }
+    labels: { AEF: α, EFD: φ, BEF: β }
     measure:
       - equal: [AEF, EFD, PEB]
       - { sum: [BEF, EFD], equals: 180 }
+    questions:
+      - {
+          id: inverse-square,
+          choose: [false-original, false-inverse, not-rectangle],
+          answer: false-inverse,
+        }
   - id: fifth-postulate
     kind: proof
     level: 3
@@ -210,8 +232,8 @@ sections:
         measure:
           - greater: [AEF, EFD]
       - id: less-than-two
-        show: [AE, EB, CF, FD, EF, BEF, EFD]
-        labels: { BEF: β, EFD: φ }
+        show: [AE, EB, CF, FD, EF, AEF, BEF, EFD]
+        labels: { AEF: α, BEF: β, EFD: φ }
         refs: [prop.I.13, step.not-equal]
         measure:
           - { sum: [BEF, EFD], less-than: 180 }
@@ -221,22 +243,23 @@ sections:
         labels: { BEF: β, EFD: φ }
         refs: [post.5, step.less-than-two]
       - id: so-equal
-        show: [KL, CF, FD, EF]
-        equal: [[KEF, EFD]]
-        labels: { KEF: α, EFD: α }
-        refs: [step.they-meet, given.parallel-lines]
+        show: [KL, CF, FD, PE, EF, LEF]
+        equal: [[KEF, EFD, PEL]]
+        labels: { KEF: α, EFD: φ, LEF: β }
+        refs: [step.they-meet, given.parallel-lines, prop.I.15, cn.1, prop.I.13]
         measure:
-          - equal: [KEF, EFD]
+          - equal: [KEF, EFD, PEL]
+          - { sum: [LEF, EFD], equals: 180 }
   - id: before-euclid
     kind: note
     level: 3
-    sources:
-      - { source: heath-1908-1, at: { it: 'commento a I.27, pp. 308–309' }, register: F-73 }
+    register: [F-09, F-200]
   - id: in-the-disk
     kind: exploration
     level: 4
     scene: disk
     show: [m, n, EF, AEF, EFD, X]
+    labels: { AEF: α, EFD: φ }
     measure:
       - { values: [AEF, EFD] }
     questions:
@@ -252,10 +275,11 @@ sections:
           at: { it: 'Affermazione 12.20, p. 101, e pp. 103–104' },
           register: F-53,
         }
-    register: [V-15, V-31]
+    register: [V-08, V-15, V-31, V-172]
   - id: again
     kind: return
     level: 2
     questions:
       - { id: other-side, number: { answer: 110 } }
+      - { id: which-implication, choose: [criterion, converse, measurement], answer: criterion }
     register: [F-09]

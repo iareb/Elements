@@ -77,9 +77,11 @@ F-08:
 
 F-09:
   claim: >-
-    Euclid proves in I.28, without the fifth postulate, that lines making interior angles equal
-    to two right angles are parallel. Only in I.29, the converse, does he use the fifth
-    postulate, for the first time.
+    In I.28 Euclid proves without the fifth postulate that a transversal gives parallelism
+    either with equal corresponding angles or with same-side interior angles summing to
+    two right angles. The first branch uses I.15 and common notion 1. The second uses I.13
+    and cancellation. Both obtain equal alternates and apply I.27. I.29 derives the angle
+    relations from parallelism and is the first proposition to use the fifth postulate.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.27, p. 309; I.28, pp. 309–310; I.29, pp. 311–312' }
@@ -272,7 +274,8 @@ F-49:
     I.13: a straight line set up on another makes with it two right angles, or angles equal to
     two right angles. I.23: an angle equal to a given one can be constructed at a point of a
     given line. I.27: equal alternate angles make two lines parallel. I.31: through a given point
-    a parallel to a given line can be drawn; Euclid uses I.23 and I.27. Alternate angles are on
+    outside a given line a parallel to that line can be drawn; Euclid uses I.23 and I.27.
+    Alternate angles are on
     different sides of the line that cuts the two others, and between them.
   status: checked
   sources:
@@ -509,12 +512,15 @@ F-72:
 
 F-73:
   claim: >-
-    Aristotle was familiar with I.27 and I.28, so they are older than Euclid. He says that the
-    theory of parallels of his time begged the question; Heath infers that Euclid's own
-    contribution was Postulate 5, used in I.29.
-  status: checked
+    Heath interprets Aristotle's references as evidence of familiarity with the criteria
+    corresponding to I.27 and I.28. He proposes that the parallel postulate was Euclid's
+    response to the circular reasoning described by Aristotle.
+  status: checked-with-reserve
   sources:
     - { source: heath-1908-1, at: 'note on I.27, pp. 308–309' }
+  note: >-
+    Kept for audit as Heath's interpretation. The lesson omits claims about earlier books
+    and priority. Its note illustrates the logical risk of assuming a converse.
 
 F-74:
   claim: >-
@@ -2943,3 +2949,28 @@ V-171:
     In the 120-degree example the shortest arc between the two outer ends has length 120
     and passes through the antipode of E. I.16 uses two meridians perpendicular to the
     equator. The angle at the pole equals the separation in longitude. See lesson.test.ts.
+
+F-200:
+  claim: >-
+    In a classical proof by contradiction of an implication, keep its hypothesis and add
+    the negation of the conclusion temporarily. If these yield a contradiction, the added
+    negation is false whenever the hypothesis holds. The converse exchanges hypothesis
+    and conclusion. A counterexample instead satisfies the hypothesis and falsifies the
+    conclusion. Euclid uses contradiction in I.27 and I.29.
+  status: checked
+  sources:
+    - { source: levin-2025, at: 'Proofs, Proof by Contradiction and Summary of Proof Styles' }
+    - { source: heath-1908-1, at: 'I.27, pp. 307–308; I.29, pp. 311–312' }
+
+V-172:
+  claim: >-
+    The parallel criteria in I.27 and I.28 need not carry over to great circles.
+    Two meridians 90 degrees apart cut the equator at right angles and meet at the poles.
+    In the disk scene the two selected angles are alternates only while A and D
+    lie on opposite sides of EF.
+  status: checked
+  how: >-
+    A meridian plane is perpendicular to the equatorial plane. The meridians share the
+    polar axis, so their great circles meet despite the equal alternates. In the disk the
+    geodesic EF is a diameter. The tests compare the signs of the two points relative to
+    that diameter and confirm which moves give a crossing and which are rejected.

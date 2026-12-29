@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`. The tables record the repairs. D01, D02 and D03 are limited pilots pending learner evidence. The Parallels review records new findings at `2d8b515`. D04 is a proposal.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, and the Parallels review records the baseline at `2d8b515`. The tables record the repairs. D01–D04 are limited pilots pending learner evidence.
 
 ## Reading and updating this document
 
@@ -12,18 +12,18 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 ## Parallels work packages
 
-[Baseline and proof audit](i27.md) · 8 open findings. Keep the existing proof addresses. The repairs do not depend on adopting D04.
+[Baseline and proof audit](i27.md) · 8 findings with repairs. The proof addresses remain stable.
 
 | Package · Status | Related findings | Delivery and verification |
 |---|---|---|
-| PA-A · Open | P27.3, P27.5 | Name the transversal and pairs from their rays. Reproduce the four disk positions in the sheet. Test side membership as well as angle values, guard coincidence with the transversal and distinguish a current intersection from the initial counterexample. Retain the prediction gate, keyboard control and free exploration within the intended domain. |
-| PA-B · Open | P27.1, P27.2, P27.6 | Separate the conditional diagram from the given. Retain the same angle names through each argument. Complete the other-side reasoning and both I.28 reductions, including the final invocation of I.27. Complete the corresponding and same-side consequences of I.29. Test isolated step links, replay and reverse navigation. |
-| PA-C · Open | P27.4, P27.7 | State the Euclidean scope in the lesson and Consulta. Contrast the criterion and its converse, then the converse and the negation. Try a rotated set square and an exact versus rounded pair. Keep the 70° calculation but ask which implication applies. Check I.31’s external point and the links from I.32. |
-| PA-D · Open | P27.8 and [lookup checks](i27.md#prerequisites-and-lookup) | Review F-73 under P5 and the I.28 branch in F-09. Test exact results for I.27–I.29 ahead of incidental keyword matches with topical results still available. Keep I.31 distinct from III.31. Compare the direct links to the statement and converse. |
+| PA-A · Implemented | P27.3, P27.5 | `names` gives ray names and shows P. `in-the-disk` previously allowed one pair to become same-side at the very same angle readings. The evaluator now keeps the last valid position if A crosses EF or lands on it, with a specific message. Tests repeat all four positions. At (−0.5, 0.2) X is absent and α ≈ 69.62°, φ ≈ 98.79°. At (−0.5, −0.35) X exists. The other two moves are rejected. The two valid positions are available after the prediction, and A can still move freely on its side. |
+| PA-B · Implemented | P27.1, P27.2, P27.6 | `proof` keeps α = φ as the given and explains both meeting sides. `other-signs` cites the common notions and applies I.27 after each reduction. `fifth-postulate` covers both strict orders and derives the corresponding and same-side results. KL is labelled in the text as an illustration of the conclusion. Tests check direct step states, the second comparison with ray labels swapped, both supplementary sums and the position where measurements are suspended. |
+| PA-C · Implemented | P27.4, P27.7 | The statements and lookup give the Euclidean scope. The rectangle tests the inverse implication, and the spherical example tests the criterion with two perpendicular meridians. `again` keeps 70° and 110° and asks separately for the implication that certifies parallelism. It links to the rounded 180° case. An exact diagram rotated by 90° preserves the named pairs. I.31 specifies the exterior point. I.32 still cites I.31 for existence and I.29 for the two angle transfers, including on the reflected fixture. |
+| PA-D · Implemented | P27.8 and [lookup checks](i27.md#prerequisites-and-lookup) | `before-euclid` now shows the risk of a circular argument. Heath pp. 308–309 supports recording the historical interpretation in F-73 with reserve. The lesson omits claims about older books and priority. F-09 and the I.28 references now include the corresponding-angle branch. Tests place I.27–I.29 before topical matches, distinguish I.31 from III.31 and keep the consistency result for its search terms. |
 
 ## D04 Proof by contradiction
 
-**Status.** Proposed editorial pilot for M10.5-E. First use at `i27/proof`, then test transfer at `i27/fifth-postulate`. The earlier Italian lessons through I.16 do not explicitly name this method. The existing proof introduction already explains its purpose. Build on that explanation before adding a new lesson or interface.
+**Status.** Implemented as an editorial pilot. `i27/proof` introduces the method and asks which claim must be dropped while the meeting is still shown. `i27/fifth-postulate` asks the learner to apply the method in reverse and offers the scaffold in further reading. Consulta opens the proof introduction for “per assurdo”. The definition cites Levin and the worked arguments cite Heath. Adoption awaits the unaided task. [Levin, Proof by Contradiction](https://discrete.openmathbooks.org/dmoi4/sec_logic-proofs.html)
 
 **Learner goal.** Keep the given while rejecting a temporary supposition. Identify exactly which earlier result forces the conflict. Distinguish the role of a temporary supposition from a standing extra assumption such as the circle intersection in I.1.
 
@@ -154,4 +154,4 @@ For each prototype compare the existing reader and the trial in all three layout
 
 Return a short before-and-after example, a reproducible test or screenshot, outstanding limitations and the proposed decision. Keep untested hypotheses marked as such. Add later proposals below with new IDs so older links and implementation notes remain usable.
 
-The Foundations implementation passed the project checks with 554 tests. The Triangles pass checked all 49 lessons, 559 tests and the production build. Its regression cases are in `src/engine/lesson/lesson.test.ts`. The browser tool returned a connection timeout for the local Vite preview in both passes. Live keyboard and touch behaviour, viewport and theme checks, focus and reduced motion remain to be verified in the reader, alongside the learner adoption checks.
+The Foundations implementation passed the project checks with 554 tests. The Triangles pass checked all 49 lessons, 559 tests and the production build. The Parallels pass checked types, lint, formatting, all 49 lessons, 564 tests and the production build. Lesson regression cases are in `src/engine/lesson/lesson.test.ts`. The local preview timed out in the browser in all three passes, including a retry in the desktop browser for Parallels. Viewport and theme checks, keyboard and touch behaviour, focus and reduced motion remain to be verified for the revised reader. Learner adoption checks are pending separately.

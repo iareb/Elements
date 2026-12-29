@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**13 of 49 reviewed, 12 revised.** The [review index](reviews/m10-5-a/README.md) includes the complete Parallels stage. [Parallels work packages](reviews/m10-5-a/implementation.md#parallels-work-packages) cover eight findings in I.27–I.29 and the proposed D04 trial on proof by contradiction. D01–D03 await learner evidence. Next are I.47, I.48 and III.31. There are 36 unreviewed lessons.
+**13 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes the complete Parallels stage. [Parallels work packages](reviews/m10-5-a/implementation.md#parallels-work-packages) record repairs for eight findings in I.27–I.29. D01–D04 await learner evidence. Next are I.47, I.48 and III.31. There are 36 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

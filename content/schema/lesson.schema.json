@@ -47,7 +47,8 @@
               "figures",
               "circle",
               "symmetry",
-              "spaces"
+              "spaces",
+              "reasoning"
             ]
           },
           "target": {
@@ -1894,60 +1895,111 @@
           "degenerate": {
             "type": "array",
             "items": {
-              "type": "object",
-              "properties": {
-                "when": {
-                  "anyOf": [
-                    {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "when": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "coincident": {
+                              "minItems": 2,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                              }
+                            }
+                          },
+                          "required": [
+                            "coincident"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "collinear": {
+                              "minItems": 3,
+                              "maxItems": 3,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                              }
+                            }
+                          },
+                          "required": [
+                            "collinear"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    },
+                    "response": {
+                      "type": "string",
+                      "enum": [
+                        "keep-last-valid",
+                        "suspend-measures"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "when",
+                    "response"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "when": {
                       "type": "object",
                       "properties": {
-                        "coincident": {
-                          "minItems": 2,
+                        "not-opposite": {
                           "type": "array",
-                          "items": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
-                          }
+                          "prefixItems": [
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                            },
+                            {
+                              "type": "string",
+                              "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                            }
+                          ],
+                          "items": false,
+                          "minItems": 4,
+                          "maxItems": 4
                         }
                       },
                       "required": [
-                        "coincident"
+                        "not-opposite"
                       ],
                       "additionalProperties": false
                     },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "collinear": {
-                          "minItems": 3,
-                          "maxItems": 3,
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
-                          }
-                        }
-                      },
-                      "required": [
-                        "collinear"
-                      ],
-                      "additionalProperties": false
+                    "response": {
+                      "type": "string",
+                      "const": "keep-last-valid"
                     }
-                  ]
-                },
-                "response": {
-                  "type": "string",
-                  "enum": [
-                    "keep-last-valid",
-                    "suspend-measures"
-                  ]
+                  },
+                  "required": [
+                    "when",
+                    "response"
+                  ],
+                  "additionalProperties": false
                 }
-              },
-              "required": [
-                "when",
-                "response"
-              ],
-              "additionalProperties": false
+              ]
             }
           }
         },

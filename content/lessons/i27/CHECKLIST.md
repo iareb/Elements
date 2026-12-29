@@ -6,17 +6,17 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 |---|---|---|
 | 1 | Concrete situation | Yes: two rails that nobody can follow to the end (`situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: a set square slid along a ruler (`try-it`), the angles found on the figure (`names`), then the statements |
-| 3 | An action before the explanation | Yes: four questions, each before its answer; the one in the disk keeps the figure hidden until then |
+| 3 | An action before the explanation | Slide and rotate the set square, select the alternate by its rays, and predict what survives in the disk before opening its figure |
 | 4 | What, why, what it rests on | Yes: three proofs, each step with what it rests on. Postulate 5 is cited in one step only, and the section is named after it |
 | 5 | Numerical claims on random figures | Yes: angles equal, greater, or with a sum, on 1,000 figures each, for lines that meet and for parallels. The hyperbolic figure claims nothing by measure; a test checks it |
-| 6 | Sources and register | Yes: Heath (1908), I.27–I.29 with the notes; Petrunin, Claim 12.20 and pp. 103–104; F-09, F-49, F-53, F-73, V-15, V-31 |
+| 6 | Sources and register | Heath for I.27–I.29, Petrunin for the disk, Levin for proof by contradiction. F-09 covers both I.28 criteria and V-172 records the spherical case |
 | 7 | Departures from Euclid | Yes: 180° instead of two right angles; the proofs follow his. One figure serves I.27 and I.29, read both ways, which is ours |
-| 8 | History | Yes: what Aristotle knew, and what Euclid added, marked as documented |
+| 8 | History | The former attribution is kept with reserve in F-73. The section now explains the logical risk of circular reasoning |
 | 9 | Return to reality | Yes: the rails again, with one sleeper and two angles (`again`) |
 | 10 | Level | Yes: level 1 for rails and set square, 2 for names and statements, 3 for the proofs and the note, 4 for the disk |
 | 11 | Palette and layouts | Yes: one class of equal angles at a time; an angle that is not α has its own letter, φ. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
 | 12 | Accessibility | In part: points move with the arrows, the angles to touch are reached with Tab. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
-| 15 | "Consulta" and lesson agree | Yes: three entries, I.27 and I.28 on the statement, I.29 on its converse. The citations of I.32 and of the foundations open them |
-| 16 | Meaning before use (P12) | Partial at `2d8b515`. From the set square to the angle pairs in `names`, keep the given through `proof` and reverse the implication in `converse`. Try the 64° task on both sides. Recheck items 4, 5, 6, 8 and 15. [Review and task](../../../docs/reviews/m10-5-a/i27.md) |
+| 15 | "Consulta" and lesson agree | I.27 and I.28 open the statement, I.29 opens the converse and proof by contradiction opens the proof introduction. Tests cover exact numbers, I.31 and III.31 |
+| 16 | Meaning before use (P12) | The set square supplies an action before `names` identifies the pairs by their rays. `proof` keeps the given through the contradiction. `converse` contrasts the inverse with a counterexample and `again` contrasts an exact sum with a reading. Independently try the 64° task on both sides and explain what parallelism implies in the plane and in the disk. [Review and task](../../../docs/reviews/m10-5-a/i27.md) |

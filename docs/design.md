@@ -163,6 +163,7 @@ The learner is **always free** to choose lesson and section (decided). The app c
 
 - **Predict before seeing** ("Try it"), already in the prototype.
 - **Steps with their "why"**: every step says what is done and why it may be done (already in the prototype, the "Why? Go deeper" line).
+- **Proof by contradiction (hypothesis).** I.27 and I.29 try short prompts that distinguish the given, temporary supposition and contradiction. Test whether a reader can explain the same distinctions in a fresh case without the prompts. [D04](reviews/m10-5-a/implementation.md#d04-proof-by-contradiction)
 - **Common mistakes** per lesson (e.g. "a right angle looks right because it was drawn that way: the figure does not prove").
 - **Comprehension questions**, not only things to watch: pick the missing step, find the mistake, complete the statement.
 - **"Explain in your own words"**, optional.

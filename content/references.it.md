@@ -225,24 +225,24 @@ Se due triangoli hanno due lati uguali a due lati, ciascuno a ciascuno, ma l’a
 ## ref prop.I.27
 title: Proposizione I.27
 
-Se una retta, incontrando altre due rette, forma angoli alterni uguali, le due rette sono parallele.
+Nel piano euclideo, se una trasversale forma due angoli alterni interni uguali con due rette distinte, le due rette sono parallele.
 
 ## ref prop.I.28
 title: Proposizione I.28
 
-Se una retta, incontrando altre due rette, forma l’angolo esterno uguale a quello interno e opposto dalla stessa parte, oppure angoli interni dalla stessa parte che insieme valgono due angoli retti, le due rette sono parallele.
+Nel piano euclideo, se una trasversale forma due angoli corrispondenti uguali, oppure due angoli interni dalla stessa parte con somma 180°, le due rette che taglia sono parallele.
 
 ## ref prop.I.29
 title: Proposizione I.29
 
-Una retta che incontra due rette parallele forma angoli alterni uguali; l’angolo esterno uguale a quello interno e opposto; e angoli interni dalla stessa parte che insieme valgono due angoli retti.
+Nel piano euclideo, una trasversale a due rette parallele forma angoli alterni interni uguali, angoli corrispondenti uguali e angoli interni dalla stessa parte con somma 180°.
 
 È la prima proposizione degli *Elementi* che usa il quinto postulato.
 
 ## ref prop.I.31
 title: Proposizione I.31
 
-Per un punto dato si può tracciare una retta parallela a una retta data.
+Nel piano euclideo, per un punto dato esterno a una retta data si può tracciare una retta parallela a quella retta.
 
 ## ref prop.I.32
 title: Proposizione I.32

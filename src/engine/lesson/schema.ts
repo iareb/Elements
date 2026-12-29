@@ -414,13 +414,22 @@ export const sceneDef = z.strictObject({
   examples: named(z.strictObject({ label: localized, points: named(position) })).optional(),
   degenerate: z
     .array(
-      z.strictObject({
-        when: z.union([
-          z.strictObject({ coincident: z.array(objectName).min(2) }),
-          z.strictObject({ collinear: z.array(objectName).length(3) }),
-        ]),
-        response: z.enum(['keep-last-valid', 'suspend-measures']),
-      }),
+      z.union([
+        z.strictObject({
+          when: z.union([
+            z.strictObject({ coincident: z.array(objectName).min(2) }),
+            z.strictObject({ collinear: z.array(objectName).length(3) }),
+          ]),
+          response: z.enum(['keep-last-valid', 'suspend-measures']),
+        }),
+        z.strictObject({
+          /** The last two points must lie on opposite sides of the line through the first two. */
+          when: z.strictObject({
+            'not-opposite': z.tuple([objectName, objectName, objectName, objectName]),
+          }),
+          response: z.literal('keep-last-valid'),
+        }),
+      ]),
     )
     .optional(),
 })
@@ -693,6 +702,7 @@ export const lookupTopic = z.enum([
   'circle',
   'symmetry',
   'spaces',
+  'reasoning',
 ])
 
 export const entryDef = z.strictObject({

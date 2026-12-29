@@ -1198,17 +1198,23 @@ describe('saying that something is greater', () => {
 describe('parallels in the hyperbolic plane', () => {
   const scene = load().lessons.get('i27')!.def.scenes!.disk!
   const space = spaceOf('poincare-disk')
+  const start = defaultPositions(space, scene)
   const withA = (x: number, y: number) => {
-    const e = evaluate(space, scene, {
-      ...defaultPositions(space, scene),
-      A: space.fromScene([x, y]),
-    })
+    const A = space.fromScene([x, y])
+    const e = evaluate(space, scene, { ...start, A })
     if (!e.ok) throw new Error(e.reason)
     const degrees = (n: string) => {
       const v = e.figure.get(n)
       return v?.kind === 'angle' ? v.degrees : Number.NaN
     }
-    return { meets: e.figure.has('X'), AEF: degrees('AEF'), EFD: degrees('EFD') }
+    return {
+      meets: e.figure.has('X'),
+      AEF: degrees('AEF'),
+      EFD: degrees('EFD'),
+      degenerate: e.degenerate,
+      blockedSide: e.blockedSide,
+      sideProduct: space.side(start.E, start.F, A) * space.side(start.E, start.F, start.D),
+    }
   }
 
   it('do not need equal alternate angles, though equal ones are enough', () => {
@@ -1218,7 +1224,10 @@ describe('parallels in the hyperbolic plane', () => {
     expect(written.AEF).toBeCloseTo(69.6, 0)
     expect(written.EFD).toBeCloseTo(98.8, 0)
     // Lower still, they meet
-    expect(withA(-0.5, -0.5).meets).toBe(true)
+    const crossing = withA(-0.5, -0.35)
+    expect(crossing.meets).toBe(true)
+    expect(crossing.sideProduct).toBeLessThan(0)
+    expect(written.sideProduct).toBeLessThan(0)
     // With A all along an arc round E: no meeting where the two angles are within a degree
     let close = 0
     for (let i = 0; i < 2000; i++) {
@@ -1230,6 +1239,100 @@ describe('parallels in the hyperbolic plane', () => {
       }
     }
     expect(close).toBeGreaterThan(0)
+  })
+
+  it('rejects equal-looking same-side angles and coincidence with the transversal', () => {
+    const sameSide = withA(0.5, 0.2)
+    expect(sameSide.sideProduct).toBeGreaterThan(0)
+    expect(sameSide).toMatchObject({ degenerate: 'keep-last-valid', blockedSide: true })
+    const collinear = withA(0, 0)
+    expect(collinear.sideProduct).toBe(0)
+    expect(collinear).toMatchObject({ degenerate: 'keep-last-valid', blockedSide: true })
+    expect(withA(-0.5, 0.2).degenerate).toBeUndefined()
+  })
+})
+
+describe('the parallels review', () => {
+  it('replays the conditional meeting on both sides and keeps the ray roles explicit', () => {
+    const lesson = load().lessons.get('i27')!
+    const scene = lesson.def.scenes!.meeting!
+    const at = defaultPositions(E, scene)
+    for (const G of [at.G!, point(-3.4, -0.3)]) {
+      const e = evaluate(E, scene, { ...at, G })
+      if (!e.ok) throw new Error(e.reason)
+      const read = (name: string) => sizeOf(e.figure, name)!
+      const alpha = read('AEF')
+      const phi = read('EFD')
+      expect(alpha).toBeGreaterThan(phi)
+      expect(read('BEF') + alpha).toBeCloseTo(180, 10)
+      expect(read('BEF') + phi).toBeLessThan(180)
+
+      // To keep the ray names fixed when the meeting changes side, swap the labelled
+      // ends of both drawn lines. The exterior angle is now the one at F.
+      const alphaOnOtherSide = read('BEF')
+      const phiOnOtherSide = read('EFC')
+      const efcOnOtherSide = read('EFD')
+      expect(phiOnOtherSide).toBeGreaterThan(alphaOnOtherSide)
+      expect(efcOnOtherSide + phiOnOtherSide).toBeCloseTo(180, 10)
+      expect(efcOnOtherSide + alphaOnOtherSide).toBeLessThan(180)
+    }
+    expect(evaluate(E, scene, { ...at, G: point(-0.6, 0) })).toMatchObject({
+      degenerate: 'suspend-measures',
+    })
+  })
+
+  it('opens the conclusions directly and keeps positional labels on an isolated assumption', () => {
+    const content = load()
+    for (const [section, first, last] of [
+      ['proof', 'suppose', 'impossible'],
+      ['fifth-postulate', 'not-equal', 'so-equal'],
+    ]) {
+      const ending = resolveAddress(content, `i27/${section}/${last}`)!
+      const start = resolveAddress(content, `i27/${section}/${first}`)!
+      expect(visualState(ending.lesson, ending.section, ending.step)?.labels).toMatchObject({
+        KEF: 'α',
+        EFD: 'φ',
+      })
+      expect(visualState(start.lesson, start.section, start.step)?.labels).toMatchObject({
+        AEF: 'α',
+        EFD: 'φ',
+      })
+    }
+    const converse = resolveAddress(content, 'i27/fifth-postulate/so-equal')!
+    expect(converse.step?.refs).toContain('prop.I.15')
+    const reduction = resolveAddress(content, 'i27/other-signs/corresponding')!
+    expect(reduction.step?.refs).toEqual(expect.arrayContaining(['cn.1', 'prop.I.27']))
+  })
+
+  it('finds the same named pairs when the set-square diagram is rotated', () => {
+    const scene = load().lessons.get('i27')!.def.scenes!.parallel!
+    const turn = (p: { x: number; y: number }) => point(-p.y, p.x)
+    const original = defaultPositions(E, scene)
+    const turned = Object.fromEntries(Object.entries(original).map(([name, p]) => [name, turn(p)]))
+    for (const positions of [original, turned]) {
+      const e = evaluate(E, scene, positions)
+      if (!e.ok) throw new Error(e.reason)
+      const phi = sizeOf(e.figure, 'EFD')!
+      expect(sizeOf(e.figure, 'AEF')).toBeCloseTo(phi, 10)
+      expect(sizeOf(e.figure, 'PEB')).toBeCloseTo(phi, 10)
+      expect(sizeOf(e.figure, 'BEF')! + phi).toBeCloseTo(180, 10)
+    }
+  })
+
+  it('puts numbered propositions ahead of topical matches and keeps the methods findable', () => {
+    const query = (term: string) => lookup(load(), term, 'it')
+    expect(query('I.27')[0]).toMatchObject({ address: 'i27/statement' })
+    expect(query('I.28')[0]).toMatchObject({ address: 'i27/statement' })
+    expect(query('I.29')[0]).toMatchObject({ address: 'i27/converse' })
+    expect(query('I.29').map(({ address }) => address)).toContain(
+      'euclid-in-the-hyperbolic-plane/postulates',
+    )
+    expect(query('I.31').map(({ title }) => title)).toEqual(['Proposizione I.31'])
+    expect(query('I.31')[0]?.text).toContain('punto dato esterno')
+    expect(query('III.31')[0]).toMatchObject({ address: 'iii31/statement' })
+    expect(query('per assurdo')[0]).toMatchObject({ address: 'i27/proof' })
+    expect(query('contraddizione').map(({ address }) => address)).toContain('consistency/argument')
+    expect(query('coerenza')[0]).toMatchObject({ address: 'consistency/argument' })
   })
 })
 
