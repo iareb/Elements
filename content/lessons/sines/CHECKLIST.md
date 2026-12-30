@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: every entry opens the section that explains it |
+| 16 | Meaning before use (P12) | Review open. Construct the centre in `three-corners`, compare intercepted arcs in `centre` and `other-side`, then use `proof`. Independently test the 9 cm chord and diameter cases. [Review and task](../../../docs/reviews/m10-5-a/sines.md) |
