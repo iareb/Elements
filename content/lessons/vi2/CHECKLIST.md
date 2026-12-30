@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Una parallela a un lato" and "Stesso rapporto" open the sections that explain them |
+| 16 | Meaning before use (P12) | Review open. Count slices in `same-height` and compare multiples in `no-common-unit`. Independently test the 6, 4 and 8, 12 cuts in both orders. [Review and task](../../../docs/reviews/m10-5-a/vi2.md) |

@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entries of VI.4, VI.5 and VI.8 open the sections that explain them |
+| 16 | Meaning before use (P12) | Review open. Match shadow pairs in `shadow` and opposite sides in `statement`. Independently choose the two comparisons for the 4 and 9 cm altitude task. [Review and task](../../../docs/reviews/m10-5-a/vi4.md) |
