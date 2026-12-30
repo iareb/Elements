@@ -165,6 +165,7 @@ The learner is **always free** to choose lesson and section (decided). The app c
 - **Steps with their "why"**: every step says what is done and why it may be done (already in the prototype, the "Why? Go deeper" line).
 - **Proof by contradiction (hypothesis).** I.27 and I.29 try short prompts that distinguish the given, temporary supposition and contradiction. Test whether a reader can explain the same distinctions in a fresh case without the prompts. [D04](reviews/m10-5-a/implementation.md#d04-proof-by-contradiction)
 - **From side to area and back (hypothesis).** I.47 names each side and its square and asks for the remaining area before taking the positive square root. Check both quantities and their units on a fresh diagram. [D05](reviews/m10-5-a/implementation.md#d05-from-side-to-area-and-back)
+- **Position and turn (hypothesis).** The unit circle, wave graph and angle difference show what the endpoint retains and what a signed or accumulated turn adds. Test whether readers can recover the endpoint, the direction and the sign on a new example. [D06](reviews/m10-5-a/implementation.md#d06-position-and-turn)
 - **Common mistakes** per lesson (e.g. "a right angle looks right because it was drawn that way: the figure does not prove").
 - **Comprehension questions**, not only things to watch: pick the missing step, find the mistake, complete the statement.
 - **"Explain in your own words"**, optional.

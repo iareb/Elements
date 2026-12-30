@@ -17,6 +17,12 @@ entries:
     sources:
       - { source: openstax-precalculus, at: { it: '§ 7.2' }, register: F-135 }
 
+  - id: difference-sine
+    kind: proposition
+    target: others
+    sources:
+      - { source: openstax-precalculus, at: { it: '§ 7.2' }, register: F-135 }
+
 givens: [two-turns]
 
 scenes:
@@ -50,8 +56,6 @@ scenes:
       HR: { segment: [H, R] }
       POQ: { polygon: [P, O, Q] }
       ROE: { polygon: [R, O, E] }
-    degenerate:
-      - { when: { coincident: [P, Q] }, response: keep-last-valid }
   # S is P after turning on by β
   sum:
     space: euclidean
@@ -96,6 +100,7 @@ sections:
     kind: proof
     level: 4
     scene: chord
+    register: [F-135]
     steps:
       - id: two-points
         show: [c, O, E, P, Q, OE, OP, OQ, EOP, EOQ]
@@ -130,11 +135,11 @@ sections:
           - { identity: 'x.R = cos(EOP - EOQ)' }
           - { identity: 'y.R = sin(EOP - EOQ)' }
       - id: again
-        show: [c, O, E, R, H, OE, OR, ER, EOR, HR]
-        labels: { EOR: 'α − β' }
+        show: [c, O, E, R, H, OE, OR, ER, HR]
         highlight: [ER]
         refs: [prop.I.47, step.turn-back]
         measure:
+          - { read: { 'δ = α − β (°)': 'EOP - EOQ', 'sin δ': 'y.R' } }
           - { identity: 'ER^2 = (x.R - 1)^2 + y.R^2' }
           - { identity: 'ER^2 = 2 - 2 * x.R' }
       - id: compare
@@ -161,11 +166,13 @@ sections:
   - id: ptolemy
     kind: note
     level: 3
-    sources:
-      - { source: mactutor-trigonometry, at: { it: 'i primi paragrafi' }, register: F-136 }
+    scene: chord
+    show: [c, O, P, Q, OP, OQ, PQ]
+    highlight: [PQ]
+    register: [F-135]
   - id: two-clicks
     kind: return
     level: 3
     questions:
-      - { id: seventy-five, number: { answer: 0.97, digits: 2, tolerance: 0.011 } }
+      - { id: seventy-five, number: { answer: 0.97, digits: 2 } }
     register: [V-97]

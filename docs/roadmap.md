@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**20 of 49 reviewed, 16 revised.** The [review index](reviews/m10-5-a/README.md) includes Goniometry. [Goniometry work packages](reviews/m10-5-a/implementation.md#goniometry-work-packages) cover 23 open findings across four lessons. D01–D05 await learner evidence. D06 is proposed. Next review similarity, the diagonal, VI.2, VI.4 and the pentagon. There are 29 unreviewed lessons.
+**20 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes Goniometry. The [Goniometry work packages](reviews/m10-5-a/implementation.md#goniometry-work-packages) record repairs for 23 findings in four lessons. D01–D06 await learner evidence. Next review similarity, the diagonal, VI.2, VI.4 and the pentagon. There are 29 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

@@ -8,8 +8,16 @@ import { euclidean as E } from '../space/euclidean.ts'
 import { circleThrough } from '../space/space.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, compareThreshold, readings } from './measure.ts'
-import { judgeNumber, rightTouch } from './question.ts'
-import { countsOf, defaultPositions, evaluate, sizeOf, spaceOf, type Figure } from './scene.ts'
+import { judgeNumber, parseReply, rightTouch } from './question.ts'
+import {
+  countsOf,
+  defaultPositions,
+  evaluate,
+  sizeOf,
+  spaceOf,
+  withCounts,
+  type Figure,
+} from './scene.ts'
 import { namesIn } from './names.ts'
 import { lookupTopic, lessonDef } from './schema.ts'
 import {
@@ -1958,6 +1966,145 @@ describe('the converse of Pythagoras and the angle in a semicircle', () => {
     expect(sizeOf(result.figure, 'BGC')).toBeCloseTo(116.565)
     expect(sizeOf(result.figure, 'BAC')).toBeCloseTo(90)
     expect(sizeOf(result.figure, 'BHC')).toBeCloseTo(63.435)
+  })
+})
+
+describe('goniometry review examples', () => {
+  const sceneFor = (lesson: string, scene: string) =>
+    load().lessons.get(lesson)!.def.scenes![scene]!
+  const onCircle = (degrees: number) => {
+    const radians = (degrees * Math.PI) / 180
+    return point(Math.cos(radians), Math.sin(radians))
+  }
+  const draw = (
+    scene: ReturnType<typeof sceneFor>,
+    positions: Record<string, ReturnType<typeof point>> = {},
+  ) => {
+    const result = evaluate(E, scene, { ...defaultPositions(E, scene), ...positions })
+    if (!result.ok || result.degenerate) throw new Error('Expected a valid Euclidean figure')
+    return result.figure
+  }
+  const at = (figure: Figure<ReturnType<typeof point>>, id: string) => {
+    const value = figure.get(id)
+    if (value?.kind !== 'point') throw new Error(`Missing point ${id}`)
+    return value.at
+  }
+
+  it.each([
+    [30, 75, Math.sqrt(2 - Math.sqrt(2)), -Math.SQRT1_2],
+    [330, 30, 1, -Math.sqrt(3) / 2],
+    [215, 35, 2, 0],
+    [35, 35, 0, 0],
+  ])(
+    'keeps the chord under rotation from %s° and %s°, including collapsed triangles',
+    (alpha, beta, chord, y) => {
+      const figure = draw(sceneFor('angle-sum', 'chord'), { P: onCircle(alpha), Q: onCircle(beta) })
+      expect(sizeOf(figure, 'PQ')).toBeCloseTo(chord, 9)
+      expect(sizeOf(figure, 'ER')).toBeCloseTo(chord, 9)
+      // At opposite ends the rotated point is on the horizontal axis.
+      expect(at(figure, 'R').y).toBeCloseTo(y, 9)
+      const lesson = load().lessons.get('angle-sum')!
+      const proof = lesson.def.sections.find((s) => s.id === 'proof')!
+      const again = proof.steps!.find((s) => s.id === 'again')!
+      expect(visualState(lesson, proof, again)?.visible).not.toContain('EOR')
+    },
+  )
+
+  it('distinguishes the negative final ordinate from the length and accepts only the rounded hundredth', () => {
+    const figure = draw(sceneFor('angle-sum', 'sum'), { P: onCircle(150), Q: onCircle(45) })
+    expect(at(figure, 'S').y).toBeCloseTo(-0.258819045, 9)
+    expect(sizeOf(figure, 'FS')).toBeCloseTo(0.258819045, 9)
+    const lesson = load().lessons.get('angle-sum')!
+    const question = lesson.def.sections.find((s) => s.id === 'two-clicks')!.questions![0]!
+    if (!('number' in question)) throw new Error('Expected the rounded numerical question')
+    const verdicts = ['0,96', '0,97', '0.97', '0,98'].map(
+      (reply) => judgeNumber(question, {}, parseReply(reply)!).correct,
+    )
+    expect(verdicts).toEqual([false, true, true, false])
+    expect(lookup(load(), 'seno della differenza', 'it')[0]).toMatchObject({
+      address: 'angle-sum/others',
+      text: expect.stringContaining('sin α cos β − cos α sin β'),
+    })
+  })
+
+  it('keeps both vertical mirror extrema fixed and preserves signs in the diagonal', () => {
+    const mirrors = sceneFor('unit-circle', 'mirrors')
+    for (const degrees of [90, 270]) {
+      const figure = draw(mirrors, { P: onCircle(degrees) })
+      expect(E.distance(at(figure, 'P'), at(figure, 'Q'))).toBeCloseTo(0, 9)
+    }
+    const reflected = draw(mirrors, { P: onCircle(220) })
+    expect(sizeOf(reflected, 'EOQ')).toBeCloseTo(320, 9)
+    const diagonal = draw(sceneFor('unit-circle', 'diagonal'), { P: onCircle(150) })
+    expect(at(diagonal, 'Q').x).toBeCloseTo(0.5, 9)
+    expect(at(diagonal, 'Q').y).toBeCloseTo(-Math.sqrt(3) / 2, 9)
+    expect(sizeOf(diagonal, 'OK')).toBeCloseTo(Math.sqrt(3) / 2, 9)
+    const sixty = draw(sceneFor('unit-circle', 'sixty'))
+    expect(sizeOf(sixty, 'OH')).toBeCloseTo(0.5, 9)
+    expect(sizeOf(sixty, 'HE')).toBeCloseTo(0.5, 9)
+    expect(sizeOf(sixty, 'HP')).toBeCloseTo(Math.sqrt(3) / 2, 9)
+  })
+
+  it('reaches half steps in the first Cartesian frame and keeps integer snapping in the circle search', () => {
+    const place = sceneFor('coordinates', 'place')
+    const initial = defaultPositions(E, place).P!
+    const step = place.points.P!.step!
+    expect(at(draw(place, { P: point(initial.x + step, initial.y) }), 'P')).toEqual(point(4.5, 2))
+    expect(at(draw(place, { P: point(4.42, 2.08) }), 'P')).toEqual(point(4.5, 2))
+    expect(at(draw(place, { P: point(0, 0) }), 'P')).toEqual(point(0, 0))
+    const rule = sceneFor('coordinates', 'rule')
+    expect(at(draw(rule, { P: point(4.5, 2) }), 'P')).toEqual(point(5, 2))
+    const lattice = Array.from({ length: 11 }, (_, i) => i - 5)
+    const boundary = lattice.flatMap((x) =>
+      lattice.filter((y) => sizeOf(draw(rule, { P: point(x, y) }), 'OP') === 5),
+    )
+    expect(boundary).toHaveLength(12)
+  })
+
+  it('preserves distance when reversing the Cartesian displacement and handles aligned points', () => {
+    const scene = sceneFor('coordinates', 'two')
+    const A = point(-2, -1)
+    const B = point(2, 2)
+    expect(sizeOf(draw(scene, { A, B }), 'AB')).toBe(5)
+    expect(sizeOf(draw(scene, { A: B, B: A }), 'AB')).toBe(5)
+    for (const [end, length] of [
+      [point(-2, 2), 3],
+      [point(2, -1), 4],
+    ] as const) {
+      const figure = draw(scene, { A, B: end })
+      expect(sizeOf(figure, 'AB')).toBe(length)
+      expect(figure.has('AHB')).toBe(false)
+    }
+    expect(evaluate(E, scene, { A, B: A })).toMatchObject({ degenerate: 'keep-last-valid' })
+    expect(lookup(load(), 'distanza fra due punti', 'it')[0]?.address).toBe('space/plane')
+    expect(lookup(load(), 'formula della distanza', 'it')[0]?.address).toBe('coordinates/distance')
+  })
+
+  it('preserves both ends of a full turn in the graph and keeps a zero-amplitude wave flat', () => {
+    const scene = sceneFor('waves', 'drawing')
+    const first = draw(withCounts(scene, { t: 0 }))
+    const last = draw(withCounts(scene, { t: 360 }))
+    expect(E.distance(at(first, 'P'), at(last, 'P'))).toBeCloseTo(0, 9)
+    expect(at(first, 'Q').x).toBe(0)
+    expect(at(last, 'Q').x).toBe(4)
+    const low = draw(withCounts(scene, { t: 270 }))
+    expect(at(low, 'Q').y).toBeCloseTo(-1, 9)
+    expect(sizeOf(low, 'FQ')).toBeCloseTo(1, 9)
+    const parts = sceneFor('waves', 'parts')
+    const graph = (h: number, T: number, s: number) => {
+      const changed = draw(withCounts(parts, { h, T, s })).get('changed')
+      if (changed?.kind !== 'graph') throw new Error('Expected wave')
+      return changed
+    }
+    for (const t of [0, 45, 90, 135, 180, 270, 360]) {
+      expect(graph(0, 360, 0).at(t).y).toBeCloseTo(0, 9)
+      expect(graph(0, 180, 90).at(t).y).toBeCloseTo(0, 9)
+    }
+    expect(graph(10, 360, 90).at(0).y).toBeCloseTo(-1, 9)
+    expect(graph(10, 180, 90).at(0).y).toBeCloseTo(0, 9)
+    expect(graph(20, 180, 0).at(45).y).toBeCloseTo(2, 9)
+    expect(graph(20, 180, 0).at(135).y).toBeCloseTo(-2, 9)
+    expect(lookup(load(), 'frequenza', 'it')[0]?.address).toBe('waves/sound')
   })
 })
 

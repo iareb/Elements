@@ -1045,9 +1045,10 @@ F-128:
 F-129:
   claim: >-
     In La Géométrie (1637), working on the problem of Pappus with four lines, Descartes calls x and y two segments of the figure, AB and BC, which need not be perpendicular; every other line is expressed through them.
-  status: checked
+  status: checked-with-reserve
   sources:
     - { source: sep-descartes, at: 'introduction and section 3.1' }
+  note: The source describes the example. The revised lesson gives a geometric exercise at the same address.
 
 F-130:
   claim: >-
@@ -1062,6 +1063,7 @@ F-131:
   status: checked-with-reserve
   sources:
     - { source: mactutor-trigonometry, at: 'the paragraphs on the sine' }
+  note: The revised lesson shows the half-chord construction at the same address.
 
 F-132:
   claim: >-
@@ -1069,10 +1071,11 @@ F-132:
   status: checked-with-reserve
   sources:
     - { source: mactutor-trigonometry, at: 'the paragraph on the cosine' }
+  note: The revised lesson omits the attribution and the date.
 
 F-133:
   claim: >-
-    The height of a wave (amplitude) is its greatest distance from the middle line; the period is the length after which it begins again; the shift says how far it is moved sideways. Moving the wave of the sine gives that of the cosine.
+    For a nonconstant sinusoid the amplitude is its greatest distance from the middle line and the period is the least positive repetition interval. A horizontal shift s is measured in axis units and gives the additive phase −360°s/T in the degree formula. A zero-amplitude sine wave is constant, so every positive interval repeats it. Moving the sine wave by a quarter-period gives the cosine.
   status: checked
   sources:
     - {
@@ -1097,13 +1100,14 @@ F-135:
 F-136:
   claim: >-
     Ptolemy made a table of chords, on a circle divided in 360 degrees with a diameter of 120 parts, and knew the rule for a sum in terms of chords.
-  status: checked
+  status: checked-with-reserve
   sources:
     - { source: mactutor-trigonometry, at: 'the opening paragraphs, on Hipparchus and Ptolemy' }
     - {
         source: openstax-precalculus,
         at: 'section 7.2, introduction: the Greeks had the formulas in terms of chords',
       }
+  note: These sources cover the historical claim. The revised lesson illustrates the chord itself.
 
 F-137:
   claim: >-
@@ -2085,7 +2089,7 @@ V-93:
     (3, 4) is on the circle of radius 5 about the origin, and (4, 4) and (5, 1) are not. Twelve points with whole coordinates are.
   status: checked
   how: >-
-    9 + 16 = 25, while 16 + 16 = 32 and 25 + 1 = 26. The twelve: 5 and 0, 3 and 4, with every sign and in both orders.
+    9 + 16 = 25, while 16 + 16 = 32 and 25 + 1 = 26. For x from 0 to 5 the remaining squares are 25, 24, 21, 16, 9 and 0. Reflect the valid points to obtain four axis and eight off-axis points.
 
 V-94:
   claim: >-
@@ -2096,24 +2100,24 @@ V-94:
 
 V-95:
   claim: >-
-    A wheel of radius 10 m with its centre 12 m from the ground: a cabin that has turned 30° from the side is 17 m high.
+    For a wheel of radius 10 m and centre height 12 m, turning 30° counterclockwise from the right gives 17 m. A 30° clockwise turn from the right or a 30° counterclockwise turn from the left gives 7 m.
   status: checked
   how: >-
-    12 + 10 · sin 30° = 12 + 10 · 0.5.
+    Use the endpoint ordinates +1/2 and −1/2 on the unit circle, then scale by 10 m and add 12 m.
 
 V-96:
   claim: >-
-    From 0° to 30° the sine grows by 0.5, from 60° to 90° by 0.13: the same turn, but the height changes almost four times as much.
+    The sine rises by 1/2 from 0° to 30° and by 1 − √3/2 from 60° to 90°.
   status: checked
   how: >-
-    1/2 against 1 − √3/2 = 0.134; checked on the figure by pnpm lessons.
+    The second rise is about 0.134, slightly more than a quarter of the first rise. The lesson check compares both exact expressions.
 
 V-97:
   claim: >-
-    sin 30° + sin 45° = 1.21, more than the radius, while sin 75° = 0.97.
+    sin 30° + sin 45° = 1/2 + √2/2 > 1, while sin 75° = (√2 + √6)/4.
   status: checked
   how: >-
-    0.5 + 0.7071 = 1.2071; sin 30° cos 45° + cos 30° sin 45° = 0.3536 + 0.6124 = 0.9659.
+    The sum is about 1.2071. The addition formula applied to the exact 30° and 45° values gives sin 75° ≈ 0.9659258, which rounds to 0.97 at two decimal places. A zero input is a case where adding the ordinates happens to work.
 
 V-98:
   claim: >-

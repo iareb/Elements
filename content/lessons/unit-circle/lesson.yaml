@@ -98,6 +98,7 @@ scenes:
       R: { mirror: { point: P, in: [O, E] } }
       OR: { segment: [O, R] }
       HR: { segment: [H, R] }
+      PR: { segment: [P, R] }
   # In the diagonal the two numbers change places
   diagonal:
     space: euclidean
@@ -202,7 +203,9 @@ sections:
       - { values: [EOP] }
       - { coordinates: [P] }
     questions:
-      - { id: cos-60, number: { answer: 0.5, digits: 1 } }
+      - { id: cos-60, choose: [radii, bisect, grid], answer: bisect, reveal: measures }
+    sources:
+      - { source: heath-1908-1, at: { it: 'I.4–6, I.9–10 e I.32' } }
     register: [F-130]
   - id: forty-five
     kind: exploration
@@ -215,6 +218,8 @@ sections:
       - { identity: 'x.P = sqrt(2) / 2' }
       - { values: [EOP] }
       - { coordinates: [P] }
+    sources:
+      - { source: heath-1908-1, at: { it: 'I.6 e I.32' } }
     register: [F-130]
   - id: mirrors
     kind: exploration
@@ -275,16 +280,14 @@ sections:
   - id: words
     kind: note
     level: 2
-    sources:
-      - {
-          source: mactutor-trigonometry,
-          at: { it: 'i paragrafi sul seno e sul coseno' },
-          register: F-131,
-        }
-    register: [F-132]
+    scene: mirrors
+    show: [c, O, E, P, R, H, PR, HP, HR]
+    equal: [[HP, HR]]
+    register: [V-94]
   - id: wheel
     kind: return
     level: 2
     questions:
       - { id: cabin, number: { answer: 17 } }
+      - { id: reverse-cabin, number: { answer: 7 } }
     register: [V-95]

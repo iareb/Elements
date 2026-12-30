@@ -9,13 +9,13 @@ P gira sul cerchio di raggio 1, partendo da E, in senso antiorario. H è il punt
 title: Seno e coseno
 search: seno; coseno; sin; cos; goniometria; funzioni goniometriche; funzioni trigonometriche
 
-Le due coordinate del punto che ha girato di un angolo α sul cerchio di raggio 1: il coseno è la x, il seno è la y.
+Sul cerchio di raggio 1 con centro nell’origine O, parti da (1; 0). Dopo un giro orientato di α, positivo in senso antiorario, il coseno è la x del punto di arrivo e il seno è la y.
 
 ## entry unit-circle
 title: Cerchio di raggio 1
 search: cerchio unitario; circonferenza goniometrica; cerchio goniometrico; raggio 1
 
-Il cerchio con il centro nell’origine e il raggio 1. Gli angoli si contano dal punto (1, 0), in senso antiorario.
+Il cerchio con il centro nell’origine e il raggio 1. Gli angoli si contano dal punto (1; 0), in senso antiorario.
 
 ## entry sine-squared
 title: sin² α + cos² α = 1
@@ -26,7 +26,7 @@ Il quadrato del seno più il quadrato del coseno fa sempre 1, per qualsiasi ango
 ## section situation
 title: Situazione
 
-Sei su una ruota panoramica. Quando parti sei di lato, alla stessa altezza del centro. Un quarto di giro dopo sei in cima.
+Sei su una ruota panoramica. Parti dal lato destro, all’altezza del centro. Giri in senso antiorario e dopo un quarto di giro sei in cima.
 
 E a metà strada, dopo un ottavo di giro, quanto sei salito?
 
@@ -38,14 +38,12 @@ Eppure ogni angolo dà un’altezza precisa. In questa lezione diamo un nome a q
 ## section turning
 title: Quanto in alto, quanto di lato
 
-La ruota è un cerchio con il centro in O e il raggio 1. P parte da E e gira in senso antiorario. L’angolo α dice quanto ha girato.
+P parte da E, sul lato destro del cerchio di raggio 1. La figura mostra α, l’angolo di posizione misurato da E in senso antiorario, da 0° incluso a 360° escluso.
 
 ### explain
-Trascina P e guarda le sue [coordinate](#/coordinates/two-numbers). A 45° l’altezza è 0,71: un bel po’ più di metà.
+Dopo la risposta, trascina P oltre la cima fino a E. La lettura torna a 0°. Se vedessi solo il punto fermo in E, potresti sapere se ha fatto zero, uno o più giri? Prova il [grafico con il cursore del giro](#/waves/drawing) per vedere che cosa cambia.
 
-All’inizio P sale quasi dritto, e guadagna altezza in fretta. Vicino alla cima va soprattutto di lato, e sale poco. Per questo la prima metà della strada rende più della seconda.
-
-Continua oltre la cima, fino a fare il giro intero. L’angolo qui non si ferma a 180°: conta tutta la strada fatta, fino a 360°.
+Riparti da E e sposta P di 30° in senso orario, verso il basso. Questo giro si scrive −30°. La figura legge la posizione come 330°: il punto è lo stesso e il percorso è diverso.
 
 ## question half-way
 less: Meno di metà
@@ -55,7 +53,7 @@ more: Più di metà
 Per arrivare in cima P deve girare di 90°. Quando ha girato di 45°, quanto è salito rispetto all’altezza della cima?
 
 ### answer
-Più di metà: 0,71 circa. Metà altezza, 0,5, la raggiunge già a 30°.
+Più di metà: 0,71 circa. L’ordinata a 30° è 0,5. Vicino alla cima il punto si muove soprattutto di lato. Il [quadrato a 45°](#/unit-circle/forty-five) dà il valore esatto.
 
 ## section definition
 title: Seno e coseno
@@ -63,7 +61,7 @@ title: Seno e coseno
 I due numeri di P hanno un nome. La x si chiama **coseno** di α e si scrive cos α. La y si chiama **seno** di α e si scrive sin α.
 
 ### explain
-Tutto qui: seno e coseno sono **le coordinate di un punto che gira**. Dai l’angolo, ottieni due numeri. Il seno, in viola, dice quanto P è in alto: è la sua ordinata. Il coseno, in oro, dice quanto è di lato: è la sua ascissa.
+Parti da E = (1; 0) e conta positivo in senso antiorario. Il seno è l’[ordinata](#/coordinates/two-numbers) di P. HP ne mostra il valore assoluto, e la posizione sopra o sotto l’asse ne dà il segno. Il coseno è l’ascissa. OH ne mostra il valore assoluto, e il segno dipende dalla posizione a destra o a sinistra.
 
 Più avanti li ritroverai come [rapporti fra i lati di un triangolo](#/right-triangle/same-numbers). Sono gli stessi due numeri.
 
@@ -89,7 +87,7 @@ Non c’è niente di nuovo da imparare: sono i segni dei quattro [quadranti](#/c
 
 Fra 0° e 90° sono tutti e due positivi. Fra 90° e 180° il coseno è negativo e il seno no. Fra 180° e 270° sono negativi tutti e due. Fra 270° e 360° torna positivo il coseno.
 
-Se un giorno non ti ricordi un segno, non cercarlo in una tabella. Immagina dov’è il punto.
+Le quattro fasce valgono all’interno dei quadranti. Sugli assi una coordinata si annulla: a 270° il coseno è 0 e il seno è −1.
 
 ## question sign-200
 both-plus: Tutti e due positivi
@@ -105,7 +103,7 @@ Tutti e due negativi: P è a sinistra di O e un po’ sotto. Trascinalo fino a 2
 ## section pythagoras
 title: Pitagora, di nuovo
 
-Il triangolo OHP ha l’angolo retto in H. OH è lungo quanto il coseno, HP quanto il seno, senza badare ai segni. E OP è il raggio: 1.
+Fuori dagli assi OHP è un triangolo rettangolo in H. OH e HP sono i valori assoluti di cos α e sin α. OP è sempre il raggio, lungo 1.
 
 ### explain
 Il [teorema di Pitagora](#/i47/statement) dice che i quadrati di OH e HP, insieme, fanno il quadrato di OP. Cioè
@@ -122,7 +120,7 @@ Serve a questo: se conosci uno dei due, trovi l’altro. Quasi. Trovi quanto è 
 P è nel primo quadrante, e il suo coseno vale 0,6. Quanto vale il seno?
 
 ### answer
-0,8. Il quadrato di 0,6 è 0,36. Per arrivare a 1 manca 0,64, che è il quadrato di 0,8. Il seno è positivo perché P è nel primo quadrante.
+0,8. Da 1 − 0,6² resta 0,64. Nel primo quadrante il seno è positivo, quindi vale +0,8. Con lo stesso coseno nel quarto quadrante varrebbe −0,8. È un conto esatto, indipendente dagli scatti di 5° della figura.
 
 ## section sixty
 title: 60°, con il triangolo equilatero
@@ -132,32 +130,34 @@ Di solito seno e coseno vanno chiesti alla calcolatrice. Per qualche angolo, inv
 Prendi α = 60°, e unisci P con E.
 
 ### explain
-OP e OE sono uguali, perché sono raggi. Quindi gli angoli in P e in E [sono uguali](#/i5), e siccome [tutti e tre fanno 180°](#/i32) restano 60° per ciascuno. Il triangolo OEP è **equilatero**: ha tutti i lati lunghi 1.
-
-HP è la sua altezza, e lo divide in due metà identiche. Perciò H sta proprio a metà di OE.
-
-Adesso l’altezza la dà Pitagora. HP² = 1 − 1/4 = 3/4, quindi sin 60° = √3/2, cioè 0,87 circa.
+OP e OE sono raggi uguali. Per la [I.5](#/i5) gli angoli in P e in E sono uguali e per la [I.32](#/i32) insieme valgono 120°. Sono entrambi di 60°. La I.6 dà lati uguali di fronte ad angoli uguali, quindi OEP è equilatero.
 
 ## question cos-60
-Quanto vale cos 60°?
+radii: Basta che OP e OE siano raggi
+bisect: La bisettrice da P divide il triangolo in due triangoli congruenti
+grid: Lo decide la griglia del disegno
+
+Quale ragionamento permette di trovare la metà di OE e quindi cos 60°?
 
 ### answer
-0,5, cioè 1/2: è la lunghezza di OH, metà di un lato lungo 1.
+Dividi l’angolo in P in due parti uguali (I.9). La bisettrice taglia OE in M. I triangoli OPM ed EPM hanno PO = PE, PM in comune e gli angoli uguali fra quei lati. Per la I.4 sono congruenti: OM = ME e gli angoli adiacenti in M sono uguali, quindi retti. La perpendicolare per P incontra OE in un solo punto, perciò M è H.
+
+Ora OH = 1/2, quindi cos 60° = 1/2. Per Pitagora HP² = 1 − 1/4 = 3/4. HP è positiva e vale √3/2, che è sin 60°.
 
 ## section forty-five
 title: 45°, con il quadrato
 
-A 45° il punto P è alla stessa distanza dai due assi. OHPK è un **quadrato**, e OP è la sua diagonale.
+Traccia da P le due proiezioni perpendicolari agli assi. OHPK è un rettangolo. Nel triangolo OHP l’angolo in O è 45° e quello in H è retto. Per la I.32 quello in P è 45°, quindi la I.6 dà OH = HP. Il rettangolo è un quadrato e OP è la sua diagonale.
 
 ### explain
 Seno e coseno qui sono uguali. Chiamiamoli s: allora s² + s² = 1, quindi s² = 1/2.
 
-Il numero che al quadrato fa 1/2 è √2/2, circa 0,71. Ecco l’altezza dopo un ottavo di giro, quella della ruota panoramica: sin 45° = √2/2.
+Nel primo quadrante il lato s è positivo. Dunque s = √2/2, circa 0,71. Ecco l’altezza dopo un ottavo di giro, quella della ruota panoramica: sin 45° = √2/2.
 
 ## section mirrors
 title: Allo specchio
 
-Q è P visto nello specchio dell’asse verticale. Se P ha girato di α, a Q manca α per arrivare a 180°: ha girato di 180° − α.
+Q è P riflesso nell’asse verticale. Se P ha posizione α, puoi raggiungere Q con il giro orientato 180° − α. Per esempio, da α = 220° ottieni −40° (in senso orario), che arriva allo stesso punto di 320°.
 
 ### explain
 Lo [specchio](#/symmetries) non cambia le altezze: P e Q sono in alto uguale. Cambia solo il lato.
@@ -166,7 +166,7 @@ Lo [specchio](#/symmetries) non cambia le altezze: P e Q sono in alto uguale. Ca
 
 **cos (180° − α) = −cos α**
 
-Per questo un seno, da solo, non basta a dire l’angolo. Con la stessa altezza ci sono due posti sul cerchio, uno a destra e uno a sinistra.
+Per −1 < y < 1 ci sono due punti alla stessa altezza. A y = 1 o y = −1 ce n’è uno solo: lo specchio lo lascia fermo. Oltre questi estremi non ce n’è nessuno. Per ciascun punto, aggiungere giri completi dà altri angoli con lo stesso arrivo.
 
 ## question sine-150
 P ha girato di 30° ed è in alto 0,5. Quanto vale sin 150°?
@@ -186,15 +186,15 @@ Questa volta resta uguale il lato, e cambia il segno dell’altezza.
 
 **sin (−α) = −sin α**
 
-Girare di −α porta nello stesso posto che girare di 360° − α. Due angoli diversi, un solo punto, e quindi lo stesso seno e lo stesso coseno.
+Prova −30° in senso orario da E, poi 330° in senso antiorario. I percorsi differiscono di un giro. Il punto finale ha le stesse coordinate in entrambi i casi.
 
 ## section diagonal
 title: Seno e coseno si scambiano
 
-La linea r passa a metà fra i due assi. Uno specchio messo lì scambia l’asse orizzontale con quello verticale, e quindi scambia le due coordinate.
+La linea r passa per O e (1; 1). Riflettere lungo questa diagonale scambia le coordinate con il loro segno: (x; y) diventa (y; x).
 
 ### explain
-Se P ha girato di α partendo da E, il suo riflesso Q è indietro di α rispetto alla cima. Ha girato di 90° − α.
+Se P ha girato di α partendo da E, il suo riflesso Q è indietro di α rispetto alla cima. Da E il giro è 90° − α. Prova α = 150°: Q si raggiunge con −60° e si trova sotto l’asse, mentre la lunghezza OK è positiva.
 
 **sin (90° − α) = cos α**
 
@@ -218,34 +218,34 @@ title: Perché proprio raggio 1
 Una ruota vera non ha raggio 1. Ma con raggio 1 i conti vengono puliti: le coordinate **sono** seno e coseno, senza dover dividere per niente.
 
 ### explain
-Su una ruota di raggio 10, ogni misura è dieci volte più grande. L’altezza a 30° non è 0,5 ma 5. L’angolo resta quello: è una figura [ingrandita](#/similarity/sides).
+Su una ruota di raggio 10, ogni lunghezza dalla figura unitaria scala per 10. Lo spostamento verticale dal centro a 30° vale 5. L’angolo resta quello: è una figura [ingrandita](#/similarity/sides).
 
 Quindi basta conoscere il cerchio di raggio 1. Per tutti gli altri si moltiplica per il raggio.
 
-Che ingrandendo una figura tutte le lunghezze crescano insieme e gli angoli non cambino è vero nel piano di Euclide. Qui lo usiamo soltanto. La dimostrazione passa per i triangoli simili, che hanno la stessa forma e grandezza diversa: è in [Sono gli stessi del cerchio](#/right-triangle/same-numbers).
+Nel piano di Euclide un fattore di scala positivo moltiplica le lunghezze e conserva gli angoli. Il fattore 1 conserva anche le lunghezze. Per collegarlo ai triangoli simili, vedi [Sono gli stessi del cerchio](#/right-triangle/same-numbers).
 
 ## section words
-title: Da dove viene «seno»
+title: Il seno e la mezza corda
 
-La parola ha fatto un viaggio lungo, con un equivoco in mezzo.
+Scegli P fuori dall’asse orizzontale. Il suo riflesso R è alla stessa ascissa e all’ordinata opposta. PR è una corda verticale e incontra l’asse in H.
 
 ### explain
-*Storia documentata.* Intorno all’anno 500, in India, Aryabhata scrive una tabella di **mezze corde**. Se prolunghi HP fino all’altra parte del cerchio ottieni una corda: HP è la sua metà. Lui la chiama *jya*.
-
-In arabo la parola viene presa per com’è, solo per il suono: *jiba*. Più tardi diventa *jaib*, che è una parola vera e vuol dire «piega». Quando i testi passano in latino, «piega» si traduce *sinus*. Da lì il nostro seno.
-
-*Coseno* è più recente: *co-sinus* lo propone Edmund Gunter nel 1620.
-
-### more
-Per questo racconto abbiamo una sola fonte, che non cita a sua volta i documenti. Lo riportiamo con questa riserva.
+La riflessione lascia H fermo e conserva le lunghezze, quindi HP = HR. Sul cerchio unitario la mezza corda HP è il valore assoluto del seno. Per il segno, guarda se P sta sopra o sotto l’asse.
 
 ## section wheel
 title: La ruota panoramica
 
-Una ruota ha il raggio di 10 metri e il centro a 12 metri da terra. Sali quando la tua cabina è di lato, alla stessa altezza del centro.
+Una ruota ha il raggio di 10 metri e il centro a 12 metri da terra. La cabina parte a destra, a 12 metri, e si muove verso l’alto in senso antiorario.
 
 ## question cabin
 Quando la ruota ha girato di 30°, a quanti metri da terra sei?
 
 ### answer
-A 17 metri. Il seno di 30° è 0,5, e con il raggio di 10 metri fa 5 metri sopra il centro. Il centro è a 12: in tutto 17.
+A 17 metri. Il calcolo è 12 + 10 × sin 30° = 12 + 10 × 0,5 = 17.
+
+## question reverse-cabin
+
+Se parti dallo stesso punto e fai invece 30° in senso orario, a quanti metri da terra arrivi?
+
+### answer
+A 7 metri, perché 12 + 10 × sin (−30°) = 12 − 5 = 7. Anche partendo dal lato sinistro e girando di +30° arriveresti a 7 metri.

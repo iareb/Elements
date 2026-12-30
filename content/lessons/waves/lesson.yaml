@@ -20,6 +20,13 @@ entries:
     sources:
       - { source: openstax-precalculus, at: { it: '§ 6.1' }, register: F-133 }
 
+  - id: frequency
+    kind: definition
+    topic: lines
+    target: sound
+    sources:
+      - { source: openstax-physics, at: { it: '§ 17.1' }, register: F-134 }
+
 scenes:
   # On the left the circle, with P turned by t from B; on the right its height, at t on the axis.
   # One unit across is 90°
@@ -91,7 +98,8 @@ sections:
     level: 2
     scene: drawing
     show: [c, C, B, P, H, CB, CP, HP, BCP, sine, Q, F, FQ, PQ]
-    parts: [[sine, HP, FQ]]
+    parts: [[sine]]
+    equal: [[HP, FQ]]
     quiet: [O]
     labels: { BCP: α }
     measure:
@@ -108,7 +116,8 @@ sections:
     level: 2
     scene: drawing
     show: [c, C, B, P, H, CB, CP, HP, BCP, sine, Q, F, FQ, PQ]
-    parts: [[sine, HP, FQ]]
+    parts: [[sine]]
+    equal: [[HP, FQ]]
     labels: { BCP: α }
     questions:
       - { id: below, number: { answer: 270 } }

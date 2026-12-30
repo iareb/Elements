@@ -9,39 +9,43 @@ A sinistra il cerchio, con P che gira; a destra Q, che ha la stessa altezza di P
 title: Onda del seno
 search: sinusoide; onda; grafico del seno; grafico del coseno; cosinusoide
 
-La curva che si ottiene segnando, per ogni angolo, l’altezza del punto che gira sul cerchio di raggio 1.
+La curva che associa a ogni giro orientato dal punto di partenza l’ordinata del punto sul cerchio di raggio 1.
 
 ## entry wave-parts
-title: Periodo, altezza e spostamento di un’onda
-search: periodo; ampiezza; fase; sfasamento; altezza di un’onda; frequenza
+title: Periodo, ampiezza e spostamento di un’onda
+search: periodo; ampiezza; fase; sfasamento; altezza di un’onda
 
-Il periodo dice dopo quanto l’onda ricomincia uguale. L’altezza, o ampiezza, dice quanto si allontana dalla linea di mezzo. Lo spostamento, o fase, dice quanto è spostata di lato.
+L’ampiezza è la massima distanza dalla linea media. Su una sinusoide di ampiezza positiva il periodo è il minimo intervallo orizzontale dopo cui la curva si ripete. Lo spostamento orizzontale si misura nelle unità dell’asse, mentre la fase è un angolo.
+
+## entry frequency
+title: Frequenza
+search: frequenza; hertz; cicli al secondo
+
+Per un’onda periodica nel tempo, la frequenza è il numero di cicli per unità di tempo. Se T è il periodo in secondi, 1/T è la frequenza in hertz.
 
 ## section situation
 title: Situazione
 
-Una ruota panoramica gira piano, sempre alla stessa velocità. Tu sei a bordo, e ogni minuto scrivi a che altezza sei.
-
-A casa metti i numeri in fila su un foglio: il tempo in orizzontale, l’altezza in verticale.
+Su una ruota panoramica parti a destra, all’altezza del centro. Annota l’altezza alla partenza e dopo un quarto di giro. Se la ruota gira a velocità costante, tempi uguali corrispondono a giri uguali.
 
 ### explain
-Nella lezione [Un punto che gira](#/unit-circle) ogni angolo dava un’altezza: il seno. Guardavamo un angolo per volta.
+Un grafico delle misure avrebbe il tempo in orizzontale e l’altezza da terra in verticale. Per fare il modello, sottrai a ogni misura l’altezza del centro e dividi per il raggio. Da qui in poi useremo il numero di gradi girati in orizzontale e l’ordinata unitaria in verticale.
 
-Adesso li guardiamo **tutti insieme**. Mettere in fila le altezze fa comparire una curva. È la forma che si ritrova in moltissime cose che vanno e tornano.
+Se misuri solo una volta al minuto puoi perdere la cima. Se la ruota fa esattamente un giro al minuto, tutte le misure cadono nello stesso punto della ruota. Con il modello seguiamo anche le posizioni fra una misura e l’altra.
+
+Due ruote partono a destra e impiegano 4 e 8 minuti per fare un giro uniforme. Dopo 90° sono entrambe in cima. Dopo un minuto la prima ha girato di 90° e la seconda di 45°, quindi le ordinate unitarie sono 1 e √2/2.
 
 ## section drawing
 title: Srotolare il giro
 
-A sinistra P gira sul cerchio di raggio 1, partendo da B. A destra segniamo la sua altezza, sopra il numero di gradi che ha girato.
-
-Muovi il cursore «Angolo girato».
+A sinistra P gira sul cerchio di raggio 1 a partire da B. A destra la coordinata orizzontale di Q è il giro accumulato dalla partenza. Fai una previsione, poi muovi «Angolo girato».
 
 ### explain
-Q sta sempre alla stessa altezza di P: la linea tratteggiata PQ è orizzontale. Più P gira, più Q si sposta a destra. Le due altezze HP e FQ hanno lo stesso colore perché sono uguali.
+Prova 0°, 90°, 270° e 360°. La linea PQ è orizzontale: P e Q hanno la stessa ordinata. A 270° vale −1 per entrambi, mentre i segmenti HP e FQ, segnati uguali, hanno lunghezza 1.
 
-Attenzione a non confondere le due figure. A sinistra vedi **dove si trova** P. A destra non c’è nessun punto che gira: c’è il **racconto** delle sue altezze. La strada orizzontale non è uno spazio percorso, sono i gradi.
+A 360° P è tornato in B. Sul grafico restano due campioni distinti a 0° e 360°. Qui il cursore tiene il giro dalla partenza. La [figura del solo punto](#/unit-circle/turning) legge invece la posizione.
 
-La curva si chiama **onda del seno**, o sinusoide: sopra ogni angolo α c’è sin α.
+La curva si chiama **onda del seno**, o sinusoide: sopra ogni giro α, espresso in gradi, c’è sin α.
 
 ## question what-shape
 zigzag: Una linea a zig-zag, con le punte
@@ -63,7 +67,9 @@ Seguiamo un giro. Da 0° a 90° P sale, e arriva in cima: 1. Da 90° a 180° sce
 
 E dopo? P ricomincia lo stesso giro, e la curva si ripete identica. Un altro giro, un’altra onda uguale.
 
-Per trovare tutti gli angoli con una certa altezza, immagina una linea orizzontale a quell’altezza. In un giro la curva la incontra di solito due volte: sono i due posti [allo specchio](#/unit-circle/mirrors).
+Porta il cursore a 360° e osserva l’intervallo chiuso da 0° a 360°. La curva incontra la linea media tre volte: a 0°, 180° e 360°. Sono tre campioni e due posizioni della ruota. Per contare ogni posizione una volta, includi 0° ed escludi 360°.
+
+Prova a immaginare altre linee orizzontali. A quota 1 c’è un solo punto, a quota 1,1 nessuno, e a quota 0,5 ce ne sono due, come nel [cerchio allo specchio](#/unit-circle/mirrors).
 
 ## question below
 A quanti gradi P è nel punto più basso?
@@ -77,7 +83,7 @@ title: Quanto si sale in un passo
 Due passi uguali di 30°: il primo da A a B, partendo da 0°; il secondo da C a D, fino alla cima.
 
 ### explain
-In orizzontale i due passi sono lunghi uguale. Ma GB, la salita del primo, è 0,5. KD, la salita del secondo, è 0,13: quasi quattro volte di meno.
+In orizzontale i due passi sono lunghi uguale. GB, la salita del primo, vale 1/2. KD vale 1 − √3/2, circa 0,134: poco più di un quarto della prima salita.
 
 La velocità della ruota è sempre la stessa. A cambiare è **quanto di quella velocità serve a salire**. All’inizio P va dritto in alto. Vicino alla cima va quasi solo di lato.
 
@@ -91,7 +97,7 @@ same: Uguale: la ruota gira sempre alla stessa velocità
 In quale di questi due passi l’altezza cresce di più?
 
 ### answer
-Nei primi 30°. Cresce di 0,5, mentre negli ultimi 30° cresce solo di 0,13.
+Nei primi 30°. Cresce di 0,5, mentre negli ultimi 30° cresce di 1 − √3/2, circa 0,13.
 
 ## section cosine
 title: L’onda del coseno
@@ -109,7 +115,7 @@ Sposta l’onda del seno a sinistra di 90° e finisce esattamente su quella del 
 
 **cos α = sin (α + 90°)**
 
-La ragione è nel cerchio. Se guardi la ruota con la testa piegata di un quarto di giro, «di lato» diventa «in alto».
+Ruota (x; y) di un quarto di giro in senso antiorario. Il nuovo punto è (−y; x): l’ordinata è la vecchia ascissa. Per questo la cima del seno a 90° corrisponde alla cima del coseno a 0°.
 
 ## question cosine-start
 zero: Dalla linea di mezzo, come il seno
@@ -124,26 +130,24 @@ Dalla cima. A 0° il punto è tutto a destra, e il coseno vale 1.
 ## section parts
 title: Tre modi di cambiarla
 
-La linea tratteggiata è l’onda del seno. L’altra si può cambiare in tre modi, uno per cursore. Provane **uno per volta**, e poi rimettilo a posto.
+La linea tratteggiata è l’onda del seno. Parti con h = 1, T = 360° e s = 0°. Prova un cursore per volta. In orizzontale qui c’è una variabile di riferimento x, graduata in gradi.
 
 ### names
 plain: seno
 
 ### explain
-**Altezza.** Dice quanto l’onda si allontana dalla linea di mezzo, sopra e sotto. Si chiama anche *ampiezza*. È come cambiare il raggio della ruota. Con altezza 0 la ruota è un punto, e l’onda è piatta.
+**Ampiezza h.** È la massima distanza dalla linea media. Con h = 0 la curva è piatta. Cambia T e s: ogni spostamento positivo ripete la linea piatta, quindi non esiste un periodo positivo minimo. Riporta h a 1 per vedere gli altri effetti.
 
-**Periodo.** Dice dopo quanti gradi l’onda ricomincia. È come cambiare la velocità della ruota: più va veloce, più il periodo è **corto**. Qui è facile sbagliarsi, perché un numero più grande dà un’onda più lenta.
+**Periodo T.** Con h > 0 misura la distanza orizzontale fra due cime consecutive. Raddoppia T e individua di nuovo la cima e la successiva: il tratto fra loro raddoppia. Nel [grafico del giro effettivo](#/waves/drawing) servono sempre 360° per un giro. Se l’asse fosse in minuti, una ruota più veloce avrebbe un periodo più corto in minuti.
 
-**Spostamento.** Dice quanto l’onda è spostata verso destra. È come partire da un altro punto della ruota. Con 360° di spostamento, e il periodo di 360°, l’onda torna su se stessa.
-
-Nessuno dei tre cambia il tipo di curva: resta sempre un punto che gira, visto di lato.
+**Spostamento s.** Segui l’incrocio in salita che inizialmente è sopra x = 0. Con s positivo si sposta verso destra di s unità dell’asse. Uno spostamento di un periodo riporta la curva su se stessa.
 
 ## question longer-period
 taller: Più alta
 stretched: Più allungata
 squeezed: Più fitta
 
-Il periodo dice dopo quanti gradi l’onda ricomincia. Se lo raddoppi, come diventa l’onda?
+Con ampiezza 1, se raddoppi T e lasci fermi gli altri cursori, come diventa l’onda?
 
 ### answer
 Più allungata: ci mette il doppio a ricominciare. L’altezza non cambia.
@@ -151,21 +155,21 @@ Più allungata: ci mette il doppio a ricominciare. L’altezza non cambia.
 ## section rule
 title: Una regola per tutte
 
-Chiamiamo h l’altezza dell’onda, T il periodo e s lo spostamento. Allora sopra x l’onda sta a
+Chiamiamo h l’ampiezza, T l’intervallo positivo di un ciclo e s lo spostamento orizzontale. T e s si misurano nelle stesse unità di x. Con h > 0, T è il periodo della curva. La formula è
 
 **y = h · sin (360° · (x − s) / T)**
 
 ### explain
 Leggiamola da dentro a fuori.
 
-**x − s**: quanta strada hai fatto da dove l’onda comincia. **Diviso T**: quanti giri sono, contando anche le parti di giro. **Per 360°**: quei giri, in gradi. **sin**: l’altezza a quell’angolo, con raggio 1. **Per h**: la stessa altezza, con il raggio giusto.
+**x − s**: lo spostamento con segno dall’incrocio in salita scelto, in x = s. **Diviso T**: quanti giri sono, contando anche le parti di giro. **Per 360°**: quei giri, in gradi. **sin**: l’altezza a quell’angolo, con raggio 1. **Per h**: la stessa altezza, con il raggio giusto.
 
 Controlliamo con un esempio: h = 2, T = 180°, s = 0. Sopra 45° abbiamo fatto 45/180 di giro, un quarto. Un quarto di giro è 90°, e sin 90° = 1. Quindi l’onda sta a 2, cioè in cima. Metti i cursori così e guarda.
 
-Il meno davanti a s può confondere. Un’onda spostata a **destra** di 90° fa a 90° quello che prima faceva a 0°. Per sapere che cosa fa adesso bisogna guardare **indietro** di 90°.
+Tieni h = 1 e s = 90°. Con T = 360° la curva in x = 0 ha ordinata −1. Con T = 180° nello stesso punto vale 0: gli stessi 90° sull’asse rappresentano frazioni diverse del ciclo. La fase aggiunta nell’argomento del seno è −360° × s/T. Per esplorare, usa i [cursori](#/waves/parts).
 
 ## question how-many
-Un’onda ha periodo 180°. Quante volte si ripete fra 0° e 720°?
+Una sinusoide di ampiezza positiva ha periodo 180°. Quante volte si ripete fra 0° e 720°?
 
 ### answer
 4, perché 720 diviso 180 fa 4.
@@ -173,12 +177,10 @@ Un’onda ha periodo 180°. Quante volte si ripete fra 0° e 720°?
 ## section sound
 title: Un suono
 
-Un suono è aria che si comprime e si allarga, tante volte al secondo. Se si disegna la pressione dell’aria nel tempo, nel caso più semplice viene un’onda come queste.
+Per un tono ideale, disegna la variazione della pressione intorno al suo valore medio. In orizzontale misura il tempo in secondi. Anche periodo T e spostamento s si misurano in secondi.
 
 ### explain
-Quello che senti si legge nell’onda. Se il periodo è più **corto**, l’aria vibra più volte al secondo: la frequenza è più alta, e senti una nota più **acuta**.
-
-Qui in orizzontale c’è il tempo, non un angolo. Ma la regola è la stessa: un periodo è un giro completo.
+Un ciclo ogni T secondi dà la **frequenza** 1/T cicli al secondo, cioè hertz. Un periodo più corto dà una frequenza più alta e, per il tono ideale, una nota più acuta.
 
 ## question louder
 height: L’altezza dell’onda

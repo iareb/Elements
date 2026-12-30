@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**20 of 49 reviewed, 16 revised, 29 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`.
+**20 of 49 reviewed and revised, 29 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -27,13 +27,13 @@
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the Foundations, Triangles, Parallels Pythagoras and Goniometry work packages, their checks and the scope of pilots D01–D06. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the Foundations, Triangles, Parallels, Pythagoras and Goniometry work packages, their checks and the scope of pilots D01–D06. Use the sheets for baseline evidence and acceptance cases.
 
-## Goniometry review · repairs open
+## Revisions in Goniometry
 
-[Work packages](implementation.md#goniometry-work-packages) cover 23 findings (11 high, 10 medium, 2 low). First fix signed turns and heights, the exact rounding task and the exceptional positions. The [D06 proposal](implementation.md#d06-position-and-turn) connects position, turn and graph input for M11. Keep the existing development order.
+[Work packages](implementation.md#goniometry-work-packages) record repairs for 23 findings. The [D06 pilot](implementation.md#d06-position-and-turn) links position, directed turn, ordinary opening and graph input. Learner evidence is pending.
 
-A reduced-motion Chrome pass opened all 43 section and proof addresses at 375 × 812 and 1366 × 768. No page-width overflow or essential text below the viewport was detected at rest. The two-decimal task accepted 0,98 in both layouts. The checks leave label overlap, assistive technology, real devices, historical corroboration and learner observations open.
+The baseline opened all 43 section and proof addresses at both reference sizes. In the revised reader four representative sections fit horizontally at both sizes in the three layout settings. Keyboard and pointer reach the halfway coordinates and the rounding question rejects 0,98. Physical touch, assistive technology and learner trials remain open.
 
 ## Revisions in Pythagoras
 

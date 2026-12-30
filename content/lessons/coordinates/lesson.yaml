@@ -19,6 +19,12 @@ entries:
     sources:
       - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
 
+  - id: distance-formula
+    kind: proposition
+    target: distance
+    sources:
+      - { source: openstax-algebra, at: { it: '§ 2.1' }, register: F-128 }
+
 scenes:
   place:
     space: euclidean
@@ -26,7 +32,7 @@ scenes:
     axes: { shows: [0, 0, 6, 5] }
     points:
       O: { at: [0, 0] }
-      P: { at: [4, 2], movable: true, step: 1 }
+      P: { at: [4, 2], movable: true, step: 0.5 }
     objects: &feet
       H: { corner: [O, P] }
       K: { corner: [P, O] }
@@ -119,6 +125,7 @@ sections:
       - { read: { 'x₂ − x₁': 'x.B - x.A', 'y₂ − y₁': 'y.B - y.A' } }
     questions:
       - { id: steps, number: { answer: 5 } }
+      - { id: backwards, number: { answer: -5 } }
   - id: distance
     kind: statement
     level: 3
@@ -159,8 +166,7 @@ sections:
   - id: descartes
     kind: note
     level: 2
-    sources:
-      - { source: sep-descartes, at: { it: 'introduzione e § 3.1' }, register: F-129 }
+    register: [F-128, V-93]
   - id: ticket
     kind: return
     level: 1

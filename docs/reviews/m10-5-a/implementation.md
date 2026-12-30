@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, the Parallels review records `2d8b515`, and Pythagoras records `7eb6345`. The tables record the repairs. D01–D05 are limited pilots pending learner evidence. Goniometry records `e52e15e`. Its repairs and D06 are proposed.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345` and Goniometry records `e52e15e`. The tables record the repairs. D01–D06 are limited pilots pending learner evidence.
 
 ## Reading and updating this document
 
@@ -12,19 +12,19 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 ## Goniometry work packages
 
-**Open.** Use the four sheets for the individual reproduction cases. Preserve direct entry, unassisted predictions and the existing step addresses. Recheck P5 for F-129, F-131, F-132 and F-136. Withhold unsupported attributions while keeping the mathematical activity accessible.
+**Implemented.** The four review sheets preserve the original observations and independent tasks. The edits preserve the addresses and add direct entries for the sine difference, the distance formula and frequency. The former history sections now illustrate an equation, a half chord and a chord. F-129, F-131, F-132 and F-136 retain the source notes with reserve.
 
-| Order and findings | Smallest change to try | Acceptance evidence |
+| Order and findings | Change and addresses | Acceptance evidence |
 |---|---|---|
-| 1 · [Angle addition](angle-sum.md) AS1–6 | Name signed coordinates and absolute lengths. Remove the misleading smaller-angle label, cover collapsed triangles and show the two algebraic transitions. Match the answer policy to the requested precision and index the sine difference. | Check 30° − 75°, 330° − 30°, equal and opposite endpoints and a negative final ordinate. At two decimals accept 0.97 alone among adjacent hundredths. |
-| 2 · [Unit circle](unit-circle.md) UC1–7 | Supply the exact-value arguments and first clockwise action. Compare the mirror extremes, state the wheel start, hide the half before asking and resolve the history reserve. | Explain 60° without a readout. Try a fixed mirror point, a negative expression and both possible cabin heights. |
-| 3 · [Coordinates](coordinates.md) XY1–5 | Introduce the frame and axis vocabulary. Try step 0.5 in the first scene only. Keep the integer search on the circumference. Ask for the reverse displacement. | Reach the halfway example by touch and keyboard. Compare distances after reversal and rescaling. Account for all twelve lattice points. |
-| 4 · [Waves](waves.md) W1–5 | Identify the horizontal variable before varying T. Name the shift in those units. Explain h = 0 and the interval endpoints. Mark the approximate rise. | Compare two wheel speeds at the same time and the same angle. Change T and s on a flat trace, then restore h = 1. |
-| 5 · D06 | Test the short comparison below before extending the interface. | Record whether learners can recover the endpoint, turn and sign separately. |
+| 1 · [Angle addition](angle-sum.md) AS1–6 | `two-turns` compares starts of equal ordinate. `proof/again` reads the signed turn and the ordinate. `turn-back` permits coincident endpoints and explains both collapsed cases. `others` expands the substitutions and `two-clicks` rounds the exact expression. | Before the repair EOR read 45° at 30° − 75°, coincident endpoints were blocked and three adjacent hundredths passed. Tests keep both chord lengths equal at those fixtures and at opposite points. The reader displayed −45° and −0.71, rejected 0.98 and accepted 0.97. |
+| 2 · [Unit circle](unit-circle.md) UC1–7 | `turning` compares position and travel and introduces a clockwise action. `sixty` and `forty-five` derive the special values. `mirrors` counts fixed extrema, `wheel` specifies the start and tests reversal, and `words` shows a half chord. | On direct arrival the 60° question withheld measurements until the answer. The tests cover the midpoint lengths and both fixed mirror points, the 320° position and the negative ordinate in the diagonal reflection. The wheel examples give 17 m and 7 m. |
+| 3 · [Coordinates](coordinates.md) XY1–5 | `two-numbers` sets perpendicular axes and a common unit, reads the names and uses 0.5 steps. `difference` asks for the return move. `distance` describes aligned and coincident cases and compares scales. `a-rule` counts the boundary points. | The baseline snapped (4.5, 2) to (5, 2). Keyboard and pointer reached (4.5, 2) at 375 × 812. Tests preserve integer snapping in the circle search, count all twelve points and confirm equal forward and reverse distances. The mixed-scale illustration gives √52 m. |
+| 4 · [Waves](waves.md) W1–5 | `situation` compares the two speeds in time and angle. `drawing` retains both graph endpoints and `reading` names the counting interval. `parts` keeps the constant trace and `rule` relates shift to phase. `steps` gives the exact rise. | The reader reached 360° and zero ordinate. With h = 0, the controls still changed T and s and restored h to 1. Tests check flat samples, the two phase values at x = 0 and both signed extrema for h = 2. |
+| 5 · D06 | `unit-circle/turning`, `waves/drawing` and `angle-sum/proof/again` connect endpoint, accumulated turn, unsigned opening and signed ordinate. | The separate coordinates and readings hold at the review fixtures. The unaided transfer prompt awaits learner evidence. |
 
 ## D06 Position and turn
 
-**Proposed · UC1, UC3–4, W1, W4, AS2.** Can a learner distinguish an endpoint, a directed turn and an unsigned opening? Start with two existing activities. Preserve the immediate definitions in Consulta.
+**Implemented as an editorial pilot · UC1, UC3–4, W1, W4, AS2.** The comparison uses the existing figures and controls. The direct definitions remain available in Consulta. Adoption awaits the unaided endpoint and clockwise eighth-turn tasks.
 
 1. In `unit-circle/turning`, mark E. Ask what a still picture at E reveals about the number of completed revolutions. The current scene gives the position angle in [0°, 360°). It cannot reconstruct the journey.
 2. In `waves/drawing`, use the existing slider at 0°, 90°, 270° and 360°. At the last stop the point returns to B while the graph keeps two separate samples at its ends. Name t as the turn from the start. Read the sign of the ordinate separately from the vertical segment length.
@@ -210,4 +210,4 @@ Return a short before-and-after example, a reproducible test or screenshot, outs
 
 The Foundations implementation passed the project checks with 554 tests. The Triangles pass checked all 49 lessons, 559 tests and the production build. The Parallels pass checked types, lint, formatting, all 49 lessons, 564 tests and the production build. Pythagoras passed the project checks, all 49 lessons, 573 tests and the production build. Its dependency map now includes I.32 as the nearest prerequisite for I.47 together with measuring. The direct links to the parallel criteria remain available through the citations.
 
-The local preview timed out in these passes, including a desktop browser retry at the IPv4 loopback address for Pythagoras. Viewport and theme checks, keyboard and touch behaviour, focus and reduced motion remain to be verified for the revised reader. Learner adoption checks are pending separately.
+The local preview timed out during those four passes. Goniometry passed the project checks, all 49 lessons, 582 tests and the production build. Its local preview was reachable. Four revised sections fit horizontally at both reference sizes in the three layout settings. Live checks also covered the coordinate half step by keyboard and pointer, the 60° reveal, the signed −45° reading, both rounded replies and the wave sliders. The wider layout and theme matrix, physical touch, assistive technology and learner adoption remain open.
