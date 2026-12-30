@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the two entries open the sections that define them |
+| 16 | Meaning before use (P12) | Review open. Move from a cell to a point in `two-numbers` and from signed moves to lengths in `difference` and `distance`. Independently reverse the lighthouse trip and use its scale. [Review and task](../../../docs/reviews/m10-5-a/coordinates.md) |

@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the three entries open the sections that define or show them |
+| 16 | Meaning before use (P12) | Review open. Turn from E in `turning`, read signed coordinates in `definition` and reflect in `mirrors`. Independently locate the cabin at 6 m and explain the alternative position. [Review and task](../../../docs/reviews/m10-5-a/unit-circle.md) |
