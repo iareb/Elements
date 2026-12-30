@@ -1230,21 +1230,22 @@ F-151:
 
 F-152:
   claim: >-
-    The tangent came from shadows and was not at first associated with angles; the first known tables of shadows were made by Arabic mathematicians around 860. Thomas Fincke was the first to use the name tangent, in 1583. One source only.
+    MacTutor discusses historical shadow tables and credits Fincke with the name tangent (1583). The lesson uses a geometric shadow task. The dating and priority claims are retained here with reserve.
   status: checked-with-reserve
   sources:
     - { source: mactutor-trigonometry, at: 'the paragraphs on the tangent' }
 
 F-153:
   claim: >-
-    II.12 and II.13: the square on the side opposite an obtuse angle exceeds the squares on the other two, and the one opposite an acute angle falls short of them, by twice the rectangle contained by one of the two sides and the piece cut off by the perpendicular. Euclid uses II.4 or II.7, and I.47. Heath reports a proof after the manner of I.47, with the squares cut by the perpendiculars into rectangles equal in pairs, from Gregory of St Vincent (1647).
+    II.12 and II.13: the square on the side opposite the obtuse angle exceeds the squares on the other two, and the one opposite the acute angle falls short of them, by twice the rectangle contained by one of the two sides and the piece cut off by the perpendicular. Euclid uses II.4 or II.7, and I.47.
+  note: Heath attributes the later three-square proof to Gregory of St Vincent (1647). The lesson describes the argument and its relation to I.47. The attribution awaits corroboration.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'II.12 and II.13 with their notes, pp. 403–408' }
 
 F-154:
   claim: >-
-    Law of cosines: a² = b² + c² − 2bc cos α. With A in the origin and c along the axis, C is (b cos α, b sin α); the distance formula and cos² + sin² = 1 give it for every angle.
+    Law of cosines: a² = b² + c² − 2bc cos α. With A at the origin and c along the positive axis, C has abscissa b cos α and ordinate b sin α above the axis or −b sin α below it. The distance formula and cos² + sin² = 1 give the same squared distance in either orientation.
   status: checked
   sources:
     - { source: openstax-precalculus, at: 'section 8.2' }
@@ -1259,14 +1260,14 @@ F-155:
 
 F-156:
   claim: >-
-    III.20: the angle at the centre is double of the angle at the circumference on the same arc, proved with I.5 and I.32, in two cases. III.21: angles in the same segment are equal, from III.20. III.22: the opposite angles of a quadrilateral in a circle are equal to two right angles, from I.32 and III.21.
+    III.20: the central sweep on the arc excluding the inscribed vertex is twice the inscribed angle, including when the sweep is reflex. Apply I.5 and I.32 and add or subtract the doubles. III.21: interior points of the same arc subtend equal angles. III.22: opposite angles of a cyclic quadrilateral are supplementary.
   status: checked
   sources:
     - { source: heath-1908-2, at: 'Book III, Props. 20–22, pp. 46–52' }
 
 F-157:
   claim: >-
-    IV.5: a circle can be circumscribed about any triangle, its centre being where the perpendiculars through the midpoints of two sides meet. The centre falls inside when the angles are acute, on a side when one is right, outside when one is obtuse.
+    IV.5: three distinct noncollinear points have a unique circumcircle. Its centre is where two perpendicular bisectors meet. Equal radii imply membership on both bisectors, and membership implies equal radii. The centre is inside an acute triangle, at the hypotenuse midpoint of a right triangle, outside an obtuse triangle.
   status: checked
   sources:
     - { source: heath-1908-2, at: 'Book IV, Prop. 5, pp. 88–90' }
@@ -1281,7 +1282,7 @@ F-158:
 
 F-159:
   claim: >-
-    Ptolemy knew the law of sines, in terms of chords. One source only.
+    MacTutor attributes a chord form of the law of sines to Ptolemy. The lesson keeps the mathematical construction and leaves the attribution pending corroboration.
   status: checked-with-reserve
   sources:
     - { source: mactutor-trigonometry, at: 'the paragraphs on Ptolemy' }
@@ -2208,17 +2209,17 @@ V-109:
 
 V-110:
   claim: >-
-    In a right triangle with an angle of 45°, the opposite side over the hypotenuse is always 0.71 in the plane; on the sphere it falls as the triangle grows, in the hyperbolic plane it grows towards 1.
+    In the Euclidean right triangle with a 45° angle, the opposite leg divided by the hypotenuse is √2/2. Across the authored tracks the ratio falls on the sphere and rises in the hyperbolic plane.
   status: checked
   how: >-
-    sin a = sin c sin 45° gives a / c = 0.71 for a small c and 0.5 for c = 90°; sinh a = sinh c sin 45° gives, for a large c, a = c + ln(sin 45°), and a / c tends to 1. The three relations are checked on 1,000 figures by pnpm lessons.
+    The endpoint comparisons are approximately 0.7071 → 0.7071 in the plane, 0.7052 → 0.5269 on the sphere and 0.7169 → 0.8996 in the disk. The three identities are checked on seeded figures by pnpm lessons.
 
 V-111:
   claim: >-
-    From 20 m, with the eyes at 1.6 m and the top seen at 40° above the horizontal, a bell tower is 18.4 m high.
+    From 20 m on level ground, with eyes at 1.6 m and the top seen at 40° above the horizontal, a bell tower is 18.4 m high to the nearest tenth.
   status: checked
   how: >-
-    tan 40° = 0.8391, and 20 × 0.84 + 1.6 = 18.4.
+    20 × tan 40° + 1.6 is about 18.382 m. Using tan 40° ≈ 0.84 also gives 18.4 m at the requested precision.
 
 V-112:
   claim: >-
@@ -2236,10 +2237,10 @@ V-113:
 
 V-114:
   claim: >-
-    With AB = 100 m and angles of 105° in A and 45° in B, AC is 142 m with sin 45° taken as 0.71.
+    With AB = 100 m and angles of 105° in A and 45° in B, AC is 100√2 m, or 141 m to the nearest metre.
   status: checked
   how: >-
-    The third angle is 30°; 100 / 0.5 = 200, and 200 × 0.71 = 142 (141.4 with more digits).
+    The third angle is 30°, giving diameter 100 / (1/2) = 200 m. Multiply by √2/2 and round at the end. Rounding the sine to 0.71 first yields 142 m instead.
 
 V-115:
   claim: >-

@@ -332,12 +332,12 @@ Il quadrato sul lato di fronte a un angolo acuto è più piccolo della somma deg
 ## ref prop.III.20
 title: Proposizione III.20 · L’angolo al centro
 
-In un cerchio, se un arco è visto dal centro e da un punto della circonferenza, l’angolo al centro è il doppio dell’altro.
+Dati due estremi distinti e un terzo punto A della circonferenza, considera l’arco fra gli estremi che esclude A. L’angolo al centro che percorre quell’arco è il doppio dell’angolo in A.
 
 ## ref prop.III.21
 title: Proposizione III.21 · Angoli sullo stesso arco
 
-In un cerchio, gli angoli che vedono la stessa corda da punti dello stesso arco sono uguali.
+Una corda con estremi distinti divide la circonferenza in due archi. Da qualunque punto interno a uno stesso arco, la corda si vede sotto lo stesso angolo.
 
 ## ref prop.III.22
 title: Proposizione III.22 · Quattro punti su un cerchio
@@ -352,7 +352,7 @@ Se unisci un punto della circonferenza, distinto dai due estremi di un diametro,
 ## ref prop.IV.5
 title: Proposizione IV.5 · Il cerchio per tre vertici
 
-Attorno a ogni triangolo si può descrivere un cerchio che passa per i tre vertici.
+Per tre punti distinti e non allineati passa un solo cerchio. Il centro è l’intersezione degli assi di due lati del triangolo.
 
 ## ref prop.V.7
 title: Proposizione V.7

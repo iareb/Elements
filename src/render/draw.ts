@@ -710,6 +710,14 @@ export function draw<P>(
         break
       }
       case 'angle': {
+        if (v.onCircle) {
+          const vertex = place(v.vertex)
+          const from = place(v.from)
+          const to = place(v.to)
+          const radius = Math.hypot(from.x - vertex.x, from.y - vertex.y)
+          stroke(arc(vertex, from, to, radius, v.degrees), `${name}-arc`)
+          break
+        }
         const a = angleOf(name)
         if (!a) break
         // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs. A right

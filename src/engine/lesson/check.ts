@@ -325,8 +325,11 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       need(p, def.reached.wave, ['graph'], 'the wave')
       if (typeof def.reached.at === 'string') needCount(p, def.reached.at)
     } else if ('angle' in def) {
-      def.angle.forEach((n, i) => need(p, n, i === 1 ? ['point'] : ['point', 'ideal'], 'the point'))
-      if (def.whole) planeOnly(p, `${name}: an angle counted all the way round`)
+      def.angle.forEach((n, i) =>
+        need(p, n, i === 1 || def.excluding ? ['point'] : ['point', 'ideal'], 'the point'),
+      )
+      if (def.whole || def.excluding) planeOnly(p, `${name}: an angle counted all the way round`)
+      if (def.excluding) need(p, def.excluding, ['point'], 'the point outside the arc')
     } else {
       def.polygon.forEach((n) => need(p, n, ['point', 'ideal'], 'the vertex'))
       if (ideals(def.polygon) > 0 && def.polygon.length !== 3)

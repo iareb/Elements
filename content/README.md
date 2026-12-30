@@ -204,6 +204,8 @@ points:
   Q: { at: [1, 0], movable: true, on: c, step: 5 } # bound to a circle, jumps by 5°
 objects:
   EOP: { angle: [E, O, P], whole: true } # how far E turns to the left to reach P, up to 360°
+  intercepted: { angle: [B, O, C], excluding: A } # trace and measure the arc BC that leaves out A
+  BCD: { angle: [B, C, D], right: true, distinct: true } # omit the angle if any two points coincide
 ```
 
 With `degrees` the axis across is in degrees, so many for each unit of the drawing, and it can hold waves: the height times the sine, with a period and a shift. Each number can be a count, moved with a slider when it says what it is (`as`):

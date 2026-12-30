@@ -261,6 +261,10 @@ export const objectDef = z.union([
      * 360°, and not the smaller of the two angles between them
      */
     whole: z.literal(true).optional(),
+    /** In the plane: select and draw the arc between the ends that excludes this point on the circle. */
+    excluding: objectName.optional(),
+    /** Omit the angle when two of its three points coincide. */
+    distinct: z.literal(true).optional(),
     role,
   }),
   /**

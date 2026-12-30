@@ -59,6 +59,170 @@ function edit(text: string, from: string, to: string): string {
 
 const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'))!
 
+describe('trigonometry review examples', () => {
+  const sceneFor = (id: string, scene: string) => load().lessons.get(id)!.def.scenes![scene]!
+  const run = (id: string, name: string, moves: Record<string, ReturnType<typeof point>> = {}) => {
+    const scene = sceneFor(id, name)
+    const result = evaluate(E, scene, { ...defaultPositions(E, scene), ...moves })
+    if (!result.ok) throw new Error(result.reason)
+    return result
+  }
+  const polar = (degrees: number, radius = 2) =>
+    point(
+      radius * Math.cos((degrees * Math.PI) / 180),
+      radius * Math.sin((degrees * Math.PI) / 180),
+    )
+
+  it('keeps the sine at 0.6 across the scale activity and the unit-radius proof', () => {
+    const grow = sceneFor('right-triangle', 'grow')
+    for (const k of [5, 10, 20]) {
+      const positions = { ...defaultPositions(E, grow), B: point(3, 2.25) }
+      const scaled = evaluate(E, withCounts(grow, { k }), positions)
+      expect(scaled.ok).toBe(true)
+      if (!scaled.ok) continue
+      expect(sizeOf(scaled.figure, 'BC')! / sizeOf(scaled.figure, 'AB')!).toBeCloseTo(0.6, 9)
+      expect(sizeOf(scaled.figure, 'DE')! / sizeOf(scaled.figure, 'AD')!).toBeCloseTo(0.6, 9)
+    }
+    const { figure } = run('right-triangle', 'inside', { B: point(2, 1.5) })
+    expect(sizeOf(figure, 'OB')).toBeCloseTo(2.5, 9)
+    expect(sizeOf(figure, 'HP')).toBeCloseTo(0.6, 9)
+    expect(sizeOf(figure, 'OH')).toBeCloseTo(0.8, 9)
+    expect(
+      sizeOf(run('right-triangle', 'inside', { B: point(0.4, 0.2) }).figure, 'OB'),
+    ).toBeLessThan(1)
+    const tangent = load().lessons.get('right-triangle')!.texts.it.blocks.get('entry tangent')!.body
+    expect(tangent).toContain('per ogni metro in orizzontale')
+    expect(tangent).toContain('2 : 5 = 0,4')
+  })
+
+  it('keeps ordinates signed and treats a zero horizontal difference as vertical distance', () => {
+    for (const y of [-1, 1]) {
+      const { figure } = run('cosines', 'axes', { C: point(2, y) })
+      const direction = sizeOf(figure, 'direction')!
+      expect(sizeOf(figure, 'AC')! * Math.sin((direction * Math.PI) / 180)).toBeCloseTo(y, 9)
+      expect(sizeOf(figure, 'BC')! ** 2).toBeCloseTo(10, 9)
+    }
+    const vertical = run('cosines', 'axes', { C: point(5, 2) })
+    expect(vertical.figure.has('CSB')).toBe(false)
+    expect(sizeOf(vertical.figure, 'BC')).toBe(2)
+    expect(sizeOf(run('cosines', 'axes', { C: point(6, 2) }).figure, 'SB')).toBe(1)
+    expect(sizeOf(run('cosines', 'axes', { C: point(0, 3) }).figure, 'BAC')).toBe(90)
+    expect(sizeOf(run('cosines', 'axes', { C: point(-2, 3) }).figure, 'BC')! ** 2).toBeCloseTo(
+      58,
+      9,
+    )
+    const { figure } = run('cosines', 'acute')
+    for (const [region, area] of [
+      ['BP', 10],
+      ['BR', 10],
+      ['CP', 15],
+      ['CQ', 15],
+      ['AR', 4.24],
+      ['AQ', 4.24],
+    ] as const)
+      expect(sizeOf(figure, region)).toBeCloseTo(area, 9)
+  })
+
+  it('selects the intercepted sweep independently of the inscribed angle, including reflex and semicircle cases', () => {
+    for (const [at, angle, sweep] of [
+      [90, 60, 120],
+      [180, 60, 120],
+      [30, 60, 120],
+      [270, 120, 240],
+    ] as const) {
+      const { figure } = run('sines', 'arc', { A: polar(at) })
+      expect(sizeOf(figure, 'BAC')).toBeCloseTo(angle, 9)
+      expect(sizeOf(figure, 'intercepted')).toBeCloseTo(sweep, 9)
+      if (at === 30) expect(figure.has('BOF')).toBe(false)
+    }
+    for (const A of [point(0, 2), point(0, -2)]) {
+      const { figure } = run('sines', 'arc', { A, B: point(-2, 0), C: point(2, 0) })
+      expect(sizeOf(figure, 'BAC')).toBeCloseTo(90, 9)
+      expect(sizeOf(figure, 'intercepted')).toBeCloseTo(180, 9)
+    }
+    const opposite = run('sines', 'opposite-arcs').figure
+    expect(sizeOf(opposite, 'BAC')).toBeCloseTo(120, 9)
+    expect(sizeOf(opposite, 'BDC')).toBeCloseTo(60, 9)
+    for (const at of [220, 245, 270, 295, 320]) {
+      const { figure } = run('sines', 'opposite-arcs', { A: polar(at) })
+      expect(sizeOf(figure, 'BAC')! + sizeOf(figure, 'BDC')!).toBeCloseTo(180, 9)
+      expect(sizeOf(figure, 'intercepted')! + sizeOf(figure, 'other')!).toBeCloseTo(360, 9)
+    }
+    for (const at of [350, 45, 90, 135, 200]) {
+      const { figure } = run('sines', 'running', { A: polar(at) })
+      expect(sizeOf(figure, 'BAC')).toBeCloseTo(60, 9)
+    }
+    expect(run('sines', 'opposite-arcs', { A: point(0, 2) }).blockedSide).toBe(true)
+  })
+
+  it('keeps the diameter and zero-chord readings when auxiliary angles disappear', () => {
+    const B = point(-2, 0)
+    const C = point(2, 0)
+    const collapsed = run('sines', 'diameter', { A: point(0, 2), B, C })
+    expect(collapsed.degenerate).toBeUndefined()
+    expect(collapsed.figure.has('BCD')).toBe(false)
+    expect(collapsed.figure.has('BDC')).toBe(false)
+    expect(sizeOf(collapsed.figure, 'BD')).toBeCloseTo(4, 9)
+    expect(sizeOf(collapsed.figure, 'BAC')).toBeCloseTo(90, 9)
+    const sameVertex = run('sines', 'diameter', { A: C, B, C: point(0, -2) }).figure
+    expect(sizeOf(sameVertex, 'BAC')).toBeCloseTo(sizeOf(sameVertex, 'BDC')!, 9)
+    for (const P of [point(1, 0), point(-1, 0)]) {
+      const { figure } = run('sines', 'chord', { P })
+      expect(sizeOf(figure, 'PR')).toBeCloseTo(0, 9)
+      expect(figure.has('PAR')).toBe(false)
+      expect(figure.has('intercepted')).toBe(false)
+    }
+    const recovered = run('sines', 'chord', { P: polar(-120, 1) }).figure
+    expect(sizeOf(recovered, 'PR')).toBeCloseTo(Math.sqrt(3), 9)
+    expect(sizeOf(recovered, 'PAR')).toBeCloseTo(120, 9)
+    expect(sizeOf(recovered, 'intercepted')).toBeCloseTo(240, 9)
+  })
+
+  it('checks a right triangle, aligned inputs, and the final rounded river distance', () => {
+    const { figure } = run('sines', 'corners', { A: point(0, 3), B: point(0, 0), C: point(4, 0) })
+    expect(figure.get('O')).toMatchObject({ kind: 'point', at: point(2, 1.5) })
+    expect(sizeOf(figure, 'OA')).toBe(2.5)
+    expect(
+      run('sines', 'corners', { A: point(1, 0), B: point(0, 0), C: point(4, 0) }).degenerate,
+    ).toBe('keep-last-valid')
+    const question = load()
+      .lessons.get('sines')!
+      .def.sections.find((s) => s.id === 'across-the-river')!.questions![0]!
+    if (!('number' in question)) throw new Error('Expected the distance question')
+    expect(judgeNumber(question, {}, Math.round(100 * Math.sqrt(2))).correct).toBe(true)
+    expect(judgeNumber(question, {}, 200 * 0.71).correct).toBe(false)
+  })
+
+  it('distinguishes the raw and curved sine rules on a scalene triangle in either space', () => {
+    const radians = (degrees: number) => (degrees * Math.PI) / 180
+    for (const name of ['sphere', 'disk']) {
+      const scene = sceneFor('sines', name)
+      const space = spaceOf(scene.space)
+      const ratios = (example: string) => {
+        const result = evaluate(space, scene, defaultPositions(space, scene, example))
+        if (!result.ok || result.degenerate) throw new Error('Expected a valid triangle')
+        return [
+          ['BC', 'BAC'],
+          ['CA', 'ABC'],
+          ['AB', 'ACB'],
+        ].map(([side, angle]) => {
+          const length = sizeOf(result.figure, side!)!
+          const sine = Math.sin(radians(sizeOf(result.figure, angle!)!))
+          return {
+            raw: length / sine,
+            adjusted: (name === 'sphere' ? Math.sin(length) : Math.sinh(length)) / sine,
+          }
+        })
+      }
+      const scalene = ratios('scalene')
+      expect(scalene[0]!.raw).not.toBeCloseTo(scalene[1]!.raw, 4)
+      for (const ratio of scalene) expect(ratio.adjusted).toBeCloseTo(scalene[0]!.adjusted, 9)
+      const equilateral = ratios('equilateral')
+      for (const ratio of equilateral) expect(ratio.raw).toBeCloseTo(equilateral[0]!.raw, 9)
+    }
+  })
+})
+
 describe('the content', () => {
   it('loads with no problems, its lessons in the order of the path, not of their folders', () => {
     const content = load()

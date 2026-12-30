@@ -37,7 +37,16 @@ export type Value<P> =
   /** A horocycle or an equidistant of the hyperbolic plane */
   | { kind: 'cycle'; cycle: Cycle }
   /** The angle from-vertex-to, in degrees, in [0, 180]; or, when whole, how far the first side turns to the left, in [0, 360) */
-  | { kind: 'angle'; vertex: P; from: P; to: P; degrees: number; right?: true; whole?: true }
+  | {
+      kind: 'angle'
+      vertex: P
+      from: P
+      to: P
+      degrees: number
+      right?: true
+      whole?: true
+      onCircle?: true
+    }
   /**
    * A wave: its point at so many degrees, how many are drawn, and two corners of the room it
    * takes at its longest and highest, so that the view keeps still while it grows
@@ -644,11 +653,20 @@ export function evaluate<P>(
     } else if ('angle' in def) {
       const v = pointOf(def.angle[1])
       if (v === undefined) continue
-      const [a, b] = [wayOf(def.angle[0], v), wayOf(def.angle[2], v)]
+      let [a, b] = [wayOf(def.angle[0], v), wayOf(def.angle[2], v)]
       if (a === undefined || b === undefined) continue
+      const close = (p: P, q: P) => space.distance(p, q) < DEGENERATE_EPSILON
+      if ((def.distinct || def.excluding) && (close(a, v) || close(b, v) || close(a, b))) continue
+      if (def.excluding) {
+        const outside = pointOf(def.excluding)
+        if (outside === undefined || close(outside, a) || close(outside, b)) continue
+        // The counterclockwise arc from a to b sits on the right of the directed chord.
+        if (space.side(a, b, outside) < 0) [a, b] = [b, a]
+      }
       const smaller = (space.angle(v, a, b) * 180) / Math.PI
       if (!Number.isFinite(smaller)) continue
-      const degrees = def.whole && space.side(v, a, b) < 0 ? 360 - smaller : smaller
+      const whole = def.whole || def.excluding
+      const degrees = whole && space.side(v, a, b) < 0 ? 360 - smaller : smaller
       figure.set(name, {
         kind: 'angle',
         vertex: v,
@@ -656,7 +674,8 @@ export function evaluate<P>(
         to: b,
         degrees,
         ...(def.right && { right: true }),
-        ...(def.whole && { whole: true }),
+        ...(whole && { whole: true }),
+        ...(def.excluding && { onCircle: true }),
       })
     } else if ('wave' in def) {
       const { to, height, period, shift } = def.wave

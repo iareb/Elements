@@ -1493,6 +1493,14 @@
                       "type": "boolean",
                       "const": true
                     },
+                    "excluding": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                    },
+                    "distinct": {
+                      "type": "boolean",
+                      "const": true
+                    },
                     "role": {
                       "type": "string",
                       "enum": [

@@ -95,6 +95,10 @@ scenes:
       AQ: { polygon: [A, M, Q, H] }
       ABD: { polygon: [A, B, D] }
       FBC: { polygon: [F, B, C] }
+      ACE: { polygon: [A, C, E] }
+      BCK: { polygon: [B, C, K] }
+      CAG: { polygon: [C, A, G] }
+      BAH: { polygon: [B, A, H] }
       # ABD after a quarter of a turn about B, with corners of its own
       X: { turn: { point: A, around: B, by: 90 } }
       Y: { along: { from: B, direction: [B, C], times: 0 } }
@@ -150,11 +154,12 @@ scenes:
       AC: { segment: [A, C] }
       BC: { segment: [B, C] }
       BAC: { angle: [B, A, C] }
+      direction: { angle: [B, A, C], whole: true }
       S: { corner: [A, C] }
       CS: { segment: [C, S], role: auxiliary }
       AS: { segment: [A, S] }
       SB: { segment: [S, B] }
-      CSB: { angle: [C, S, B], right: true }
+      CSB: { angle: [C, S, B], right: true, distinct: true }
     degenerate:
       - { when: { collinear: [A, B, C] }, response: keep-last-valid }
 
@@ -225,7 +230,7 @@ sections:
       - { values: [BAC] }
       - { read: { 'AB² + AC²': 'AB^2 + AC^2', 'BC²': 'BC^2' } }
     questions:
-      - { id: opened, choose: [less, equal, more], answer: more, reveal: figure }
+      - { id: opened, choose: [less, equal, more], answer: more, reveal: measures }
     register: [F-85]
   - id: acute
     kind: proof
@@ -254,6 +259,7 @@ sections:
           - { equal: [BP, BR] }
           - { identity: 'ABD = FBC' }
           - { identity: 'ABD = BP / 2' }
+          - { identity: 'FBC = BR / 2' }
       - id: other-pairs
         acts:
           - show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
@@ -266,6 +272,10 @@ sections:
         measure:
           - { equal: [CP, CQ] }
           - { equal: [AR, AQ] }
+          - { identity: 'ACE = CP / 2' }
+          - { identity: 'BCK = CQ / 2' }
+          - { identity: 'CAG = AR / 2' }
+          - { identity: 'BAH = AQ / 2' }
       - id: what-is-left
         show: [AB, BC, AC, BD, DE, CE, BF, FG, GA, AH, HK, CK, AP, BQ, CR]
         equal: [[BP, BR], [CP, CQ], [AR, AQ]]
@@ -318,7 +328,8 @@ sections:
         measure:
           - { coordinates: [C] }
           - { identity: 'x.C = AC * cos(BAC)' }
-          - { identity: 'y.C^2 = (AC * sin(BAC))^2' }
+          - { identity: 'y.C = AC * sin(direction)' }
+          - { identity: 'abs(y.C) = AC * sin(BAC)' }
       - id: distance
         show: [A, B, C, S, AB, AC, BC, CS, SB, CSB]
         parts: [[CS], [SB]]
@@ -387,4 +398,4 @@ sections:
     level: 3
     questions:
       - { id: how-far, number: { answer: 7 } }
-    register: [V-113]
+    register: [V-113, F-44]

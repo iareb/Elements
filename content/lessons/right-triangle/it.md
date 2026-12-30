@@ -9,13 +9,13 @@ Testo italiano della lezione su seno, coseno e tangente nel triangolo rettangolo
 title: Seno, coseno e tangente in un triangolo
 search: seno; coseno; tangente; triangolo rettangolo; cateto; ipotenusa; trigonometria; rapporto
 
-In un triangolo rettangolo, preso uno dei due angoli acuti: il seno è il lato di fronte diviso l’ipotenusa, il coseno è il lato vicino diviso l’ipotenusa, la tangente è il lato di fronte diviso quello vicino.
+Per un angolo acuto di un triangolo rettangolo, il seno è il cateto opposto diviso l’ipotenusa, il coseno è il cateto adiacente diviso l’ipotenusa e la tangente è il cateto opposto diviso quello adiacente.
 
 ## entry tangent
 title: Tangente di un angolo
 search: tangente; tan; tg; pendenza; seno diviso coseno
 
-Il seno diviso il coseno. Dice quante volte l’altezza sta nella distanza.
+La tangente è il seno diviso il coseno, se il coseno è diverso da zero. Per un angolo acuto di salita dice quanto sali per ogni metro in orizzontale. Con una salita di 2 m su una distanza orizzontale di 5 m, vale 2 : 5 = 0,4.
 
 ## given right-angles
 title: gli angoli in H e in C sono retti
@@ -30,12 +30,12 @@ Il coseno e il seno di α sono le due coordinate del punto P, sul cerchio di rag
 ## section situation
 title: Situazione
 
-Sei a 20 metri da un campanile. Il cielo è coperto, quindi niente ombre. Hai però uno strumento che misura gli angoli, e per guardare la cima devi alzare lo sguardo di 40°.
+Sei a 20 metri dalla base di un campanile, su terreno piano. Per guardare la cima alzi lo sguardo di 40° rispetto all’orizzontale che passa per i tuoi occhi.
 
 ### explain
 Con [due ombre](#/vi4/shadow) servivano due triangoli: quello dell’albero e quello del bastone. Qui il triangolo è uno solo, e di lati ne conosci uno.
 
-In compenso conosci un angolo. Basta un angolo per sapere quanto è alto il campanile?
+Immagina due campanili visti con lo stesso angolo. Quale dato distingue quello più vicino e basso da quello più lontano e alto?
 
 ## section enlarge
 title: Lo stesso triangolo, più grande
@@ -55,21 +55,21 @@ smaller: Diventa più piccolo
 Se ingrandisci il triangolo, che cosa succede a questo rapporto?
 
 ### answer
-Resta lo stesso. I due triangoli hanno gli stessi angoli, quindi [i lati sono in proporzione](#/vi4/statement): se uno raddoppia, raddoppia anche l’altro.
+Resta lo stesso. I triangoli condividono l’angolo in A e sono retti in C ed E. La [I.32](#/i32/statement) dà il terzo angolo uguale e la [VI.4](#/vi4/statement) lo stesso fattore positivo k per i lati corrispondenti. Quindi DE : AD = (k × BC) : (k × AB) = BC : AB. Prova anche k = 0,5 e k = 1.
 
 Quando invece trascini B, l’angolo cambia e il rapporto cambia con lui. Dipende dall’angolo, e soltanto da quello.
 
 ## section statement
 title: Tre rapporti
 
-In un triangolo rettangolo i rapporti fra i lati dipendono solo dall’angolo α. Tre di loro hanno un nome:
+Scegli l’angolo acuto α in A del triangolo rettangolo ABC. I rapporti fra i lati dipendono solo dall’angolo scelto.
 
 - il **seno**: sin α = BC : AB
 - il **coseno**: cos α = AC : AB
 - la **tangente**: tan α = BC : AC
 
 ### explain
-Per non confondersi, mettiti in A e guarda il triangolo. BC è il lato **di fronte**. AC è il lato **vicino**. AB è il lato più lungo, sta di fronte all’angolo retto e si chiama **ipotenusa**. Gli altri due si chiamano **cateti**.
+Da A, BC è il **cateto opposto** e AC è il **cateto adiacente**. Anche AB tocca A, ma è l’**ipotenusa**, il lato di fronte all’angolo retto.
 
 Il seno usa il lato di fronte, il coseno quello vicino, tutti e due divisi per l’ipotenusa. La tangente lascia fuori l’ipotenusa.
 
@@ -77,7 +77,7 @@ Se ti sposti in B, i ruoli dei cateti si scambiano: il lato di fronte diventa qu
 
 ## question three-four-five
 
-Un triangolo rettangolo ha i cateti di 3 e 4 metri, e l’ipotenusa di 5. Quanto vale il seno dell’angolo di fronte al lato di 3 metri?
+Usa un triangolo distinto dalla figura, con cateti di 3 e 4 metri e ipotenusa di 5. Quale lato va al denominatore? Quanto vale il seno dell’angolo di fronte al lato di 3 metri?
 
 ### answer
 0,6: è 3 diviso 5. Il coseno è 4 diviso 5, cioè 0,8, e la tangente è 3 diviso 4, cioè 0,75.
@@ -97,7 +97,9 @@ Un lato, da solo, non dice niente sull’angolo: BC può essere lungo perché α
 - conosci AB: BC = AB × sin α, e AC = AB × cos α
 - conosci AC: BC = AC × tan α, e AB = AC : cos α
 
-È quello che si fa quando un lato non si può raggiungere, come l’altezza di un campanile. Funziona anche al contrario: da due lati ricavi il rapporto, e dal rapporto l’angolo.
+- conosci BC: AB = BC : sin α e AC = BC : tan α
+
+Con 6 m di percorso in piano, usa la tangente per risalire al dislivello. I 6 m della rampa qui sotto misurano invece il percorso inclinato. Puoi anche risalire a un angolo acuto dal rapporto: quando i due cateti sono uguali, la tangente vale 1 e l’angolo è di 45°.
 
 **Perché tre.** Ogni rapporto lascia fuori un lato, e si sceglie quello che lascia fuori il lato che non interessa. Con tre lati se ne possono scrivere altri tre, ma sono questi capovolti, come AB : BC.
 
@@ -123,7 +125,7 @@ Resta da mostrare che ogni altro triangolo con lo stesso angolo è una copia di 
 ## step small-one
 title: Il triangolo dentro il cerchio
 
-P sta sul cerchio di raggio 1. La sua ascissa è OH, lunga cos α. La sua ordinata è HP, lunga sin α. E OP è il raggio: 1.
+Porta A in O, con il cateto adiacente sull’asse orizzontale positivo. Sul raggio OB segna P con OP = 1. Nel primo quadrante, OH e HP sono le coordinate positive di P.
 
 ### explain
 Adesso leggi la stessa figura come un triangolo rettangolo. HP è il lato di fronte ad α, OH è il lato vicino, OP è l’ipotenusa.
@@ -139,25 +141,25 @@ Il raggio 1 serve proprio a questo: fa sparire la divisione. Le coordinate **son
 ## step same-angles
 title: Due triangoli con gli stessi angoli
 
-Il triangolo OCB e il triangolo OHP hanno tutti e due un angolo retto, e hanno in comune l’angolo α. Per la I.32 anche il terzo angolo è uguale.
+Abbina O a O, C a H e B a P. L’angolo in O è comune e quelli in C e H sono retti. Per I.32 anche gli angoli in B e P sono uguali.
 
 ### explain
 In un triangolo rettangolo basta un angolo acuto per decidere tutta la forma. L’altro è quello che manca per arrivare a 90°.
 
-Trascina B: cambiano insieme l’angolo e il triangolo grande, ma gli angoli dei due triangoli restano uguali.
+Trascina B. Se OB < 1, P sta oltre B. Se OB = 1, i triangoli coincidono. In ogni posizione valgono gli stessi abbinamenti.
 
 ### acts
 - Il triangolo piccolo, dentro il cerchio.
-- Quello grande, che esce dal cerchio.
+- Il triangolo OCB, con l’ipotenusa OB.
 - Un angolo in comune, uno retto: anche il terzo è uguale.
 
 ## step same-ratios
 title: Quindi gli stessi rapporti
 
-Per la VI.4 i lati sono in proporzione: BC sta a OB come HP sta a OP. Ma HP : OP è sin α. Quindi BC : OB = sin α. Allo stesso modo OC : OB = cos α, e BC : OC è il seno diviso il coseno: tan α.
+Per VI.4 il fattore da OHP a OCB è OB : OP. Si semplifica in BC : OB = HP : OP = sin α e in OC : OB = OH : OP = cos α. Dividi i due rapporti per ottenere tan α = sin α : cos α, con cos α > 0.
 
 ### explain
-Il triangolo grande è quello piccolo moltiplicato per OB. Quindi si può anche leggere al contrario: BC = OB × sin α e OC = OB × cos α.
+OP vale 1, quindi il fattore è OB. Tornando alla figura di partenza, OB corrisponde all’ipotenusa AB e OC al cateto adiacente AC.
 
 Vale anche per le coordinate. B ha ascissa OC e ordinata BC, ma non sta sul cerchio: è a distanza OB da O. Dividi le sue coordinate per quella distanza, e trovi quelle di P. **Dividere per l’ipotenusa vuol dire riportare il punto sul cerchio di raggio 1.** Ecco perché il rapporto e la coordinata sono lo stesso numero.
 
@@ -167,22 +169,19 @@ Vale anche per le coordinate. B ha ascissa OC e ordinata BC, ma non sta sul cerc
 ## section tangent
 title: Perché si chiama tangente
 
-La retta tratteggiata tocca il cerchio in E, e in nessun altro punto. Una retta così si dice **tangente**. Il prolungamento di OP la incontra in T, ed **ET è lungo tan α**.
+La retta tratteggiata è perpendicolare a OE. Per ogni suo punto X diverso da E, Pitagora dà OX² = 1 + EX² > 1. Solo E è sul cerchio, quindi la retta è **tangente**. Il prolungamento di OP la incontra in T.
 
 ### explain
 Il triangolo OET è uno di quelli della figura precedente: ha l’angolo α e un angolo retto. Il lato vicino, OE, è lungo 1. Quindi ET diviso OE è ET, senza bisogno di fare la divisione.
 
-Trascina T verso l’alto. L’angolo cresce sempre meno, mentre ET continua a crescere. Seno e coseno non superano mai 1, la tangente non ha un massimo. A 90° non esiste: OP è parallela alla retta, e non la incontra.
-
-### more
-Il nome *tangente* lo usa per primo Thomas Fincke, nel 1583. Per questo e per gli altri dati storici della lezione abbiamo una sola fonte.
+Trascina T verso l’alto. La guida arriva fino a ET = 3. Sulla retta puoi scegliere T più in alto di qualunque limite proposto: perciò la tangente degli angoli acuti non ha un massimo. A 90° la semiretta è parallela alla tangente e cos 90° = 0.
 
 ## question when-one
 
 Per quale angolo, in gradi, la tangente vale esattamente 1?
 
 ### answer
-45°. Se ET è lungo 1, il triangolo OET ha due lati uguali e un angolo retto. Gli altri due angoli sono uguali, e fanno 45° ciascuno.
+45°. Se ET è lungo 1, ET = OE. Per I.5 i due angoli acuti sono uguali e per I.32 la loro somma è 90°.
 
 È la salita in cui sali di un metro per ogni metro in avanti.
 
@@ -192,12 +191,12 @@ title: Dove il rapporto cambia
 Qui l’angolo in A è sempre di 45°, e l’angolo in C è retto. B scorre sul lato obliquo. Confronta BC : AB nei tre spazi.
 
 ### explain
-Nel piano il rapporto è fermo a 0,71, che è il seno di 45°. Nel piano iperbolico cresce insieme al triangolo, e si avvicina a 1. Sulla sfera parti da un triangolo piccolo e prova a ingrandirlo.
+Nel piano il rapporto è √2/2, che la figura mostra come 0,71. Nel disco cresce lungo la guida. Sulla sfera parti da un triangolo piccolo e confronta i due estremi della guida.
 
-La ragione è quella che hai già visto: negli altri spazi [non esistono figure simili](#/vi4/elsewhere). Se cambi la grandezza, cambia la forma. «Seno di un angolo» come rapporto fra due lati è un’idea del piano di Euclide.
+Sulla sfera e nel piano iperbolico due triangoli con gli stessi tre angoli sono [congruenti](#/vi4/elsewhere). Cambiare scala conservando tutti e tre gli angoli è possibile nel piano euclideo.
 
 ### more
-**Che cosa resta.** Una regola c’è anche negli altri due spazi, ma non usa i lati così come sono. Sulla sfera un lato è un arco, si misura in gradi, e quindi ha un seno: sin BC = sin AB × sin 45°. Nel piano iperbolico serve una funzione diversa, il *seno iperbolico*: sinh BC = sinh AB × sin 45°. Per i triangoli piccoli tutte e due si confondono con quella del piano.
+**Che cosa resta.** Sulla sfera le lunghezze sono angoli al centro e sin BC = sin AB × sin 45°. Nel disco di curvatura −1 si usano le lunghezze del piano iperbolico e vale sinh BC = sinh AB × sin 45°, dove sinh è il *seno iperbolico*. Per lati piccoli le tre regole danno risultati vicini, secondo la precisione della misura.
 
 ## question on-the-globe
 larger: Cresce
@@ -214,7 +213,7 @@ Con un triangolo piccolo la differenza non si vede. Per questo in un cortile la 
 ## scene plane
 title: Piano
 
-Il rapporto è 0,71 per ogni grandezza.
+Per ogni grandezza il rapporto è √2/2 ≈ 0,71.
 
 ## scene sphere
 title: Sfera
@@ -224,19 +223,15 @@ I lati sono archi di cerchi massimi, e le lunghezze si misurano in gradi.
 ## scene disk
 title: Disco
 
-È una mappa del piano iperbolico. Porta B verso il bordo: il rapporto si avvicina a 1.
+È una mappa del piano iperbolico di curvatura −1. Porta B all’estremo della guida più vicino al bordo e confronta il rapporto con quello iniziale.
 
 ## section shadows
-title: Prima degli angoli, le ombre
+title: Un bastone e la sua ombra
 
-*Storia documentata.* La tangente non è nata insieme al seno. Il seno viene dalle corde di un cerchio, la tangente viene dalle **ombre**.
+Pianta un bastone verticale alto 1 m su terreno piano. Misura l’ombra orizzontale. L’angolo di elevazione del Sole è quello fra l’orizzontale e il raggio che passa per la cima del bastone.
 
 ### explain
-Le prime tabelle conosciute sono opera di matematici arabi, intorno all’860. Dicevano quanto è lunga l’ombra di un bastone, per ogni altezza del sole. All’inizio non erano nemmeno pensate come proprietà di un angolo.
-
-È lo stesso problema dell’albero e del bastone. Una tabella delle ombre è un bastone misurato una volta per tutte: non serve più piantarlo, basta leggere il numero.
-
-Oggi la tabella è dentro la calcolatrice, sul tasto **tan**.
+Se l’ombra misura 2 m, la tangente dell’elevazione è 1 : 2 = 0,5. Una tabella che dà 2 m di ombra per un bastone di 1 m fornisce il rapporto inverso. Se misuri l’angolo del raggio con la verticale, invece, la tangente vale proprio 2 : 1.
 
 ## section bell-tower
 title: Il campanile
@@ -248,9 +243,9 @@ Attenzione a una cosa: l’angolo parte dai tuoi occhi, non da terra. Il triango
 
 ## question height
 
-La calcolatrice dice tan 40° = 0,84. I tuoi occhi sono a 1,6 metri da terra. Quanti metri è alto il campanile?
+La calcolatrice in gradi dà tan 40° ≈ 0,84. I tuoi occhi sono a 1,6 metri da terra. Quanto è alto il campanile, al decimo di metro?
 
 ### answer
-18,4 metri. Dagli occhi in su sono 20 × 0,84 = 16,8 metri. Poi si aggiungono gli 1,6 metri sotto gli occhi.
+18,4 metri. Alla salita di circa 20 × 0,84 = 16,8 m aggiungi 1,6 m. Usando tutte le cifre della calcolatrice ottieni circa 18,382 m, che arrotonda allo stesso decimo.
 
 Un solo triangolo, un lato e un angolo. Al posto del bastone c’è un numero, uguale per tutti gli angoli di 40° del mondo.

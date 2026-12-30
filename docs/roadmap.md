@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**28 of 49 reviewed, 25 revised.** The [review index](reviews/m10-5-a/README.md) includes Trigonometry. [Trigonometry work packages](reviews/m10-5-a/implementation.md#trigonometry-work-packages) cover 20 open findings in three lessons. D01–D07 await learner evidence. D08 is proposed for M10.5-G. Next review great circles, spherical triangles and Euclid on the sphere. There are 21 unreviewed lessons.
+**28 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes the repairs for 20 Trigonometry findings in three lessons. D01–D07 await learner evidence. D08 is proposed for M10.5-G. Next review great circles, spherical triangles and Euclid on the sphere. There are 21 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

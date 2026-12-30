@@ -901,6 +901,15 @@ describe('an angle that goes past 180°', () => {
     const arc = shapes.find((s) => s.key === 'a-arc1')
     // Large, and against the clock on a screen where y goes down
     expect(arc?.type === 'path' && arc.d).toMatch(/A22 22 0 1 0 /)
+
+    const angle = figure.get('a')!
+    if (angle.kind !== 'angle') throw new Error('Expected an angle')
+    figure.set('a', { ...angle, onCircle: true })
+    const onCircle = draw(figure, state, { center: point(0, 0), scale: 100 }, SIZE)
+    expect(onCircle).toContainEqual(
+      expect.objectContaining({ key: 'a-arc', d: 'M500 300A100 100 0 1 0 400 400' }),
+    )
+    expect(onCircle.some((shape) => shape.key === 'a-sector')).toBe(false)
   })
 })
 

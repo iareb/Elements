@@ -64,11 +64,11 @@ scenes:
     space: euclidean
     grid: none
     points:
-      O: { at: [0, 0] }
-      B: { at: [-1.7, -1.053565], movable: true, on: c }
-      C: { at: [1.6, -1.2], movable: true, on: c }
-      A: { at: [-0.5, 1.936492], movable: true, on: c }
-    objects:
+      O: &arc-centre { at: [0, 0] }
+      B: &arc-start { at: [-1.7320508075688772, -1], on: c }
+      C: &arc-end { at: [1.7320508075688772, -1], on: c }
+      A: &arc-vertex { at: [0, 2], movable: true, on: c }
+    objects: &arc-objects
       c: { circle: { center: O, radius: 2 } }
       BC: { segment: [B, C] }
       AB: { segment: [A, B] }
@@ -79,17 +79,51 @@ scenes:
       F: { turn: { point: A, around: O, by: 180 } }
       OF: { segment: [O, F], role: auxiliary }
       BAC: { angle: [B, A, C] }
-      BOC: { angle: [B, O, C] }
+      intercepted: { angle: [B, O, C], excluding: A }
       BAO: { angle: [B, A, O] }
       ABO: { angle: [A, B, O] }
       CAO: { angle: [C, A, O] }
       ACO: { angle: [A, C, O] }
-      BOF: { angle: [B, O, F] }
-      COF: { angle: [C, O, F] }
+      BOF: { angle: [B, O, F], distinct: true }
+      COF: { angle: [C, O, F], distinct: true }
+    degenerate: &distinct-vertices
+      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+
+  running:
+    space: euclidean
+    grid: none
+    points:
+      O: *arc-centre
+      B: *arc-start
+      C: *arc-end
+      A: *arc-vertex
+      D: { at: [0, -2] }
+    objects: *arc-objects
     degenerate:
-      - { when: { coincident: [A, B] }, response: keep-last-valid }
-      - { when: { coincident: [A, C] }, response: keep-last-valid }
-      - { when: { coincident: [B, C] }, response: keep-last-valid }
+      - { when: { 'not-opposite': [B, C, A, D] }, response: keep-last-valid }
+
+  opposite-arcs:
+    space: euclidean
+    grid: none
+    points:
+      O: *arc-centre
+      B: *arc-start
+      C: *arc-end
+      A: { at: [0, -2], movable: true, on: c }
+      D: { at: [0, 2] }
+    objects:
+      c: { circle: { center: O, radius: 2 } }
+      BC: { segment: [B, C] }
+      AB: { segment: [A, B] }
+      AC: { segment: [A, C] }
+      DB: { segment: [D, B] }
+      DC: { segment: [D, C] }
+      BAC: { angle: [B, A, C] }
+      BDC: { angle: [B, D, C] }
+      intercepted: { angle: [B, O, C], excluding: A }
+      other: { angle: [B, O, C], excluding: D }
+    degenerate:
+      - { when: { 'not-opposite': [B, C, A, D] }, response: keep-last-valid }
 
   # D is the far end of the diameter from B: the angle in C is right
   diameter:
@@ -111,13 +145,10 @@ scenes:
       BAC: { angle: [B, A, C] }
       ABC: { angle: [A, B, C] }
       ACB: { angle: [A, C, B] }
-      BDC: { angle: [B, D, C] }
-      BCD: { angle: [B, C, D], right: true }
+      BDC: { angle: [B, D, C], distinct: true }
+      BCD: { angle: [B, C, D], right: true, distinct: true }
       BCD2: { polygon: [B, C, D] }
-    degenerate:
-      - { when: { coincident: [A, B] }, response: keep-last-valid }
-      - { when: { coincident: [A, C] }, response: keep-last-valid }
-      - { when: { coincident: [B, C] }, response: keep-last-valid }
+    degenerate: *distinct-vertices
 
   # The circle of radius 1: P by α, R as far below. Seen from A, the chord PR has the angle α
   chord:
@@ -139,11 +170,16 @@ scenes:
       AP: { segment: [A, P] }
       AR: { segment: [A, R] }
       EOP: { angle: [E, O, P] }
-      PAR: { angle: [P, A, R] }
+      PAR: { angle: [P, A, R], distinct: true }
+      intercepted: { angle: [P, O, R], excluding: A }
 
   sphere:
     space: sphere
     facing: [25, 0]
+    examples:
+      scalene: { label: { it: Scaleno }, points: { A: [60, 5], B: [0, -40], C: [5, 45] } }
+      equilateral:
+        { label: { it: Equilatero }, points: { A: [60, 0], B: [60, 120], C: [60, -120] } }
     points:
       A: { at: [60, 5], movable: true }
       B: { at: [0, -40], movable: true }
@@ -159,6 +195,14 @@ scenes:
       - { when: { collinear: [A, B, C] }, response: keep-last-valid }
   disk:
     space: poincare-disk
+    examples:
+      scalene:
+        { label: { it: Scaleno }, points: { A: [-0.1, 0.6], B: [-0.6, -0.3], C: [0.65, -0.2] } }
+      equilateral:
+        {
+          label: { it: Equilatero },
+          points: { A: [0, 0.5], B: [-0.4330127018922193, -0.25], C: [0.4330127018922193, -0.25] },
+        }
     points:
       A: { at: [-0.1, 0.6], movable: true }
       B: { at: [-0.6, -0.3], movable: true }
@@ -179,7 +223,7 @@ sections:
     kind: exploration
     level: 3
     scene: corners
-    show: [AB, BC, CA, c, m, n, O, OA, OB, OC]
+    show: [AB, BC, CA, c, m, n, M, N, O, OA, OB, OC]
     quiet: [M1, N1]
     equal: [[OA, OB, OC]]
     measure:
@@ -190,14 +234,13 @@ sections:
   - id: running
     kind: exploration
     level: 3
-    scene: arc
-    show: [c, BC, AB, AC, BAC]
-    parts: [[BC, BAC]]
+    scene: running
+    show: [c, BC, AB, AC, BAC, intercepted]
+    parts: [[BC], [BAC, intercepted]]
     measure:
       - { values: [BAC] }
-      - { identity: 'cos(BOC) = cos(2 * BAC)' }
     questions:
-      - { id: along-the-arc, choose: [narrower, same, wider], answer: same }
+      - { id: along-the-arc, choose: [narrower, same, wider], answer: same, reveal: measures }
     register: [F-156]
   - id: centre
     kind: proof
@@ -210,7 +253,7 @@ sections:
           - { show: [c, BC, AB, AC, BAC] }
         show: [c, O, AB, AC, OA, OB, OC]
         equal: [[OA, OB, OC], [BAO, ABO], [CAO, ACO]]
-        labels: { BAO: α, ABO: α, CAO: β, ACO: β }
+        labels: { BAO: δ, ABO: δ, CAO: ε, ACO: ε }
         refs: [given.on-the-circle, def.15, prop.I.5]
         measure:
           - { equal: [OA, OB, OC] }
@@ -219,28 +262,26 @@ sections:
       - id: outside-angles
         show: [c, O, F, AB, AC, OA, OB, OC, OF, BOF, COF]
         equal: [[BAO, ABO], [CAO, ACO]]
-        labels: { BAO: α, ABO: α, CAO: β, ACO: β, BOF: 2α, COF: 2β }
+        labels: { BAO: δ, ABO: δ, CAO: ε, ACO: ε, BOF: 2δ, COF: 2ε }
         refs: [step.two-isosceles, prop.I.32]
-        measure:
-          - { identity: 'BOF = 2 * BAO' }
-          - { identity: 'COF = 2 * CAO' }
       - id: double
-        show: [c, O, BC, AB, AC, OB, OC, BAC, BOC]
-        parts: [[BAC], [BOC]]
-        highlight: [BOC]
-        refs: [step.outside-angles, cn.2]
+        show: [c, O, BC, AB, AC, OB, OC, BAC, intercepted]
+        parts: [[BAC, intercepted]]
+        highlight: [intercepted]
+        labels: { intercepted: arco BC }
+        refs: [step.outside-angles, cn.2, cn.3, prop.III.31]
         measure:
-          - { values: [BAC, BOC] }
-          - { identity: 'cos(BOC) = cos(2 * BAC)' }
+          - { values: [BAC] }
+          - { read: { 'arco BC (°)': 'intercepted' } }
+          - { identity: 'intercepted = 2 * BAC' }
   - id: other-side
     kind: exploration
     level: 3
-    scene: diameter
-    show: [c, BC, AB, CA, D, BD, CD, BAC, BDC]
-    parts: [[BC], [BAC], [BDC]]
+    scene: opposite-arcs
+    show: [c, BC, AB, AC, D, DB, DC, BAC, BDC, intercepted, other]
+    parts: [[BAC, intercepted], [BDC, other]]
     measure:
       - { values: [BAC, BDC] }
-      - { identity: 'sin(BAC) = sin(BDC)' }
     questions:
       - { id: below, number: { answer: 120 } }
     sources:
@@ -285,7 +326,7 @@ sections:
         refs: [step.draw-diameter, prop.III.21, prop.III.22]
         measure:
           - { values: [BAC, BDC] }
-          - { identity: 'sin(BAC) = sin(BDC)' }
+          - { identity: 'sin(BAC) = BC / BD' }
       - id: read-the-ratio
         show: [c, O, D, BC, BD, CD, BCD, BDC, BCD2]
         parts: [[BC, BDC], [BD]]
@@ -301,16 +342,15 @@ sections:
     kind: exploration
     level: 3
     scene: chord
-    show: [c, O, A, P, R, H, OP, PR, AP, AR, EOP, PAR]
+    show: [c, O, E, A, P, R, H, OP, PR, AP, AR, EOP, PAR, intercepted]
     equal: [[EOP, PAR]]
     labels: { EOP: α, PAR: α }
+    highlight: [intercepted]
     measure:
-      - { values: [EOP, PR] }
-      - { equal: [EOP, PAR] }
+      - { values: [EOP, PR, PAR] }
       - { equal: [HP, HR] }
       - { identity: 'PR = 2 * sin(EOP)' }
-    sources:
-      - { source: mactutor-trigonometry, at: { it: 'i paragrafi su Tolomeo' }, register: F-159 }
+    register: [F-156, F-130]
   - id: other-spaces
     kind: exploration
     level: 4
@@ -348,7 +388,7 @@ sections:
     kind: activity
     level: 3
     questions:
-      - { id: far-tree, number: { answer: 142 } }
+      - { id: far-tree, number: { answer: 141 } }
     register: [V-114]
   - id: plate
     kind: return
