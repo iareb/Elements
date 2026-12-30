@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**25 of 49 reviewed, 20 revised.** The [review index](reviews/m10-5-a/README.md) includes Similarity. [Similarity work packages](reviews/m10-5-a/implementation.md#similarity-work-packages) cover 31 open findings across five lessons. D01–D06 await learner evidence. D07 is proposed. Next review right triangles and the cosine and sine rules. There are 24 unreviewed lessons.
+**25 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes the repairs for 31 Similarity findings across five lessons. D01–D07 await learner evidence. Next review right triangles and the cosine and sine rules. There are 24 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

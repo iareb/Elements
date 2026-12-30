@@ -222,6 +222,11 @@ title: Proposizione I.24 · L’angolo più aperto
 
 Se due triangoli hanno due lati uguali a due lati, ciascuno a ciascuno, ma l’angolo compreso è maggiore nel primo, anche la base è maggiore nel primo.
 
+## ref prop.I.26
+title: Proposizione I.26 · Due angoli e un lato
+
+Due triangoli con due coppie di angoli uguali e una coppia di lati corrispondenti uguali sono congruenti. Il lato può essere quello compreso fra gli angoli oppure quello opposto a uno dei due.
+
 ## ref prop.I.27
 title: Proposizione I.27
 
@@ -352,12 +357,12 @@ Attorno a ogni triangolo si può descrivere un cerchio che passa per i tre verti
 ## ref prop.V.7
 title: Proposizione V.7
 
-Due grandezze uguali hanno lo stesso rapporto con una terza.
+Due grandezze uguali hanno lo stesso rapporto con una terza. Una stessa grandezza ha lo stesso rapporto con due grandezze uguali.
 
 ## ref prop.V.9
 title: Proposizione V.9
 
-Due grandezze che hanno lo stesso rapporto con una terza sono uguali.
+Due grandezze sono uguali se hanno lo stesso rapporto con una terza, oppure se una stessa grandezza ha lo stesso rapporto con ciascuna di loro.
 
 ## ref prop.V.11
 title: Proposizione V.11
@@ -367,7 +372,7 @@ Due rapporti uguali a uno stesso rapporto sono uguali fra loro.
 ## ref prop.V.18
 title: Proposizione V.18
 
-Se due grandezze sono divise nello stesso rapporto, anche gli interi stanno nello stesso rapporto con i pezzi.
+Se AE : EB = CF : FD, allora (AE + EB) : EB = (CF + FD) : FD. Il secondo termine resta il pezzo preso come riferimento.
 
 ## ref prop.VI.1
 title: Proposizione VI.1 · Stessa altezza

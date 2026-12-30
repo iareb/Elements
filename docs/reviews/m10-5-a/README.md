@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**25 of 49 reviewed, 20 revised, 24 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`.
+**25 of 49 reviewed and revised, 24 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -34,9 +34,9 @@
 
 The [implementation handoff](implementation.md) records the Foundations, Triangles, Parallels, Pythagoras Goniometry and Similarity work packages, their checks and the scope of pilots D01–D07. Use the sheets for baseline evidence and acceptance cases.
 
-## Similarity review · repairs open
+## Revisions in Similarity
 
-[Work packages](implementation.md#similarity-work-packages) cover 31 findings (16 high, 13 medium, 2 low). First check ratio order and the placement proof in VI.4. Use [D07](implementation.md#d07-which-quantity-is-the-reference) to test whether a learner can name the reference quantity after a reversal. Keep the two descents connected through the fixed common unit.
+[Work packages](implementation.md#similarity-work-packages) record repairs for 31 findings (16 high, 13 medium, 2 low). The revised lessons specify ratio order, prove the placements in VI.4 from one matched side and connect the two descents through a fixed common unit. The [D07 editorial pilot](implementation.md#d07-which-quantity-is-the-reference) awaits learner evidence.
 
 A reduced-motion Chrome pass opened all 81 addresses at 375 × 812 and 1366 × 768. No horizontal page overflow appeared. Essential text extended below the initial mobile viewport at 13 proof steps. Check scrolling and figure access on a phone before deciding how much to shorten. Chrome accepted 4,87 for the 4,85 task in both layouts. The engine accepted the pentagon construction in both orders of the last two circles. Physical device checks, learner trials and fresh historical source readings remain open.
 

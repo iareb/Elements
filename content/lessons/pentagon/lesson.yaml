@@ -65,6 +65,7 @@ scenes:
       ABP: { angle: [A, B, P] }
       BAP: { angle: [B, A, P] }
       BPC: { angle: [B, P, C] }
+      QPT: { angle: [Q, P, T] }
       CBP: { angle: [C, B, P] }
       APT: { angle: [A, P, T] }
       ATP: { angle: [A, T, P] }
@@ -106,6 +107,9 @@ scenes:
       F: { intersection: [f, g], pick: { left-of: [O, A] } }
       G: { intersection: [f, g], pick: { right-of: [O, A] } }
       h: { line: [F, G], role: auxiliary }
+      J: { along: { from: O, direction: [O, N], times: 0.5 } }
+      OJ: { segment: [O, J] }
+      JN: { segment: [J, N] }
       B: { intersection: [h, c], pick: { left-of: [O, A] } }
       E: { intersection: [h, c], pick: { right-of: [O, A] } }
       C: { turn: { point: B, around: O, by: 72 } }
@@ -142,7 +146,7 @@ sections:
     level: 3
     scene: star
     show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, small]
-    quiet: [O, P, Q, R, S, T]
+    quiet: [O]
     parts: [[small]]
     questions:
       - { id: corner, number: { answer: 108 } }
@@ -218,21 +222,26 @@ sections:
         parts: [[AB], [AC]]
         refs: [given.common-unit]
       - id: small-side
-        show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, AP, PQ, QC, small]
-        quiet: [O, R, S, T]
-        parts: [[PQ], [AP, QC]]
-        refs: [step.suppose, thm.golden-diagonal]
+        show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, AP, PQ, QC, small, QPT]
+        quiet: [O]
+        parts: [[PQ]]
+        equal: [[AP, QC]]
+        labels: { QPT: 108° }
+        refs: [step.suppose, thm.golden-diagonal, prop.I.13]
         measure:
           - { equal: [AQ, PC, AB] }
+          - { equal: [AP, QC] }
+          - { sum: [BPC, QPT], equals: 180 }
           - { sum: [AP, PQ, QC], equals: AC }
       - id: folded-tip
         show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, tip, folded, RP]
         quiet: [O, Q, S]
         equal: [[AP, RP]]
         arrive: { folded: tip }
-        refs: [thm.golden-diagonal, prop.VI.4]
+        refs: [step.small-side, thm.golden-diagonal, prop.I.4, prop.I.5, prop.I.32, prop.VI.4]
         measure:
           - { equal: [AP, RP] }
+          - { equal: [APT, ATP, RPT, RTP] }
       - id: less-than-half
         show: [AB, BC, CD, DE, EA, AC, BD, CE, DA, EB, AP, PQ, small]
         quiet: [O, R, S, T]
@@ -278,12 +287,12 @@ sections:
         measure:
           - { equal: [MK, MN] }
           - { identity: ON * (ON + OA) = OA^2 }
+          - { read: { 'ON : OA': ON / OA } }
       - id: triangle
-        show: [c, h, O, A, ON, OB, NB, half, NOB]
-        quiet: [F, G]
-        equal: [[OB, NB]]
+        show: [c, h, O, A, F, G, J, ON, OB, NB, half, NOB]
+        equal: [[OB, NB], [OJ, JN]]
         labels: { NOB: 72° }
-        refs: [step.golden-cut, prop.I.10, prop.I.4, thm.golden-diagonal, prop.VI.5]
+        refs: [step.golden-cut, prop.I.10, prop.I.8, prop.I.4, thm.golden-diagonal, prop.VI.5]
         measure:
           - { equal: [OB, NB] }
           - { identity: NOB = 72 }
@@ -303,5 +312,5 @@ sections:
     kind: return
     level: 3
     questions:
-      - { id: string, number: { answer: 4.85, digits: 2, tolerance: 0.02 } }
+      - { id: string, number: { answer: 4.85, digits: 2 } }
     register: [V-149]

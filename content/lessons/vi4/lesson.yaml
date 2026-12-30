@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../../schema/lesson.schema.json
 # Equal angles, sides in proportion (VI.4), the converse (VI.5), the altitude of a right triangle
-# (VI.8) and Pythagoras' theorem from it. VI.4 is proved by laying one triangle on the other, as
-# De Morgan preferred and Heath reports, not with Euclid's figure. Text in it.md.
+# (VI.8) and Pythagoras' theorem from it. The nested proof of VI.4 constructs a parallel
+# from a single matched side. Text in it.md.
 
 id: vi4
 order: 504
@@ -85,7 +85,9 @@ scenes:
       small: { polygon: [D, E, F] }
       # DEF laid on the angle in A: AGH; and on the angle in B: MBN
       G: { along: { from: A, direction: [A, B], length: DE } }
-      H: { along: { from: A, direction: [A, C], length: DF } }
+      G1: { along: { from: G, direction: [B, C] } }
+      throughG: { line: [G, G1] }
+      H: { intersection: [throughG, AC] }
       AG: { segment: [A, G] }
       GB: { segment: [G, B] }
       AH: { segment: [A, H] }
@@ -94,8 +96,14 @@ scenes:
       AGH: { angle: [A, G, H] }
       AHG: { angle: [A, H, G] }
       M: { along: { from: B, direction: [B, A], length: DE } }
-      N: { along: { from: B, direction: [B, C], length: EF } }
+      M1: { along: { from: M, direction: [A, C] } }
+      throughM: { line: [M, M1] }
+      N: { intersection: [throughM, BC] }
       MN: { segment: [M, N] }
+      BM: { segment: [B, M] }
+      BN: { segment: [B, N] }
+      MA: { segment: [M, A] }
+      NC: { segment: [N, C] }
       BMN: { angle: [B, M, N] }
       X1: { along: { from: A, direction: [A, B], times: 0 } }
       X2: { along: { from: G, direction: [A, B], times: 0 } }
@@ -181,22 +189,24 @@ scenes:
       B: { at: [0, 0] }
       C: { at: [5, 0] }
       A: { at: [1.8, 2.4], movable: true, on: arc }
-      A0: { at: [1.8, 2.4] }
     objects:
       O: { along: { from: B, direction: [B, C], times: 0.5 } }
       arc: { circle: { center: O, through: B } }
       A1: { mirror: { point: A, in: [B, C] } }
       D: { along: { from: A, direction: [A, A1], times: 0.5 } }
-      P: { turn: { point: C, around: B, by: 90, clockwise: true } }
-      Q: { turn: { point: B, around: C, by: 90 } }
-      L: { along: { from: D, direction: [B, P] } }
-      R: { turn: { point: A, around: B, by: 90 } }
-      S: { turn: { point: B, around: A, by: 90, clockwise: true } }
-      T: { turn: { point: C, around: A, by: 90 } }
-      U: { turn: { point: A, around: C, by: 90, clockwise: true } }
       AB: { segment: [A, B] }
       BC: { segment: [B, C] }
       AC: { segment: [A, C] }
+      # Each reflected opposite vertex gives an outward perpendicular direction.
+      C1: { mirror: { point: C, in: [A, B] } }
+      B1: { mirror: { point: B, in: [A, C] } }
+      P: { along: { from: B, direction: [A, A1], length: BC } }
+      Q: { along: { from: C, direction: [A, A1], length: BC } }
+      L: { along: { from: D, direction: [B, P] } }
+      R: { along: { from: B, direction: [C, C1], length: AB } }
+      S: { along: { from: A, direction: [C, C1], length: AB } }
+      T: { along: { from: A, direction: [B, B1], length: AC } }
+      U: { along: { from: C, direction: [B, B1], length: AC } }
       BD: { segment: [B, D] }
       DC: { segment: [D, C] }
       BP: { segment: [B, P] }
@@ -253,7 +263,7 @@ sections:
     kind: proof
     level: 3
     scene: pair
-    register: [F-148]
+    register: [F-148, F-122, F-145]
     steps:
       - id: on-top
         acts:
@@ -265,17 +275,19 @@ sections:
             arrive: { onA: small }
         show: [AG, GB, AH, HC, BC, GH, DE, EF, DF]
         equal: [[AG, DE], [AH, DF], [BAC, EDF]]
-        refs: [given.same-angles, prop.I.3, prop.I.4]
+        refs: [given.same-angles, prop.I.3, prop.I.31]
         measure:
-          - { equal: [GH, EF] }
+          - { equal: [AG, DE] }
           - { equal: [AGH, DEF] }
       - id: parallel
         show: [AG, GB, AH, HC, BC, GH, DE, EF, DF]
         equal: [[DEF, AGH, ABC]]
         highlight: [GH, BC]
-        refs: [step.on-top, given.same-angles, prop.I.28]
+        refs: [step.on-top, given.same-angles, prop.I.29, prop.I.26]
         measure:
           - { equal: [AGH, ABC, DEF] }
+          - { equal: [AH, DF] }
+          - { equal: [GH, EF] }
       - id: two-sides
         show: [AG, GB, AH, HC, BC, GH, DE, EF, DF]
         equal: [[AG, DE], [AH, DF]]
@@ -298,8 +310,21 @@ sections:
         parts: [[AB, DE], [AC, DF], [BC, EF]]
         equal: [[BAC, BMN, EDF]]
         highlight: [MN, AC]
-        refs: [step.two-sides, prop.I.4, prop.I.28, prop.VI.2, prop.V.18, prop.V.11]
+        refs:
+          [
+            step.two-sides,
+            prop.I.3,
+            prop.I.31,
+            prop.I.29,
+            prop.I.26,
+            prop.VI.2,
+            prop.V.18,
+            prop.V.11,
+          ]
         measure:
+          - { equal: [BM, DE] }
+          - { equal: [BN, EF] }
+          - { identity: 'BM / MA = BN / NC' }
           - { identity: 'AB / DE = BC / EF' }
           - { read: { 'AB : DE': 'AB / DE', 'BC : EF': 'BC / EF', 'AC : DF': 'AC / DF' } }
   - id: converse
@@ -313,7 +338,7 @@ sections:
           - show: [AB, BC, AC, DE, EF, DF]
         show: [AB, BC, AC, DE, EF, DF, EG, FG]
         equal: [[ABC, FEG], [ACB, EFG], [BAC, EGF]]
-        refs: [prop.I.23, prop.I.32]
+        refs: [prop.I.23, post.5, prop.I.32]
         measure:
           - { equal: [ABC, FEG] }
           - { equal: [ACB, EFG] }
@@ -350,9 +375,9 @@ sections:
             highlight: [left]
           - show: [AB, AC, AD, BD, DC, BAC, ADB, right]
             highlight: [right]
-        show: [AB, AC, AD, BD, DC, ADB]
+        show: [AB, AC, AD, BD, DC, ADB, ADC]
         equal: [[ABC, DAC], [ACB, BAD]]
-        refs: [given.right-angle, prop.I.32]
+        refs: [given.right-angle, prop.I.13, prop.I.32]
         measure:
           - { equal: [ABC, DAC] }
           - { equal: [ACB, BAD] }
@@ -394,12 +419,13 @@ sections:
   - id: elsewhere
     kind: note
     level: 4
-    register: [F-108]
+    register: [F-40, F-108, F-203]
   - id: pyramid
     kind: note
     level: 2
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.26, p. 305' }, register: F-150 }
+      - { source: molinsky-2015, at: { it: 'The Tale of the Pyramids' }, register: F-150 }
   - id: tower
     kind: return
     level: 2

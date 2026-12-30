@@ -22,6 +22,19 @@ entries:
           register: F-138,
         }
 
+  - id: ratio
+    kind: definition
+    topic: figures
+    target: sides
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro V, Def. 3–5' }, register: F-145 }
+  - id: map-scale
+    kind: definition
+    topic: figures
+    target: map
+    sources:
+      - { source: heath-1908-2, at: { it: 'Libro VI, Prop. 20, pp. 235–238' }, register: V-101 }
+
 scenes:
   # A photograph 3 × 2 and three attempts at enlarging it: only one side doubled, 2 added to each
   # side, both sides doubled. The mountain in it has its top at a third of the width (V-98)
@@ -224,6 +237,7 @@ sections:
       - { read: { 'DE : AB': 'DE / AB', 'EF : BC': 'EF / BC', 'DF : AC': 'DF / AC' } }
     questions:
       - { id: fourth, number: { answer: 15 } }
+      - { id: reverse-scale, number: { answer: 2 } }
     register: [V-99]
   - id: similar
     kind: statement
@@ -246,6 +260,7 @@ sections:
       - { values: [small, large] }
     questions:
       - { id: twice-the-side, choose: [two, four, eight], answer: four, reveal: figure }
+      - { id: half-area, choose: [half, quarter, same], answer: half }
     register: [F-138]
   - id: copies
     kind: exploration

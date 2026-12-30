@@ -7,15 +7,27 @@ lesson.yaml. Livelli 1 e 2: prima si guarda una foto, poi si misura, poi si cont
 
 ## entry similar
 title: Figure simili
-search: similitudine; simile; stessa forma; ingrandimento; riduzione; rapporto; proporzione; scala
+search: similitudine; simile; stessa forma; ingrandimento; riduzione
 
-Due figure con i lati dritti sono simili se hanno gli angoli uguali, nello stesso ordine, e i lati della seconda sono quelli della prima moltiplicati tutti per lo stesso numero.
+Due poligoni convessi sono simili se, abbinando i vertici nello stesso ordine lungo il contorno, gli angoli corrispondenti sono uguali e i lati dell’immagine si ottengono da quelli dell’originale con lo stesso fattore positivo. Per una riflessione leggi un contorno nel verso opposto.
 
 ## entry similar-areas
 title: Area di figure simili
 search: rapporto fra le aree; quadrato del rapporto; raddoppiare il lato; similitudine; VI.19; VI.20
 
-Se i lati di una figura simile sono k volte più lunghi, la sua area è k · k volte più grande.
+Se i lati dell’immagine sono k volte quelli dell’originale, l’area dell’immagine è k² volte l’area originale.
+
+## entry ratio
+title: Rapporto fra due lunghezze
+search: rapporto; fattore di scala; quoziente
+
+Espresse le lunghezze nella stessa unità, dividi la misura dell’immagine per quella dell’originale. Da 6 cm a 3 cm il rapporto è 3 : 6 = 1/2.
+
+## entry map-scale
+title: Scala di una mappa
+search: scala; scala di una pianta; mappa; rapporto di scala
+
+La scala confronta una distanza sulla mappa con la corrispondente distanza orizzontale, nella stessa unità. Nella scala 1 : 25.000, 1 cm sulla mappa rappresenta 250 m in orizzontale.
 
 ## section situation
 title: Situazione
@@ -52,17 +64,17 @@ Quale delle tre è la foto ingrandita bene?
 ### answer
 Quella larga 6 e alta 4: tutte e due le misure sono raddoppiate.
 
-In una è raddoppiata solo la larghezza, e la montagna si è schiacciata. Nell’altra larghezza e altezza hanno 2 quadretti in più: sembra giusto, ma 3 è diventato 5, meno del doppio, mentre 2 è diventato 4. La montagna è troppo ripida. Per ingrandire non si **aggiunge**, si **moltiplica**.
+La foto 6 × 2 ha fattori 6/3 = 2 e 2/2 = 1: non passa il confronto dell’altezza. La foto 5 × 4 ha fattori 5/3 e 2: non passa il confronto della larghezza. Aggiungere lo stesso numero ai due lati funziona con una cornice quadrata, ma in questa foto solo lo stesso moltiplicatore funziona.
 
 ## section grow
 title: Crescere da un punto
 
-Il triangolo ABC cresce a partire da O. Ogni vertice si allontana da O lungo la sua linea: con × 2, va due volte più lontano.
+ABC è l’originale e DEF è l’immagine. Da O, abbina A a D, B a E e C a F. Con × 2, OD è il doppio di OA, e le altre due distanze seguono la stessa regola.
 
 ### explain
 È quello che fa un proiettore: O è la lampada, il triangolo piccolo è la diapositiva, quello grande è l’immagine sul muro.
 
-Il cursore dice quante volte. Con × 1 i due triangoli si sovrappongono. Sotto × 1 la figura rimpicciolisce: la regola è la stessa.
+Il cursore dice il fattore k. Con × 0,5 controlla la riduzione. Con × 1 i due triangoli si sovrappongono. Sotto × 1 la figura rimpicciolisce: la regola è la stessa.
 
 ## question angles
 double: Raddoppiano
@@ -74,22 +86,20 @@ Ingrandisci il triangolo × 2. Che cosa fanno i suoi angoli?
 ### answer
 Restano gli stessi. Un angolo dice quanto sono aperti due lati, non quanto sono lunghi. Muovi il cursore, poi trascina A, B o C: gli angoli dello stesso colore restano sempre uguali.
 
-Se gli angoli raddoppiassero, la loro somma non sarebbe più 180°, e il triangolo non si chiuderebbe.
+La I.32 esclude il raddoppio perché la somma deve restare 180°. La figura permette di osservare le aperture uguali. La dimostrazione arriva nel Libro VI.
 
 ## section sides
 title: Un numero per tutti i lati
 
-Accanto a ogni lato del triangolo grande c’è scritto quante volte è più lungo di quello piccolo. È lo stesso numero per tutti e tre.
+Per quale numero devi moltiplicare il lato AB dell’originale per ottenere DE nell’immagine? Leggi DE : AB, con entrambi i lati nella stessa unità.
 
 ### explain
-Quel numero è il **rapporto** fra i due lati: si trova dividendo il lato grande per il piccolo. Muovi il cursore, o trascina un vertice: i tre rapporti cambiano insieme.
+Con AB lungo 6 cm e DE lungo 3 cm, dividi 3 per 6: il **rapporto** immagine : originale è 1/2. Se parti da DE per ritrovare AB, dividi 6 per 3 e ottieni 2. Il lato al denominatore è quello che prendi come riferimento.
 
-I lati restano neri perché non sono uguali. Qui il colore vuol dire «uguale», e di uguale c’è solo il numero.
-
-Attenzione alla **differenza**: quella non è la stessa per tutti. Un lato lungo guadagna più di un lato corto. È lo stesso errore della foto con 2 quadretti in più.
+Lascia fermo il cursore e trascina un vertice: cambiano le lunghezze, e DE/AB, EF/BC e DF/AC restano uguali a k. Muovi poi il cursore. Con k = 1 le figure coincidono, quindi le lunghezze corrispondenti sono uguali. In questa vista il tratto semplice identifica i lati senza assegnare tacche di uguaglianza.
 
 ### more
-Qui lo guardiamo e lo misuriamo, e una misura non è una prova. Euclide lo dimostra nel Libro VI, quando ha già costruito la teoria delle proporzioni.
+A k fissato sono uguali i rapporti, anche quando le differenze fra le lunghezze cambiano da lato a lato. Le letture illustrano la proprietà che il [Libro VI](#/vi4/statement) dimostra per i triangoli.
 
 ## question fourth
 
@@ -100,15 +110,22 @@ In una foto piccola un tavolo è largo 4 cm e una porta è alta 6 cm. Nella foto
 
 Se hai risposto 12, hai aggiunto 6 centimetri invece di moltiplicare.
 
+## question reverse-scale
+
+Una copia passa da 6 cm a 3 cm. Ora parti dalla copia e vuoi ritrovare i 6 cm. Per quale numero devi moltiplicare 3 cm?
+
+### answer
+Per 2, perché ora la lunghezza di riferimento è 3 cm. Il rapporto è 6 : 3. Nel verso iniziale la lunghezza di riferimento era 6 cm e il rapporto era 3 : 6.
+
 ## section similar
 title: Figure simili
 
-Due figure sono **simili** se hanno la stessa forma. Servono due cose insieme: gli **angoli uguali**, nello stesso ordine, e i **lati moltiplicati tutti per lo stesso numero**.
+Abbina i vertici di due poligoni convessi nell’ordine del contorno. Sono **simili** quando gli angoli corrispondenti sono uguali e tutti i lati dell’immagine si ottengono con lo stesso fattore positivo.
 
 ### explain
-Una cosa sola non basta. Guarda una figura alla volta e fatti due domande: gli angoli sono quelli del quadrato piccolo? I lati sono cresciuti tutti allo stesso modo?
+Confronta il quadrato con il rettangolo non quadrato e con il rombo non quadrato. In un caso trovi solo gli angoli uguali, nell’altro solo lo stesso rapporto fra i lati. Il quadrato ruotato soddisfa entrambe le condizioni.
 
-Dove sta la figura, e come è girata, non conta. Una foto resta la stessa anche se la appendi storta.
+Una rotazione conserva l’ordine dei vertici, una riflessione lo inverte. Prova a riflettere un triangolo scaleno e abbina ciascun vertice al suo riflesso. Per due figure congruenti il fattore è 1.
 
 ### names
 square: il quadrato
@@ -117,9 +134,7 @@ rhombus: solo i lati
 turned: angoli e lati
 
 ### more
-Anche due figure uguali sono simili: il numero è 1.
-
-*Storia documentata.* La definizione è la prima del Libro VI di Euclide. Era già in giro prima di lui: Aristotele scrive che per le figure essere simili vuol dire, forse, avere i lati in proporzione e gli angoli uguali.
+Per i triangoli, [VI.4 e VI.5](#/vi4/statement) spiegano perché basta una delle due condizioni. La Definizione 1 del Libro VI dà i due requisiti. Qui rendiamo esplicito l’ordine in cui abbinare i vertici.
 
 ## question like-the-square
 
@@ -143,12 +158,20 @@ two: 2 volte
 four: 4 volte
 eight: 8 volte
 
-Con i lati lunghi il doppio, quante volte diventa più grande l’area?
+Con i lati raddoppiati, qual è il fattore per cui si moltiplica l’area?
 
 ### answer
-4 volte: ogni fila è lunga il doppio, e le file sono il doppio. 2 × 2 = 4.
+Il fattore è ×4. Prima c’erano 2 unità quadrate, una fila da 2. Dopo ci sono 8 unità quadrate, due file da 4. Il perimetro passa da 6 a 12 unità.
 
-Muovi il cursore. Il numero accanto al lato e quello dentro la figura crescono insieme, ma il secondo corre di più: è sempre il primo **moltiplicato per sé stesso**. Con × 0,5 l’area è × 0,25, cioè un quarto.
+## question half-area
+half: 0,5 unità quadrate e fattore ×0,25
+quarter: 0,25 unità quadrate e fattore ×0,5
+same: 1 unità quadrata e fattore ×0,5
+
+Con k = 0,5, quanto misura l’area dell’immagine e per quale fattore è cambiata?
+
+### answer
+La fila è larga 1 e alta 0,5. L’area è 0,5 unità quadrate. Rispetto alle 2 unità quadrate iniziali il fattore è ×0,25. Per contarla servono parti di quadretto.
 
 ## section copies
 title: Quattro copie
@@ -156,7 +179,7 @@ title: Quattro copie
 Vale anche per un triangolo, che con i quadretti non si copre bene. Il triangolo ADE ha i lati lunghi il doppio di quelli di ABC, e dentro ci stanno quattro copie di ABC.
 
 ### explain
-Tre copie si appoggiano agli angoli, tutte dritte come ABC. La quarta riempie il buco in mezzo, e per entrarci fa mezzo giro: è il triangolo BCM.
+Segui le copie ABC, BDM e CME lungo il bordo. La quarta riempie il buco in mezzo, e per entrarci si ottiene girando ABC di mezzo giro intorno al punto medio di BC. B e C si scambiano e A va in M. È il triangolo BCM.
 
 Il colore e le righe dicono che le quattro aree sono uguali. Trascina A, B o C: con un triangolo storto funziona lo stesso.
 
@@ -165,7 +188,7 @@ Una figura con più lati si può tagliare in triangoli. Se ognuno diventa 4 volt
 ### more
 Euclide lo dice con altre parole (VI.19): due triangoli simili stanno fra loro in *rapporto duplicato* rispetto ai lati. Duplicato non vuol dire doppio: vuol dire preso due volte, cioè moltiplicato per sé stesso.
 
-La sua dimostrazione non conta le copie. Per questo vale con ogni numero, anche con 2,5, quando le copie intere non bastano a riempire la figura.
+La sua dimostrazione non conta le copie. Per questo vale con ogni numero, anche con k = 2,5, quando il fattore d’area è 6,25. La VI.20 estende il risultato ai poligoni simili mediante triangoli corrispondenti.
 
 ## question three-times
 
@@ -177,12 +200,12 @@ Ce ne stanno 9, perché 3 × 3 = 9. Prova a disegnarle: la fila in basso ne ha 5
 ## section map
 title: Dove lo ritrovi
 
-Una mappa è una figura simile al terreno, vista dall’alto e molto rimpicciolita. La **scala** dice di quanto. Su una mappa 1 : 25.000, un centimetro ne vale 25.000 sul terreno, cioè 250 metri.
+Su una pianta ideale in piano, la **scala** si legge mappa : terreno. In scala 1 : 25.000, 1 cm rappresenta 25.000 cm, cioè 250 m in orizzontale.
 
 ### explain
-Con la scala puoi misurare un sentiero restando a casa. Gli angoli invece li leggi così come sono: se sulla mappa due strade si incrociano ad angolo retto, si incrociano così anche fuori.
+Due sentieri con la stessa traccia in pianta hanno la stessa distanza orizzontale. Se uno sale, la lunghezza percorsa lungo la salita è maggiore. Gli angoli che leggi sulla pianta riguardano il piano orizzontale.
 
-Lo stesso vale per un modellino o per la pianta di una casa. In scala 1 : 50, una stanza larga 4 metri è larga 8 centimetri.
+Lo stesso vale per un modellino o per la pianta di una casa. In scala 1 : 50, dividi i 400 cm della stanza per 50: sulla pianta leggi 8 cm.
 
 Con le aree ci vuole attenzione. Un quadretto di 1 centimetro per lato, su quella mappa, è un campo di 250 metri per 250: sono 62.500 metri quadri.
 
@@ -191,7 +214,7 @@ Una mappa dell’intera Terra non può essere così fedele: [una sfera non si st
 
 ## question on-the-map
 
-Su una mappa 1 : 25.000 un sentiero dritto è lungo 4 centimetri. Quanti chilometri sono?
+Su una mappa 1 : 25.000 la traccia orizzontale di un sentiero dritto misura 4 centimetri. A quanti chilometri corrisponde in orizzontale?
 
 ### answer
-È lungo 1 chilometro: 4 volte 250 metri fanno 1.000 metri.
+A 1 chilometro in orizzontale: 4 × 25.000 cm = 100.000 cm = 1.000 m.

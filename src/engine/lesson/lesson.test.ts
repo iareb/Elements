@@ -5,6 +5,7 @@ import { readContentFiles } from '../../../scripts/content-files.ts'
 import { jsonSchemas } from '../../../scripts/schemas.ts'
 import { point } from '../plane.ts'
 import { euclidean as E } from '../space/euclidean.ts'
+import { drawingOf, foundLast, judge as judgeConstruction } from './build.ts'
 import { circleThrough } from '../space/space.ts'
 import { loadContent, type Content, type ContentFiles, type Lesson } from './load.ts'
 import { checkMeasures, compareThreshold, readings } from './measure.ts'
@@ -23,6 +24,7 @@ import { lookupTopic, lessonDef } from './schema.ts'
 import {
   addressOfReference,
   lookup,
+  namesShown,
   resolveAddress,
   sectionSources,
   visualState,
@@ -546,6 +548,7 @@ describe('"Consulta" with nothing typed', () => {
       'Proposizione I.20 · Due lati insieme',
       'Proposizione I.23',
       'Proposizione I.24 · L’angolo più aperto',
+      'Proposizione I.26 · Due angoli e un lato',
       'Proposizione I.31',
       'Proposizione I.38',
       'Proposizione I.39',
@@ -2105,6 +2108,209 @@ describe('goniometry review examples', () => {
     expect(graph(20, 180, 0).at(45).y).toBeCloseTo(2, 9)
     expect(graph(20, 180, 0).at(135).y).toBeCloseTo(-2, 9)
     expect(lookup(load(), 'frequenza', 'it')[0]?.address).toBe('waves/sound')
+  })
+})
+
+describe('similarity review examples', () => {
+  const lesson = (id: string) => load().lessons.get(id)!.def
+  const draw = (scene: NonNullable<ReturnType<typeof lesson>['scenes']>[string], moves = {}) => {
+    const result = evaluate(E, scene, { ...defaultPositions(E, scene), ...moves })
+    if (!result.ok || result.degenerate) throw new Error('Expected a valid Euclidean figure')
+    return result.figure
+  }
+  const at = (figure: Figure<ReturnType<typeof point>>, id: string) => {
+    const value = figure.get(id)
+    if (value?.kind !== 'point') throw new Error(`Missing point ${id}`)
+    return value.at
+  }
+  const ratio = (figure: Figure<unknown>, a: string, b: string) =>
+    sizeOf(figure, a)! / sizeOf(figure, b)!
+
+  it('scales lengths and areas with the original kept as the reference', () => {
+    const { grow, tiles, copies } = lesson('similarity').scenes!
+    for (const k of [0.5, 1, 2.5]) {
+      const scene = withCounts(grow!, { k: 10 * k })
+      const first = draw(scene)
+      const changed = draw(scene, { C: point(0.2, -3) })
+      for (const figure of [first, changed]) {
+        expect(ratio(figure, 'DE', 'AB')).toBeCloseTo(k)
+        expect(ratio(figure, 'EF', 'BC')).toBeCloseTo(k)
+        expect(ratio(figure, 'DF', 'AC')).toBeCloseTo(k)
+      }
+      expect(sizeOf(first, 'BC')).not.toBeCloseTo(sizeOf(changed, 'BC')!)
+      expect(ratio(first, 'AB', 'DE')).toBeCloseTo(1 / k)
+      const rectangles = draw(withCounts(tiles!, { k: 10 * k }))
+      expect(sizeOf(rectangles, 'large')).toBeCloseTo(2 * k ** 2)
+    }
+    const reflected = draw(copies!, { C: point(0.2, -3) })
+    for (const copy of ['ABC', 'BDM', 'CME', 'BCM']) {
+      expect(sizeOf(reflected, copy)).toBeCloseTo(1.98)
+    }
+    expect(sizeOf(reflected, 'ADE')).toBeCloseTo(7.92)
+  })
+
+  it('retrieves the reference quantity, ordered ratios and irrationality directly', () => {
+    const address = (q: string) => lookup(load(), q, 'it')[0]?.address
+    expect(address('rapporto')).toBe('similarity/sides')
+    expect(address('scala')).toBe('similarity/map')
+    expect(address('proporzione')).toBe('vi2/no-common-unit')
+    expect(address('VI.19')).toBe('similarity/area')
+    expect(lookup(load(), 'irrazionale', 'it')[0]?.text).toContain('frazione di interi')
+  })
+
+  it('covers an isosceles cut, equal slices and both placements of the paper strip', () => {
+    const { cut, notebook, slices } = lesson('vi2').scenes!
+    const figure = draw(cut!, { A: point(2.2, 3), D: point(1.1, 1.5) })
+    for (const name of ['DB', 'AE', 'EC']) expect(ratio(figure, name, 'AD')).toBeCloseTo(1)
+    for (const name of ['ADE', 'BDE', 'CDE']) expect(sizeOf(figure, name)).toBeCloseTo(1.65)
+    const symmetric = draw(slices!, { A: point(1, 3) })
+    const reflect = E.reflection(point(1, 0), point(1, 3))
+    expect(E.distance(E.apply(reflect, at(symmetric, 'B')), at(symmetric, 'D'))).toBeCloseTo(0)
+    for (const bx of [1.4, 4.6]) {
+      const strip = draw(notebook!, { A: point(1.4, 4), B: point(bx, 0) })
+      expect(at(strip, 'B').x).toBeCloseTo(bx)
+      for (const piece of ['PQ', 'QR', 'RB']) expect(ratio(strip, piece, 'AP')).toBeCloseTo(1)
+    }
+    // Both ratios use the segment next to A as the first term.
+    expect(2 / 1).toBe(6 / 3)
+    expect(2 / 1).not.toBe(3 / 6)
+  })
+
+  it('distinguishes all three exact outcomes even when the displayed multiples round alike', () => {
+    const scene = lesson('vi2').scenes!.multiples!
+    for (const [d, sign] of [
+      [1.4999, -1],
+      [1.5, 0],
+      [1.5001, 1],
+    ] as const) {
+      const figure = draw(scene, { D: point(d, 0) })
+      const comparison = (a: string, b: string) => sizeOf(figure, a)! - sizeOf(figure, b)!
+      const signOf = (n: number) => (Math.abs(n) < 1e-9 ? 0 : Math.sign(n))
+      expect(signOf(comparison('CL', 'HC'))).toBe(sign)
+      expect(signOf(comparison('ACL', 'AHC'))).toBe(sign)
+      expect(sizeOf(figure, 'CL')?.toFixed(2)).toBe('3.00')
+      expect(sizeOf(figure, 'ACL')?.toFixed(2)).toBe('3.60')
+    }
+  })
+
+  it('obtains both nested placements from one length and an interior parallel', () => {
+    const pair = lesson('vi4').scenes!.pair!
+    const { E0, F0 } = pair.objects
+    if (!E0 || !F0 || !('along' in E0) || !('along' in F0)) throw new Error('Expected model sides')
+    const by = (times: number) => ({
+      ...pair,
+      objects: {
+        ...pair.objects,
+        E0: { along: { ...E0.along, times } },
+        F0: { along: { ...F0.along, times } },
+      },
+    })
+    const equilateral = { A: point(0, 0), B: point(6, 0), C: point(3, 3 * Math.sqrt(3)) }
+    const inner = draw(by(2 / 3), equilateral)
+    for (const [a, b] of [
+      ['AB', 'DE'],
+      ['AC', 'DF'],
+      ['BC', 'EF'],
+      ['AB', 'AG'],
+      ['BC', 'BN'],
+    ] as const)
+      expect(ratio(inner, a, b)).toBeCloseTo(1.5)
+    for (const [placed, given] of [
+      ['AG', 'DE'],
+      ['AH', 'DF'],
+      ['BM', 'DE'],
+      ['BN', 'EF'],
+    ] as const)
+      expect(ratio(inner, placed, given)).toBeCloseTo(1)
+    expect(ratio(draw(by(1)), 'AB', 'DE')).toBeCloseTo(1)
+    expect(ratio(draw(by(1.5)), 'DE', 'AB')).toBeCloseTo(1.5)
+  })
+
+  it('uses exterior squares above or below the axis and preserves both correspondence cases', () => {
+    const { altitude, squares, built, shadow } = lesson('vi4').scenes!
+    for (const y of [2.4, -2.4]) {
+      const figure = draw(squares!, { A: point(1.8, y) })
+      for (const [a, b, opposition, vertex] of [
+        ['B', 'C', 'A', 'P'],
+        ['A', 'B', 'C', 'R'],
+        ['A', 'C', 'B', 'U'],
+      ] as const) {
+        const side = (name: string) => E.side(at(figure, a), at(figure, b), at(figure, name))
+        expect(side(opposition) * side(vertex)).toBeLessThan(0)
+      }
+      expect(sizeOf(figure, 'partB')).toBeCloseTo(9)
+      expect(sizeOf(figure, 'partC')).toBeCloseTo(16)
+      expect(sizeOf(figure, 'onBC')).toBeCloseTo(25)
+    }
+    for (const A of [point(0, 0), point(5, 0)]) {
+      expect(evaluate(E, squares!, { ...defaultPositions(E, squares!), A })).toMatchObject({
+        degenerate: 'keep-last-valid',
+      })
+    }
+    const isosceles = draw(altitude!, { A: point(2.5, 2.5) })
+    for (const name of ['BD', 'DC', 'AD']) expect(sizeOf(isosceles, name)).toBeCloseTo(2.5)
+    for (const y of [1.9, -1.9]) {
+      const figure = draw(built!, { A: point(0.9, y) })
+      expect(at(figure, 'G').y * at(figure, 'D').y).toBeLessThan(0)
+      expect(ratio(figure, 'EG', 'DE')).toBeCloseTo(1)
+    }
+    expect(sizeOf(draw(shadow!, { P: point(3, 0) }), 'SW')).toBeCloseTo(0.75)
+    expect(Math.hypot(5, 5)).toBeCloseTo(5 * Math.sqrt(2))
+  })
+
+  it('keeps the fixed-unit descent after rotating the square', () => {
+    const scene = lesson('diagonal').scenes!.fold!
+    const positions = { A: point(0, 0), B: point(-4, 0) }
+    const figure = draw(scene, positions)
+    expect(at(figure, 'C')).toMatchObject({ x: expect.closeTo(-4), y: expect.closeTo(-4) })
+    expect(sizeOf(figure, 'CF')).toBeCloseTo(4 * (Math.sqrt(2) - 1))
+    expect(sizeOf(figure, 'CF')).toBeCloseTo(sizeOf(figure, 'BE')!)
+    expect(sizeOf(figure, 'CE')).toBeCloseTo(4 * (2 - Math.sqrt(2)))
+    expect(sizeOf(figure, 'CH')!).toBeLessThan(sizeOf(figure, 'CF')! / 2)
+    expect(evaluate(E, scene, { A: positions.A, B: positions.A })).toMatchObject({
+      degenerate: 'keep-last-valid',
+    })
+  })
+
+  it('checks inner regularity and the normalised compass construction after rotating and resizing', () => {
+    const { circle, star } = lesson('pentagon').scenes!
+    for (const A of [point(0, 2.4), point(3, 0)]) {
+      const figure = draw(circle!, { A })
+      expect(ratio(figure, 'ON', 'OA')).toBeCloseTo((Math.sqrt(5) - 1) / 2)
+      expect(sizeOf(figure, 'NOB')).toBeCloseTo(72)
+      const inner = draw(star!, { A })
+      const corners = ['P', 'Q', 'R', 'S', 'T'].map((id) => at(inner, id))
+      for (const [i, corner] of corners.entries()) {
+        expect(E.distance(corner, corners[(i + 1) % 5]!)).toBeCloseTo(sizeOf(inner, 'PQ')!)
+        const toward = (p: typeof corner) => Math.atan2(p.y - corner.y, p.x - corner.x)
+        const turn = toward(corners[(i + 1) % 5]!) - toward(corners[(i + 4) % 5]!)
+        expect(Math.cos(turn)).toBeCloseTo(Math.cos((108 * Math.PI) / 180))
+      }
+      expect(ratio(inner, 'RP', 'AP')).toBeCloseTo(1)
+      expect(sizeOf(inner, 'PQ')!).toBeLessThan(sizeOf(inner, 'AB')! / 2)
+    }
+  })
+
+  it('requires all six compass moves and accepts only the requested rounded pentagon length', () => {
+    const def = lesson('pentagon')
+    const section = def.sections.find((s) => s.id === 'build-it')!
+    const task = section.questions![0]!
+    if (!('build' in task)) throw new Error('Expected the pentagon construction')
+    const scene = def.scenes!.given!
+    const shown = [...namesShown(scene, section)].filter((name) => !section.quiet?.includes(name))
+    const ground = { scene, shown }
+    for (const moves of [task.way, [...task.way.slice(0, 4), task.way[5]!, task.way[4]!]]) {
+      const five = drawingOf(E, ground, moves.slice(0, 5))!
+      expect(judgeConstruction(E, ground, five, task.goal).done).toBe(false)
+      const complete = drawingOf(E, ground, moves)!
+      expect(foundLast(complete)).not.toContain('A')
+      expect(judgeConstruction(E, ground, complete, task.goal).done).toBe(true)
+    }
+    const answer = def.sections.find((s) => s.id === 'flowerbed')!.questions![0]!
+    if (!('number' in answer)) throw new Error('Expected the rounded length task')
+    expect(
+      [4.83, 4.84, 4.85, 4.86, 4.87].filter((n) => judgeNumber(answer, {}, n).correct),
+    ).toEqual([4.85])
   })
 })
 

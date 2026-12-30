@@ -162,14 +162,14 @@ sections:
       - id: first-fold
         show: [AB, BC, CD, DA, AC, AE, ABE, AFE]
         equal: [[AB, AF], [BE, EF], [BAE, EAF]]
-        refs: [prop.I.4]
+        refs: [prop.I.47, prop.I.4, prop.I.13]
         measure:
           - { equal: [AB, AF] }
           - { equal: [BE, EF] }
       - id: small-square
         show: [AB, BC, CD, DA, AC, EG, GC, EFC]
         equal: [[BE, EF, CF], [ECF, CEF]]
-        refs: [prop.I.8, prop.I.32, prop.I.6, step.first-fold]
+        refs: [prop.I.8, prop.I.32, prop.I.6, prop.I.46, step.first-fold]
         measure:
           - { equal: [BE, EF, CF] }
           - { equal: [ECF, CEF] }
@@ -203,7 +203,7 @@ sections:
           at: { it: 'nota introduttiva al Libro X, pp. 1–2' },
           register: F-140,
         }
-      - { source: huffman-pythagoreanism, at: { it: '§ 3.4' }, register: F-141 }
+      - { source: corry-incommensurability, at: { it: 'Analitici primi I.23' }, register: F-140 }
   - id: in-practice
     kind: return
     level: 2

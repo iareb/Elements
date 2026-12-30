@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345` and Goniometry records `e52e15e`. The tables record the repairs. D01–D06 are limited pilots pending learner evidence. Similarity records `c970b7b`. Its repairs and D07 are proposed.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e` and Similarity records `c970b7b`. The tables record the repairs. D01–D07 are limited pilots pending learner evidence.
 
 ## Reading and updating this document
 
@@ -12,26 +12,30 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 ## Similarity work packages
 
-**Open.** Start from the named findings and reproduce the cases in each sheet. Preserve proposition addresses and the independent interview examples. Keep mathematical corrections independent of any pilot.
+**Implemented.** The five lessons address 31 findings. The proposition addresses, baseline sheets and independent interview prompts are available for the learner trials.
 
-| Order and findings | First change to try | Acceptance evidence |
+| Order and findings | Change and addresses | Acceptance evidence |
 |---|---|---|
-| 1 · [Scale](similarity.md) SIM1–6 | Keep original and image labels through reduction, identity and enlargement. Separate the fixed factor from draggable lengths. Include reflected and congruent copies, area units and map assumptions. | Reverse a half-scale comparison. Drag at fixed k. Distinguish ×4 from 8 square units and retrieve ratio and scale directly. |
-| 2 · [VI.2](vi2.md) V2.1–6 | Show the order of terms, distinguish area from congruence and justify VI.1 for arbitrary multiples. Restore the direction of V.9 in the converse. Supply the auxiliary triangle for the strip. | Test an isosceles cut, a reversed cut, congruent slices, a perpendicular strip and three comparisons that round alike. |
-| 3 · [VI.4](vi4.md) V4.1–8 | Establish the fit from one length. Source the chosen intersection, congruence and ratio steps before updating the proof graph. Match the second placement explicitly. Fix the orientation of squares and the pyramid model. | Test equal, smaller and larger first sides, the 3/2 ratio, both orientations of EF and BC, the isosceles right triangle and a diagonal shadow. |
-| 4 · [Diagonal](diagonal.md) DG1–5 | Give both directions of the ruler and fraction equivalence. Separate approximate counts from the proof. Carry one fixed positive unit through the fold. | Have the learner explain why decreasing positive integer counts must stop. Rotate the sheet and try the near miss independently. |
-| 5 · [Pentagon](pentagon.md) PG1–6 | Prove inner regularity before repeating the descent. Justify the bisector and radius units. Distinguish the six tool moves from the reference scene. Correct the fixed rounding answer. | Try five moves, six moves, reversed final circles and a rotated radius. Reject adjacent hundredths. Ask why an approximate string cannot certify exact regularity. |
+| 1 · [Scale](similarity.md) SIM1–6 | `sides` names the image and original in order and keeps k fixed while lengths change. `again` distinguishes the area factor from the area. `only-shape` names the reflected and congruent copies. The map scope is explicit and Consulta has entries for ratio and map scale. | The original half-scale task asked only for 1/2. The reverse asks for 2 with the same two segments. Drag checks keep k fixed. The examples distinguish ×4 from 8 square units. |
+| 2 · [VI.2](vi2.md) V2.1–6 | `statement` names both ordered cuts. `proof` justifies VI.1 with arbitrary multiples and the converse uses both V.7 and V.9. `extend` supplies the auxiliary triangle and the perpendicular case. `again` uses exact bounds to distinguish rounded readings. | The baseline horizontal track projected B onto the first slice at x = 2. The revised track lets the slices overlap. Tests also cover an isosceles cut and three readings of 3.00 with different underlying ratios. |
+| 3 · [VI.4](vi4.md) V4.1–8 | `proof/on-top` and `third-side` construct from one matched side at a time. The parallel gives the angles and I.26 gives the fit. The proof covers all three orders of the first sides. `converse` names the angle copies, `altitude` names the ordered matches and `pythagoras-again` builds all squares outward. `return` distinguishes the two shadow directions. | The baseline supplied both lengths for the fit and put a square vertex at y = −5 on the same side of BC as the apex at y = −2.4 in the reflected scene. Tests now check the 3/2 ratio, equal and reversed cases, both orientations and exterior squares with areas 9, 16 and 25. The diagonal shadow gives 5√2 m. |
+| 4 · [Diagonal](diagonal.md) DG1–5 | `statement` gives both directions of the ruler equivalence. `proof` follows the same pair of counts in one fixed positive unit and justifies termination. `again` distinguishes rejecting 141/100 from the general descent. | A short rod for one side alone cannot settle the question. Tests rotate the fold, verify both subtractions and check the degenerate position. The exact bounds still give 1.41 to two decimals. |
+| 5 · [Pentagon](pentagon.md) PG1–6 | `why-it-works` proves the inner pentagon regular before repeating the descent and specifies the normalised radius. `construction` gives six learner moves and justifies the bisector. `flowerbed` distinguishes the exact length and its practical approximation. | The baseline accepted five adjacent hundredths. The reader now accepts 4.85 and rejects 4.87. Tests check all five nearby hundredths, both orders of the last circles, the rotated radius and the inner angles. |
 
-**Source and layout checks.** Revisit the historical coverage flagged in F-137, F-140–141, F-144, F-146, F-148, F-150 and F-188. Check each attribution against P5 before keeping it. Distinguish a modern reconstruction from Euclid’s own construction. For M10.5-B revisit the following steps at 375 × 812 with enlarged text and reduced motion. Record whether the last reason can be read while its objects remain identifiable.
+**Sources.** The register records the narrowed historical claims and distinguishes the modern fold and star constructions from the ancient texts (F-137, F-140–141, F-144, F-146, F-148, F-150 and F-188). F-122 supplies the interior crossing used in VI.4. F-202 records I.26 and F-203 gives the conditions for the spherical comparison.
+
+**Layout.** The essential text of all thirteen steps below fit on direct arrival at 375 × 812 and 1366 × 768 with standard text size. The mobile check found no horizontal overflow. For M10.5-B repeat with enlarged text and reduced motion, then check alternate layouts, themes, navigation and physical touch. Record whether the last reason can be read while its objects remain identifiable.
 
 - `diagonal/proof` — `small-square`, `same-unit`.
 - `vi2/proof` — `equal-areas`, `left-side`, `right-side`.
 - `vi4/proof` — `on-top`, `third-side`. Also `converse/copy-angles`, `converse/so-equal`, `altitude/one-angle-each` and both `pythagoras-again` steps.
 - `pentagon/why-it-works/all-five`.
 
+**Project checks.** Types, lint, formatting, all 49 lessons, 591 tests and the production build passed. The layout and answer checks used the local reader. Learner transfer, enlarged text, reduced motion and physical touch await separate trials.
+
 ## D07 Which quantity is the reference?
 
-**Proposed · SIM1–2, V2.3, V4.2, PG2.** Can a learner say what counts as one unit in a ratio and keep the terms in order? Try a short worked comparison using the existing labels and highlights before adding controls.
+**Implemented as an editorial pilot · SIM1–2, V2.3, V4.2, PG2.** The existing lesson text, labels and questions track the reference term through four comparisons. Adoption awaits the unaided tasks below.
 
 1. In `similarity/sides` take a 6 cm original and a 3 cm image. Ask “Quale lunghezza prendi come riferimento?” Read image : original = 3 : 6 = 1/2. Reverse both names and values. The physical segments stay put and the multiplier becomes 2.
 2. In `vi2/statement` give two cuts 2 : 1 and 6 : 3. Read both starting at A. Reversing both preserves equality. Reversing one breaks it. Use a separate example for unequal ratios because the current figure enforces parallelism.

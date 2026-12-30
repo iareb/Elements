@@ -15,7 +15,7 @@ Una lunghezza che sta un numero intero di volte in due altre, senza avanzi. Se n
 title: Diagonale e lato del quadrato
 search: radice di 2; √2; numero irrazionale; irrazionali; incommensurabili; diagonale
 
-Il lato e la diagonale di un quadrato non hanno una misura comune: nessuna unità, per quanto piccola, sta un numero intero di volte in tutti e due.
+Il lato e la diagonale di un quadrato non hanno una misura comune: nessuna unità, per quanto piccola, sta un numero intero di volte in tutti e due. Il loro rapporto è √2, un numero irrazionale: non può essere scritto come frazione di interi.
 
 ## given common-unit
 title: per assurdo, c’è una misura comune
@@ -54,7 +54,7 @@ Quanti quadretti è lunga la diagonale?
 ### answer
 Un po’ più di 7. A occhio sembra 7, e serve un conto per accorgersene.
 
-Per il [teorema di Pitagora](#/i47/statement), il quadrato costruito sulla diagonale ha area 5 × 5 + 5 × 5 = 50. Se la diagonale fosse 7, avrebbe area 7 × 7 = 49. Manca poco, ma manca.
+Per il [teorema di Pitagora](#/i47/statement), il quadrato costruito sulla diagonale ha area 5 × 5 + 5 × 5 = 50. La lunghezza è positiva. Siccome 7² = 49 e 8² = 64, sta strettamente fra 7 e 8.
 
 ## section common-measure
 title: Un’unità per due lunghezze
@@ -75,17 +75,17 @@ Qual è il bastoncino più lungo che misura sia AB sia CD?
 ### answer
 Quello lungo 2: sta 5 volte in AB e 3 volte in CD.
 
-Continua a togliere il più corto dal più lungo: 10 e 6, poi 6 e 4, poi 4 e 2, poi 2 e 2. Quando i due pezzi sono uguali, l’hai trovato.
+Continua a togliere il più corto dal più lungo: 10 e 6, poi 6 e 4, poi 4 e 2, poi 2 e 2. Ogni unità comune all’inizio misura anche ciascun resto, quindi misura 2. Nessuna può essere più lunga di 2. Abbiamo già verificato che 2 misura entrambe le barre originali.
 
 ## section fold
 title: Piega il quadrato
 
-Prendi un foglio quadrato e piegalo in modo che il lato AB finisca sulla diagonale. Il punto B arriva in F. La piega è AE.
+Segna i vertici A e C sul foglio quadrato e piegalo in modo che il lato AB finisca sulla diagonale. Il punto B arriva in F. La piega è AE.
 
 ### explain
 Un foglio quadrato si ottiene facilmente da uno rettangolare: porta un lato corto su quello lungo, e taglia la striscia che avanza.
 
-Dopo la piega riapri il foglio. In alto a destra, fra F, E e C, c’è un triangolo piccolo. Prova a confrontare i suoi lati con una striscia di carta.
+Dopo la piega riapri il foglio. Cerca il triangolo piccolo con i vertici C, F ed E, anche dopo aver ruotato il foglio. Prova a confrontare i suoi lati con una striscia di carta.
 
 ## question same-as-the-fold
 
@@ -99,17 +99,12 @@ Trascina A o B per cambiare la grandezza del foglio: succede sempre. La ragione 
 ## section statement
 title: Nessun righello basta
 
-In un quadrato il lato a e la diagonale d **non hanno una misura comune**. Nessuna unità, per quanto piccola, sta un numero intero di volte in tutti e due.
+In un quadrato il lato a e la diagonale d **non hanno una misura comune**. Il rapporto d/a è √2, un numero **irrazionale**: nessuna frazione di interi lo esprime esattamente.
 
 ### explain
-Non vuol dire che la diagonale non ha una lunghezza. Ce l’ha: è lì, ferma, e la puoi disegnare.
+Se esistesse un’unità positiva u, potresti scrivere a = nu e d = mu con interi positivi n e m. Dividendo avresti d/a = m/n. Viceversa, se d/a fosse m/n, l’unità u = a/n misurerebbe il lato n volte e la diagonale m volte. Per esempio, un rapporto esatto 7/5 darebbe un righello con tacche distanti un quinto del lato.
 
-Vuol dire che non esiste un righello adatto a tutti e due. Se una tacca cade sulla fine del lato, nessuna tacca cade sulla fine della diagonale.
-
-Si può anche dire con le frazioni. Nessuna frazione, moltiplicata per il lato, dà la diagonale: né 7/5, né 141/100, né una frazione con numeri enormi. Il numero che ci vorrebbe si scrive √2.
-
-### more
-Le lunghezze senza una misura comune si chiamano **incommensurabili**. I numeri che non si possono scrivere come frazione, come √2, si chiamano **irrazionali**. Qui la parola non vuol dire «senza ragione», ma «senza rapporto» fra numeri interi.
+Per la I.47, d² = 2a². Dividendo per a² e prendendo la radice positiva ottieni d/a = √2. Il lato e la diagonale sono **incommensurabili**. La diagonale resta una lunghezza precisa, che puoi disegnare e approssimare.
 
 ## section proof
 title: Perché
@@ -122,15 +117,15 @@ Provare con tanti righelli non basta: ne resterebbero sempre altri da provare. S
 ## step suppose
 title: Supponiamo che ci sia
 
-Supponiamo che una lunghezza u, magari piccolissima, stia un numero intero di volte nel lato a e un numero intero di volte nella diagonale d.
+Supponiamo che un’unica unità positiva u misuri sia il lato a sia la diagonale d. Fissa a = nu e d = mu, con n e m interi positivi.
 
 ### explain
-Non diciamo quanto è lunga u. Così il ragionamento varrà per qualunque righello.
+La lunghezza di u è arbitraria e resta la stessa a ogni piega. La contraddizione riguarderà l’ipotesi che misuri entrambe le lunghezze.
 
 ## step first-fold
 title: La piega
 
-Porta AB sulla diagonale: B va in F, e AF = AB. La piega AE divide a metà l’angolo in A. I triangoli ABE e AFE hanno due lati uguali e uguale l’angolo compreso: per la I.4 sono uguali. Quindi EF = BE, e l’angolo in F è retto come quello in B.
+Per la I.47 AC > AB. Porta AB sulla diagonale: AF = AB, quindi F è interno ad AC. La piega AE divide a metà l’angolo in A. I triangoli ABE e AFE hanno due lati uguali e uguale l’angolo compreso: per la I.4 sono uguali. Quindi EF = BE, e AFE è retto come ABE. FA e FC sono semirette opposte, dunque anche CFE è retto.
 
 ### explain
 È quello che fa la carta: il triangolo ABE si ribalta e copre AFE. La I.4 dice la stessa cosa senza bisogno di piegare.
@@ -138,26 +133,18 @@ Porta AB sulla diagonale: B va in F, e AF = AB. La piega AE divide a metà l’a
 ## step small-square
 title: Compare un quadrato piccolo
 
-La diagonale divide il quadrato in due triangoli con i tre lati uguali: per la I.8 sono uguali, quindi l’angolo retto in C è tagliato a metà, 45° e 45°. Il triangolo CFE ha un angolo retto in F e uno di 45° in C. Per la I.32 anche quello in E è di 45°, e per la I.6 CF = EF.
-
-CF ed EF sono due lati di un quadrato piccolo, CFEG. La sua diagonale è CE.
+ABC e ADC sono congruenti per la I.8: AB = AD, BC = DC e AC è comune. La diagonale divide l’angolo in C in due angoli di 45°. In CFE l’angolo in F è retto, quindi quello in E è 45° per la I.32 e CF = EF per la I.6.
 
 ### explain
-Il triangolo CFE ha gli angoli di 90°, 45° e 45°, come i due in cui la diagonale divide il quadrato grande. È la stessa forma, [rimpicciolita](#/similarity/similar).
-
-Il quadrato piccolo esce un po’ dal foglio, ed è girato. Non importa: è un quadrato, con il suo lato e la sua diagonale.
+Completa il quadrato su CF dal lato di E (I.46). Il vertice accanto a F è E perché FE è perpendicolare a CF e ha la stessa lunghezza. Ottieni il quadrato CFEG con diagonale CE. Parte del quadrato può uscire dal foglio iniziale.
 
 ## step same-unit
 title: La stessa unità misura anche lui
 
-Il lato piccolo CF è quello che resta togliendo da d un pezzo lungo a. La differenza fra due lunghezze misurate da u è misurata da u: quindi u misura CF.
-
-La diagonale piccola CE è quello che resta togliendo BE dal lato a. BE è lungo quanto CF, quindi u misura anche CE.
+CF = d − a. Inoltre CE = a − BE e BE = CF, quindi CE = 2a − d. Sono lunghezze positive, misurate entrambe dalla stessa unità u.
 
 ### explain
-È l’idea dei bastoncini. Se u sta 100 volte in a e 141 volte in d, sta 41 volte nel lato piccolo, e 100 − 41 = 59 volte nella diagonale piccola.
-
-I numeri sono solo un esempio. Conta che restano interi.
+Nel quadrato piccolo il lato conta m − n tacche e la diagonale ne conta 2n − m. La sottrazione conserva il numero intero di tacche. Qui conta che u sia ancora l’unità fissata all’inizio.
 
 ## step less-than-half
 title: È meno della metà
@@ -175,49 +162,43 @@ Il quadrato piccolo è nella stessa situazione di quello grande: u misura il suo
 ### explain
 Nella figura ce ne sono tre. Il terzo si ottiene piegando il secondo, nello stesso modo. Ingrandisci vicino a C per vederlo meglio.
 
-Con i numeri di prima: 100 e 141, poi 41 e 59, poi 18 e 23, poi 5 e 13. Qui qualcosa non va: la diagonale 13 è più del doppio del lato 5. Il righello che sembrava giusto era solo quasi giusto.
+### more
+**Una prova numerica separata.** La coppia (100; 141) è già incompatibile con la I.47: 141² = 19.881, mentre 2 × 100² = 20.000. Se applichi ugualmente le sottrazioni ottieni (41; 59), (18; 23) e (5; 13). Sono calcoli su un’approssimazione, indipendenti dalla dimostrazione.
 
 ## step impossible
 title: È impossibile
 
-Il lato si riduce ogni volta a meno della metà. Dopo abbastanza pieghe è più corto di u. Ma u dovrebbe starci un numero intero di volte, almeno una: in un segmento più corto di u non ci sta. Quindi una misura comune non c’è.
+Il conteggio del lato parte da n tacche e a ogni piega scende di almeno una tacca intera. Dopo al più n ripetizioni non può più essere positivo. Ma ogni lato, misurato con u, dovrebbe avere almeno una tacca. L’ipotesi di una misura comune è impossibile.
 
 ### explain
-Se u è piccolissima ci vogliono più pieghe, ma sempre un numero finito. Dimezzando, da un metro si scende sotto un milionesimo di metro in 20 passi.
-
-Nessun righello si salva, perché di u non abbiamo detto niente: solo che c’era.
+Il confronto con la metà rende visibile il calo. Scegliere una nuova unità a ogni piega cambierebbe il significato dei conteggi. La contraddizione usa sempre lo stesso u.
 
 ### more
 Abbiamo usato la I.32, che dipende dal quinto postulato. È una dimostrazione del piano di Euclide, dove i quadrati ci sono e se ne possono fare di ogni grandezza con la stessa forma. [Altrove non si può](#/hyperbolic-triangles/no-models).
 
 ## section history
-title: Chi l’ha scoperto
+title: Un altro ragionamento per assurdo
 
-*Storia documentata.* Aristotele, nel IV secolo a.C., cita questo fatto come esempio di dimostrazione per assurdo: se la diagonale avesse una misura comune con il lato, dice, un numero dispari sarebbe uguale a uno pari. È un ragionamento diverso dal nostro, fatto con i numeri.
+*Storia documentata.* Negli *Analitici primi* I.23 Aristotele cita un argomento diverso dalla piega: se lato e diagonale fossero commensurabili, si arriverebbe a uguagliare numeri pari e dispari.
 
 ### explain
-La scoperta è attribuita ai pitagorici. Non sappiamo con certezza chi sia stato, né quando, né come ci sia arrivato.
-
-La dimostrazione con i quadrati sempre più piccoli l’abbiamo presa dal commento di Heath a Euclide, che a sua volta la prende da un manuale di algebra. Usa un’idea che in Euclide c’è: togliere più volte il più corto dal più lungo. Se non si finisce mai, una misura comune non c’è.
-
-### more
-**La leggenda dell’annegato.** Si racconta che un pitagorico, Ippaso, sia morto in mare per aver svelato il segreto. Le fonti antiche non dicono questo. La storia dell’annegato è tarda e ne esistono più versioni, e nessun autore antico lega Ippaso a questa scoperta. L’hanno fatto alcuni studiosi moderni, mettendo insieme racconti diversi.
+La piega è una ricostruzione riportata da Heath a partire da un manuale di algebra. Riprende la sottrazione delle grandezze del Libro X. Qui ogni quadrato fornisce un nuovo lato e una nuova diagonale, misurati dall’unità fissata all’inizio.
 
 ## section in-practice
 title: E in pratica?
 
 Chi taglia una mensola in diagonale non si ferma per questo. Sceglie quanto vuole essere preciso, e si accontenta del numero più vicino.
 
-La diagonale è lunga circa 1,414 volte il lato. Con più cifre si va più vicino: 1,41421. L’ultima cifra non arriva mai.
+Il rapporto esatto è √2 per ogni quadrato. Circa 1,414 è un valore utile per tagliare una mensola.
 
 ### explain
 Il rapporto è lo stesso per tutti i quadrati, perché [hanno tutti la stessa forma](#/similarity/sides). Basta cercarlo una volta.
 
-Resta una domanda più profonda. Se il rapporto fra due lunghezze non è sempre una frazione, che cosa vuol dire che due rapporti sono uguali? Per ingrandire una figura senza deformarla serve saperlo.
+Resta una domanda più profonda. Se il rapporto fra due lunghezze non è sempre una frazione, che cosa vuol dire che due rapporti sono uguali? [Confrontare multipli](#/vi2/no-common-unit) permette di ragionare sui rapporti anche senza una misura comune.
 
 ## question one-metre
 
 Una piastrella quadrata ha il lato di 100 centimetri. Quanto è lunga la diagonale, arrotondata al centimetro?
 
 ### answer
-141 centimetri: 100 × 1,414 fa 141,4. Con il righello dei millimetri diresti 1.414, e resterebbe ancora un pezzettino.
+141 cm. Il quadrato della diagonale vale 20.000 cm². Siccome 140,5² < 20.000 < 141,5², il centimetro più vicino è 141. Al millimetro il valore più vicino è 1.414 mm.

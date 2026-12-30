@@ -324,6 +324,12 @@ prop.I.24:
   label: { it: I.24 }
   sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 24, pp. 296–297' }, register: F-114 }]
 
+prop.I.26:
+  kind: proposition
+  label: { it: I.26 }
+  uses: [prop.I.3, post.1, prop.I.4, cn.1, prop.I.16]
+  sources: [{ source: heath-1908-1, at: { it: 'Libro I, Prop. 26' }, register: F-202 }]
+
 prop.I.27:
   kind: proposition
   label: { it: I.27 }

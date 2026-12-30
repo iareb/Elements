@@ -1111,10 +1111,11 @@ F-136:
 
 F-137:
   claim: >-
-    Euclid calls two rectilineal figures similar when their angles are severally equal and the sides about the equal angles proportional. The definition was known before him: Aristotle says that for figures similarity consists, perhaps, in having the sides proportional and the angles equal. Euclid does not say that corresponding sides must follow in the same order.
+    VI.Def.1 requires equal corresponding angles and proportional corresponding sides. The lesson makes cyclic matching explicit for convex polygons and reverses the order for a reflection.
   status: checked
   sources:
     - { source: heath-1908-2, at: 'Book VI, Definition 1 and its note, p. 188' }
+  note: Heath's note discusses an earlier formulation in Aristotle. The lesson uses the definition itself.
 
 F-138:
   claim: >-
@@ -1135,11 +1136,12 @@ F-139:
 
 F-140:
   claim: >-
-    Aristotle gives the diagonal as an example of proof per impossibile: if it were commensurable with the side, odd numbers would be equal to even ones (Anal. prior. I.23). The proof once printed as X.117 is an interpolation. Heath gives the discovery to Pythagoras or the Pythagoreans; Junge to the Pythagoreans and not to Pythagoras.
+    In Prior Analytics I.23 Aristotle cites a contradiction between odd and even numbers if the diagonal is assumed commensurable with the side. The lesson distinguishes this citation from the folding argument reported by Heath.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'Introduction, ch. IX, § 6, p. 136' }
     - { source: heath-1908-3, at: 'introductory note to Book X, pp. 1–2 and footnote' }
+    - { source: corry-incommensurability, at: 'quotation and discussion of Prior Analytics I.23' }
 
 F-141:
   claim: >-
@@ -1165,14 +1167,14 @@ F-143:
 
 F-144:
   claim: >-
-    A line parallel to a side of a triangle cuts the other two proportionally, and a line that cuts two sides proportionally is parallel to the third (VI.2). Euclid compares ADE with BDE and CDE, which are equal. Todhunter observes that the second part should say which segments correspond: those next to the third side.
+    VI.2 gives both directions for interior cuts with the ratios read from the same vertex. Euclid compares the area of ADE with the equal areas of BDE and CDE.
   status: checked
   sources:
     - { source: heath-1908-2, at: 'Book VI, Prop. 2 and its note, pp. 194–195' }
 
 F-145:
   claim: >-
-    Magnitudes are in the same ratio when any equimultiples of the first and third alike exceed, equal or fall short of any equimultiples of the second and fourth (V. Def. 5). Equals have the same ratio to the same (V.7), and what has the same ratio to the same is equal (V.9); ratios the same with one ratio are the same (V.11); if AE : EB = CF : FD, then AB : BE = CD : FD (V.18).
+    V.Def.5 compares all pairs of equimultiples. It also justifies reversing both ratios by exchanging the two multipliers and reversing both comparisons. V.7 and V.9 apply with the common term first or second. V.11 transfers equality through a common ratio. V.18 takes AE : EB = CF : FD to AB : EB = CD : FD, retaining the second term.
   status: checked
   sources:
     - {
@@ -1182,8 +1184,8 @@ F-145:
 
 F-146:
   claim: >-
-    An anonymous scholium to Book V says that, according to some, it is the discovery of Eudoxus, the teacher of Plato. Heath finds it most probable for the theory that holds without a common measure; the Pythagoreans had one for numbers.
-  status: checked
+    An anonymous scholium to Book V ascribes its theory to Eudoxus in one tradition. Heath discusses this attribution.
+  status: checked-with-reserve
   sources:
     - { source: heath-1908-2, at: 'introductory note to Book V, p. 112' }
 
@@ -1196,7 +1198,7 @@ F-147:
 
 F-148:
   claim: >-
-    In equiangular triangles the sides about the equal angles are proportional (VI.4); if two triangles have their sides proportional they are equiangular (VI.5). Euclid puts the two triangles side by side for VI.4; Heath notes that it follows at once from VI.2 by laying one on the other, an angle at a time, and that De Morgan prefers this. For VI.5 Euclid builds on EF a triangle with the angles of ABC.
+    VI.4 gives corresponding side ratios from equal angles. VI.5 gives equal angles from proportional sides and constructs a comparison triangle. Heath records a nested approach to VI.4 in the commentary. The lesson uses a reconstruction based on the interior cut, a parallel and I.26.
   status: checked
   sources:
     - {
@@ -1213,10 +1215,11 @@ F-149:
 
 F-150:
   claim: >-
-    Diogenes Laertius, on the authority of Hieronymus of Rhodes (c. 300–260 BC), says that Thales measured the height of the pyramids by waiting for the moment when our shadows are as long as we are. Heath calls this the simpler and more probable version.
+    The report attributed to Hieronymus of Rhodes and preserved by Diogenes Laertius describes Thales measuring a pyramid by waiting for equally long shadows and heights. Heath and Molinsky discuss the reported tradition.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on I.26, p. 305' }
+    - { source: molinsky-2015, at: 'The Tale of the Pyramids' }
 
 F-151:
   claim: >-
@@ -2667,13 +2670,14 @@ F-187:
 
 F-188:
   claim: >-
-    Euclid inscribes a regular pentagon in a circle (IV.11) with an isosceles triangle whose angles at the base are double of the third (IV.10). A scholium gives Book IV to the Pythagoreans, and Heath has no doubt that the construction is theirs; Lucian and a scholiast to Aristophanes say that the pentagram was a sign by which they recognised one another, and that they called it Health.
+    IV.10 constructs an isosceles triangle whose base angles are double the third. IV.11 uses it to inscribe an equilateral and equiangular pentagon. The lesson uses a separate construction based on the same angles.
   status: checked
   sources:
     - {
         source: heath-1908-2,
         at: 'Book IV, Prop. 10 with its note, pp. 97–99; Prop. 11, pp. 100–102',
       }
+  note: Heath's notes discuss the Pythagorean attribution and the name and use of the pentagram. The lesson retains the comparison of the constructions.
 
 V-148:
   claim: >-
@@ -2979,6 +2983,23 @@ F-201:
     - { source: heath-1908-1, at: 'I.Def.10 and I.11' }
     - { source: heath-1908-2, at: 'III.16 and III.31' }
     - { source: petrunin-2025, at: 'Chapter 5, circle and line intersections; Corollary 9.8' }
+
+F-202:
+  claim: >-
+    I.26 establishes triangle congruence from two corresponding equal angles and a pair of
+    corresponding equal sides, including the side between the two angles.
+  status: checked
+  sources:
+    - { source: heath-1908-1, at: 'Book I, Proposition 26' }
+
+F-203:
+  claim: >-
+    Nondegenerate spherical triangles bounded by the shorter great-circle arcs are congruent
+    when their corresponding angles are equal. The spherical cosine rule for angles fixes the
+    cosine of each side angle, which fixes the side on the interval from 0 to π.
+  status: checked
+  sources:
+    - { source: connolly-2020, at: 'chapter 6, Solving Spherical Triangles' }
 
 V-172:
   claim: >-

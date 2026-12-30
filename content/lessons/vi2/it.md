@@ -9,10 +9,10 @@ Le lettere della dimostrazione sono quelle di Heath.
 title: Una parallela a un lato
 search: VI.2; Talete; teorema di Talete; proporzionale; proporzioni; parallela
 
-Se in un triangolo tracci una parallela a un lato, gli altri due lati restano divisi nello stesso rapporto. E se due lati sono divisi nello stesso rapporto, a partire dallo stesso vertice, la linea che unisce i punti di divisione è parallela al terzo.
+In un triangolo ABC prendi D all’interno di AB ed E all’interno di AC. DE è parallela a BC se e solo se AD : DB = AE : EC, leggendo entrambi i lati a partire da A.
 
 ## entry same-ratio
-title: Stesso rapporto
+title: Proporzione
 search: proporzione; rapporti uguali; grandezze proporzionali; Eudosso; Libro V
 
 Due rapporti sono uguali se, preso un numero qualunque di volte i due primi termini e un numero qualunque di volte i due secondi, il confronto dà sempre lo stesso esito: più grande, uguale o più piccolo in tutti e due i casi.
@@ -20,12 +20,12 @@ Due rapporti sono uguali se, preso un numero qualunque di volte i due primi term
 ## given parallel-line
 title: DE è parallela a BC
 
-D sta sul lato AB, E sul lato AC, e DE è parallela a BC.
+D è interno ad AB, E è interno ad AC, e DE è parallela a BC.
 
 ## given cut-in-proportion
 title: AD sta a DB come AE sta a EC
 
-D sta sul lato AB, E sul lato AC, e i due lati sono divisi nello stesso rapporto.
+D è interno ad AB, E è interno ad AC, e i due lati sono divisi nello stesso rapporto.
 
 ## section situation
 title: Situazione
@@ -35,17 +35,17 @@ Hai una striscia di carta lunga 13 centimetri e la vuoi dividere in 5 parti ugua
 C’è un trucco che non chiede nessun calcolo. Basta un foglio a righe.
 
 ### explain
-Appoggia la striscia di traverso, con un capo su una riga e l’altro capo cinque righe più sotto. Poi fai un segno dove ogni riga attraversa la striscia.
+Appoggia la striscia di traverso, con i due capi su due righe separate da cinque intervalli. Conta sei righe compresi gli estremi e fai i quattro segni interni.
 
-Più la striscia è lunga, più va messa inclinata. In questa lezione cerchiamo di capire se il trucco è esatto, e perché.
+La distanza perpendicolare fra le righe estreme deve essere al massimo 13 cm. A parità di distanza fra le righe, una striscia più lunga si allontana di più dalla perpendicolare. In questa lezione cerchiamo di capire se il trucco è esatto, e perché.
 
 ## section notebook
 title: Di traverso sulle righe
 
-Le righe sono tutte alla stessa distanza. La striscia AB le attraversa, e resta divisa in quattro pezzi. Trascina A e B lungo le loro righe.
+Qui ci sono cinque righe, estremi compresi, e quattro intervalli. AB è divisa in quattro pezzi. Trascina A e B lungo le loro righe.
 
 ### explain
-Quando la striscia è molto inclinata i pezzi sono più lunghi, quando è quasi dritta sono più corti. Confrontali fra loro, non con quelli di prima.
+Confronta i pezzi nella stessa posizione. Prova anche a mettere A e B uno di fronte all’altro, sulla perpendicolare alle righe.
 
 ## question longest-piece
 first: Il primo, AP
@@ -65,37 +65,33 @@ title: Stessa altezza, basi diverse
 I triangoli ABD e ADC hanno il vertice A in comune, e le basi sulla stessa linea. Quindi hanno la stessa altezza. La base BD è fatta di 2 parti, la base DC di 3 parti uguali a quelle.
 
 ### explain
-Le linee tratteggiate tagliano i due triangoli in fette. Le fette hanno basi uguali e la stessa altezza, quindi hanno tutte la stessa area: è la I.38. Non hanno la stessa forma, ma coprono la stessa superficie.
+Le linee tratteggiate tagliano i due triangoli in fette. Le fette hanno basi uguali e la stessa altezza, quindi hanno tutte la stessa area: è la I.38. Questo garantisce la stessa area. Con A esattamente sopra il primo confine interno, le prime due fette sono anche congruenti per riflessione.
 
 Trascina A: le fette si inclinano, ma restano uguali fra loro.
 
-Per confrontare i triangoli basta allora contare le fette. È la VI.1: **se l’altezza è la stessa, le aree stanno fra loro come le basi**.
+Qui puoi contare le fette perché le basi sono fatte della stessa unità. La VI.1 vale per tutte le basi alla stessa altezza. La [prova con i multipli](#/vi2/no-common-unit) copre anche il caso in cui non ci sia una fetta comune.
 
 ## question other-area
 
 Il triangolo ABD ha area {ABD}. Quanto vale l’area di ADC?
 
 ### answer
-Vale {ADC}. ABD è fatto di 2 fette e ADC di 3. Una fetta è la metà di ABD, e ce ne vogliono tre.
+Vale {ADC}. ABD è fatto di 2 fette e ADC di 3. Moltiplica l’area di ABD per 3/2. Se ABD ha area 2, ADC ha area 3.
 
 I valori sono arrotondati, perciò la tua risposta può differire di un decimo.
 
 ## section statement
 title: La parallela divide i lati allo stesso modo
 
-Se in un triangolo tracci una parallela a un lato, gli altri due lati restano divisi **nello stesso rapporto**: AD sta a DB come AE sta a EC.
-
-Vale anche al contrario: se i due lati sono divisi nello stesso rapporto, DE è parallela a BC.
+In un triangolo ABC prendi D all’interno di AB ed E all’interno di AC. DE è parallela a BC se e solo se **AD : DB = AE : EC**, leggendo entrambi i lati a partire da A.
 
 ### explain
-Trascina D lungo AB. I due rapporti cambiano, ma restano uguali fra loro. Se D è a metà di AB, E è a metà di AC. Se AD è il doppio di DB, anche AE è il doppio di EC.
-
-Attenzione a che cosa dice il teorema. AD ed AE non sono lunghi uguali: sono uguali i **rapporti**, cioè quante volte un pezzo contiene l’altro.
+Trascina D. Prova un taglio a metà, poi 2 : 1 e 1 : 2. AD e AE possono essere uguali o diversi. L’enunciato confronta i rapporti dei pezzi, con il pezzo vicino ad A al primo posto.
 
 ### more
-**Perché «a partire dallo stesso vertice»?** Prendi un lato con AD doppio di DB, e l’altro con EC doppio di AE. In tutti e due c’è un pezzo doppio dell’altro, ma DE non è parallela a BC. Vanno confrontati i pezzi che stanno dalla stessa parte: quelli vicino ad A fra loro, e quelli vicino a BC fra loro. Euclide non lo precisa. L’ha fatto notare un commentatore dell’Ottocento, Todhunter.
+Per esempio, leggi 2 : 1 e 6 : 3. Se inverti entrambi ottieni 1 : 2 e 3 : 6, ancora uguali. Se inverti solo l’ultimo ottieni 2 : 1 e 3 : 6. In quel caso DE non è parallela, perché se lo fosse i rapporti diretti sarebbero uguali. Questo esempio è separato dalla figura, che costruisce E con una parallela.
 
-**Il nome.** Nelle scuole italiane si chiama spesso teorema di Talete. Negli *Elementi* è la proposizione VI.2, e Talete non è nominato.
+In Consulta cerca VI.2 per i segmenti tagliati da una parallela. La [III.31](#/iii31/statement) riguarda l’angolo retto nel semicerchio.
 
 ## section proof
 title: Perché
@@ -105,7 +101,7 @@ Euclide non confronta direttamente i segmenti. Passa per le aree: confrontare tr
 ### explain
 Il piano è questo. La linea DE stacca il triangolo piccolo ADE. Lo confrontiamo con due altri triangoli: uno appoggiato al lato AB, l’altro al lato AC. Il primo confronto dice com’è diviso AB, il secondo com’è diviso AC.
 
-Se i due triangoli sono uguali, i due confronti danno lo stesso risultato.
+Se i due triangoli hanno la stessa area, i due confronti danno lo stesso risultato.
 
 ## step join
 title: Due linee in più
@@ -121,9 +117,9 @@ Queste due linee servono a formare i triangoli BDE e CDE. Hanno in comune il lat
 - Le linee BE e CD, che si incrociano.
 
 ## step equal-areas
-title: Due triangoli uguali
+title: Due aree uguali
 
-BDE e CDE hanno la stessa base DE, e i vertici B e C stanno su una parallela a DE. Per la I.37 hanno la stessa area.
+Per I.37, BDE e CDE hanno area uguale: base DE e vertici sulla parallela BC.
 
 ### explain
 Fai scorrere il vertice da B fino a C, tenendo ferma la base DE. Il triangolo si inclina, ma la sua altezza resta la distanza fra le due parallele. Base uguale e altezza uguale: l’area non cambia mai.
@@ -138,12 +134,12 @@ Fai scorrere il vertice da B fino a C, tenendo ferma la base DE. Il triangolo si
 ## step left-side
 title: Il lato AB
 
-Guarda ADE e BDE appoggiati al lato AB: le basi sono AD e DB, e il vertice E è in comune. Hanno la stessa altezza, EH. Per la VI.1 ADE sta a BDE come AD sta a DB.
+L’altezza EH è comune. Per la VI.1, area(ADE) : area(BDE) = AD : DB.
 
 ### explain
 È la figura delle fette, vista di lato. Di solito si pensa alla base come al lato in basso, ma va bene qualunque lato. Qui conviene inclinare la testa e prendere come base AB.
 
-Il segmento EH parte da E e arriva ad angolo retto sulla retta AB. È l’altezza di tutti e due.
+Il segmento EH parte da E e arriva ad angolo retto sulla retta AB. È l’altezza di tutti e due. Il piede H può stare sul prolungamento della base.
 
 ### acts
 - ADE, con la base AD.
@@ -153,7 +149,7 @@ Il segmento EH parte da E e arriva ad angolo retto sulla retta AB. È l’altezz
 ## step right-side
 title: Il lato AC
 
-Dall’altra parte è lo stesso. ADE e CDE hanno le basi AE ed EC sul lato AC, e il vertice D in comune. Quindi ADE sta a CDE come AE sta a EC.
+L’altezza DK è comune. Per la VI.1, area(ADE) : area(CDE) = AE : EC.
 
 ### explain
 Il triangolo ADE è sempre lui. Prima lo abbiamo appoggiato su AD, adesso su AE. La sua area non dipende dal lato che scegliamo come base.
@@ -166,12 +162,12 @@ Il triangolo ADE è sempre lui. Prima lo abbiamo appoggiato su AD, adesso su AE.
 ## step together
 title: Lo stesso rapporto
 
-BDE e CDE sono uguali, quindi ADE ha lo stesso rapporto con l’uno e con l’altro. Il primo rapporto è quello di AD con DB, il secondo quello di AE con EC. Quindi **AD sta a DB come AE sta a EC**.
+BDE e CDE hanno la stessa area, quindi ADE ha lo stesso rapporto con l’uno e con l’altro. Il primo rapporto è quello di AD con DB, il secondo quello di AE con EC. Quindi **AD sta a DB come AE sta a EC**.
 
 ### explain
 Riassunto in una riga: AD : DB = ADE : BDE = ADE : CDE = AE : EC.
 
-Usiamo due fatti del Libro V, quello sui rapporti. Grandezze uguali hanno lo stesso rapporto con una terza, ed è la V.7. Due rapporti uguali a un terzo sono uguali fra loro, ed è la V.11. Sembrano ovvi, ma Euclide li dimostra: che cosa vuol dire «lo stesso rapporto» lo vediamo [più avanti](#/vi2/no-common-unit).
+Usiamo due fatti del Libro V, quello sui rapporti. Per la V.7, la stessa area ADE ha lo stesso rapporto con due aree uguali. Due rapporti uguali a un terzo sono uguali fra loro, ed è la V.11. Per esempio, 2 : 3 e 4 : 6 danno gli stessi confronti fra multipli: due volte il primo termine supera una volta il secondo in entrambi i casi, e tre volte il primo uguaglia due volte il secondo. La [regola generale](#/vi2/no-common-unit) richiede tutti i confronti.
 
 ## section converse
 title: E al contrario
@@ -181,20 +177,20 @@ Ora partiamo dai rapporti: sappiamo che AD sta a DB come AE sta a EC. Vogliamo s
 ### explain
 Un teorema e il suo contrario sono due cose diverse. Che una parallela dia rapporti uguali non basta per dire che rapporti uguali diano una parallela. Va dimostrato a parte.
 
-Questa volta è breve: si percorre la stessa strada all’indietro.
+Qui l’uguaglianza dei rapporti è il dato. La figura mostra un caso che la soddisfa: nella dimostrazione useremo solo i rapporti per ricavare il parallelismo.
 
 ## step same-areas
 title: Stesso rapporto, stessa area
 
-Per la VI.1, ADE sta a BDE come AD sta a DB, e ADE sta a CDE come AE sta a EC. I due rapporti sono uguali per ipotesi. Quindi BDE e CDE hanno lo stesso rapporto con ADE, e per la V.9 sono uguali.
+Per la VI.1, area(ADE) : area(BDE) = AD : DB e area(ADE) : area(CDE) = AE : EC. I rapporti dei segmenti sono uguali per ipotesi e la V.11 lega i confronti. La stessa area ADE ha quindi lo stesso rapporto con le due aree BDE e CDE. Per la V.9 queste ultime sono uguali.
 
 ### explain
-La V.9 è il contrario della V.7. Se due torte sono tutte e due il triplo di una terza, sono uguali fra loro.
+Qui il termine comune ADE viene per primo in entrambi i rapporti. La V.9 vale anche in quest’ordine: se 6 sta a una quantità come 6 sta a un’altra, le due quantità sono uguali.
 
 ## step so-parallel
 title: Quindi è parallela
 
-BDE e CDE hanno la stessa area, la stessa base DE, e stanno dalla stessa parte. Per la I.39 i vertici B e C sono su una parallela a DE.
+BDE e CDE hanno la stessa area, la stessa base DE, e B e C stanno dalla stessa parte di DE, perché D ed E sono interni ai lati che partono da A. Per la I.39 i vertici B e C sono su una parallela a DE.
 
 ### explain
 La I.39 è il contrario della I.37. Se la base è la stessa e l’area anche, i due vertici sono alla stessa distanza dalla base. Quindi la retta che li unisce non si avvicina e non si allontana.
@@ -204,21 +200,15 @@ La I.39 è il contrario della I.37. Se la base è la stessa e l’area anche, i 
 ## section no-common-unit
 title: E se le fette non tornano?
 
-Nella figura delle fette le basi erano 2 e 3 parti uguali. Ma [non sempre c’è una misura comune](#/diagonal/statement). Se BC è il lato di un quadrato e CD è la sua diagonale, nessuna fetta, per quanto sottile, riempie giusto tutti e due i triangoli.
-
-Euclide non taglia: **ripete**. Qui BC è preso 3 volte e CD 2 volte.
+La VI.1 vale anche quando manca una misura comune. Tieni fisse due basi BC e CD, sulla stessa retta, e i triangoli che hanno vertice A. Prendi m copie di BC e n copie di CD, per qualsiasi coppia di interi positivi. Confronta anche m copie dell’area di ABC con n copie di quella di ACD.
 
 ### explain
-Ripetere è sempre possibile. HC è lungo 3 volte BC, e il triangolo AHC è 3 volte ABC. CL è lungo 2 volte CD, e il triangolo ACL è 2 volte ACD.
+Metti in fila le copie delle basi. I.38 e l’addizione delle aree danno i multipli delle due aree. Se le basi estese sono uguali, lo sono le aree. Se una base è più lunga, stacca un tratto lungo quanto la più corta. Quel tratto dà la stessa area della più corta per I.38, e il resto aggiunge un’area positiva. Quindi i due confronti danno sempre lo stesso esito. Questa è la definizione 5 del Libro V e giustifica VI.1.
 
-Poi si fanno due confronti: la base HC con la base CL, e il triangolo AHC con il triangolo ACL. Trascina D e guarda che cosa succede.
+Nel disegno i moltiplicatori sono fissi, 3 e 2. Spostando D cambi CD. Per CD = 1,4999, 1,5 e 1,5001, CL vale 2,9998, 3 e 3,0002. Tutti e tre possono apparire come 3,00: l’arrotondamento può nascondere la differenza.
 
 ### more
-**Con i numeri.** Il lato di un quadrato è 1 e la diagonale è √2. Il confronto fra 3 lati e 2 diagonali dice che 3 è più di 2√2: quindi √2 è meno di 3/2. Con 7 lati e 5 diagonali vince la diagonale: quindi √2 è più di 7/5. Ogni prova dà una frazione troppo grande o una troppo piccola. Nessuna è giusta, ma tutte insieme fissano un punto solo.
-
-**Storia documentata.** Un’annotazione antica al Libro V dice che, secondo alcuni, è una scoperta di Eudosso, maestro di Platone. Heath la ritiene molto probabile. Prima di lui i pitagorici avevano una teoria dei rapporti fra numeri interi, che con la diagonale non bastava più.
-
-**Un’idea che torna.** Fissare un numero con tutte le frazioni che stanno sotto e tutte quelle che stanno sopra è una delle porte dell’analisi.
+**Un esempio esatto a basi fisse.** Prendi il lato 1 e la diagonale √2, senza sostituire la diagonale con il valore mostrato nella figura. Con 3 lati e 2 diagonali, 3² = 9 supera (2√2)² = 8. Con 7 lati e 5 diagonali, 7² = 49 è minore di (5√2)² = 50. Ne segue 7/5 < √2 < 3/2.
 
 ## question overtaking
 before: Prima di CL
@@ -230,7 +220,7 @@ Trascina D verso destra. Quando CL diventa più lungo di HC, quando ACL diventa 
 ### answer
 Nello stesso momento. I due triangoli hanno la stessa altezza: a basi uguali le aree sono uguali, e dove la base è più lunga l’area è più grande. Succede con 3 e 2, e con qualunque altra coppia di numeri.
 
-Per Euclide è proprio questo che significa **stesso rapporto**. È la definizione 5 del Libro V: due rapporti sono uguali se, ripetendo quante volte vuoi, il confronto dà sempre lo stesso esito da tutte e due le parti. Così la VI.1 vale anche quando le fette non tornano.
+Questo cursore mostra il caso dei multipli 3 e 2. L’argomento qui sopra vale per ogni coppia positiva di interi.
 
 ## section roof
 title: Sotto il tetto
@@ -240,11 +230,12 @@ Un tetto ha due falde diverse, che si incontrano nel colmo. Una trave orizzontal
 ### explain
 Visto di fronte, il tetto è un triangolo: il pavimento è un lato, la trave è una parallela a quel lato. Se sai dove la trave tocca una falda, sai dove tocca l’altra, senza salire a misurare.
 
-E la striscia di carta? Le righe del quaderno sono tante parallele. Dividono allo stesso modo il margine del foglio e la striscia. Sul margine i pezzi sono uguali, quindi sono uguali anche sulla striscia.
+### more
+Per la striscia AB, traccia da A la perpendicolare all’ultima riga e chiamane X il piede. Se B = X, i pezzi sono già le distanze uguali fra le righe. Altrimenti ottieni il triangolo ABX. Ciascuna riga interna è parallela a BX e divide AX in due pezzi nel rapporto j : (5 − j), contando j intervalli da A. Per VI.2 il rapporto è lo stesso su AB. I segni sono quindi a j/5 della striscia e delimitano cinque pezzi uguali.
 
 ## question rafter
 
-Sulla prima falda la trave è a 4 metri dal colmo e a 2 metri dal fondo. Sulla seconda è a 6 metri dal colmo. A quanti metri è dal fondo?
+Misura lungo le falde. Sulla prima falda la trave è a 4 metri dal colmo e a 2 metri dal fondo. Sulla seconda è a 6 metri dal colmo. A quanti metri è dal fondo?
 
 ### answer
 A 3 metri. Sulla prima falda il pezzo in alto è il doppio di quello in basso: 4 e 2. Sulla seconda il rapporto è lo stesso, e 6 è il doppio di 3.
