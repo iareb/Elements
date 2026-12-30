@@ -2,13 +2,39 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, the Parallels review records `2d8b515`, and Pythagoras records `7eb6345`. The tables record the repairs. D01–D05 are limited pilots pending learner evidence.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, the Parallels review records `2d8b515`, and Pythagoras records `7eb6345`. The tables record the repairs. D01–D05 are limited pilots pending learner evidence. Goniometry records `e52e15e`. Its repairs and D06 are proposed.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Goniometry work packages
+
+**Open.** Use the four sheets for the individual reproduction cases. Preserve direct entry, unassisted predictions and the existing step addresses. Recheck P5 for F-129, F-131, F-132 and F-136. Withhold unsupported attributions while keeping the mathematical activity accessible.
+
+| Order and findings | Smallest change to try | Acceptance evidence |
+|---|---|---|
+| 1 · [Angle addition](angle-sum.md) AS1–6 | Name signed coordinates and absolute lengths. Remove the misleading smaller-angle label, cover collapsed triangles and show the two algebraic transitions. Match the answer policy to the requested precision and index the sine difference. | Check 30° − 75°, 330° − 30°, equal and opposite endpoints and a negative final ordinate. At two decimals accept 0.97 alone among adjacent hundredths. |
+| 2 · [Unit circle](unit-circle.md) UC1–7 | Supply the exact-value arguments and first clockwise action. Compare the mirror extremes, state the wheel start, hide the half before asking and resolve the history reserve. | Explain 60° without a readout. Try a fixed mirror point, a negative expression and both possible cabin heights. |
+| 3 · [Coordinates](coordinates.md) XY1–5 | Introduce the frame and axis vocabulary. Try step 0.5 in the first scene only. Keep the integer search on the circumference. Ask for the reverse displacement. | Reach the halfway example by touch and keyboard. Compare distances after reversal and rescaling. Account for all twelve lattice points. |
+| 4 · [Waves](waves.md) W1–5 | Identify the horizontal variable before varying T. Name the shift in those units. Explain h = 0 and the interval endpoints. Mark the approximate rise. | Compare two wheel speeds at the same time and the same angle. Change T and s on a flat trace, then restore h = 1. |
+| 5 · D06 | Test the short comparison below before extending the interface. | Record whether learners can recover the endpoint, turn and sign separately. |
+
+## D06 Position and turn
+
+**Proposed · UC1, UC3–4, W1, W4, AS2.** Can a learner distinguish an endpoint, a directed turn and an unsigned opening? Start with two existing activities. Preserve the immediate definitions in Consulta.
+
+1. In `unit-circle/turning`, mark E. Ask what a still picture at E reveals about the number of completed revolutions. The current scene gives the position angle in [0°, 360°). It cannot reconstruct the journey.
+2. In `waves/drawing`, use the existing slider at 0°, 90°, 270° and 360°. At the last stop the point returns to B while the graph keeps two separate samples at its ends. Name t as the turn from the start. Read the sign of the ordinate separately from the vertical segment length.
+3. In `angle-sum/proof/again`, compare −45° and 315° with +45°. The first two share the endpoint. All three share an ordinary opening and cosine. The sine separates the third. Give the direction in words and with an arrow, independent of colour.
+
+**Implementation boundary.** Try linked text and existing controls first. If a joint view is needed, use a single explicit signed turn as the input. Derive the endpoint and any smaller opening from it. Keep the full input for the graph. Avoid inferring completed turns from drag history. Back, jump, reset and keyboard input must reproduce each state. Keep degree-based evaluator expressions until the M11 unit boundary has a test.
+
+**M11 trials.** Use the same endpoint at 90° and π/2, then 450° and 5π/2. Test positions with radius 2 and repeat at radius 0. At the pole the direction of the position is undefined even when a turn was explicitly supplied. Use the existing lighthouse task in 11.4. Shift the lighthouse away from the chart origin so learners must subtract its coordinates first. Offer a case with no special angle and accept a direction constructed by a ray before introducing any inverse function.
+
+**Decision.** Ask “Se guardi solo il punto, sai quanti giri ho fatto?” Then ask for the sign of the height after a clockwise eighth-turn. Record answers before and after the graph. Keep the short comparison if both distinctions transfer to a fresh example. Prototype a joint view only if the transition between lessons is the observed obstacle.
 
 ## Pythagoras work packages
 

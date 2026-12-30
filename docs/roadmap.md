@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**16 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes Pythagoras. [Pythagoras work packages](reviews/m10-5-a/implementation.md#pythagoras-work-packages) record repairs for 17 findings in I.47, I.48 and III.31. D01–D05 await learner evidence. Next review coordinates, the unit circle, waves and angle addition. There are 33 unreviewed lessons.
+**20 of 49 reviewed, 16 revised.** The [review index](reviews/m10-5-a/README.md) includes Goniometry. [Goniometry work packages](reviews/m10-5-a/implementation.md#goniometry-work-packages) cover 23 open findings across four lessons. D01–D05 await learner evidence. D06 is proposed. Next review similarity, the diagonal, VI.2, VI.4 and the pentagon. There are 29 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
@@ -461,6 +461,8 @@ Publish a review summary in the repo with 49 sheet outcomes, a prerequisite map,
 | 11.6 Version 0.10 | As in 7.7 |
 
 **Why length comes first** (December 27, 2026). Measuring an angle by arc length divided by radius requires explaining why the ratio is independent of the circle. VI.33 compares angles in equal circles. The lesson on polygons therefore comes before radians. Area stays with calculus.
+
+**Bridge from Goniometry.** Try [D06](reviews/m10-5-a/implementation.md#d06-position-and-turn) in degrees first. In 11.3 express the same signed turn in radians using arc length and radius. In 11.4 start with distance and a ray in degrees, then compare the same point in radians. A choice of angular unit is independent of the choice of coordinate system. In 11.5 revisit the two equal intervals in `waves/steps` and name the horizontal unit before comparing slopes.
 
 **Cartesian before polar (11.4).** Both systems must make sense to a reader entering M11 directly. Keep the existing M7 lesson and its addresses. The suggested sequence is:
 
