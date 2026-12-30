@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**20 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes Goniometry. The [Goniometry work packages](reviews/m10-5-a/implementation.md#goniometry-work-packages) record repairs for 23 findings in four lessons. D01–D06 await learner evidence. Next review similarity, the diagonal, VI.2, VI.4 and the pentagon. There are 29 unreviewed lessons.
+**25 of 49 reviewed, 20 revised.** The [review index](reviews/m10-5-a/README.md) includes Similarity. [Similarity work packages](reviews/m10-5-a/implementation.md#similarity-work-packages) cover 31 open findings across five lessons. D01–D06 await learner evidence. D07 is proposed. Next review right triangles and the cosine and sine rules. There are 24 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
@@ -461,6 +461,8 @@ Publish a review summary in the repo with 49 sheet outcomes, a prerequisite map,
 | 11.6 Version 0.10 | As in 7.7 |
 
 **Why length comes first** (December 27, 2026). Measuring an angle by arc length divided by radius requires explaining why the ratio is independent of the circle. VI.33 compares angles in equal circles. The lesson on polygons therefore comes before radians. Area stays with calculus.
+
+**Bridge from Similarity.** Reuse the [D07 reference question](reviews/m10-5-a/implementation.md#d07-which-quantity-is-the-reference) for perimeter divided by diameter in the polygon comparison and arc length divided by radius in 11.3. Show how both lengths scale by the same positive factor. Keep the passage from polygons to the circle explicit. VI.4 supplies the triangle comparison and does not by itself establish the limiting claim.
 
 **Bridge from Goniometry.** Try [D06](reviews/m10-5-a/implementation.md#d06-position-and-turn) in degrees first. In 11.3 express the same signed turn in radians using arc length and radius. In 11.4 start with distance and a ray in degrees, then compare the same point in radians. A choice of angular unit is independent of the choice of coordinate system. In 11.5 revisit the two equal intervals in `waves/steps` and name the horizontal unit before comparing slopes.
 

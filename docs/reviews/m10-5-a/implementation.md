@@ -2,13 +2,45 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345` and Goniometry records `e52e15e`. The tables record the repairs. D01–D06 are limited pilots pending learner evidence.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345` and Goniometry records `e52e15e`. The tables record the repairs. D01–D06 are limited pilots pending learner evidence. Similarity records `c970b7b`. Its repairs and D07 are proposed.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Similarity work packages
+
+**Open.** Start from the named findings and reproduce the cases in each sheet. Preserve proposition addresses and the independent interview examples. Keep mathematical corrections independent of any pilot.
+
+| Order and findings | First change to try | Acceptance evidence |
+|---|---|---|
+| 1 · [Scale](similarity.md) SIM1–6 | Keep original and image labels through reduction, identity and enlargement. Separate the fixed factor from draggable lengths. Include reflected and congruent copies, area units and map assumptions. | Reverse a half-scale comparison. Drag at fixed k. Distinguish ×4 from 8 square units and retrieve ratio and scale directly. |
+| 2 · [VI.2](vi2.md) V2.1–6 | Show the order of terms, distinguish area from congruence and justify VI.1 for arbitrary multiples. Restore the direction of V.9 in the converse. Supply the auxiliary triangle for the strip. | Test an isosceles cut, a reversed cut, congruent slices, a perpendicular strip and three comparisons that round alike. |
+| 3 · [VI.4](vi4.md) V4.1–8 | Establish the fit from one length. Source the chosen intersection, congruence and ratio steps before updating the proof graph. Match the second placement explicitly. Fix the orientation of squares and the pyramid model. | Test equal, smaller and larger first sides, the 3/2 ratio, both orientations of EF and BC, the isosceles right triangle and a diagonal shadow. |
+| 4 · [Diagonal](diagonal.md) DG1–5 | Give both directions of the ruler and fraction equivalence. Separate approximate counts from the proof. Carry one fixed positive unit through the fold. | Have the learner explain why decreasing positive integer counts must stop. Rotate the sheet and try the near miss independently. |
+| 5 · [Pentagon](pentagon.md) PG1–6 | Prove inner regularity before repeating the descent. Justify the bisector and radius units. Distinguish the six tool moves from the reference scene. Correct the fixed rounding answer. | Try five moves, six moves, reversed final circles and a rotated radius. Reject adjacent hundredths. Ask why an approximate string cannot certify exact regularity. |
+
+**Source and layout checks.** Revisit the historical coverage flagged in F-137, F-140–141, F-144, F-146, F-148, F-150 and F-188. Check each attribution against P5 before keeping it. Distinguish a modern reconstruction from Euclid’s own construction. For M10.5-B revisit the following steps at 375 × 812 with enlarged text and reduced motion. Record whether the last reason can be read while its objects remain identifiable.
+
+- `diagonal/proof` — `small-square`, `same-unit`.
+- `vi2/proof` — `equal-areas`, `left-side`, `right-side`.
+- `vi4/proof` — `on-top`, `third-side`. Also `converse/copy-angles`, `converse/so-equal`, `altitude/one-angle-each` and both `pythagoras-again` steps.
+- `pentagon/why-it-works/all-five`.
+
+## D07 Which quantity is the reference?
+
+**Proposed · SIM1–2, V2.3, V4.2, PG2.** Can a learner say what counts as one unit in a ratio and keep the terms in order? Try a short worked comparison using the existing labels and highlights before adding controls.
+
+1. In `similarity/sides` take a 6 cm original and a 3 cm image. Ask “Quale lunghezza prendi come riferimento?” Read image : original = 3 : 6 = 1/2. Reverse both names and values. The physical segments stay put and the multiplier becomes 2.
+2. In `vi2/statement` give two cuts 2 : 1 and 6 : 3. Read both starting at A. Reversing both preserves equality. Reversing one breaks it. Use a separate example for unequal ratios because the current figure enforces parallelism.
+3. In `vi4/proof/two-sides` keep the near part as the reference when changing from far : near to whole : near. Trace 1 : 2 → 3 : 2 and 3 : 6 → 9 : 6. Let the reader supply the common factor before showing it.
+4. In `pentagon/why-it-works/golden-cut` set OA to one unit. Resizing changes the raw lengths while ON/OA stays fixed. Use the same question in M11 before measuring an arc in radii.
+
+**Smallest implementation.** Start with named pairs in the explanation, a missing-reason prompt and existing focusable parts. Keep the two lengths visually distinct unless equal. A matching ratio never warrants matching length ticks. If readers still lose the reference, prototype a local “Inverti entrambi” control on one example. Swap complete expressions together. Retain the original on direct entry, label the quantities in reading order and test keyboard, monochrome and screen reader access. Exclude zero denominators.
+
+**Decision.** Give an unseen 8 cm → 6 cm change followed by 6 cm → 8 cm. Expect 3/4 and 4/3, then ask for the new whole : near ratio for a 4 : 3 split (7/4). Record reasoning before prompting. Keep the text alone if transfer succeeds. Test a control only against an observed ordering error. Do not infer learning from a correct slider position.
 
 ## Goniometry work packages
 
