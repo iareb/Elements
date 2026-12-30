@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: every entry opens the section that explains it |
+| 16 | Meaning before use (P12) | Review open. Predict on the hinge, pair rectangles in `acute` and check signed coordinates in `with-numbers`. Independently compare 4 and 6 km at 60° and 120°. [Review and task](../../../docs/reviews/m10-5-a/cosines.md) |

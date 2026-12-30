@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: every entry opens the section that explains it |
+| 16 | Meaning before use (P12) | Review open. Change scale in `enlarge` and match the opposite side to the ordinate in `same-numbers`. Independently normalise (12, 5) and double both coordinates. [Review and task](../../../docs/reviews/m10-5-a/right-triangle.md) |
