@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: one entry opens the proof, the other the formulas |
+| 16 | Meaning before use (P12) | Review open. Compare two starts in `two-turns` and follow the chord in `proof`. Independently distinguish the opening from the signed turn after moving back 60° from 30°. [Review and task](../../../docs/reviews/m10-5-a/angle-sum.md) |

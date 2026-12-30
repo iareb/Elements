@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M11 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the two entries open the sections that define them |
+| 16 | Meaning before use (P12) | Review open. Follow P to Q in `drawing` and change one slider in `parts`. Contrast angle and time. Independently recover the buoy period and locate both extrema. [Review and task](../../../docs/reviews/m10-5-a/waves.md) |
