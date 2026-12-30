@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Misura comune" and "Diagonale e lato del quadrato" open the sections that explain them |
+| 16 | Meaning before use (P12) | Review open. Try common rods in `common-measure` and preserve one unit through `proof`. Independently test 17 and 24 ticks and explain the scope of the rejection. [Review and task](../../../docs/reviews/m10-5-a/diagonal.md) |

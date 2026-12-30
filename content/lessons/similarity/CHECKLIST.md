@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Figure simili" and "Area di figure simili" open the sections that explain them |
+| 16 | Meaning before use (P12) | Review open. Compare photo edits in `photo`, fix the order in `sides` and count rows in `area`. Independently compare the two reductions of a 12 × 8 drawing. [Review and task](../../../docs/reviews/m10-5-a/similarity.md) |
