@@ -2,13 +2,53 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e` and Similarity records `c970b7b`. The tables record the repairs. D01–D07 are limited pilots pending learner evidence.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e` and Similarity records `c970b7b`. The tables record the repairs. D01–D07 are limited pilots pending learner evidence. Trigonometry records `b62a3f0`. Its repairs and D08 are proposed.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Trigonometry work packages
+
+**Open.** Preserve direct entry, the optional proofs and question addresses. Make the mathematical fixes independently of the notation trial. Keep the concrete counterexamples in tests alongside the seeded checks.
+
+| Order and findings | First change to try | Acceptance evidence |
+|---|---|---|
+| 1 · [Sines](sines.md) SN1–5 | Distinguish the moving point’s arc from the intercepted arc. Explicitly handle one diameter arm, an intercepted semicircle, a collapsed auxiliary triangle and a zero chord. Show both perpendicular bisector implications locally. | Test the four positions in the sheet, C = D, A = D and P = R. Preserve valid measurements and explain each missing ray. Check the actual central sweep independently of the cosine identity. |
+| 2 · [Cosines](cosines.md) CO1–4 | Use the signed ordinate before squaring. Separate the vertical distance at S = B from the right-triangle argument. Identify the two remaining area matches and show how the correction changes sign. | Move C above and below AB, over B and beyond B. Keep BC unchanged on reflection. Recover all six rectangles in monochrome. |
+| 3 · [Right triangles](right-triangle.md) RT1–4 | Correct the reciprocal in lookup, specify the adjacent leg and name the change from AB to OB. Use the eye-level model and distinguish the finite slider from the unbounded line. | For the same angle recover 0.6 from both reference scenes, then explain the denominator on a different triangle. Compare the tangent with a unit stick’s shadow. |
+| 4 · SN6–8, CO5–6, RT5–6 | Repair the ordering link, final rounding, inverse notation and scope of comparisons in curved spaces. Check F-152, F-153 and F-159 claim by claim, including the folded notes. | Round the river distance only at the end. Explain 141 versus 142. Compare one scalene and one equilateral example. Keep only historically supported attributions. |
+
+**M10.5-B layout follow-up.** At 375 × 812 check `right-triangle/same-numbers` steps `small-one` and `same-angles`, `cosines/acute` steps `squares`, `first-pair` and `other-pairs`, `sines/centre/two-isosceles` and `sines/proof/draw-diameter`. Check scrolling, focus and access to the figure before shortening any argument.
+
+**M10.5-C reading path.** Return from `unit-circle/definition` through VI.4 to `right-triangle/same-numbers`. In M11 recover the radius by distance and the direction by dividing both signed coordinates by that nonzero radius. Check both sides of the axis and handle the pole separately. Reuse M12.1 for opposite-side ordering, M12.3–4 for the bisectors and circumcentre and M13.3–5 for arc vocabulary, tangency and cyclic quadrilaterals. Keep the short local reasons until those routes exist. Use the named links as return paths so prerequisites do not depend on later applications.
+
+## D08 First KaTeX comparison
+
+**Proposed for M10.5-G · RT2–3.** Can a learner identify the denominator and select the corresponding side in a stacked fraction as readily as in the current text? Keep one expression, the same triangle and the same wording. No package or syntax change is part of the review.
+
+### What to compare
+
+- **Control.** At `right-triangle/statement` keep the existing first list item “il seno: sin α = BC : AB”. On Chrome at 375 × 812, α, BC and AB were buttons. α had already appeared and was skipped in the tab sequence here. BC and AB were tab stops. Enter on each focused name selected it and retained focus.
+- **Trial.** Typeset only the ratio as a stacked fraction, with source `\sin \alpha = \frac{\mathrm{BC}}{\mathrm{AB}}`. BC names the opposite leg, AB the hypotenuse. Treat each pair of letters as a single segment. Preserve α ↔ BAC, BC ↔ BC and AB ↔ AB. Keep the cosine and tangent lines in their current notation for this first comparison.
+- **Interaction.** Hover, touch or focus the numerator to identify BC. Activate it to select the segment. Repeat for AB and α. Retain the current selection behaviour, palette and geometric marks. Use a visible focus outline and the existing names. A shared tint must never imply that the two lengths are equal.
+- **Spoken reading.** Aim for one mathematical reading equivalent to “seno di alfa uguale a BC diviso AB”. Give individually operable controls short Italian names for their geometric role. Avoid announcing both visual and accessible copies. Preserve the existing one-tab-stop-per-object rule and verify reading order with a screen reader.
+
+### Smallest implementation to test
+
+1. Inspect [Markdown](../../../src/reader/Markdown.tsx) and [figure name resolution](../../../src/reader/figureNames.ts) together. The current reader separates Markdown and figure buttons. Propose explicit math tokens with a source string, inline or display mode and declared figure bindings. Keep the binding data separate from translated prose. Let a shared structured representation supply both accessible output and interaction targets. Do not recover object names by scraping rendered glyphs.
+2. First test one inline ratio and a displayed rendering of the same expression in an isolated fixture. Try a complete accessible expression with separate native focus targets aligned to the named parts. If alignment or reading order fails at zoom, try an adjacent labelled control row and record the loss of direct symbol selection. Keep the current reader until a usable version passes.
+3. Validate expressions and bindings at build time with lesson, language, section, step if present and source location. Reject malformed fractions, unknown or invisible objects and unsupported commands. Keep author HTML disabled, use local fonts and assets and confine typesetting to the content build or reader. The geometry engine and measured identities remain unchanged. Preserve ordinary text for search, citations and fallback.
+4. Compare cold and repeat visits against M10.5-B for home, Consulta, the ratio and an unrelated lesson. Record transferred JS, CSS, font bytes and first usable figure time separately. Compare build-time output with loading the renderer on demand before choosing. Test offline asset resolution under the Pages base path.
+
+### Acceptance and decision
+
+- Test both themes, all three layouts, 375 × 812 and 1366 × 768, 200% text enlargement, reduced motion and a real phone. Check fraction bar, line spacing, label collision, tap targets, keyboard selection, back and jump. Recheck after a font load and a drag. A malformed fraction must fail with its address.
+- Keep fixed example numbers separate from live readings. At B = (3, 2.25) the figure gives 2.25/3.75 = 0.6. Ask which length would still be the denominator if the observer moved to the other acute angle.
+- In an unaided trial use legs 8 and 15 and hypotenuse 17. Ask for the sine opposite 8, then opposite 15. Expect 8/17 and 15/17. Alternate which notation appears first across sessions. Record wrong-side selections, explanation, hints and accessibility problems separately. Avoid reusing this task as worked feedback before the interview.
+- Advance to D05 powers, roots and units only after symbol-to-figure access and reading order survive. Keep the existing notation if the trial loses a supported interaction. Report cost and learner observations separately. A rendering pass cannot establish a learning benefit.
 
 ## Similarity work packages
 

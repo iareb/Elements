@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**25 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes the repairs for 31 Similarity findings across five lessons. D01–D07 await learner evidence. Next review right triangles and the cosine and sine rules. There are 24 unreviewed lessons.
+**28 of 49 reviewed, 25 revised.** The [review index](reviews/m10-5-a/README.md) includes Trigonometry. [Trigonometry work packages](reviews/m10-5-a/implementation.md#trigonometry-work-packages) cover 20 open findings in three lessons. D01–D07 await learner evidence. D08 is proposed for M10.5-G. Next review great circles, spherical triangles and Euclid on the sphere. There are 21 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
@@ -442,7 +442,7 @@ Prioritise controllable animations where an operation needs explaining. Compare 
 
 Start with one existing trigonometric ratio and compare it with the current notation. Support inline and displayed formulas, local fonts, accessible mathematical output and build-time errors with lesson addresses. Preserve the palette, marks and interaction between symbols and figures. Check “Consulta”, citations, mobile overflow, text enlargement, keyboard, screen reader and both themes. Test fractions, roots, powers and subscripts before extending to limits, sums and integrals. Measure the extra download against B and decide when to load it. Keep simple notation readable without a wholesale conversion.
 
-After the ratio, use the [D05 comparison](reviews/m10-5-a/implementation.md#d05-from-side-to-area-and-back) in I.47 to test powers, roots and units.
+Start the [D08 comparison](reviews/m10-5-a/implementation.md#d08-first-katex-comparison) with sin α = BC : AB in `right-triangle/statement`. Preserve independent selection of α, BC and AB. After the ratio, use the [D05 comparison](reviews/m10-5-a/implementation.md#d05-from-side-to-area-and-back) in I.47 to test powers, roots and units.
 
 ### M10.5-H — Decide what goes into M11
 
