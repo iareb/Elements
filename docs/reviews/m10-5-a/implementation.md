@@ -2,13 +2,33 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b` and Trigonometry records `b62a3f0`. The tables record the repairs. D01–D07 are limited pilots pending learner evidence. D08 is proposed for M10.5-G.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b` and Trigonometry records `b62a3f0`. The tables record the repairs. D01–D07 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The spherical reviews at `3c9e115` and D09 are open.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Spherical geometry work packages
+
+[Routes](great-circles.md) · [Triangles](spherical-triangles.md) · [Euclid](euclid-on-the-sphere.md) · [Entry route and D09](entering-curved-spaces.md)
+
+All packages are proposals. Start with the failures that can invalidate measurements.
+
+| Order | Findings | Deliverable and check |
+| --- | --- | --- |
+| 1 | ST1, ES3, GC3 | Stabilise constrained points and handle undefined directions. Reproduce the sweep below, then check keyboard movement, reset and recovery in both scenes. |
+| 2 | ES4 | Check circle contact separately from selecting a triangle vertex. Preserve 2, 1, 0 intersections around 120° and explain why only the first case works. |
+| 3 | GC1–2, GC4–5, ST7, ES3 | Compare paths on the named surface, mark the equator exception, then pilot D09 at the equator and pole. Verify at a tilted view and with colour removed. |
+| 4 | ST2–6 | Repair the triangle domain, controlled area comparison, coverage count, exact answer and scaling task. Test each proof address independently and repeat the longer-sides counterexample. |
+| 5 | ES1–2, ES5 | Align the five folds with Foundations, inspect the exterior angle and test the suggested fifth-postulate detour without changing stable addresses. |
+
+### Reproduce the constrained point failure
+
+Load the current content and start with default positions in the spherical space. In `spherical-triangles` scene `opening` override B with `fromScene([0, longitude])`. In `euclid-on-the-sphere` scene `meridians` override Q the same way. Evaluate each integer longitude from 0 through 180 independently. At 23°, 36°, 49°, 54°, 81° and 139° the first scene gives non-finite B and area with missing ANB and no degeneracy warning. The second throws a TypeError during angle evaluation. This is an engine reproduction. Browser drag frequency is unknown.
+
+Inspect `nearest` in `src/engine/lesson/scene.ts` and `along` in `src/engine/space/curved.ts`. The current foot construction takes a midpoint between a point and its reflection. Test whether near-coincident inputs lose the tangent direction. Preserve a point already on the constraint within the space tolerance. Handle a pole with no unique projection separately. Check finite coordinates before downstream measurements. Include small displacements on both sides, exact endpoints, coincident meridians and a return to a valid state. A valid 36° must give a tenth of the sphere. Undefined cases need explicit text.
 
 ## Trigonometry work packages
 

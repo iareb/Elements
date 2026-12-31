@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**28 of 49 reviewed and revised, 21 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`.
+**31 of 49 reviewed, 28 revised, 18 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -31,11 +31,20 @@
 | Trigonometry | [Right triangles](right-triangle.md) | Why does division by the hypotenuse recover a coordinate? |
 | Trigonometry | [Cosine rule](cosines.md) | Which projection changes sign, and why does the squared distance survive reflection? |
 | Trigonometry | [Sine rule](sines.md) | Which arc is intercepted, and when is the auxiliary triangle unnecessary? |
+| Spherical geometry | [Great circles](great-circles.md) | When do the endpoints determine a shortest route? |
+| Spherical geometry | [Spherical triangles](spherical-triangles.md) | Why does half a lune check the excess formula here? |
+| Spherical geometry | [Euclid on the sphere](euclid-on-the-sphere.md) | Which premise fails before we can invoke the fifth? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the work packages from Foundations through Trigonometry, their checks and the scope of pilots D01–D08. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the work packages from Foundations through Spherical geometry, their checks and the scope of pilots D01–D09. Use the sheets for baseline evidence and acceptance cases.
+
+## Open findings in Spherical geometry
+
+[Five packages](implementation.md#spherical-geometry-work-packages) cover 18 findings (12 high, 6 medium). The [entry route and D09](entering-curved-spaces.md) introduce the fifth-postulate question before the globe and compare local directions at two vertices. The full fifth-postulate review remains pending.
+
+Reduced-motion Chrome opened all 32 addresses at 375 × 812 and 1366 × 768 without horizontal page overflow or essential text below the initial viewport. Both layouts accepted 12,4 for the exact 12,5% octant question. The separate engine sweep found six failing longitudes. Physical devices, screen readers, learner trials and fresh source verification remain open.
 
 ## Revisions in Trigonometry
 

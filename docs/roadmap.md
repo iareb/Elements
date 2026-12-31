@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**28 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) includes the repairs for 20 Trigonometry findings in three lessons. D01–D07 await learner evidence. D08 is proposed for M10.5-G. Next review great circles, spherical triangles and Euclid on the sphere. There are 21 unreviewed lessons.
+**31 of 49 reviewed, 28 revised.** The [review index](reviews/m10-5-a/README.md) records 18 open findings for the three spherical lessons. D01–D07 await learner evidence. D08 is proposed for M10.5-G and D09 for local angles. Next review the four hyperbolic plane lessons. There are 18 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
@@ -394,6 +394,8 @@ Write one sheet per lesson, grouped by stage. Keep the existing checklists and a
 - Prototype a local author preview using the checked content. Open a lesson by address, inspect its figure, steps, sources, references and measured claims, and locate a broken reference without reading code. Have the maintainer try it before expanding the tool.
 
 ### M10.5-C — Map prerequisites and gaps
+
+Test the [proposed entry route](reviews/m10-5-a/entering-curved-spaces.md) from the fifth postulate to the first globe. Introduce the three-right-angle question early, compare local directions before spherical triangles and return to the full equivalence lesson after the hyperbolic plane.
 
 Compare first use with first explanation across the sheets. Include vocabulary and visual conventions that the proof graph misses. Mark missing links, circular dependencies, abrupt level changes and gaps. For each, choose a reminder, a link, a change in suggested order, a new section or a future lesson. Preserve addresses and free access.
 
