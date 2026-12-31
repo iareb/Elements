@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Piano iperbolico" opens `two-parallels`, "Punto all'infinito" opens `name` |
+| 16 | Meaning before use (P12) | Review open. Compare routes in `shortest` and local directions in `true-angles`. Independently reconcile a 35° crossing with right angles at the rim. [Review and task](../../../docs/reviews/m10-5-a/hyperbolic-plane.md) |
