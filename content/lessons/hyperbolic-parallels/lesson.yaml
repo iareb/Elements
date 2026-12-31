@@ -47,6 +47,23 @@ scenes:
       r: { line: [A, B] }
       t: { line: [P, D] }
       X: { intersection: [r, t], optional: true }
+      PD: { segment: [P, D] }
+      I: { ideal: [A, B] }
+      J: { ideal: [B, A] }
+      U: { ideal: [P, D] }
+      W: { ideal: [D, P] }
+    examples:
+      secant: { label: { it: Raggio opposto }, points: { D: [0, 0.6367763268691384] } }
+      limit:
+        {
+          label: { it: Un estremo comune },
+          points: { D: [0.36540500265870485, -0.16804973767466944] },
+        }
+      ultra:
+        {
+          label: { it: Nessun estremo comune },
+          points: { D: [0.4832825398337675, 0.19630598715115527] },
+        }
   # a and b reach the two ends of r; u is at right angles to PQ, as r is
   kinds:
     space: poincare-disk
@@ -66,7 +83,8 @@ scenes:
       U: { turn: { point: Q, around: P, by: 90 } }
       u: { line: [P, U], role: auxiliary }
       QPI: { angle: [Q, P, I] }
-      PQB: { angle: [P, Q, B], right: true }
+      QPJ: { angle: [Q, P, J] }
+      PQI: { angle: [P, Q, I], right: true }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
       - { when: { collinear: [A, B, P] }, response: keep-last-valid }
@@ -88,6 +106,10 @@ scenes:
       PQ: { segment: [P, Q] }
       EF: { segment: [E, F] }
       g: { line: [P, E], role: auxiliary }
+      W: { along: { from: P, direction: [P, E], times: 0.5 } }
+      W1: { mirror: { point: W, in: [A, B] } }
+      V: { along: { from: W, direction: [W, W1], times: 0.5 } }
+      WV: { segment: [W, V] }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
       - { when: { collinear: [A, B, P] }, response: keep-last-valid }
@@ -113,7 +135,8 @@ scenes:
       H: { along: { from: K, direction: [K, K1], times: 0.5 } }
       PQ: { segment: [P, Q] }
       KH: { segment: [K, H] }
-      KHA: { angle: [K, H, A], right: true }
+      J: { ideal: [B, A] }
+      KHJ: { angle: [K, H, J], right: true }
   # The same, with m asymptotic to r
   limit:
     space: poincare-disk
@@ -134,7 +157,8 @@ scenes:
       H: { along: { from: K, direction: [K, K1], times: 0.5 } }
       PQ: { segment: [P, Q] }
       KH: { segment: [K, H] }
-      KHA: { angle: [K, H, A], right: true }
+      J: { ideal: [B, A] }
+      KHJ: { angle: [K, H, J], right: true }
   # Three posts of one height on r, at H, G and M
   posts:
     space: poincare-disk
@@ -185,7 +209,7 @@ sections:
     kind: activity
     level: 1
     scene: turning
-    show: [r, t, round, A, B, P, D, X]
+    show: [r, t, PD, A, B, P, D, X, I, J, U, W]
     questions:
       - { id: how-many-directions, choose: [none, one, many], answer: many, reveal: figure }
     register: [F-48, V-53]
@@ -204,7 +228,7 @@ sections:
     kind: exploration
     level: 3
     scenes: [ultra, limit]
-    show: [r, m, PQ, KH, KHA, P, Q, K, H]
+    show: [r, m, PQ, KH, KHJ, P, Q, K, H]
     quiet: [A, B, S]
     measure:
       - { scene: ultra, values: [KH, PQ] }
@@ -216,10 +240,12 @@ sections:
     kind: exploration
     level: 3
     scene: kinds
-    show: [r, a, PQ, QPI, PQB, I, A, B, P, Q]
-    labels: { QPI: θ }
+    show: [r, a, b, PQ, QPI, QPJ, PQI, I, J, A, B, P, Q]
+    equal: [[QPI, QPJ]]
+    labels: { QPI: θ, QPJ: θ }
     measure:
-      - { values: [QPI, PQ] }
+      - { equal: [QPI, QPJ] }
+      - { values: [PQI, PQ] }
     questions:
       - { id: move-away, choose: [grows, same, shrinks], answer: shrinks, reveal: figure }
     sources:
@@ -229,10 +255,11 @@ sections:
     kind: exploration
     level: 3
     scene: distance
-    show: [r, e, g, PQ, EF, A, B, P, E, Q, F]
+    show: [r, e, g, PQ, EF, WV, A, B, P, E, Q, F, W, V]
     equal: [[PQ, EF]]
     measure:
       - { equal: [PQ, EF] }
+      - { values: [WV] }
     questions:
       - { id: is-it-straight, choose: [straight, curved], answer: curved, reveal: figure }
     sources:
@@ -273,7 +300,7 @@ sections:
         show: [r, KH, NG, LM, KN, NL, KNG, GNL, H, G, M, K, N, L]
         quiet: [A, B]
         highlight: [KN, NL]
-        refs: [step.acute, prop.I.13]
+        refs: [step.acute, prop.I.13, prop.I.27]
         measure:
           - { sum: [KNG, GNL], less-than: 180 }
   - id: proclus

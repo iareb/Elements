@@ -2,7 +2,7 @@
 
 [The hyperbolic plane](hyperbolic-plane.md) · [Parallels](hyperbolic-parallels.md) · [Euclid](euclid-in-the-hyperbolic-plane.md) · [D09 and the entry route](entering-curved-spaces.md)
 
-**Proposal for HP2–3, PA2 and EH2–3.** Reuse the question from the globe. Which two directions leave the same point? Then ask whether the point is available to a traveller. Keep the two answers separate even when both readings are 90°.
+**Pilot implemented for HP2–3, PA2 and EH2–3.** `hyperbolic-plane/rim-angle` follows the route prediction with a fixed construction and an interior crossing. The chart comparison uses the same scene in Poincaré and Klein. `euclid-in-the-hyperbolic-plane/i29` and `fifth-test` link explicitly to each other. The fixed detail names its boundary points in the text, and the live disk views use the existing hollow ideal-end marks. The independent tasks below still govern adoption.
 
 ## First encounter
 

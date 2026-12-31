@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07 and D09 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. Hyperbolic geometry at `a927ac2` and D10 are open proposals.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`.
 
 ## Reading and updating this document
 
@@ -14,15 +14,21 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 [Plane](hyperbolic-plane.md) · [Triangles](hyperbolic-triangles.md) · [Parallels](hyperbolic-parallels.md) · [Euclid](euclid-in-the-hyperbolic-plane.md) · [D10 design and checks](disk-angles.md)
 
-All five packages are open. Start with the direction failures that can invalidate a marked angle while leaving a plausible number on screen.
+**Implemented.** The five packages cover the 24 findings. The named scene positions and original interview tasks remain available.
 
-| Order | Findings | Deliverable and check |
+| Order | Findings | Changes and evidence |
 | --- | --- | --- |
-| 1 | HP3, PA2, EH2–3 | Use oriented directions independent of the foot's location. Check Q at A, at B and beyond each point, swap A and B and reflect. Assert the selected rays, marker and reading. Test both foot orders in `upright`. |
-| 2 | HP1–2, HP4–6, PA1, PA4 | Prototype [D10](disk-angles.md) after the route prediction. Separate equal steps from halving, ideal ends from interior crossings, rays from lines and reference distance from minimum. Compare both charts at and away from the centre. |
-| 3 | HT1–4 | Test containment versus a flattening triangle. Move D to (0.35, −0.2) before constraining it in `triangle`. Expect 48.752° and 131.248° at D, and 1.418393 + 0.477322 ≈ 1.895714 in engine units. Identify the assumed theorem separately. Check ideal direction collisions and recovery. |
-| 4 | HT5–7 | Compare a paper vertex with a metric tile, define the final disk as the denominator, build a ring from its two parent counts and test the fourth-ring prediction independently. |
-| 5 | PA3, PA5, EH1, EH4–6 | Repair the post ordering, offset domain, circle continuity and hinge arguments. Revisit the two readings of the fifth, then sort failed arguments and false claims. Reconcile history and lookup with the referenced register before release. |
+| 1 | HP3, PA2, EH2–3 | The reference rays now aim at named ideal ends. The right angle survives Q at A or B, beyond either end, reflection and swapping A and B. `upright` uses opposite transverse rays at distinct feet, with both orders tested. `i29` marks PQJ and `fifth-test` marks PQI. |
+| 2 | HP1–2, HP4–6, PA1, PA4 | `shortest` compares the original chord, a diameter and travel beyond B. D10 contrasts 35° in the interior with 90° at the rim. Klein keeps the 90° intrinsic reading, with a projected arc. The rotating-line scene distinguishes a reverse ray hit, a common ideal end and no common ideal end. Reference and minimum distances are named separately. |
+| 3 | HT1–4 | `grow` compares nested triangles. The free drag still permits the longer-sides counterexample. At the nonsymmetric cut the readings are 48.752° and 131.248°. The pieces have areas about 1.418393 and 0.477322. The proof establishes additivity, states the area theorem separately and guards coincident ideal directions. |
+| 4 | HT5–7 | The paper corners retain 60°. The hyperbolic tiles have opening 360°/7. `circles` compares three successive ratios and uses the final disk as the denominator. The ring patch shows one and two predecessors and one shared child. The reader accepted 147 and the worked count is 21 × 3 + 35 × 4 − 56. |
+| 5 | PA3, PA5, EH1, EH4–6 | The three-post proof identifies the order, triangle correspondences and separation across NG. Unequal spacing preserves heights and gives different summit angles. `same-distance` checks a midpoint as well as two endpoints. The Euclid lesson supplies both continuity witnesses, shows OC and uses the strict hinge comparison for the rope. Its statement distinguishes existence, uniqueness and the strict premise in V. |
+
+**D10 pilot.** The fixed Euclidean detail follows `shortest`. The two chart choices share the same construction at Q. The two comparisons in Euclid have explicit, linked addresses so the selected angles are visible in the figure and named in the prose.
+
+**Reader checks.** The browser accepted 35° and reported 90° at the rim. It exposed X in the reverse-ray case and hid it in the two disjoint examples. Keyboard activation retained focus for the selected example. The strict fifth-postulate view showed 122.16°. Seven revised sections had no horizontal overflow at 375 × 812 and 1366 × 768 in the default layout. Physical touch, screen readers and learner transfer remain open.
+
+**Automated checks.** All 49 lessons validated and all 609 tests passed. Type checking, lint, formatting and the production build passed.
 
 ## Spherical geometry work packages
 

@@ -21,6 +21,13 @@ entries:
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 12, p. 92' }, register: F-53 }
 
+  - id: disk-geodesic
+    kind: definition
+    topic: lines
+    target: rim-angle
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 12, p. 92' }, register: F-100 }
+
 scenes:
   # Equal steps from the centre: A, B, C, D and E are 1, 2, 3, 4 and 5 steps away
   steps:
@@ -52,8 +59,43 @@ scenes:
       s: { segment: [A, B] }
       AP: { segment: [A, P] }
       PB: { segment: [P, B] }
+      M: { along: { from: A, direction: [A, B], times: 0.5 } }
+    examples:
+      chord:
+        {
+          label: { it: Punto sulla corda },
+          points: { A: [-0.74, 0.5], B: [0.74, 0.5], P: [0, 0.5] },
+        }
+      diameter: { label: { it: Sul diametro }, points: { A: [-0.3, 0], B: [0.5, 0], P: [0.1, 0] } }
+      beyond: { label: { it: Oltre B }, points: { A: [-0.3, 0], B: [0.5, 0], P: [0.7, 0] } }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
+  # A Euclidean detail of the Poincare chart: the rim and the supporting circle.
+  rim:
+    space: euclidean
+    grid: none
+    points:
+      O: { at: [0, 0] }
+      I: { at: [1, 0] }
+      J: { at: [0, 1] }
+      C: { at: [1, 1] }
+      L: { at: [-1, 0] }
+      U: { at: [0.58, 0.4061203721616316] }
+      X: { at: [2, 1] }
+      Y: { at: [1, -0.3] }
+      Z: { at: [1.32, 0] }
+    objects:
+      edge: { circle: { center: O, through: I }, role: auxiliary }
+      arc: { angle: [I, C, J], excluding: X }
+      diameter: { segment: [L, I] }
+      OU: { segment: [O, U] }
+      CI: { segment: [C, I], role: auxiliary }
+      CJ: { segment: [C, J], role: auxiliary }
+      rimTangent: { segment: [I, Y], role: auxiliary }
+      lineTangent: { segment: [I, Z], role: auxiliary }
+      OIU: { angle: [I, O, U] }
+      OIC: { angle: [O, I, C], right: true }
+      CJO: { angle: [C, J, O], right: true }
   # Two lines through P that do not meet the line AB
   parallels:
     space: poincare-disk
@@ -101,7 +143,15 @@ scenes:
       P1: { mirror: { point: P, in: [A, B] } }
       Q: { along: { from: P, direction: [P, P1], times: 0.5 } }
       p: { line: [P, Q] }
-      PQB: { angle: [P, Q, B], right: true }
+      I: { ideal: [A, B] }
+      PQI: { angle: [P, Q, I], right: true }
+    examples:
+      offCentre:
+        {
+          label: { it: Lontano dal centro },
+          points: { A: [-0.153, -0.524], B: [0.671, -0.336], P: [0.489, 0.242] },
+        }
+      atB: { label: { it: Piede in B }, points: { A: [-0.4, 0], B: [0, 0], P: [0, 0.3] } }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
       - { when: { collinear: [A, B, P] }, response: keep-last-valid }
@@ -159,7 +209,7 @@ sections:
     kind: exploration
     level: 2
     scene: shortest
-    show: [s, AP, PB, O, A, B, P]
+    show: [s, AP, PB, O, A, B, P, M]
     parts: [[s], [AP, PB]]
     labels: { s: s }
     measure:
@@ -169,6 +219,18 @@ sections:
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 12, p. 92' }, register: F-100 }
     register: [V-52]
+  - id: rim-angle
+    kind: activity
+    level: 2
+    scene: rim
+    show: [edge, arc, diameter, OU, CI, CJ, rimTangent, lineTangent, OIU, OIC, CJO, O, I, J, C]
+    quiet: [L, U, X, Y, Z]
+    parts: [[arc, diameter]]
+    measure:
+      - { values: [OIU, OIC] }
+    questions:
+      - { id: inside-angle, number: { answer: 35 }, reveal: measures }
+    register: [F-100, F-51, F-201]
   - id: two-parallels
     kind: statement
     level: 3
@@ -205,9 +267,10 @@ sections:
     kind: exploration
     level: 3
     scenes: [corner, corner-klein]
-    show: [r, p, PQB, A, B, P]
+    show: [r, p, PQI, A, B, P, P1, Q, I]
+    labels: { P1: P′ }
     measure:
-      - { values: [PQB] }
+      - { values: [PQI] }
     questions:
       - { id: which-map, choose: [poincare, klein, both], answer: poincare, reveal: figure }
     sources:

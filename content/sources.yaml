@@ -54,6 +54,12 @@ hilbert-1902:
 
 # CC BY-SA 4.0: the lessons cite its facts and adapt none of its text or figures. Pages are
 # those of version 25 (July 7, 2025).
+kopczynski-celinska-2019:
+  author: E. Kopczyński, D. Celińska-Kopczyńska
+  title: Hyperbolic triangulations and discrete random graphs
+  year: 2019
+  url: https://arxiv.org/abs/1707.01124
+
 petrunin-2025:
   author: A. Petrunin
   title: 'Euclidean plane and its relatives: a minimalist introduction'

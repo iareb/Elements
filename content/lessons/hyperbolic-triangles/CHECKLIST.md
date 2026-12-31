@@ -11,7 +11,7 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 5 | Numerical claims on random figures | Yes: the two parts of a triangle, for angles and for defects, on 1,000 figures each. The doubled sides (V-59) were computed on 1,000 triangles apart from the lesson |
 | 6 | Sources and register | Yes: Petrunin; Cannon and others; Heath. F-40, F-102, F-103, F-104, V-56–V-61 |
 | 7 | Departures from Euclid | Yes: the angle sum of I.32 does not hold, and the lesson says by how much |
-| 8 | History | Yes, marked as documented: Lambert on the area and the defect, Gauss on the largest triangle |
+| 8 | History | The comparison with spherical excess remains. The Lambert attribution and the Gauss letter are retained in the source audit. |
 | 9 | Return to reality | Yes: the paper model grows on, and its points are counted ring by ring (`paper`) |
 | 10 | Level | Yes: 1 for the paper, 2 for the sum and the defect, 3 for the proof, the largest triangle and the models, 4 for the circles |
 | 11 | Palette and layouts | Yes: one equality class, the steps of the radius. No name covered or cut at 1366 × 768, 375 × 812 and 433 × 814, in the three layouts. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
@@ -19,4 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Difetto di un triangolo" and "Somma degli angoli nel piano iperbolico" open `statement` |
-| 16 | Meaning before use (P12) | Review open. Compare seven tiles in `try-it` and cut the triangle in `proof`. Independently recover the original sum and area share from 169° and 158°. [Review and task](../../../docs/reviews/m10-5-a/hyperbolic-triangles.md) |
+| 16 | Meaning before use (P12) | Compare the paper and metric tiles in `try-it`, then move D and add the two defects in `proof`. Independently recover the original sum of 147° and the one-third area share from 169° and 158°. Learner trial pending. [Review and task](../../../docs/reviews/m10-5-a/hyperbolic-triangles.md) |

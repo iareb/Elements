@@ -59,6 +59,195 @@ function edit(text: string, from: string, to: string): string {
 
 const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'))!
 
+describe('hyperbolic geometry review examples', () => {
+  const H = spaceOf('poincare-disk')
+  const lesson = (id: string) => load().lessons.get(id)!
+  const run = (
+    id: string,
+    sceneName: string,
+    moves: Record<string, [number, number]> = {},
+    example?: string,
+  ) => {
+    const scene = lesson(id).def.scenes![sceneName]!
+    const space = spaceOf(scene.space)
+    const changed = Object.fromEntries(
+      Object.entries(moves).map(([name, at]) => [name, space.fromScene(at)]),
+    )
+    const evaluated = evaluate(space, scene, {
+      ...defaultPositions(space, scene, example),
+      ...changed,
+    })
+    if (!evaluated.ok) throw new Error(evaluated.reason)
+    return evaluated
+  }
+  const euclid = 'euclid-in-the-hyperbolic-plane'
+  const parallels = 'hyperbolic-parallels'
+  const plane = 'hyperbolic-plane'
+  const triangles = 'hyperbolic-triangles'
+
+  it('uses the named ideal rays through Q at either endpoint and beyond both endpoints', () => {
+    for (const [A, B] of [
+      [
+        [-0.4, 0],
+        [0, 0],
+      ],
+      [
+        [0, 0],
+        [0.4, 0],
+      ],
+      [
+        [0.2, 0],
+        [0.6, 0],
+      ],
+      [
+        [-0.6, 0],
+        [-0.2, 0],
+      ],
+    ] as const) {
+      for (const [start, end] of [
+        [A, B],
+        [B, A],
+      ] as const) {
+        for (const y of [-0.3, 0.3]) {
+          const moves = {
+            A: [...start] as [number, number],
+            B: [...end] as [number, number],
+            P: [0, y] as [number, number],
+          }
+          for (const [id, scene] of [
+            [plane, 'corner'],
+            [parallels, 'kinds'],
+            [euclid, 'alternate'],
+          ] as const) {
+            const { figure } = run(id, scene, moves)
+            const right = figure.get('PQI')
+            const I = figure.get('I')
+            if (right?.kind !== 'angle' || I?.kind !== 'ideal')
+              throw new Error('Expected the oriented right angle')
+            expect(right.right).toBe(true)
+            expect(right.degrees).toBeCloseTo(90, 8)
+            expect(H.toScene(right.vertex)[0]).toBeCloseTo(0, 9)
+            expect(Math.sign(H.toScene(right.to)[0])).toBe(Math.sign(end[0] - start[0]))
+            expect(Math.sign(I.direction[0])).toBe(Math.sign(end[0] - start[0]))
+          }
+        }
+      }
+    }
+    const result = run(euclid, 'alternate').figure
+    expect(sizeOf(result, 'QPI')! + sizeOf(result, 'PQI')!).toBeCloseTo(122.16454, 4)
+    const item = lesson(euclid)
+    for (const [id, shown, hidden] of [
+      ['i29', 'PQJ', 'PQI'],
+      ['fifth-test', 'PQI', 'PQJ'],
+    ]) {
+      const state = visualState(
+        item,
+        item.def.sections.find((s) => s.id === id)!,
+      )!
+      expect(state.visible).toContain(shown)
+      expect(state.visible).not.toContain(hidden)
+    }
+  })
+
+  it('keeps alternate right angles when the feet change order or a foot reaches B', () => {
+    for (const [M, Q] of [
+      [
+        [-0.3, -0.2],
+        [0.93, -0.3],
+      ],
+      [
+        [0.93, -0.3],
+        [-0.3, -0.2],
+      ],
+      [
+        [-0.93, -0.3],
+        [0.3, -0.2],
+      ],
+      [
+        [0.3, -0.2],
+        [-0.93, -0.3],
+      ],
+    ] as [[number, number], [number, number]][]) {
+      const { figure } = run(euclid, 'upright', { M, Q })
+      const m = figure.get('QMM1')
+      const q = figure.get('MQQ1')
+      if (m?.kind !== 'angle' || q?.kind !== 'angle') throw new Error('Expected the alternate pair')
+      expect(H.distance(m.from, q.vertex)).toBeCloseTo(0, 9)
+      expect(H.distance(q.from, m.vertex)).toBeCloseTo(0, 9)
+      expect(H.side(m.vertex, q.vertex, m.to) * H.side(m.vertex, q.vertex, q.to)).toBeLessThan(0)
+      expect(m.degrees).toBeCloseTo(90, 9)
+      expect(q.degrees).toBeCloseTo(90, 9)
+    }
+  })
+
+  it('distinguishes a backwards ray hit from the two kinds of disjoint lines', () => {
+    for (const [example, hit, shared] of [
+      ['secant', true, 0],
+      ['limit', false, 1],
+      ['ultra', false, 0],
+    ] as const) {
+      const { figure } = run(parallels, 'turning', {}, example)
+      expect(figure.has('X')).toBe(hit)
+      const ends = (names: string[]) =>
+        names.map((name) => {
+          const v = figure.get(name)
+          if (v?.kind !== 'ideal') throw new Error('Expected an ideal endpoint')
+          return v.direction
+        })
+      expect(
+        ends(['U', 'W']).filter(([x, y]) =>
+          ends(['I', 'J']).some(([a, b]) => Math.hypot(x - a, y - b) < 1e-9),
+        ),
+      ).toHaveLength(shared)
+      if (hit) {
+        const P = figure.get('P'),
+          D = figure.get('D'),
+          X = figure.get('X')
+        if (P?.kind !== 'point' || D?.kind !== 'point' || X?.kind !== 'point')
+          throw new Error('Expected the intersection')
+        expect(H.angle(P.at, D.at, X.at)).toBeCloseTo(Math.PI, 9)
+      }
+    }
+    const offset = run(parallels, 'distance').figure
+    expect(sizeOf(offset, 'PQ')).toBeCloseTo(sizeOf(offset, 'EF')!, 9)
+    expect(sizeOf(offset, 'WV')).toBeLessThan(sizeOf(offset, 'PQ')!)
+    const posts = run(parallels, 'posts', { H: [-0.26, -0.25] }).figure
+    expect(sizeOf(posts, 'KNG')).toBeCloseTo(72.7943, 3)
+    expect(sizeOf(posts, 'GNL')).toBeCloseTo(58.3938, 3)
+  })
+
+  it('checks a diameter, a point beyond B, and the independent rim construction', () => {
+    for (const [name, extra] of [
+      ['chord', true],
+      ['diameter', false],
+      ['beyond', true],
+    ] as const) {
+      const { figure } = run(plane, 'shortest', {}, name)
+      const detour = sizeOf(figure, 'AP')! + sizeOf(figure, 'PB')! - sizeOf(figure, 's')!
+      expect(detour > 1e-9).toBe(extra)
+    }
+    const { figure } = run(plane, 'rim')
+    expect(sizeOf(figure, 'OIU')).toBe(35)
+    expect(sizeOf(figure, 'OIC')).toBe(90)
+    expect(sizeOf(figure, 'CJO')).toBe(90)
+    expect(lookup(load(), 'geodetica disco', 'it')[0]?.address).toBe('hyperbolic-plane/rim-angle')
+  })
+
+  it('checks the cut away from its midpoint and guards coincident ideal directions', () => {
+    const cut = run(triangles, 'triangle', { D: [0.35, -0.2] }).figure
+    expect(sizeOf(cut, 'ADB')).toBeCloseTo(48.7522, 3)
+    expect(sizeOf(cut, 'ADC')).toBeCloseTo(131.2478, 3)
+    expect(sizeOf(cut, 'T1')! + sizeOf(cut, 'T2')!).toBeCloseTo(sizeOf(cut, 'T')!, 9)
+    expect(run(triangles, 'largest', { B: [0, 0.3] }).degenerate).toBe('keep-last-valid')
+    expect(sizeOf(run(triangles, 'largest').figure, 'T')).toBeCloseTo(Math.PI, 9)
+    const first = run(triangles, 'triangle', { A: [0, 0.4], B: [-0.25, 0], C: [0.25, 0] }).figure
+    const flat = run(triangles, 'triangle', { A: [0, 0.01], B: [-0.65, 0], C: [0.65, 0] }).figure
+    for (const side of ['AB', 'BC', 'CA'])
+      expect(sizeOf(flat, side)).toBeGreaterThan(sizeOf(first, side)!)
+    expect(sizeOf(flat, 'T')).toBeLessThan(sizeOf(first, 'T')!)
+  })
+})
+
 describe('spherical geometry review examples', () => {
   const lesson = (id: string) => load().lessons.get(id)!.def
   const S = spaceOf('sphere')

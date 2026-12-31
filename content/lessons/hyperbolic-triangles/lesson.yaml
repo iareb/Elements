@@ -117,6 +117,7 @@ scenes:
       - { when: { coincident: [O, A] }, response: keep-last-valid }
       - { when: { coincident: [O, B] }, response: keep-last-valid }
       - { when: { coincident: [O, C] }, response: keep-last-valid }
+      - { when: { coincident: [I, J, K] }, response: keep-last-valid }
   # AD is twice AB and AE twice AC
   doubled:
     space: poincare-disk
@@ -133,6 +134,7 @@ scenes:
       DE: { segment: [D, E] }
       small: { polygon: [A, B, C] }
       large: { polygon: [A, D, E] }
+      BAC: { angle: [B, A, C] }
       ABC: { angle: [A, B, C] }
       ACB: { angle: [A, C, B] }
       ADE: { angle: [A, D, E] }
@@ -159,6 +161,25 @@ scenes:
       BC: { segment: [B, C] }
       CD: { segment: [C, D] }
 
+  # Local combinatorial patch: predecessor ring U,V; current ring P,Q; outside common neighbour R.
+  ring-patch:
+    space: euclidean
+    grid: none
+    points:
+      U: { at: [-1.6, -1] }
+      V: { at: [0, -1] }
+      P: { at: [-0.8, 0] }
+      Q: { at: [0.8, 0] }
+      R: { at: [0, 1] }
+    objects:
+      UV: { segment: [U, V], role: auxiliary }
+      UP: { segment: [U, P] }
+      VP: { segment: [V, P] }
+      VQ: { segment: [V, Q] }
+      PQ: { segment: [P, Q] }
+      PR: { segment: [P, R] }
+      QR: { segment: [Q, R] }
+
 sections:
   - { id: situation, kind: situation, level: 1 }
   - id: try-it
@@ -176,12 +197,11 @@ sections:
   - id: grow
     kind: exploration
     level: 2
-    scene: triangle
-    show: [AB, BC, CA, T, BAC, ABC, ACB, A, B, C]
-    quiet: [D]
-    labels: { BAC: α, ABC: β, ACB: γ }
+    scene: doubled
+    show: [AD, AE, BC, DE, small, large, BAC, ABC, ACB, ADE, AED]
+    parts: [[BC], [DE]]
     measure:
-      - { values: [BAC, ABC, ACB], total: true }
+      - { read: { 'Somma ABC (°)': 'BAC + ABC + ACB', 'Somma ADE (°)': 'BAC + ADE + AED' } }
     questions:
       - { id: larger-sum, choose: [up, same, down], answer: down, reveal: figure }
     register: [F-40]
@@ -225,10 +245,17 @@ sections:
         show: [AB, BC, CA, AD, T1, T2]
         parts: [[], [T1], [T2]]
         highlight: [T1, T2]
-        labels: { T1: T₁, T2: T₂, T: T }
+        labels: { T1: T₁, T2: T₂ }
         refs: [step.cut, step.foot]
         measure:
-          - { sum: [T1, T2], equals: T }
+          - {
+              read:
+                {
+                  'Difetto ABD (°)': '180 - BAD - ABC - ADB',
+                  'Difetto ADC (°)': '180 - DAC - ADC - ACB',
+                },
+            }
+          - { identity: '360 - BAD - ABC - ADB - DAC - ADC - ACB = 180 - BAC - ABC - ACB' }
       - id: area
         show: [AB, BC, CA, T]
         labels: { T: T }
@@ -256,7 +283,7 @@ sections:
     show: [AD, AE, BC, DE, small, large, ABC, ACB, ADE, AED, A, B, C, D, E]
     parts: [[BC], [DE]]
     measure:
-      - { values: [ABC, ACB, ADE, AED] }
+      - { read: { 'Base di ABC (°)': 'ABC + ACB', 'Base di ADE (°)': 'ADE + AED' } }
     questions:
       - { id: double-sides, choose: [same, larger, smaller], answer: smaller, reveal: figure }
     sources:
@@ -285,13 +312,18 @@ sections:
   - id: paper
     kind: return
     level: 3
-    scene: seven
-    show: [O1, O2, O3, O4, O5, O6, O7, s1, s2, s3, s4, s5, s6, s7, t1, t2, t3, t4, t5, t6, t7]
-    quiet: [O, V1, V2, V3, V4, V5, V6, V7]
+    scene: ring-patch
+    show: [UV, UP, VP, VQ, PQ, PR, QR]
+    parts: [[UP, VP, VQ], [PQ], [PR, QR]]
     questions:
       - {
           id: next-ring,
           choose: [seventy-seven, one-hundred, one-forty-seven],
           answer: one-forty-seven,
         }
-    register: [V-61]
+    sources:
+      - {
+          source: kopczynski-celinska-2019,
+          at: { it: '§2, generazioni e tipi di vertice' },
+          register: V-61,
+        }

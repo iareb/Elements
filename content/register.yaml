@@ -1513,12 +1513,10 @@ V-30:
 V-31:
   claim: >-
     In the hyperbolic plane two lines can miss each other though the alternate angles they make
-    with a line across them differ: on the figure of the lesson AEF is about 70° and EFD about
-    99°. I.27 still holds there.
+    with a line across them differ. In the alternate scene QPI is about 32.16° and PQJ is 90°. Switching the lower ray to QI gives same-side interior angles with sum 122.16°. They have only the ideal endpoint I in common. I.27 still holds.
   status: checked
   how: >-
-    Computed by the engine on the figure written, where the two lines have no point in common;
-    a test repeats it. I.27 rests on I.16, which holds (V-30).
+    The figures select the two rays by their ideal endpoints. Tests check their directions under reflection, swapping A and B, and placing Q at either endpoint or outside AB. I.27 rests on I.16 (V-30).
 
 V-32:
   claim: >-
@@ -1823,9 +1821,7 @@ V-61:
     21, 56 and 147; with six, 6, 12, 18 and 24.
   status: checked
   how: >-
-    Ring by ring: a point has one or two neighbours in the ring before and two in its own, the others
-    go outward, and two neighbouring points of a ring share one outside. The same count gives 6 more
-    each time with six. The ratio tends to 2.618, (3 + √5)/2.
+    The regular triangular tiling has one or two predecessors, two neighbours in the same ring and one shared successor per ring edge. Thus ring three has 21 vertices with two predecessors and 35 with one. Their outgoing edges give 21 × 3 + 35 × 4 − 56 = 147 distinct vertices. With six around a vertex the Euclidean rings grow by six.
 
 V-62:
   claim: >-
@@ -1847,12 +1843,10 @@ V-63:
 
 V-64:
   claim: >-
-    In the hyperbolic plane two lines at right angles to a third never meet, and move apart on both
-    sides of it.
+    In the hyperbolic plane two perpendiculars at distinct feet on a third line are disjoint, and the segment between their feet realises their minimum distance.
   status: checked
   how: >-
-    Their alternate angles are equal, both right, so by I.27, which holds there (V-65), they do not
-    meet. They have a common perpendicular, so they are ultraparallel (V-62).
+    Use the two inward rays along the transversal and opposite sides of it. I.27 then applies to their equal right angles. The common perpendicular characterises ultraparallels (V-62). Both foot orders are tested.
 
 V-65:
   claim: >-
@@ -1860,11 +1854,7 @@ V-65:
     there.
   status: checked
   how: >-
-    Two circles through each other's centre have points of each inside and outside the other, and
-    circles there are circles of the disk, so they meet: checked on 1,000 figures by pnpm lessons.
-    The first 28 propositions rest on the first four postulates and on what is proved from them
-    (F-09); these hold (V-15), with the superposition of I.4 (F-64) and lines that do not return on
-    themselves (V-30).
+    For distinct centres, the first circle contains B and its opposite through A. Their distances from B are zero and twice the radius. Continuity gives a meeting on each connecting semicircle, and the radii give the three equal sides. The neutral results also use shared assumptions of incidence, order, congruence and continuity (F-09, F-64, V-15, V-30).
 
 V-66:
   claim: >-

@@ -343,7 +343,9 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
     const names = Object.values(rule.when)[0]! // Each rule has exactly one condition.
     if ('antipodal' in rule.when && !sphere)
       report(['degenerate', i, 'when'], 'only the sphere has antipodes')
-    for (const n of names) need(['degenerate', i, 'when'], n, ['point'], 'the point')
+    const expected =
+      'coincident' in rule.when && kinds.get(names[0]!) === 'ideal' ? 'ideal' : 'point'
+    for (const n of names) need(['degenerate', i, 'when'], n, [expected], 'the point')
   })
   const validScene = problems.length === 0
   for (const [id, example] of Object.entries(scene.examples ?? {})) {

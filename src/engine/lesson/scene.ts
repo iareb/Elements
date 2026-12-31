@@ -352,8 +352,20 @@ export function evaluate<P>(
   const judge = () =>
     scene.degenerate?.forEach((rule, i) => {
       const names = Object.values(rule.when)[0]! // Each rule has exactly one condition.
+      if (judged.has(i)) return
+      if ('coincident' in rule.when) {
+        const ends = names.map(idealOf)
+        if (ends.every((p): p is Vec3 => p !== undefined)) {
+          judged.add(i)
+          const equal = ends.some(([x, y], i) =>
+            ends.some(([u, v], j) => j > i && Math.hypot(x - u, y - v) < DEGENERATE_EPSILON),
+          )
+          if (equal && !halted()) verdict.degenerate = rule.response
+          return
+        }
+      }
       const pts = names.map(pointOf)
-      if (judged.has(i) || pts.some((p) => p === undefined)) return
+      if (pts.some((p) => p === undefined)) return
       judged.add(i)
       const ps = pts as P[]
       const [a, b, p, q] = ps as [P, P, P, P]
@@ -431,6 +443,7 @@ export function evaluate<P>(
         }
       const direction = idealEnd(a as Vec3, b as Vec3)
       figure.set(name, { kind: 'ideal', direction, at: standIn(direction) as P })
+      judge()
     } else if ('horocycle' in def) {
       const [n, p] = [idealOf(def.horocycle.center), pointOf(def.horocycle.through)]
       if (n === undefined || p === undefined) continue

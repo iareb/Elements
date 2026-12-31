@@ -9,77 +9,64 @@ Testo italiano della lezione su Euclide nel piano iperbolico. Ogni blocco cominc
 title: Geometria iperbolica e Euclide
 search: Euclide iperbolico; geometria iperbolica; I.28; I.29; geometria assoluta; geometria neutra
 
-Nel piano iperbolico valgono i primi quattro postulati di Euclide e tutte le proposizioni del primo libro fino alla I.28, che non usano il quinto. Quelle che lo usano, dalla I.29 in poi, possono cambiare.
+Il piano iperbolico soddisfa le ipotesi condivise della geometria neutra. La I.27–28 resta valida. La conclusione sugli angoli alterni della I.29 e il quinto postulato hanno controesempi.
 
 ## section situation
 title: Situazione
 
-Torna nel mondo che si rimpicciolisce verso il bordo. Una scuola di laggiù riceve una copia degli *Elementi* di Euclide. I ragazzi leggono una proposizione alla volta e la controllano con riga e compasso.
-
-Quante pagine dovranno strappare?
+Una classe nel [piano iperbolico](#/hyperbolic-plane/two-parallels) riceve una copia degli Elementi. Per un punto esterno a una retta trova molte rette disgiunte. Come deve controllare le pagine del libro?
 
 ### explain
-Gli *Elementi* sono costruiti come una torre: ogni proposizione si appoggia a quelle di sotto, e tutte ai postulati. Se un postulato non vale, non crolla per forza tutto: cadono, o cambiano, solo i piani che si appoggiano lì.
-
-Quindi non serve ricontrollare ogni pagina da capo. Basta sapere, per ognuna, se da qualche parte ha usato il quinto postulato. È il lavoro che facciamo in questa lezione.
-
-### more
-Quel mondo è il [piano iperbolico](#/hyperbolic-plane), quello in cui per un punto passano almeno due parallele a una retta.
+Distingui tre casi: l’argomento funziona ancora, l’argomento dipende da una premessa da rivedere, oppure esiste un controesempio alla conclusione. Sapere che una prova usa il quinto postulato ti dice dove controllare. Per concludere che il risultato è falso, cerca un controesempio.
 
 ## section try-it
 title: Provalo
 
-Traccia una retta, e altre due che la tagliano ad angolo retto, in due punti diversi. Sul foglio non si incontrano mai. Sulla sfera, come due meridiani, si incontrano ai poli.
+Le rette in M e Q sono perpendicolari alla stessa trasversale. I due piedi sono distinti. Nel piano iperbolico le rette si incontrano?
 
 ### explain
-Le due rette formano con la prima angoli alterni uguali, tutti e due retti. È proprio il caso della I.27, che promette: allora sono parallele. Qui la promessa è mantenuta, sulla sfera no.
+In M prendi il raggio lungo la trasversale verso Q. In Q prendi quello verso M e il raggio perpendicolare dall’altro lato della trasversale. I due alterni interni sono retti: per I.27 le rette sono disgiunte. Inverti l’ordine dei piedi. La coppia segnata segue sempre i due versi interni e opposti.
 
-Attento però a non leggerci troppo. «Parallele» vuol dire che non si incontrano, non che restano alla stessa distanza. Queste due sono [ultraparallele](#/hyperbolic-parallels/two-kinds), e il pezzo di retta che le unisce è la loro perpendicolare comune.
+Sono [ultraparallele](#/hyperbolic-parallels/two-kinds). MQ è la perpendicolare comune e la loro distanza minima. Sulla sfera veniva meno [il confronto con l’angolo esterno](#/euclid-on-the-sphere/what-falls).
 
 ## question do-they-meet
 once: In un punto
 twice: In due punti
 never: Mai
 
-E nel piano iperbolico?
+Quante volte si incontrano le due perpendicolari distinte nel piano iperbolico?
 
 ### answer
-Mai, come sul foglio. Trascina M e Q quanto vuoi. C’è però una differenza: qui le due rette si allontanano l’una dall’altra, da tutte e due le parti. Sono vicine solo lungo la retta che le taglia.
+Mai. Un incontro contraddirebbe la I.27 con questi due angoli alterni uguali.
 
 ## section postulates
 title: I postulati, letti qui
 
-I primi quattro postulati valgono tutti, senza eccezioni. Il quinto no.
-
-Sulla sfera era diverso: lì anche i primi tre avevano bisogno di qualche condizione.
+I primi quattro postulati valgono in questo modello. Per il quinto puoi trovare angoli la cui somma è minore di 180° senza un incontro dalla parte indicata.
 
 ### explain
-Un postulato è una richiesta: «concedimi che si possa fare questo». Per controllarlo si guarda se in quel mondo si può fare davvero. Le rette, qui, sono gli archi che arrivano al bordo ad angolo retto, e i diametri: sono loro che devono obbedire, non le linee che sembrano dritte sulla mappa.
-
-Che i primi quattro reggano, e il quinto no, è il fatto più importante. Se il quinto si potesse ricavare dai primi quattro, qui dovrebbe valere. Non vale: quindi nessuno potrà mai ricavarlo.
-
-Come si traducono queste frasi in frasi su cerchi e rette del foglio: [Perché ci si può fidare](#/consistency/proof).
+Per l’indipendenza serve un modello che soddisfi anche le ipotesi condivise su incidenza, ordine, congruenza e continuità. Il [modello del disco](#/consistency/proof) permette di verificarle. Sulla [sfera](#/euclid-on-the-sphere/postulates) cambia anche l’unicità di alcune rette, e il caso dei due angoli retti non soddisfa la premessa stretta del quinto.
 
 ### more
-**1.** Fra due punti passa una retta, e una sola.
+**1.** Per due punti distinti si può tracciare una retta. Qui è anche unica.
 
-**2.** Una retta si può prolungare senza fine. Sulla mappa sembra fermarsi al bordo, ma il bordo è infinitamente lontano.
+**2.** Puoi prolungare il segmento di qualunque distanza finita. I suoi due estremi ideali restano esclusi.
 
-**3.** Si può tracciare una circonferenza con qualunque centro e raggio.
+**3.** Puoi tracciare un cerchio per qualunque centro e raggio positivo finito. Il centro iperbolico può essere diverso dal centro disegnato.
 
-**4.** Gli angoli retti sono tutti uguali, perché una figura si può spostare e ribaltare senza deformarla.
+**4.** Un movimento rigido allinea un punto e un raggio con un altro punto e un altro raggio. Una riflessione permette di scambiare i due versi intorno al raggio. Gli angoli retti corrispondono.
 
-**5.** Due rette tagliate da una terza, con gli angoli interni da una parte minori di due retti, dovrebbero incontrarsi da quella parte. Qui possono non incontrarsi mai.
+**5.** [Controlla il quinto](#/euclid-in-the-hyperbolic-plane/fifth-test): la somma è strettamente minore di 180° e le rette rimangono disgiunte.
 
 ## section equilateral
 title: La prima proposizione
 
-È la I.1: due circonferenze di raggio AB, una con centro in A e una con centro in B. Dove si incrociano c’è C, e ABC ha i lati uguali. Sulla sfera la costruzione riusciva solo se A e B non erano troppo lontani.
+Per I.1, dati due punti distinti A e B, traccia i cerchi con centri A e B e raggio d = AB. Cerca un punto C comune.
 
 ### explain
-Perché qui riesce sempre? Lontano da A e da B c’è sempre altro spazio: le circonferenze possono crescere quanto vuoi, e quella di centro A passa dentro e fuori da quella di centro B. Sulla sfera lo spazio finisce, e oltre un certo punto le circonferenze tornano a stringersi.
+Il cerchio intorno ad A contiene B, a distanza zero da B. Contiene anche il punto opposto a B attraverso A, che sta sulla stessa retta a distanza 2d da B. Su ciascuna metà del cerchio la distanza da B cambia con continuità. È questa ipotesi in più che garantisce un punto a distanza d su ciascuna metà. Al punto C scelto, AC = BC = AB per la costruzione con i raggi.
 
-C’è un dettaglio che nel piano non si vede. Lì tutti i triangoli equilateri hanno la stessa forma, con angoli di 60°. Qui la forma cambia con la grandezza: con il lato lungo 1 gli angoli sono di circa 53°, con il lato lungo 2 di circa 38°. La costruzione è la stessa, il triangolo no.
+Con lato 1 gli angoli misurano circa 52,6°, con lato 2 circa 37,8°. Con A = B il raggio è zero e non si costruisce un triangolo.
 
 ## question always-built
 always: Sempre
@@ -91,55 +78,55 @@ E nel piano iperbolico, quando riesce?
 Sempre. Allontana A e B quanto vuoi: le due circonferenze si incontrano. I lati sono uguali, anche se la mappa rimpicciolisce quelli vicini al bordo. Gli angoli però non sono di 60°: più il triangolo è grande, più sono stretti.
 
 ## section up-to-28
-title: Ventotto pagine intatte
+title: Gli argomenti fino alla I.28
 
-Euclide usa il quinto postulato per la prima volta nella I.29. Le prime ventotto proposizioni si appoggiano solo agli altri quattro, e a quello che si dimostra con loro. Quindi valgono tutte anche qui.
-
-Restano la I.4 e la I.5, sui triangoli uguali e sugli isosceli. Resta la I.15, sugli angoli opposti al vertice. Resta la I.16, sull’angolo esterno, che sulla sfera cadeva. E resta la I.27: angoli alterni uguali danno rette parallele.
+Euclide usa per la prima volta il quinto postulato nella I.29. Gli argomenti precedenti si svolgono nel quadro di incidenza, ordine, congruenza e continuità condiviso dalla geometria neutra.
 
 ### explain
-È strano che il postulato più discusso resti in disparte così a lungo. La I.27 e la I.28 parlano già di parallele, ma in una direzione sola: *se* gli angoli sono giusti, *allora* le rette non si incontrano. Per questo il quinto postulato non serve.
-
-Serve per tornare indietro: sapere che le rette non si incontrano, e ricavarne gli angoli. Una frase e la sua inversa sembrano dire la stessa cosa, ma sono due affermazioni diverse. Qui la prima è vera e la seconda è falsa.
+La I.27–28 ricava il parallelismo da condizioni sugli angoli. La clausola sugli alterni di I.29 parte da due rette disgiunte e conclude che gli angoli alterni sono uguali. Qui si possono controllare le due direzioni separatamente.
 
 ### more
-La geometria che si fa senza usarlo né negarlo vale nel piano e nel piano iperbolico: ogni suo teorema è vero due volte.
+Per esempio, nella I.15 due rette si incrociano. Le coppie di semirette opposte formano angoli piatti. Sottraendo l’angolo adiacente in comune si ottiene l’uguaglianza degli opposti al vertice.
 
 ## section i29
-title: La prima pagina da correggere
+title: Confronta gli alterni
 
-La I.29 dice il contrario della I.27: se due rette sono parallele, una terza che le taglia forma angoli alterni uguali. La retta per P e quella per A e B non si incontrano: si avvicinano solo all’infinito, in I. La terza retta passa per P e taglia l’altra ad angolo retto.
+La retta per P verso I non incontra la retta AB nel piano. La trasversale PQ forma in P l’angolo QPI. In Q guarda PQ dal vertice Q e continua sulla retta di base **verso J**: l’angolo è PQJ.
 
 ### explain
-Rileggi le due frasi. La I.27: angoli alterni uguali, dunque parallele. La I.29: parallele, dunque angoli alterni uguali. Nella figura le rette sono parallele e gli angoli sono diversi: la I.27 non è smentita, perché non dice niente di questo caso. La I.29 sì.
+QPI e PQJ sono alterni. Sono diversi, quindi la clausola della I.29 sugli alterni è falsa in questo esempio. La I.27 richiederebbe alterni uguali come ipotesi.
 
-Il quinto postulato si vede fallire proprio qui. Dalla parte di I i due angoli interni sono θ e un angolo retto, e fanno insieme meno di 180°. Il postulato direbbe che le rette si incontrano da quella parte. Invece si avvicinano soltanto.
+Per [controllare il quinto](#/euclid-in-the-hyperbolic-plane/fifth-test), cambia solo il raggio inferiore.
 
 ## question alternate-equal
 equal: Sì, sono uguali
 different: No, sono diversi
 
-I due angoli alterni, quello in P e quello in Q, sono uguali?
+Gli alterni QPI e PQJ sono uguali?
 
 ### answer
-No. Quello in Q è di 90°, θ è più piccolo: è l’[angolo di parallelismo](#/hyperbolic-parallels/angle). Le due rette sono parallele, ma gli alterni non sono uguali. Per questo la I.29 ha bisogno del quinto postulato.
+No. PQJ è retto. Nella figura iniziale θ, l’[angolo di parallelismo](#/hyperbolic-parallels/angle), è circa 32,2°.
 
-## section changed
-title: Le altre pagine da correggere
+## section fifth-test
+title: Controlla il quinto
 
-Cambiano le proposizioni che si appoggiano alla I.29. La I.32: la somma degli angoli di un triangolo è [minore di 180°](#/hyperbolic-triangles/statement). La I.47: il teorema di Pitagora vale solo quasi, per triangoli piccoli.
-
-E la III.31? Nel piano di Euclide l’angolo nel semicerchio, con il vertice C sulla circonferenza, è retto.
+Tieni QPI in P. In Q sostituisci il raggio verso J con il raggio **verso I**. PQI resta retto. Ora i due angoli sono interni dalla stessa parte.
 
 ### explain
-Cambiare non vuol dire diventare falso a caso: ogni proposizione cambia in un modo preciso, sempre dalla stessa parte. Gli angoli di un triangolo fanno *meno* di 180°, l’angolo nel semicerchio è *meno* di un retto.
+All’inizio sommano circa 122,2°, quindi soddisfano la premessa «meno di 180°». Le rette, però, hanno in comune solo l’estremo ideale I, fuori dal piano. È un controesempio al quinto postulato.
 
-Con Pitagora l’ipotenusa è *più lunga* del previsto. Con i cateti di 3 e 4, nel piano l’ipotenusa è 5; qui è circa 6,3. Con cateti dieci volte più corti, 0,3 e 0,4, è circa 0,505 invece di 0,5: quasi giusta. La regola che vale qui è in [Pitagora in tre spazi](#/cosines/three-spaces).
+[Torna agli alterni](#/euclid-in-the-hyperbolic-plane/i29) e confronta i raggi in Q. [Sulla sfera](#/euclid-on-the-sphere/postulates) i meridiani davano una somma di 180°, fuori dalla premessa. Puoi poi confrontare [il quarto angolo nelle tre geometrie](#/fifth-postulate/rectangle).
 
-Il motivo è uno solo. La I.29 serve per la somma degli angoli, e la somma degli angoli serve per quasi tutto il resto: se cambia lei, cambia tutto quello che le sta sopra.
+## section changed
+title: Le altre pagine da controllare
+
+Nei triangoli iperbolici non degeneri la somma è [minore di 180°](#/hyperbolic-triangles/statement). Con due cateti di 3 e 4, l’ipotenusa è circa 6,31. Con 0,3 e 0,4 è circa 0,505. La [regola iperbolica per i triangoli retti](#/cosines/three-spaces) permette questo confronto.
+
+### explain
+Per confrontare III.31, prendi C sulla circonferenza, distinto dai due estremi del diametro. Segui il raggio OC disegnato nella figura.
 
 ### more
-Il ragionamento è metà di quello di Euclide. OA, OB e OC sono raggi, quindi ci sono due triangoli isosceli, e l’angolo in C è la somma di quelli in A e in B. Questo resta vero. Ma i tre angoli insieme fanno meno di 180°, e l’angolo in C ne è la metà.
+OA = OC, quindi OAC = ACO. OB = OC, quindi OBC = OCB. In C il raggio divide l’angolo γ in queste due parti. Ne segue γ = α + β. Il triangolo ha somma 2γ < 180°, perciò γ < 90°. Per confrontare due raggi del cerchio, tieni fissa la direzione da O a C.
 
 ## question semicircle-angle
 greater: Più grande di 90°
@@ -154,27 +141,18 @@ Più piccolo di 90°, ovunque metti C. Trascinalo lungo la circonferenza. Se fai
 ## section wallis
 title: L’idea di Wallis
 
-*Storia documentata.* Nel Seicento John Wallis dimostrò il quinto postulato partendo da un’idea che sembra innocua: di ogni triangolo se ne può fare uno simile, con gli stessi angoli, grande quanto si vuole.
-
-Il ragionamento è giusto, ma l’idea di partenza vale quanto il postulato. Nel piano iperbolico i triangoli simili di grandezza diversa [non esistono](#/hyperbolic-triangles/no-models).
+*Storia documentata.* Wallis partì dalla possibilità di costruire un triangolo simile con un fattore di scala positivo qualunque. Nel quadro della geometria neutra l’ipotesi è equivalente al quinto postulato.
 
 ### explain
-Quando [ingrandisci una foto](#/similarity) con due dita, tutto diventa più grande e gli angoli restano gli stessi. Ci sembra ovvio, ed è la stessa cosa che chiedeva Wallis.
-
-Nel piano iperbolico non si può. Se allunghi i lati, gli angoli si stringono: un triangolo grande e uno piccolo non hanno mai la stessa forma. Non è un difetto della macchina fotografica, è lo spazio. Quindi l’idea di Wallis non può venire dai primi quattro postulati, che lì valgono tutti.
-
-### more
-Senza il quinto postulato non puoi fare una mappa in scala, un modellino, una fotografia ingrandita: le forme e le grandezze sono legate. Che nel nostro mondo si possa è un altro modo di dire il quinto postulato. Ce ne sono parecchi: [Il quinto travestito](#/fifth-postulate).
+Nel piano iperbolico due triangoli con gli stessi angoli corrispondenti sono [congruenti](#/hyperbolic-triangles/no-models). Puoi costruire una copia della stessa misura o ingrandire il disegno su uno schermo. Controlla in ciascun caso se sono cambiate le lunghezze **intrinseche**. [Il quinto travestito](#/fifth-postulate/equivalent).
 
 ## section rope
 title: Dove lo ritrovi
 
-Per segnare un angolo retto per terra puoi usare una [corda divisa in 3, 4 e 5 parti](#/i48). Funziona grazie alla I.48, che viene dal teorema di Pitagora.
+Nel piano euclideo la [corda di 3, 4 e 5 parti](#/i48) produce un angolo retto. Qui fissa gli stessi cateti, 3 e 4 unità intrinseche, e confronta due aperture.
 
 ### explain
-La corda non ha niente di sbagliato: i tre lati sono proprio di 3, 4 e 5 parti. È la I.48 che qui non vale, perché è sorella della I.47. Per avere un angolo retto con i cateti di 3 e 4 parti ci vorrebbe un lato più lungo di 5; con 5 sole parti il triangolo si chiude prima, e l’angolo resta stretto.
-
-Ecco dunque la risposta alla domanda iniziale. Le pagine fino alla I.28 restano al loro posto. Quelle che usano il quinto postulato non sono da buttare: sono da correggere, e la correzione è tanto più piccola quanto più è piccola la figura.
+Con un retto il lato opposto misura circa 6,31. Per la stretta [regola della cerniera](#/i48/open-and-close), a due lati fissati un lato opposto più corto corrisponde a un angolo più piccolo. Quindi 5 dà un angolo acuto. A un decimo di scala lo scarto diventa più piccolo in questo esempio.
 
 ## question rope-angle
 right: Retto lo stesso

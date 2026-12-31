@@ -11,12 +11,12 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 5 | Numerical claims on random figures | Yes: the equal steps, and the way through P never shorter than s, on 1,000 figures each. The bend toward the centre (V-52) was computed on 1,000 pairs apart from the lesson |
 | 6 | Sources and register | Yes: Petrunin; Cannon and others; Heath; A'Campo and Papadopoulos; Zenginoğlu; Poincaré. F-40, F-48, F-51, F-53, F-56, F-97–F-101, V-15, V-51–V-55, V-77 |
 | 7 | Departures from Euclid | Yes: the fifth postulate does not hold, and the lesson says so (`two-parallels`). The comparison with his propositions comes in `euclid-in-the-hyperbolic-plane` |
-| 8 | History | Yes, marked as documented: Saccheri, Lobachevsky, Bolyai, Gauss (`history`), Beltrami's disks, Klein's name, Poincaré's world. The year of Bolyai's appendix is left out: the sources do not agree |
+| 8 | History | The Poincaré model and the publications of Saccheri, Lobachevsky and Bolyai are retained. The historiographic details on Gauss, Beltrami and the names of the models remain in the register. |
 | 9 | Return to reality | Yes: the clocks of relativity (`clocks`) |
 | 10 | Level | Yes: 1 for the steps, 2 for the shortest way and the history, 3 for the axiom and the maps, 4 for the name and the clocks |
-| 11 | Palette and layouts | Yes: one equality class, the steps. No name covered or cut at 1366 × 768, 375 × 812 and 433 × 814, in the three layouts. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
+| 11 | Palette and layouts | The rim, tangents and interior angle use named objects and geometric marks. The intrinsic right angle in Klein uses an ordinary arc. Desktop and mobile reader checks covered the new comparison. |
 | 12 | Accessibility | In part: points move and the bowl turns with the arrows. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
-| 14 | Claims about effectiveness | None in the lesson |
+| 14 | Claims about effectiveness | D10 is a hypothesis pending learner transfer. |
 | 15 | "Consulta" and lesson agree | Yes: "Piano iperbolico" opens `two-parallels`, "Punto all'infinito" opens `name` |
-| 16 | Meaning before use (P12) | Review open. Compare routes in `shortest` and local directions in `true-angles`. Independently reconcile a 35° crossing with right angles at the rim. [Review and task](../../../docs/reviews/m10-5-a/hyperbolic-plane.md) |
+| 16 | Meaning before use (P12) | Compare the chord midpoint and the geodesic in `shortest`, then track the tangent directions in `rim-angle` and `true-angles`. Independently reconcile a 35° crossing with right angles at the rim. Learner trial pending. [Review and task](../../../docs/reviews/m10-5-a/hyperbolic-plane.md) |

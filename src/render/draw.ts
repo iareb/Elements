@@ -729,7 +729,8 @@ export function draw<P>(
         // As in Byrne's Euclid, the angle is a shape: its sector, faint under the arcs. A right
         // angle is a square instead, the mark everybody knows
         const hue = hueOf(name)
-        const slice = v.right ? corner(a.vertex, a.from, a.to, a.outer, true) : undefined
+        const rightOnChart = v.right && chart.kind !== 'klein'
+        const slice = rightOnChart ? corner(a.vertex, a.from, a.to, a.outer, true) : undefined
         fills.push({
           type: 'path',
           key: `${name}-sector`,
@@ -739,7 +740,7 @@ export function draw<P>(
         })
         for (let i = 0; i < a.count; i++) {
           const r = a.inner + i * SIZES.arcGap
-          const d = v.right
+          const d = rightOnChart
             ? corner(a.vertex, a.from, a.to, r)
             : arc(a.vertex, a.from, a.to, r, a.turned)
           stroke(d, `${name}-arc${i + 1}`)
