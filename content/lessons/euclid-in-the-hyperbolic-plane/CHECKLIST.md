@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry opens the postulates |
+| 16 | Meaning before use (P12) | Review open. Compare perpendiculars in `try-it` with the asymptotic pair in `i29`. Independently test V, I.27 and I.29 for 40° and 90°. [Review and task](../../../docs/reviews/m10-5-a/euclid-in-the-hyperbolic-plane.md) |

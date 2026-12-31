@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: asymptotic parallels, the angle of parallelism and the equidistant open the sections that define them |
+| 16 | Meaning before use (P12) | Review open. Turn the line in `try-it` and compare the two distances in `how-far`. Independently identify a minimum and decide whether either pair can be rails. [Review and task](../../../docs/reviews/m10-5-a/hyperbolic-parallels.md) |
