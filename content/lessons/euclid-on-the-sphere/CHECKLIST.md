@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Geometria sulla sfera" opens the postulates |
+| 16 | Meaning before use (P12) | Review open. Compare angles in `try-it` with the premise in `postulates`. Independently distinguish route intersection, arrival time and the strict premise for a 50° gap. [Review and task](../../../docs/reviews/m10-5-a/euclid-on-the-sphere.md) |

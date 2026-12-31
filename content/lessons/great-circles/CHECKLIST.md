@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Cerchio massimo" opens the statement |
+| 16 | Meaning before use (P12) | Review open. Compare routes in `two-maps` and select a semicircle in `opposite`. Independently justify the route at 100°, 180° and 0°. [Review and task](../../../docs/reviews/m10-5-a/great-circles.md) |

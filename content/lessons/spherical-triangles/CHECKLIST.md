@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Formula di Girard" opens the statement, "Spicchio della sfera" the slice that opens |
+| 16 | Meaning before use (P12) | Review open. Build a lune in `slices` and count overlaps in `proof`. Independently justify the 40° triangle by excess and by halving a lune. [Review and task](../../../docs/reviews/m10-5-a/spherical-triangles.md) |
