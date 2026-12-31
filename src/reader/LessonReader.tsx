@@ -218,6 +218,14 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     return e.ok ? [e.figure] : []
   })
   const suspended = evaluation?.ok && evaluation.degenerate === 'suspend-measures'
+  const figureMessage =
+    message?.scene === sceneName
+      ? message?.text
+      : suspended
+        ? evaluation.oppositeEndpoints
+          ? strings.antipodalMeasuresSuspended
+          : strings.measuresSuspended
+        : undefined
 
   const onMove = (name: string, to: unknown) => {
     if (!scene || !space || !sceneName || !kept || !scenePositions) return
@@ -227,18 +235,18 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     if (result.degenerate === 'keep-last-valid')
       return setMessage({
         scene: sceneName,
-        text: result.blockedSide ? strings.oppositeSidesKept : strings.degenerateKept,
+        text: result.projectionUndefined
+          ? strings.projectionKept
+          : result.blockedSide
+            ? strings.oppositeSidesKept
+            : strings.degenerateKept,
       })
     if (building && !building.on(result.figure))
       return setMessage({ scene: sceneName, text: strings.cannotConstruct })
     setPositions((p) => ({ ...p, [kept]: moved }))
     if (pickedExamples[kept]) setPickedExamples((p) => ({ ...p, [kept]: undefined }))
     if (exampleMessage) setExampleMessage(undefined)
-    setMessage(
-      result.degenerate === 'suspend-measures'
-        ? { scene: sceneName, text: strings.measuresSuspended }
-        : undefined,
-    )
+    setMessage(undefined)
   }
 
   const applyExample = (id?: string) => {
@@ -446,7 +454,7 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
               captions={step ? undefined : captions}
             />
             <p className="figure-message" role="status">
-              {message?.scene === sceneName ? message?.text : ''}
+              {figureMessage}
             </p>
             {scene?.examples && kept && (
               <div

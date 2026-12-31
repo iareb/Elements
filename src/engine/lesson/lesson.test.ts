@@ -59,6 +59,152 @@ function edit(text: string, from: string, to: string): string {
 
 const i1 = (f: ContentFiles) => f.lessons.find((l) => l.yaml.path.includes('i1/'))!
 
+describe('spherical geometry review examples', () => {
+  const lesson = (id: string) => load().lessons.get(id)!.def
+  const S = spaceOf('sphere')
+  const at = (latitude: number, longitude: number) => S.fromScene([latitude, longitude])
+  const run = (id: string, name: string, points = {}, example?: string) => {
+    const scene = lesson(id).scenes![name]!
+    const result = evaluate(S, scene, { ...defaultPositions(S, scene, example), ...points })
+    if (!result.ok) throw new Error(result.reason)
+    return result
+  }
+
+  it('projects every integer longitude and approaches the equator from either side', () => {
+    for (const [id, name, pointName] of [
+      ['spherical-triangles', 'opening', 'B'],
+      ['euclid-on-the-sphere', 'meridians', 'Q'],
+    ] as const) {
+      for (let longitude = 0; longitude <= 180; longitude++) {
+        const { figure } = run(id, name, { [pointName]: at(0, longitude) })
+        const p = figure.get(pointName)
+        if (p?.kind !== 'point') throw new Error('Expected the projected point')
+        expect(S.distance(p.at, at(0, longitude))).toBeCloseTo(0, 12)
+      }
+      for (const latitude of [-1e-8, 1e-8, -15, 15]) {
+        const p = run(id, name, { [pointName]: at(latitude, 36) }).figure.get(pointName)
+        if (p?.kind !== 'point') throw new Error('Expected the projected point')
+        expect(S.distance(p.at, at(0, 36))).toBeCloseTo(0, 12)
+      }
+      for (const pole of [-90, 90])
+        expect(run(id, name, { [pointName]: at(pole, 36) })).toMatchObject({
+          degenerate: 'keep-last-valid',
+          projectionUndefined: true,
+        })
+    }
+    const tenth = run('spherical-triangles', 'opening', {}, 'tenth').figure
+    expect(sizeOf(tenth, 'ANB')).toBeCloseTo(36, 10)
+    expect(sizeOf(tenth, 's')! / (4 * Math.PI)).toBeCloseTo(0.1, 10)
+    expect(sizeOf(run('spherical-triangles', 'opening', { B: at(0, -90) }).figure, 'ANB')).toBe(90)
+  })
+
+  it('finds two meetings, one degenerate contact, and no meetings near 120°', () => {
+    for (const [example, count] of [
+      ['before', 2],
+      ['contact', 1],
+      ['after', 0],
+    ] as const) {
+      const { figure } = run('euclid-on-the-sphere', 'equilateral', {}, example)
+      const [cA, cB] = ['cA', 'cB'].map((name) => {
+        const c = figure.get(name)
+        if (c?.kind !== 'circle') throw new Error('Expected a circle')
+        return c
+      })
+      expect(S.meet(cA!, cB!)).toHaveLength(count)
+      expect(figure.has('C')).toBe(count === 2)
+      expect(figure.has('D')).toBe(count === 2)
+      expect(figure.has('J')).toBe(count === 1)
+      if (count === 1) {
+        const contact = figure.get('J')
+        if (contact?.kind !== 'point') throw new Error('Expected a contact')
+        expect(Math.abs(S.side(at(0, 0), at(0, 120), contact.at))).toBeCloseTo(0, 10)
+        expect(S.distance(at(0, 0), contact.at)).toBeCloseTo((2 * Math.PI) / 3, 10)
+      }
+    }
+  })
+
+  it('distinguishes travel length, a selected route, and coincident great circles', () => {
+    const antipodes = run('great-circles', 'opposite', {}, 'endpoint').figure
+    expect(antipodes.has('l')).toBe(false)
+    expect(sizeOf(antipodes, 'AB')).toBeCloseTo(Math.PI, 10)
+    expect(sizeOf(antipodes, 'BP')).toBeCloseTo(0, 10)
+    for (const example of [undefined, 'same']) {
+      const { figure } = run('great-circles', 'crossings', {}, example)
+      const l = figure.get('l')
+      const m = figure.get('m')
+      if (l?.kind !== 'line' || m?.kind !== 'line') throw new Error('Expected two lines')
+      expect(S.meet(l, m)).toHaveLength(example ? 0 : 2)
+    }
+    for (const [latitude, parallel, short] of [
+      [0, 1.74533, 1.74533],
+      [55, 1.00108, 0.90983],
+      [89, 0.03046, 0.02674],
+    ]) {
+      const { figure } = run('great-circles', 'parallel', {
+        A: at(latitude!, 0),
+        B: at(latitude!, 100),
+      })
+      expect(sizeOf(figure, 'p')).toBeCloseTo(parallel!, 5)
+      expect(sizeOf(figure, 's')).toBeCloseTo(short!, 5)
+    }
+    expect(lookup(load(), 'antipodi', 'it')[0]?.address).toBe('great-circles/opposite')
+    expect(lookup(load(), 'meridiano', 'it')[0]?.address).toBe('great-circles/lines')
+  })
+
+  it('measures true local angles and suspends dependent readings at the antipodes', () => {
+    for (const [example, angle] of [
+      ['baseline', 65],
+      ['quarter', 90],
+    ] as const) {
+      const { figure } = run('euclid-on-the-sphere', 'meridians', {}, example)
+      for (const name of ['NMQ', 'NQM', 'MQS']) expect(sizeOf(figure, name)).toBeCloseTo(90, 10)
+      expect(sizeOf(figure, 'MNQ')).toBeCloseTo(angle, 10)
+    }
+    const opposite = run('euclid-on-the-sphere', 'meridians', {}, 'same')
+    expect(opposite).toMatchObject({ degenerate: 'suspend-measures', oppositeEndpoints: true })
+    expect(opposite.figure.has('NQM')).toBe(false)
+    expect(opposite.figure.has('MQS')).toBe(false)
+    const { figure } = run('spherical-triangles', 'octant', {}, 'oblique')
+    expect(sizeOf(figure, 'NGI')).toBeCloseTo(90, 10)
+    expect(sizeOf(figure, 'GIN')).toBeCloseTo(90, 10)
+    expect(sizeOf(figure, 'GNI')).toBeCloseTo(65, 10)
+    expect(sizeOf(figure, 'T')! / (4 * Math.PI)).toBeCloseTo(65 / 720, 10)
+  })
+
+  it('keeps the coverage steps complete and rejects nearby answers for the exact octant', () => {
+    const { figure } = run('spherical-triangles', 'triangle')
+    const sphericalTriangles = load().lessons.get('spherical-triangles')!
+    const { def } = sphericalTriangles
+    const proof = def.sections.find((s) => s.id === 'proof')!
+    for (const step of proof.steps!)
+      expect(
+        visualState(sphericalTriangles, proof, step)!.visible.every((name) => figure.has(name)),
+      ).toBe(true)
+    const area = (name: string) => sizeOf(figure, name)!
+    expect(area('opposite')).toBeCloseTo(area('T'), 10)
+    expect(
+      ['lA', 'lB', 'lC', 'lA1', 'lB1', 'lC1'].reduce((sum, name) => sum + area(name), 0),
+    ).toBeCloseTo(4 * Math.PI + 4 * area('T'), 10)
+    const statement = def.sections.find((s) => s.id === 'statement')!
+    const answer = statement.questions![0]!
+    if (!('number' in answer)) throw new Error('Expected an exact percentage')
+    expect([12.4, 12.5, 12.6].filter((n) => judgeNumber(answer, {}, n).correct)).toEqual([12.5])
+    const first = run('spherical-triangles', 'triangle', {
+      A: at(30, 0),
+      B: at(0, -20),
+      C: at(0, 20),
+    }).figure
+    const second = run('spherical-triangles', 'triangle', {
+      A: at(2, 0),
+      B: at(0, -40),
+      C: at(0, 40),
+    }).figure
+    for (const segment of ['AB', 'BC', 'CA'])
+      expect(sizeOf(second, segment)!).toBeGreaterThan(sizeOf(first, segment)!)
+    expect(sizeOf(second, 'T')!).toBeLessThan(sizeOf(first, 'T')!)
+  })
+})
+
 describe('trigonometry review examples', () => {
   const sceneFor = (id: string, scene: string) => load().lessons.get(id)!.def.scenes![scene]!
   const run = (id: string, name: string, moves: Record<string, ReturnType<typeof point>> = {}) => {

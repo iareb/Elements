@@ -32,10 +32,24 @@ scenes:
       eq: { line: [E1, E2] }
       m: { line: [N, M] }
       q: { line: [N, Q] }
-      NMQ: { angle: [N, M, Q], right: true }
-      MQS: { angle: [M, Q, S], right: true }
+      MN: { segment: [M, N] }
+      QN: { segment: [Q, N] }
+      MQ: { segment: [M, Q] }
+      U: { along: { from: N, direction: [N, M], times: 0.33 } }
+      W: { along: { from: N, direction: [N, Q], times: 0.33 } }
+      NU: { segment: [N, U] }
+      NW: { segment: [N, W] }
+      NMQ: { angle: [N, M, Q] }
+      NQM: { angle: [N, Q, M] }
+      MQS: { angle: [M, Q, S] }
+      MNQ: { angle: [M, N, Q] }
+    examples:
+      baseline: { label: { it: '65°' }, points: { M: [0, -25], Q: [0, 40] } }
+      quarter: { label: { it: '90°' }, points: { M: [0, -25], Q: [0, 65] } }
+      same: { label: { it: Meridiani coincidenti }, points: { M: [0, -25], Q: [0, 155] } }
     degenerate:
-      - { when: { coincident: [M, Q] }, response: keep-last-valid }
+      - { when: { coincident: [M, Q] }, response: suspend-measures }
+      - { when: { antipodal: [M, Q] }, response: suspend-measures }
   # A circle of the sphere, about A through P
   circles:
     space: sphere
@@ -46,8 +60,9 @@ scenes:
     objects:
       c: { circle: { center: A, through: P } }
       AP: { segment: [A, P] }
-    degenerate:
-      - { when: { coincident: [A, P] }, response: keep-last-valid }
+    examples:
+      half: { label: { it: '90°' }, points: { A: [0, 0], P: [0, 90] } }
+      endpoint: { label: { it: '180°' }, points: { A: [0, 0], P: [0, 180] } }
   # I.1 on the sphere: the equilateral triangle on AB, while the circles meet
   equilateral:
     space: sphere
@@ -60,10 +75,14 @@ scenes:
       cA: { circle: { center: A, through: B }, role: auxiliary }
       cB: { circle: { center: B, through: A }, role: auxiliary }
       C: { intersection: [cA, cB], pick: { left-of: [A, B] }, optional: true }
+      D: { intersection: [cA, cB], pick: { right-of: [A, B] }, optional: true }
+      J: { intersection: [cA, cB], pick: { only: true }, optional: true }
       AC: { segment: [A, C] }
       BC: { segment: [B, C] }
-    degenerate:
-      - { when: { coincident: [A, B] }, response: keep-last-valid }
+    examples:
+      before: { label: { it: '119,999°' }, points: { A: [0, 0], B: [0, 119.999] } }
+      contact: { label: { it: '120°' }, points: { A: [0, 0], B: [0, 120] } }
+      after: { label: { it: '120,001°' }, points: { A: [0, 0], B: [0, 120.001] } }
   # I.5 on the sphere: AB and AC equal by construction, C is B turned about A
   isosceles:
     space: sphere
@@ -80,6 +99,7 @@ scenes:
       ACB: { angle: [A, C, B] }
     degenerate:
       - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { antipodal: [A, B] }, response: suspend-measures }
   # Two ships leave the equator, both due north
   ships:
     space: sphere
@@ -99,17 +119,22 @@ scenes:
       NQR: { angle: [N, Q, R], right: true }
       NRQ: { angle: [N, R, Q], right: true }
 
+views:
+  pole-paper: { of: meridians, projection: central, facing: [90, 0] }
+
 sections:
   - { id: situation, kind: situation, level: 1 }
   - id: try-it
     kind: activity
     level: 1
-    scene: meridians
-    show: [eq, m, q, NMQ, MQS, N, S, M, Q]
-    quiet: [E1, E2]
+    scenes: [meridians, pole-paper]
+    show: [eq, m, q, MN, QN, MQ, NU, NW, NMQ, NQM, MNQ, N, S, M, Q]
+    quiet: [E1, E2, V, U, W]
+    measure:
+      - { values: [NMQ, NQM, MNQ], total: true }
     questions:
-      - { id: do-they-meet, choose: [never, once, twice], answer: twice, reveal: figure }
-    register: [V-48, V-08]
+      - { id: do-they-meet, choose: [never, once, twice], answer: twice, reveal: measures }
+    register: [V-48, V-08, F-204]
   - id: postulates
     kind: exploration
     level: 2
@@ -122,7 +147,7 @@ sections:
     kind: exploration
     level: 3
     scene: equilateral
-    show: [AB, cA, cB, AC, BC, A, B, C]
+    show: [AB, cA, cB, AC, BC, A, B, C, D, J]
     measure:
       - { values: [AB] }
     questions:
@@ -148,9 +173,12 @@ sections:
     kind: exploration
     level: 3
     scene: meridians
-    show: [eq, m, q, NMQ, MQS, N, S, M, Q]
+    show: [eq, m, q, MN, QN, MQ, NMQ, NQM, MQS, MNQ, N, S, M, Q]
     quiet: [E1, E2, V]
     face: V
+    measure:
+      - { values: [NMQ, NQM, MNQ], total: true }
+      - { values: [MQS] }
     sources:
       - { source: heath-1908-1, at: { it: 'commento a I.16, p. 280' }, register: F-10 }
     register: [V-48, V-18, V-29]

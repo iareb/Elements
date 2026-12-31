@@ -63,6 +63,10 @@ scenes:
       equator: { line: [A, E], role: auxiliary }
       ANB: { angle: [A, N, B] }
       s: { lune: [A, N, B] }
+    examples:
+      tenth: { label: { it: '36°' }, points: { B: [0, 36] } }
+      quarter: { label: { it: '90°' }, points: { B: [0, 90] } }
+      half: { label: { it: '180°' }, points: { B: [0, 180] } }
   # A triangle, its three slices, and half the sphere for the proof
   triangle:
     space: sphere
@@ -82,10 +86,18 @@ scenes:
       lA: { lune: [B, A, C] }
       lB: { lune: [C, B, A] }
       lC: { lune: [A, C, B] }
-      K: { along: { from: B, direction: [C, B], times: 1 } }
-      half: { lune: [C, B, K] }
-    degenerate:
-      - { when: { coincident: [A, B, C] }, response: keep-last-valid }
+      A1: { antipode: A }
+      B1: { antipode: B }
+      C1: { antipode: C }
+      lA1: { lune: [B1, A1, C1] }
+      lB1: { lune: [C1, B1, A1] }
+      lC1: { lune: [A1, C1, B1] }
+      opposite: { polygon: [A1, B1, C1] }
+      mixed: { polygon: [A1, B, C] }
+      half: { lune: [C, B, C1] }
+    degenerate: &triangle-guards
+      - { when: { coincident: [A, B, C] }, response: suspend-measures }
+      - { when: { antipodal: [A, B, C] }, response: suspend-measures }
       - { when: { collinear: [A, B, C] }, response: suspend-measures }
   # Two triangles with the same angles: the second is the first turned about the centre
   twins:
@@ -110,8 +122,7 @@ scenes:
       RP: { segment: [R, P] }
       BAC: { angle: [B, A, C] }
       QPR: { angle: [Q, P, R] }
-    degenerate:
-      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+    degenerate: *triangle-guards
   # A small triangle on the Earth, about 1,000 km a side, over Italy
   small:
     space: sphere
@@ -129,8 +140,7 @@ scenes:
       ABC: { angle: [A, B, C] }
       ACB: { angle: [A, C, B] }
       T: { polygon: [A, B, C] }
-    degenerate:
-      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+    degenerate: *triangle-guards
   # The North Pole, Greenwich on the equator, and 90° east (V-45)
   octant:
     space: sphere
@@ -139,8 +149,16 @@ scenes:
     points:
       N: { at: [90, 0] }
       G: { at: [0, 0] }
-      I: { at: [0, 90] }
+      I: { at: [0, 90], movable: true, on: eq }
+      E: { at: [0, 90] }
+    examples:
+      oblique: { label: { it: '65°' }, points: { I: [0, 65] } }
+      quarter: { label: { it: '90°' }, points: { I: [0, 90] } }
+    degenerate:
+      - { when: { coincident: [G, I] }, response: suspend-measures }
+      - { when: { antipodal: [G, I] }, response: suspend-measures }
     objects:
+      eq: { line: [G, E], role: auxiliary }
       NG: { segment: [N, G] }
       GI: { segment: [G, I] }
       IN: { segment: [I, N] }
@@ -173,7 +191,7 @@ sections:
     labels: { ANB: α, s: s }
     measure:
       - { values: [ANB, s] }
-    register: [V-46]
+    register: [V-46, F-204]
   - id: statement
     kind: statement
     level: 2
@@ -184,7 +202,7 @@ sections:
       - { values: [BAC, ABC, ACB], total: true }
       - { values: [T] }
     questions:
-      - { id: three-right, number: { answer: 12.5, digits: 1, tolerance: 0.1 } }
+      - { id: three-right, number: { answer: 12.5, digits: 1 } }
     register: [V-46, V-10]
   - id: proof
     kind: proof
@@ -193,7 +211,7 @@ sections:
     register: [V-76]
     steps:
       - id: slice
-        show: [AB, BC, CA, BAC, lA]
+        show: [AB, BC, CA, BAC, lA, A1]
         parts: [[BAC, lA]]
         highlight: [lA]
         labels: { BAC: α, lA: sA }
@@ -201,17 +219,21 @@ sections:
         measure:
           - { values: [BAC, lA] }
       - id: three
-        show: [AB, BC, CA, BAC, ABC, ACB, lA, lB, lC]
+        show: [AB, BC, CA, BAC, ABC, ACB, lA, lB, lC, A1, B1, C1]
         parts: [[BAC, lA], [ABC, lB], [ACB, lC]]
         labels: { BAC: α, ABC: β, ACB: γ, lA: sA, lB: sB, lC: sC }
         refs: [step.slice]
         measure:
           - { values: [lA, lB, lC], total: true }
       - id: cover
-        show: [AB, BC, CA, T, lA, lB, lC]
-        highlight: [T]
-        labels: { T: T, lA: sA, lB: sB, lC: sC, half: M }
-        refs: [step.three, prop.I.15, assume.slices]
+        acts:
+          - { show: [AB, BC, CA, T, lA, lB, lC], highlight: [T] }
+          - { show: [lA, mixed, A1, BC], highlight: [mixed] }
+          - { show: [opposite, lA1, lB1, lC1], highlight: [opposite] }
+        show: [AB, BC, CA, T, opposite, mixed, lA, lB, lC, lA1, lB1, lC1]
+        highlight: [T, opposite]
+        labels: { T: T, opposite: T′, lA: sA, lB: sB, lC: sC, half: M }
+        refs: [step.three, assume.slices]
         measure:
           - { sum: [lA, lB, lC], equals: [half, T, T] }
       - id: girard
@@ -257,13 +279,15 @@ sections:
     level: 2
     sources:
       - { source: dsb-menelaus, at: { it: 'Menelao di Alessandria' }, register: F-92 }
-      - { source: dsb-girard, at: { it: 'Girard, Albert' }, register: F-93 }
-      - { source: mactutor-girard, at: { it: 'Albert Girard' }, register: F-93 }
+      - { source: heath-greek-1921-2, at: { it: 'pp. 260–265' }, register: F-92 }
+      - { source: mactutor-menelaus, at: { it: 'Menelao di Alessandria' }, register: F-92 }
+      - { source: petrunin-2025, at: { it: 'Lemma 16.1' }, register: F-41 }
   - id: octant
     kind: return
     level: 2
     scene: octant
-    show: [NG, GI, IN, GNI, NGI, GIN, T]
+    show: [eq, NG, GI, IN, GNI, GIN, T]
+    quiet: [E]
     labels: { T: T }
     measure:
       - { values: [GNI, NGI, GIN], total: true }
@@ -272,4 +296,4 @@ sections:
       - { id: how-many, number: { answer: 8 }, reveal: figure }
     sources:
       - { source: nasa-earth, at: { it: 'raggio medio' }, register: F-88 }
-    register: [V-45]
+    register: [V-45, F-204]

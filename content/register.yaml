@@ -711,10 +711,9 @@ F-92:
   sources:
     - { source: dsb-menelaus, at: 'Menelaus of Alexandria: life, Sphaerica, Book I' }
     - { source: mactutor-menelaus, at: 'Menelaus of Alexandria' }
+    - { source: heath-greek-1921-2, at: 'pp. 260–265' }
   note: >-
-    MacTutor agrees on the definition, on Book I as the base for spherical triangles treated as
-    Euclid treated plane ones, and on the observations of 98, but names no proposition for the
-    angle sum and does not say how the text came down.
+    MacTutor agrees on the relation to Book I of Euclid. Heath's account of the Sphaerica confirms I.11 and discusses the transmission. The lesson omits the priority claim and the observation date.
 
 F-93:
   claim: >-
@@ -727,9 +726,7 @@ F-93:
     - { source: dsb-girard, at: 'Girard, Albert' }
     - { source: mactutor-girard, at: 'Albert Girard: Invention nouvelle en l’algèbre, 1629' }
   note: >-
-    MacTutor places formulas for the area of spherical triangles in the same book of 1629, without
-    the excess. Only the Dictionary of Scientific Biography mentions Harriot, and Regiomontanus as
-    one who probably knew it: the lesson names Harriot only.
+    MacTutor places formulas for the area of spherical triangles in the 1629 book. The Dictionary of Scientific Biography discusses priority and Harriot. The lesson keeps the mathematical comparison and leaves the dating and priority details in this audit.
 
 F-94:
   claim: >-
@@ -1630,7 +1627,7 @@ V-41:
     so on the map it is the curve tan φ = k sin(λ − λ₀), which is straight only for k = 0, the
     equator. On the map the east–west distances at latitude φ are stretched by
     1/cos φ, which makes the northern way look longer than it is. The great arc is the shortest
-    (F-90); the comparisons are checked on 1,000 figures by pnpm lessons.
+    (F-90). The Rome–Tokyo comparison is checked by pnpm lessons. The parallel tests include equality at 0° and strict inequalities at 55° and 89° for a 100° longitude gap.
 
 V-42:
   claim: >-
@@ -1652,12 +1649,10 @@ V-43:
 
 V-44:
   claim: >-
-    On the sphere two triangles with the same angles have the same area. So a triangle has no
-    enlargements: a copy with every length doubled would have a larger area, and so larger angles.
+    On the same sphere two triangles with the same angles have the same area. A triangle with twice the area has twice the angular excess. Area alone does not determine the individual angles.
   status: checked
   how: >-
-    The area is the sum of the angles less 180°, in radians (F-41): the same angles give the same
-    area. The comparison is made on 1,000 random triangles by pnpm lessons.
+    Divide the area by the square of the radius to obtain the excess in radians (F-41). A rotation preserves all angles and the area, as checked by pnpm lessons.
 
 V-45:
   claim: >-
@@ -1678,19 +1673,17 @@ V-46:
   status: checked
   how: >-
     From F-41 and F-94: an area A is A/4π of the sphere, and an excess of E degrees is Eπ/180 in
-    radians, so (Eπ/180)/4π = E/720; a slice: 2α/4π = α/360° with α in degrees. Six slices make
+    radians, so (Eπ/180)/4π = E/720. For a lune with opening α in degrees, (2απ/180)/4π = α/360. Six slices make
     4π + 4·area, three of them half. The sum is checked on 1,000 random triangles by pnpm lessons.
 
 V-47:
   claim: >-
-    On the sphere the construction of I.1 works only while AB is at most 120°: beyond, the two
-    circles of radius AB about A and about B do not meet, though no postulate is broken.
+    With distinct non-antipodal centres, the construction gives two intersections and a triangle for 0° < AB < 120°. At 120° there is a single contact on the base great circle. For larger distances the circles have no common point.
   status: checked
   how: >-
     A point as far from A as from B lies on the great circle of the points equidistant from them;
     along it the distance from A goes from AB/2 to 180° − AB/2. It equals AB somewhere only if
-    AB ≤ 180° − AB/2, that is AB ≤ 120°. Computed at 119.999° and 120.001° in the space-contract
-    spike, and shown on the figure as the reader moves A and B.
+    AB ≤ 180° − AB/2, that is AB ≤ 120°. The aligned contact at equality does not give a triangle. Regression checks use 119.999°, 120° and 120.001° and verify the side selection separately.
 
 V-48:
   claim: >-
@@ -1955,7 +1948,7 @@ V-74:
     of the Earth would be about half a millimetre.
   status: checked
   how: >-
-    150 mm × 21/6,378 = 0.49 mm, with the radii of F-88.
+    150 mm × 21/6,371 ≈ 0.49 mm, using the mean radius from F-88 as the scale reference.
 
 V-75:
   claim: >-
@@ -3001,6 +2994,14 @@ F-203:
   status: checked
   sources:
     - { source: connolly-2020, at: 'chapter 6, Solving Spherical Triangles' }
+
+F-204:
+  claim: >-
+    The angle between two great-circle paths is the angle between their tangent directions at the crossing. At an equatorial point, reflection in its meridian plane fixes north and exchanges the opposite east and west rays. At a pole the tangent plane is parallel to the equatorial plane, so the two departure directions enclose the smaller longitude difference.
+  status: checked
+  sources:
+    - { source: bell-potapov-2022, at: 'section 2, spherical geodesics and angles' }
+    - { source: petrunin-2025, at: 'chapter 16, pp. 131–132, great circles and rotations' }
 
 V-172:
   claim: >-

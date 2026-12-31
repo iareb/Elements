@@ -84,7 +84,7 @@ export const objectDef = z.union([
     role,
   }),
   /** The whole line through two points, drawn from one edge of the view to the other */
-  z.strictObject({ line: pair, role }),
+  z.strictObject({ line: pair, optional: z.boolean().optional(), role }),
   z.strictObject({
     circle: z.union([
       z.strictObject({ center: objectName, through: objectName }),
@@ -423,6 +423,7 @@ export const sceneDef = z.strictObject({
           when: z.union([
             z.strictObject({ coincident: z.array(objectName).min(2) }),
             z.strictObject({ collinear: z.array(objectName).length(3) }),
+            z.strictObject({ antipodal: z.array(objectName).min(2) }),
           ]),
           response: z.enum(['keep-last-valid', 'suspend-measures']),
         }),

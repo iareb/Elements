@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**31 of 49 reviewed, 28 revised.** The [review index](reviews/m10-5-a/README.md) records 18 open findings for the three spherical lessons. D01–D07 await learner evidence. D08 is proposed for M10.5-G and D09 for local angles. Next review the four hyperbolic plane lessons. There are 18 unreviewed lessons.
+**31 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) records repairs for 18 findings in the spherical lessons. D01–D07 and the D09 local-angle pilot await learner evidence. D08 is proposed for M10.5-G. Next review the four hyperbolic plane lessons. There are 18 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

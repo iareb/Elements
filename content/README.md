@@ -151,6 +151,8 @@ CPD: retto
 
 A polygon has an area, so it can be measured and marked equal like a segment or an angle: a class of `equal` polygons shares a colour and a pattern, oblique lines, dots or waves in the order of the classes. Under the figure it is called by its corners, "area ABCD", whatever its name in the scene.
 
+On the sphere, `when: { antipodal: [A, B, C] }` catches any antipodal pair in the list. Use `suspend-measures` when lengths still make sense but a triangle needs unambiguous short arcs. An `optional: true` line can disappear when its two endpoints fail to determine a unique line, as at antipodes. The distance between the endpoints remains measurable.
+
 ```yaml
 objects:
   piece: { polygon: [A, H, D] }

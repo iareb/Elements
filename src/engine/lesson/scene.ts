@@ -3,7 +3,7 @@
 // space computes it. Objects are computed in the order they are written, so each one
 // may use only the names above it (check.ts reports any other use).
 
-import { hyperbolic, sphere } from '../space/curved.ts'
+import { hyperbolic, nearestOnGreatCircle, sphere } from '../space/curved.ts'
 import { euclidean } from '../space/euclidean.ts'
 import { line, type Curve, type Space } from '../space/space.ts'
 import {
@@ -140,7 +140,14 @@ export type Evaluation<P> =
    * the last valid figure and says why. With suspend-measures the figure is complete,
    * but angles and areas are not to be read off it.
    */
-  | { ok: true; figure: Figure<P>; degenerate?: Degenerate; blockedSide?: true }
+  | {
+      ok: true
+      figure: Figure<P>
+      degenerate?: Degenerate
+      blockedSide?: true
+      oppositeEndpoints?: true
+      projectionUndefined?: true
+    }
   /** The construction cannot be carried out here, for the reason given */
   | { ok: false; reason: string }
 
@@ -336,7 +343,10 @@ export function evaluate<P>(
     (typeof n === 'string' ? amountOf(scene, n) : n) ?? otherwise
 
   // Judge a configuration as soon as the points of a rule are available.
-  const verdict: { degenerate?: Degenerate; blockedSide?: true } = {}
+  const verdict: Pick<
+    Extract<Evaluation<P>, { ok: true }>,
+    'degenerate' | 'blockedSide' | 'oppositeEndpoints' | 'projectionUndefined'
+  > = {}
   const halted = () => verdict.degenerate === 'keep-last-valid'
   const judged = new Set<number>()
   const judge = () =>
@@ -352,15 +362,21 @@ export function evaluate<P>(
         (collinear(space, a, b, p) ||
           collinear(space, a, b, q) ||
           space.side(a, b, p) * space.side(a, b, q) >= 0)
+      const oppositeEndpoints =
+        'antipodal' in rule.when &&
+        ps.some((p, i) =>
+          ps.some((q, j) => j > i && Math.PI - space.distance(p, q) < DEGENERATE_EPSILON),
+        )
       const hit =
         'coincident' in rule.when
           ? ps.some((p, i) => ps.some((q, j) => j > i && space.distance(p, q) < DEGENERATE_EPSILON))
           : 'collinear' in rule.when
             ? collinear(space, a, b, p)
-            : wrongSide
+            : wrongSide || oppositeEndpoints
       if (hit && !halted()) {
         verdict.degenerate = rule.response
         if (wrongSide) verdict.blockedSide = true
+        if (oppositeEndpoints) verdict.oppositeEndpoints = true
       }
     })
   judge()
@@ -390,6 +406,11 @@ export function evaluate<P>(
       const v = figure.get(track)
       if (p.on !== track || !v) continue
       const at = nearest(space, v, positions[name]!)
+      if (at === undefined || !space.project(at).every(Number.isFinite)) {
+        verdict.degenerate = 'keep-last-valid'
+        verdict.projectionUndefined = true
+        return
+      }
       figure.set(name, { kind: 'point', at: p.step ? onStepOf(space, v, at, p.step) : at })
     }
     judge()
@@ -445,8 +466,14 @@ export function evaluate<P>(
     } else if ('line' in def) {
       const [a, b] = def.line.map(pointOf)
       if (a === undefined || b === undefined) continue
-      if (space.distance(a, b) < DEGENERATE_EPSILON)
-        return { ok: false, reason: `${name}: ${def.line.join(' and ')} coincide, so no one line` }
+      const d = space.distance(a, b)
+      if (
+        d < DEGENERATE_EPSILON ||
+        (space.kind === 'spherical' && Math.PI - d < DEGENERATE_EPSILON)
+      ) {
+        if (def.optional) continue
+        return { ok: false, reason: `${name}: ${def.line.join(' and ')} do not determine one line` }
+      }
       figure.set(name, { kind: 'line', a, b })
     } else if ('pierce' in def) {
       // Only in space (check.ts), where a point is a Vec3
@@ -573,7 +600,10 @@ export function evaluate<P>(
         const [p, q] = by.map(pointOf)
         if (p === undefined || q === undefined) continue
         const sign = side === 'left' ? 1 : -1
-        found = space.meet(c1, c2).find((x) => sign * space.side(p, q, x) > 0)
+        const meetings = space.meet(c1, c2)
+        const tolerance =
+          space.kind === 'spherical' && meetings.length === 1 ? DEGENERATE_EPSILON : 0
+        found = meetings.find((x) => sign * space.side(p, q, x) > tolerance)
         where = ` to the ${side} of ${by.join('')}`
       } else found = space.meet(c1, c2)[0]
       if (found === undefined) {
@@ -596,6 +626,12 @@ export function evaluate<P>(
           ok: false,
           reason: `${name}: the direction ${def.along.direction.join('')} has no length`,
         }
+      // A short ray or its transport is undefined between antipodes. A later scene guard may explain it.
+      if (
+        space.kind === 'spherical' &&
+        Math.PI - Math.max(length, space.distance(d1, from)) < DEGENERATE_EPSILON
+      )
+        continue
       // Carry the direction to the starting point, then walk the length wanted along it
       const ahead = space.carry
         ? space.carry(d2, d1, from)
@@ -606,7 +642,7 @@ export function evaluate<P>(
       const times = typeof many === 'string' ? amountOf(scene, many) : (many ?? wanted / length)
       if (times === undefined) continue
       const at = space.along(from, ahead, times)
-      figure.set(name, { kind: 'point', at })
+      if (space.project(at).every(Number.isFinite)) figure.set(name, { kind: 'point', at })
     } else if ('turn' in def) {
       const [p, o] = [pointOf(def.turn.point), pointOf(def.turn.around)]
       const by = def.turn.by
@@ -644,7 +680,7 @@ export function evaluate<P>(
     } else if ('lune' in def) {
       const [a, n, b] = def.lune.map(pointOf)
       if (a === undefined || n === undefined || b === undefined) continue
-      figure.set(name, lune(space, a, n, b))
+      if (Number.isFinite(space.angle(n, a, b))) figure.set(name, lune(space, a, n, b))
     } else if ('antipode' in def) {
       // Only on the sphere (check.ts), where a point is a unit vector of ℝ³
       const p = pointOf(def.antipode) as Vec3 | undefined
@@ -843,7 +879,7 @@ function tilesOf<P>(
 }
 
 /** The point of a segment, a line, a circle or a sheet nearest to a given one */
-function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
+function nearest<P>(space: Space<P>, v: Value<P>, p: P): P | undefined {
   if (v.kind === 'conic') return v.ring ? (nearestOnRing(v.ring, p as Vec3) as P) : p
   if (space.carry && (v.kind === 'segment' || v.kind === 'line' || v.kind === 'polygon'))
     return nearestIn(
@@ -853,7 +889,9 @@ function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
   if (v.kind === 'circle') {
     const d = space.distance(v.center, p)
     // From the centre every point of the circle is as near: straight up, as a reader would expect
-    const toward = d < DEGENERATE_EPSILON ? space.fromScene(offCentre(space, v.center)) : p
+    const radialDirectionMissing =
+      d < DEGENERATE_EPSILON || (space.kind === 'spherical' && Math.PI - d < DEGENERATE_EPSILON)
+    const toward = radialDirectionMissing ? space.fromScene(offCentre(space, v.center)) : p
     const reach = space.distance(v.center, toward)
     return space.along(v.center, toward, v.radius / reach)
   }
@@ -861,9 +899,12 @@ function nearest<P>(space: Space<P>, v: Value<P>, p: P): P {
   if (v.kind !== 'line' && v.kind !== 'segment') return p
   const [a, b] = v.kind === 'line' ? [v.a, v.b] : [v.from, v.to]
   if (space.distance(a, b) < DEGENERATE_EPSILON) return a
-  // The foot of the perpendicular: halfway to the mirror image
-  const foot = space.along(p, space.apply(space.reflection(a, b), p), 0.5)
-  if (v.kind === 'line') return foot
+  // On the sphere project into the centre plane; the midpoint to a reflection can be unstable.
+  const foot =
+    space.kind === 'spherical'
+      ? (nearestOnGreatCircle(a as Vec3, b as Vec3, p as Vec3) as P | undefined)
+      : space.along(p, space.apply(space.reflection(a, b), p), 0.5)
+  if (v.kind === 'line' || foot === undefined) return foot
   const length = space.distance(a, b)
   const inside = space.distance(a, foot) <= length && space.distance(foot, b) <= length
   return inside ? foot : space.distance(a, p) <= space.distance(b, p) ? a : b
@@ -928,6 +969,8 @@ export function withMoved<P>(
  */
 function collinear<P>(space: Space<P>, a: P, b: P, c: P): boolean {
   const longest = Math.max(space.distance(a, b), space.distance(b, c), space.distance(c, a))
+  // An antipodal pair and any third point lie on a common great circle.
+  if (space.kind === 'spherical' && Math.PI - longest < DEGENERATE_EPSILON) return true
   if (space.area(a, b, c) <= DEGENERATE_EPSILON * Math.max(1, longest * longest)) return true
   const angles = [space.angle(a, b, c), space.angle(b, c, a), space.angle(c, a, b)]
   return angles.every((x) => Math.PI - x <= DEGENERATE_EPSILON)

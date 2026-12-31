@@ -59,7 +59,7 @@ function makeCurved(k: K): Space<Vec3> {
     const c = k * inner(a, b)
     const w: Vec3 = [b[0] - c * a[0], b[1] - c * a[1], b[2] - c * a[2]]
     const n = Math.sqrt(Math.max(0, inner(w, w)))
-    if (!(n > 0)) return undefined
+    if (!(n > (sphere ? TOLERANCE : 0))) return undefined
     return [w[0] / n, w[1] / n, w[2] / n]
   }
 
@@ -72,13 +72,21 @@ function makeCurved(k: K): Space<Vec3> {
 
   function along(a: Vec3, b: Vec3, t: number): Vec3 {
     const d = distance(a, b)
-    if (d === 0) return a
+    if (t === 0 || d === 0) return a
+    if (t === 1) return b
     const u = tangent(a, b)
     return u ? walk(a, u, t * d) : NAN
   }
 
   function angle(v: Vec3, a: Vec3, b: Vec3): number {
-    if (distance(v, a) === 0 || distance(v, b) === 0) return Number.NaN
+    const da = distance(v, a)
+    const db = distance(v, b)
+    if (
+      da === 0 ||
+      db === 0 ||
+      (sphere && Math.min(da, db, Math.PI - da, Math.PI - db) <= TOLERANCE)
+    )
+      return Number.NaN
     let p: [number, number], q: [number, number]
     if (sphere) {
       // The directions of a and b in an orthonormal frame at v: ⟨a, e⟩ is the component
@@ -140,8 +148,10 @@ function makeCurved(k: K): Space<Vec3> {
     if (Math.abs(qa) <= TOLERANCE * dd) roots = qb === 0 ? [] : [-qc / (2 * qb)]
     else {
       const disc = qb * qb - qa * qc
-      // Tangent when the two points would be closer than 1e-9 in ℝ³
-      const tol = (1e-18 * qa * qa) / dd
+      // On the unit sphere allow roundoff in the squared norm of the line's closest point.
+      const tol = sphere
+        ? 8 * Number.EPSILON * dd * Math.max(1, dot(p0, p0))
+        : (1e-18 * qa * qa) / dd
       if (disc < -tol) roots = []
       else if (disc <= tol) roots = [-qb / qa]
       else {
@@ -301,6 +311,18 @@ function makeCurved(k: K): Space<Vec3> {
       return [Math.sinh(s) * Math.cos(phi), Math.sinh(s) * Math.sin(phi), Math.cosh(s)]
     },
   }
+}
+
+/** The closest point on a great circle, undefined if the circle or the foot is not unique. */
+export function nearestOnGreatCircle(a: Vec3, b: Vec3, p: Vec3): Vec3 | undefined {
+  const normal = cross(a, b)
+  const length = Math.hypot(...normal)
+  if (length <= TOLERANCE) return undefined
+  if (Math.abs(dot(normal, p)) <= TOLERANCE * length) return p
+  const foot = cross(cross(normal, p), normal)
+  const norm = Math.hypot(...foot)
+  if (norm <= TOLERANCE * length * length) return undefined
+  return [foot[0] / norm, foot[1] / norm, foot[2] / norm]
 }
 
 export const sphere = makeCurved(1)

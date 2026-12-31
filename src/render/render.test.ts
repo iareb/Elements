@@ -5,7 +5,7 @@ import { hyperbolic, sphere } from '../engine/space/curved.ts'
 import type { VisualState } from '../engine/lesson/state.ts'
 import { evaluate, defaultPositions } from '../engine/lesson/scene.ts'
 import { sceneDef } from '../engine/lesson/schema.ts'
-import { diskChart, EDGE, geometryOf, hemisphereChart, planeChart } from './chart.ts'
+import { centralChart, diskChart, EDGE, geometryOf, hemisphereChart, planeChart } from './chart.ts'
 import { axes, backdrop, draw, SIZES, trace } from './draw.ts'
 import {
   axisTicks,
@@ -653,6 +653,13 @@ describe('the charts of the disk and the sphere', () => {
     expect(hemisphereChart.toChart(sphere.fromScene([0, 120])).visible).toBe(false)
   })
 
+  it('keeps horizon rays out of the central chart', () => {
+    const chart = centralChart()
+    expect(chart.toChart(sphere.fromScene([0, 0]))).toMatchObject({ visible: true })
+    for (const longitude of [-90, 90, 180])
+      expect(chart.toChart(sphere.fromScene([0, longitude])).visible).toBe(false)
+  })
+
   it('give back the point drawn at a place, and stop a point short of the edge', () => {
     for (const chart of [diskChart, hemisphereChart]) {
       const c = chart.toChart(chart.fromChart({ x: 0.2, y: -0.6 }))
@@ -743,6 +750,13 @@ describe('drawing in the disk and on the sphere', () => {
     // at −110° (from 170° to −30° the short way goes behind)
     expect(shapes.some((s) => s.key.startsWith('BC-tick'))).toBe(false)
     expect(shapes.some((s) => s.key.startsWith('CA-tick'))).toBe(false)
+  })
+
+  it('keeps an antipodal distance without drawing a chosen arc or an undefined angle', () => {
+    const { figure, shapes } = triangle('sphere', [0, 0], [0, 180], [30, 0])
+    expect(figure.get('AB')).toMatchObject({ kind: 'segment', length: Math.PI })
+    expect(figure.has('aA')).toBe(false)
+    expect(shapes.some((shape) => shape.key === 'AB' || shape.key === 'ABC')).toBe(false)
   })
 
   it('draws a whole triangle in front of the sphere, filled and marked', () => {

@@ -23,6 +23,20 @@ heath-1908-3:
   year: 1908
   url: https://archive.org/details/thirteenbookseu03heibgoog
 
+heath-greek-1921-2:
+  author: T. L. Heath
+  title: 'A History of Greek Mathematics, volume II'
+  publisher: Clarendon Press
+  year: 1921
+  url: https://books.google.com/books?id=CxoPAAAAIAAJ
+
+bell-potapov-2022:
+  author: P. C. Bell, I. Potapov
+  title: Towards Uniform Online Spherical Tessellations
+  publisher: Discrete & Computational Geometry
+  year: 2022
+  url: https://doi.org/10.1007/s00454-022-00384-x
+
 hilbert-1899:
   author: D. Hilbert
   title: Grundlagen der Geometrie (Teubner Festschrift)

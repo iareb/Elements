@@ -491,6 +491,9 @@
                       "minItems": 2,
                       "maxItems": 2
                     },
+                    "optional": {
+                      "type": "boolean"
+                    },
                     "role": {
                       "type": "string",
                       "enum": [
@@ -1941,6 +1944,23 @@
                           },
                           "required": [
                             "collinear"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "antipodal": {
+                              "minItems": 2,
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                              }
+                            }
+                          },
+                          "required": [
+                            "antipodal"
                           ],
                           "additionalProperties": false
                         }

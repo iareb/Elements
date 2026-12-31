@@ -9,31 +9,43 @@ s è l'arco di cerchio massimo, d la strada dritta sulla carta piana, p l'arco d
 title: Cerchio massimo
 search: cerchio massimo; cerchi massimi; geodetica; ortodromia; strada più breve; retta sulla sfera; sfera
 
-Il taglio della sfera con un piano che passa per il suo centro. Fra due punti non opposti, la strada più breve sulla sfera è l’arco più corto del cerchio massimo che li unisce.
+Il taglio della sfera con un piano che passa per il suo centro. Fra due punti distinti e non opposti, la strada più breve sulla sfera è l’arco minore del loro unico cerchio massimo.
+
+## entry antipodes
+title: Antipodi
+search: antipodi; punti opposti; semicirconferenza
+
+Due punti della sfera sono antipodi se sono gli estremi di un diametro. Ogni semicerchio massimo che li unisce è un percorso minimo.
+
+## entry meridian
+title: Meridiano
+search: meridiano; meridiani; poli
+
+Un meridiano è un semicerchio massimo da un polo all’altro. Due meridiani opposti formano un cerchio massimo intero.
 
 ## section situation
 title: Situazione
 
 Sulla carta del mondo appesa in classe, Roma e Tokyo sono quasi alla stessa altezza. Tokyo è un po’ più a sud.
 
-Se dovessi andare da Roma a Tokyo per la strada più corta, punteresti dritto verso est?
+Se dovessi scegliere la rotta più corta sulla superficie terrestre, partiresti verso est oppure punteresti più a nord?
 
 ### explain
 Sulla carta la risposta sembra facile: le due città sono quasi alla stessa altezza, e una riga dritta le unisce.
 
 Ma la carta è piatta e la Terra no. Prova a stendere sul tavolo la buccia di un’arancia: si strappa, oppure va tirata. Anche chi disegna una carta del mondo deve tirare da qualche parte.
 
-Prima di fidarti della riga, chiediti che cosa è rimasto vero su quella carta, e che cosa no.
+Prima di fidarti della riga, chiediti quale superficie stai usando. Se vuoi partire da un confronto con il piano, prova i [tre angoli retti di una figura](#/fifth-postulate/situation), poi torna qui.
 
 ## section try-it
 title: Provalo
 
 Prendi un mappamondo, o un pallone su cui segni le due città, e uno spago.
 
-Fissa un capo dello spago su Roma e tiralo fino a Tokyo, ben teso: uno spago teso fa la strada più corta.
+Fissa un capo a Roma e l’altro a Tokyo. Tieni lo spago contro la superficie, senza avvolgerlo, e lascialo scivolare mentre lo tendi.
 
 ### explain
-**Perché proprio uno spago.** Se lo tiri, si accorcia finché può. Quando è ben teso non può più accorciarsi: ha trovato la strada.
+La tensione suggerisce una rotta da confrontare. Il risultato che la giustifica è il [teorema sull’arco minimo](#/great-circles/statement), che riguarda tutte le strade sulla sfera.
 
 **L’errore da evitare.** Non tenerlo premuto sulla riga che ti aspetti. Deve poter scivolare, altrimenti ti fa vedere solo quello che pensavi già.
 
@@ -47,12 +59,12 @@ south: Scende verso sud
 Dove passa lo spago, rispetto alla linea dritta che vedi sulla carta?
 
 ### answer
-Sale verso nord: arriva fino a 61° di latitudine, molto più a nord delle due città. Gira il globo con il dito per seguirlo. Sotto la figura c’è quanto è lungo.
+Da Roma parte più a nord rispetto a est e raggiunge circa 61° di latitudine nord. Gira il globo per seguire s. Sotto la figura trovi la lunghezza calcolata per il modello sferico.
 
 ## section two-maps
 title: Due figure, due strade
 
-Ora le strade sono due. s segue lo spago. d è la linea dritta sulla carta piana.
+Ritrova Roma e Tokyo su entrambe le figure. Traccia con il dito d, la riga dritta sulla carta, e s, la curva dello spago. Quale tratto d’inchiostro è più corto? Fai poi una previsione sui chilometri percorsi da una persona sul globo.
 
 ### explain
 **Perché la carta inganna.** Sul globo i meridiani si avvicinano, e ai poli si toccano. Su questa carta restano righe parallele, sempre alla stessa distanza. Più si va verso i poli, quindi, più la carta allarga le cose.
@@ -66,10 +78,10 @@ straight: La strada dritta, d
 curved: La strada curva, s
 same: Sono lunghe uguali
 
-Guarda la carta piana. Quale delle due strade è più corta?
+Sulla superficie della Terra, quale strada fa percorrere meno chilometri?
 
 ### answer
-La strada curva, s: circa 9.850 km, contro 11.040 di d. Sulla carta sembra il contrario, perché la carta stira le terre del nord. Passa al globo: lì s è quella che sembra più corta, ed è davvero più corta.
+Sulla carta il tratto d’inchiostro più corto è la riga d. Sulla Terra s misura circa 9.850 km e d circa 11.040 km. Passa al globo e ritrova le stesse due rotte.
 
 ## scene map
 title: Carta piana
@@ -84,9 +96,7 @@ Il globo, da girare con il dito.
 ## section statement
 title: La strada più breve
 
-Sulla sfera, la strada più breve fra due punti che non siano opposti segue un **cerchio massimo**. Un cerchio massimo è il taglio della sfera con un piano che passa per il centro.
-
-Di quel cerchio si prende l’arco più corto: s. L’equatore è un cerchio massimo; i paralleli no.
+Un **cerchio massimo** è il taglio della sfera con un piano passante per il centro. Fra due punti distinti e non opposti la strada più breve è l’arco minore del loro unico cerchio massimo. L’equatore è sia un parallelo sia un cerchio massimo.
 
 ### explain
 **Come riconoscerlo.** Taglia un’arancia passando per il centro: vengono due metà uguali, e il bordo del taglio è un cerchio massimo. Taglia più in alto: vengono un pezzo piccolo e uno grande, e il bordo è un cerchio più piccolo.
@@ -96,7 +106,38 @@ Con l’equatore le due metà sono uguali. Con un altro parallelo no.
 **Che cosa guardare.** Il cerchio massimo fa tutto il giro, e s ne è solo un pezzo. Anche il resto del giro porta da Roma a Tokyo, sempre dritto, ma dalla parte lunga.
 
 ### more
-Sulla sfera i cerchi massimi fanno la parte che nel piano fanno le rette. Fra due punti non opposti ne passa uno solo, come per due punti del piano passa una sola retta.
+Un cerchio massimo è una retta della sfera. Puoi proseguire oltre la meta e restare sulla stessa retta. I tratti di lunghezza minore di mezzo giro minimizzano la distanza fra i loro estremi. Per descrivere in quale direzione parti, guarda il tratto appena sotto i tuoi piedi. [Prova la svolta locale](#/great-circles/local-directions).
+
+## section local-directions
+title: La svolta sotto i piedi
+
+Sei in M sull’equatore e guardi verso est. Per andare al Polo Nord, di quanto devi voltarti? Indica il punto in cui misuri la svolta.
+
+### explain
+Appoggia idealmente un foglio piatto alla sfera in M e passa a «Foglio tangente». Le frecce partono tutte da M. Mostrano le **direzioni tangenti** dei percorsi nel punto di partenza, invece dei segmenti che uniscono luoghi lontani.
+
+Il piano del meridiano di M fa da specchio. La direzione nord resta ferma, mentre est e ovest si scambiano. I due angoli ai lati del nord sono uguali e insieme formano i 180° della retta est–ovest. Il quadratino sul foglio mostra ciascun angolo retto.
+
+Torna al globo e ruotalo. Il disegno visto sullo schermo cambia, ma l’angolo fra le due direzioni in M resta 90°. È un angolo **sulla superficie**, misurato nel punto M. [L’angolo al centro](#/great-circles/degrees) serve invece per misurare la distanza.
+
+Al polo arrivano due meridiani. [Confronta le loro direzioni](#/euclid-on-the-sphere/try-it): lì l’angolo dipende da quanto i meridiani sono distanti in longitudine.
+
+## question turn-north
+
+Di quanti gradi devi girarti in M per passare dalla direzione est alla direzione nord?
+
+### answer
+90°. Sul foglio le direzioni est e ovest sono opposte, e quella nord divide il loro angolo piatto in due parti uguali.
+
+## scene local-globe
+title: Globo in M
+
+Il vertice della svolta è in M. Ruota il globo e confronta la lettura.
+
+## scene tangent-paper
+title: Foglio tangente
+
+Il foglio in M visto di fronte. Est e ovest sono direzioni opposte. Lo specchio segue la direzione nord.
 
 ## section parallels
 title: Lungo un parallelo
@@ -104,7 +145,7 @@ title: Lungo un parallelo
 A e B stanno sullo stesso parallelo, alla stessa latitudine. p segue il parallelo; s segue il cerchio massimo. Trascina A per cambiare parallelo, B per allontanarlo.
 
 ### explain
-**Che cosa provare.** Porta A verso il polo: p e s si staccano sempre di più. Poi porta B dall’altra parte del polo. p ci gira intorno, s taglia per il mezzo.
+**Che cosa provare.** Parti dall’equatore e confronta le lunghezze a 100° di distanza in longitudine. Scegli poi «A nord». Vicino a un polo entrambe le lunghezze diventano piccole.
 
 **Perché.** Chi segue un parallelo gira sempre un poco. Vicino al polo si capisce bene: lì un parallelo è un cerchio piccolo, e percorrerlo è un girotondo.
 
@@ -118,12 +159,12 @@ equator: Solo sull’equatore
 Per andare da A a B, conviene seguire il parallelo?
 
 ### answer
-Solo sull’equatore. Lì il parallelo è un cerchio massimo, e le due strade coincidono. Altrove il parallelo è un cerchio più piccolo, e s, che piega verso il polo, è sempre più corta.
+Solo sull’equatore, per due punti distinti lontani dai poli. Lì l’arco breve del parallelo è un percorso minimo. Per antipodi equatoriali anche gli altri semicerchi massimi hanno la stessa lunghezza. Fuori dall’equatore l’arco del parallelo è più lungo. Se i punti coincidono la distanza è zero e non c’è una direzione da scegliere.
 
 ## section degrees
 title: Distanze in gradi
 
-Unisci i due punti al centro della sfera: formano un angolo. Sulla sfera si usa quell’angolo come distanza: più è aperto, più i punti sono lontani. Roma e Tokyo distano 88,6°.
+Chiama O il centro della Terra. Immagina i due raggi da O verso Roma e Tokyo. L’angolo di circa 88,6° ha il vertice in O. Misura l’arco minimo sulla sfera, invece della svolta che faresti con i piedi in una delle città.
 
 Sulla Terra un grado di cerchio massimo è lungo circa 111 km.
 
@@ -138,17 +179,17 @@ I chilometri invece dipendono dalla sfera: per averli bisogna sapere quanto è l
 Quanti chilometri ci sono, più o meno, fra Roma e Tokyo per la strada più breve?
 
 ### answer
-88,6 × 111 fa circa 9.850 km. Un grado misura 111 km perché l’intero giro della Terra, 360°, misura circa 40.000 km.
+Con 88,6° e 111 km per grado, entrambi arrotondati, ottieni 9.834,6 km. Con l’angolo e la lunghezza per grado più precisi, usando il raggio medio di 6.371 km, ottieni circa 9.854 km. Le due stime sono vicine a 9.850 km.
 
 ## section opposite
 title: Punti opposti
 
-P è il punto opposto ad A, dall’altra parte della sfera: in mezzo c’è il centro. Ogni cerchio massimo che passa per A passa anche per P. Trascina B e C.
+A e P sono **antipodi**, agli estremi di un diametro. Ogni cerchio massimo per A passa anche per P. Prima di muovere B e C, prevedi quanto misurano i due tratti di ogni percorso insieme.
 
 ### explain
-**Che cosa provare.** Trascina B: la strada gira intorno alla sfera, come uno spago fissato in A e in P. AB e BP cambiano, ma insieme fanno sempre 180°. Lo stesso vale per AC e CP.
+Dal centro, i raggi verso A e P sono opposti. Il raggio verso B divide il loro angolo piatto nei due angoli che misurano AB e BP, perciò la somma è 180°. Lo stesso vale per C. Prova «B all’arrivo»: le misure 180° e 0° restano, ma B coincide con P e non sceglie più una strada. Lo stesso accade se B arriva in A.
 
-**Perché succede solo qui.** Se l’arrivo non è proprio P, ma un punto lì accanto, la strada più breve torna a essere una sola. Basta spostarsi di poco.
+Se l’arrivo è distinto da A e P, la strada più breve è il solo arco minore. Se coincide con A, basta restare fermi.
 
 ## question how-many-ways
 one: Una sola
@@ -163,17 +204,17 @@ Infinite. Ogni mezzo cerchio massimo da A a P misura 180°, come quello che pass
 ## section lines
 title: Rette che si incontrano sempre
 
-I cerchi massimi sono le rette della sfera. Il globo si è girato per mostrarti il retro: le due rette, che si incrociano in A, si incontrano di nuovo in P.
+Per trovare entrambi gli incroci di due cerchi massimi distinti, ruota il globo da A al suo antipode P. Un meridiano e quello opposto formano un cerchio massimo per i poli.
 
 ### explain
 Chiamarle rette sembra una forzatura: da fuori le vedi curve. Ma chi vive sulla sfera non può guardarla da fuori. Per lui «dritto» vuol dire camminare senza girare, e così si percorre un cerchio massimo.
 
 **L’errore da evitare.** «I paralleli non si incontrano mai, quindi sono rette parallele». Non si incontrano, è vero, ma non sono rette: tranne l’equatore, piegano tutti.
 
-**Che cosa provare.** Trascina B o C. Le due rette ruotano, e continuano a passare per P.
+Trascina B o C, poi prova «Rette coincidenti». Nell’esempio A, B e C sono tutti sull’equatore. Qui i cerchi massimi coincidono: ogni loro punto è comune. Se B o C coincide con A o P, quei due estremi non individuano un piano e la relativa retta scompare.
 
 ### more
-Due cerchi massimi qualunque si incontrano sempre, in due punti opposti: i loro piani passano entrambi per il centro. Sulla sfera non ci sono parallele. Che cosa cambia, per Euclide, lo vedrai nelle prossime lezioni sulla sfera.
+Due piani distinti per il centro si tagliano lungo un diametro. I suoi due estremi sono esattamente i punti d’incontro dei cerchi massimi. Sulla sfera non ci sono rette disgiunte. [Riprendi la domanda di Euclide](#/euclid-on-the-sphere/postulates).
 
 ## section not-a-ball
 title: La Terra non è una palla perfetta
@@ -183,7 +224,7 @@ La Terra è un po’ schiacciata ai poli. Dal centro all’equatore ci sono 6.37
 Per questo le distanze calcolate su una sfera, come in questa lezione, sono buone ma non esatte. Qui la Terra è una sfera con il suo raggio medio, 6.371 km.
 
 ### explain
-Quanto si vedrebbe su un mappamondo? Se il suo raggio fosse di 15 cm, la differenza sarebbe di mezzo millimetro. Nessuno se ne accorgerebbe.
+Su un mappamondo di raggio 15 cm, in proporzione 15 × 21/6.371 cm sono circa 0,49 mm.
 
 La sfera è un modello: una figura più semplice della cosa vera, che le somiglia abbastanza. Per capire quale strada è più breve va benissimo. Chi deve misurare con precisione, invece, deve tenere conto anche di quei 21 km.
 
@@ -193,9 +234,9 @@ title: Una carta per navigare
 C’è una carta su cui ogni cerchio massimo è una retta. La si ottiene guardando la Terra dal suo centro, su un piano che la tocca in un punto: si chiama proiezione centrale.
 
 ### explain
-**Perché viene dritta.** Immagina una lampadina al centro di una sfera trasparente, e le ombre che cadono su un foglio. Un cerchio massimo sta su un piano che passa per la lampadina. Quel piano taglia il foglio lungo una riga dritta: è lì che cade l’ombra. È la stessa idea della [finestra del pittore](#/perspective/from-the-eye).
+**Perché viene dritta.** Immagina una lampadina al centro di una sfera trasparente, e le ombre che cadono su un foglio. Un cerchio massimo sta su un piano che passa per la lampadina. Quando l’arco cade sulla carta, quel piano taglia il foglio lungo una riga dritta. È la stessa idea della [finestra del pittore](#/perspective/glass).
 
-**Che cosa si perde.** Lontano dal punto in cui il foglio tocca la sfera le ombre si allungano sempre di più. Per farci stare mezza Terra servirebbe un foglio senza fine.
+La carta copre l’emisfero aperto davanti al foglio. All’orizzonte i raggi sono paralleli al foglio e non lo incontrano. Vicino a quel limite la carta dilata le lunghezze.
 
 Nessuna carta tiene tutto. Prima di usarne una, chiediti che cosa ha tenuto e che cosa ha lasciato andare.
 
@@ -206,7 +247,7 @@ curved: Curva
 Su questa carta, come appare la strada più breve da Roma a Tokyo?
 
 ### answer
-Dritta. Per trovare la strada più breve basta un righello: per questo carte così sono comode a chi naviga. In cambio, le forme dei continenti si deformano.
+Dritta, finché il tratto resta nell’emisfero rappresentato. Il righello permette di tracciare la rotta. I suoi centimetri, però, non rappresentano ovunque gli stessi chilometri percorsi sulla Terra.
 
 ## scene central
 title: Proiezione centrale

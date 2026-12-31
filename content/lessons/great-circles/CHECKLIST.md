@@ -14,9 +14,9 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 8 | History | None in this lesson: Menelaus comes with the triangles |
 | 9 | Return to reality | Yes: a map on which the shortest way is drawn with a ruler, for navigating (`navigation`) |
 | 10 | Level | Yes: level 1 for the string and the two maps, 2 for the statement and the parallels, 3 for degrees and opposite points, 4 for lines that always meet and the shape of the Earth |
-| 11 | Palette and layouts | Yes: no equal classes to colour; what is behind the globe is dotted, apart from the dashes of auxiliary lines. With the open explanations the longer texts scroll beside the figure, with no sideways scroll in the three layouts, at 1366 × 768 and at 375 × 812 |
+| 11 | Palette and layouts | Route letters and the dotted back of the globe identify paths. The D09 paper uses arrows, marks and a text equivalent. Live layout checks for the changes remain pending |
 | 12 | Accessibility | In part: the globe turns with the arrows once it has the focus, points move with the arrows. Not tried with a screen reader |
 | 13 | English text | Not due: English arrives with M7 |
-| 14 | Claims about effectiveness | None in the lesson |
-| 15 | "Consulta" and lesson agree | Yes: "Cerchio massimo" opens the statement |
-| 16 | Meaning before use (P12) | Review open. Compare routes in `two-maps` and select a semicircle in `opposite`. Independently justify the route at 100°, 180° and 0°. [Review and task](../../../docs/reviews/m10-5-a/great-circles.md) |
+| 14 | Claims about effectiveness | D09 and the optional fifth-postulate detour are hypotheses awaiting learner trials |
+| 15 | "Consulta" and lesson agree | Great circles open the statement. Antipodes and meridians open the corresponding explorations |
+| 16 | Meaning before use (P12) | Compare ink and travel in `two-maps`, select a semicircle in `opposite` and compare surface directions in `local-directions`. Independently justify the route at 100°, 180° and 0°. Learner trial pending. [Review and task](../../../docs/reviews/m10-5-a/great-circles.md) |

@@ -245,6 +245,8 @@ Prova i casi sotto la figura e poi muovi R liberamente lungo la sua guida. Se α
 ### more
 Confronta «180°» e «Somma quasi 180°». Il numero arrotondato può essere lo stesso. Nel secondo caso la somma è sotto 180° e X è a destra, anche se può essere troppo lontano per comparire nella vista. La relazione sotto il totale usa la misura prima dell’arrotondamento.
 
+Con due angoli retti la somma è minore di 180°? Prima di passare al globo, prova una domanda vicina: [che cosa garantisce il quarto angolo retto?](#/fifth-postulate/situation)
+
 ## question which-side
 right: Ancora a destra, ma più lontano
 left: A sinistra

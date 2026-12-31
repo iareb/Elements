@@ -465,6 +465,12 @@ export function draw<P>(
         break
       }
       case 'segment': {
+        if (
+          space.kind === 'spherical' &&
+          v.way !== 'flat' &&
+          Math.PI - space.distance(v.from, v.to) < 1e-9
+        )
+          break
         const a = place(v.from)
         const b = place(v.to)
         const path = segmentAt(space, v)
@@ -741,6 +747,7 @@ export function draw<P>(
         break
       }
       case 'polygon': {
+        if (!Number.isFinite(v.area)) break
         /** The way along each side, from 0 to 1 */
         const ways =
           v.sides ??

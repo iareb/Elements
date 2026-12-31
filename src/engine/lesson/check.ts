@@ -341,6 +341,8 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
 
   scene.degenerate?.forEach((rule, i) => {
     const names = Object.values(rule.when)[0]! // Each rule has exactly one condition.
+    if ('antipodal' in rule.when && !sphere)
+      report(['degenerate', i, 'when'], 'only the sphere has antipodes')
     for (const n of names) need(['degenerate', i, 'when'], n, ['point'], 'the point')
   })
   const validScene = problems.length === 0

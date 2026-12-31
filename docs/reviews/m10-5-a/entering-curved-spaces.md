@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Development handoff](implementation.md) · [The fifth in Italian](../../../content/lessons/fifth-postulate/it.md)
 
-**Recommendation for M10.5-C.** Bring the problem forward. Reuse the opening of “Il quinto travestito” before the first globe, return to its comparison once both models are familiar and leave its full argument after the hyperbolic plane. This is a route proposal. The full lesson still needs its own review.
+**Pilot route.** The fifth-postulate opening is linked from `foundations/postulate-5` and `great-circles/situation`. It offers a return link to the globe. M10.5-C still needs the transfer trial and the second comparison after the disk. The full fifth-postulate lesson has its own pending review.
 
 ## Suggested route
 
@@ -15,6 +15,8 @@
 Moving the entire lesson earlier would require previews of ideal points and later results at the first encounter. Leaving every question until the end would lose a reason to compare the models. Test the short detour first. Use existing addresses, keep direct links and Consulta immediate, and give the reader a way back without stored completion or a new prerequisite gate.
 
 ## D09 Local angles
+
+**Implemented as a pilot.** `great-circles/local-directions` presents the globe and a separate face-on paper view. `euclid-on-the-sphere/try-it` shares the same movable meridians between its globe and pole views and compares 65° and 90° positions. The equatorial marks and explanations identify the local directions. Adoption and the disk extension await their respective trials.
 
 **Question.** Can a learner explain a right angle after the globe has turned and predict a second angle that need not be right?
 

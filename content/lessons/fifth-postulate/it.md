@@ -26,7 +26,7 @@ Hai usato la squadra tre volte. Il quarto angolo non l’hai scelto tu: viene da
 ### explain
 Prova a misurarlo: è retto, o quasi, se hai la mano ferma. Nessuno se ne stupisce. È un rettangolo, e i rettangoli sono fatti così.
 
-Ma **perché** il quarto angolo è retto? Tu ne hai costruiti tre. Che anche l’ultimo lo sia è un’altra affermazione, e qualcuno deve garantirla. In questa lezione cerchiamo chi.
+Ma **perché** il quarto angolo è retto? Tu ne hai costruiti tre. Che anche l’ultimo lo sia è un’altra affermazione, e qualcuno deve garantirla. Tieni la previsione e, se sei arrivato qui dal globo, [torna alla rotta sulla sfera](#/great-circles/situation). Per confrontare subito tre modelli, vai alla prossima sezione.
 
 ## section rectangle
 title: Provalo

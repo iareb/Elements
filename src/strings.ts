@@ -274,8 +274,12 @@ export const strings = {
     'In questa posizione la figura si schiaccia o alcuni punti coincidono. Resta la figura di prima. Sposta il punto altrove.',
   oppositeSidesKept:
     'I due punti devono stare da parti opposte della retta. Resta la figura di prima.',
+  projectionKept:
+    'Più punti della guida sono alla stessa distanza. Resta la posizione di prima. Sposta il punto altrove.',
   measuresSuspended:
-    'I punti sono allineati: il triangolo è degenere, e le misure di angoli e area sono sospese.',
+    'Alcuni punti coincidono o sono allineati. Le misure di angoli e area sono sospese.',
+  antipodalMeasuresSuspended:
+    'Due punti sono antipodi. Fra loro l’arco minimo non è unico. Le misure di angoli e area sono sospese.',
   cannotConstruct: 'In questa posizione la costruzione non si può fare: resta la figura di prima.',
 
   // Questions

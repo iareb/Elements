@@ -2,7 +2,7 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b` and Trigonometry records `b62a3f0`. The tables record the repairs. D01–D07 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The spherical reviews at `3c9e115` and D09 are open.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07 and D09 are limited pilots pending learner evidence. D08 is proposed for M10.5-G.
 
 ## Reading and updating this document
 
@@ -14,21 +14,25 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 [Routes](great-circles.md) · [Triangles](spherical-triangles.md) · [Euclid](euclid-on-the-sphere.md) · [Entry route and D09](entering-curved-spaces.md)
 
-All packages are proposals. Start with the failures that can invalidate measurements.
+**Implemented.** The three spherical lessons address 18 findings. The five packages preserve the baseline sheets, stable addresses and independent prompts.
 
-| Order | Findings | Deliverable and check |
+| Order | Findings | Changes and evidence |
 | --- | --- | --- |
-| 1 | ST1, ES3, GC3 | Stabilise constrained points and handle undefined directions. Reproduce the sweep below, then check keyboard movement, reset and recovery in both scenes. |
-| 2 | ES4 | Check circle contact separately from selecting a triangle vertex. Preserve 2, 1, 0 intersections around 120° and explain why only the first case works. |
-| 3 | GC1–2, GC4–5, ST7, ES3 | Compare paths on the named surface, mark the equator exception, then pilot D09 at the equator and pole. Verify at a tilted view and with colour removed. |
-| 4 | ST2–6 | Repair the triangle domain, controlled area comparison, coverage count, exact answer and scaling task. Test each proof address independently and repeat the longer-sides counterexample. |
-| 5 | ES1–2, ES5 | Align the five folds with Foundations, inspect the exterior angle and test the suggested fifth-postulate detour without changing stable addresses. |
+| 1 | ST1, ES3, GC3 | Project onto the spherical constraint directly. All integer longitudes in both scenes are finite, and 36° gives one tenth of the sphere. The constraint rejects a pole without a unique foot. On `opposite`, an endpoint leaves the 180° and 0° lengths intact while the selected line disappears. At antipodes `try-it` retains the meridians and suspends the dependent angles and area. |
+| 2 | ES4 | `equilateral` distinguishes two crossings, the sole contact J and disjoint circles. At 119.999°, 120° and 120.001°, tests now get 2, 1 and 0. J is on the base great circle and the side selector cannot use it to form a triangle. |
+| 3 | GC1–2, GC4–5, ST7, ES3 | `two-maps` distinguishes the ruler length on paper and the travelled distance. The estimates are 9,854 km and 11,039 km in the spherical model. The 100° parallel route agrees with the minor arc at the equator and is longer at 55° and 89°. `local-directions` and the pole view pilot D09. At 65° and 90° longitude gaps, both base angles stay right. The renderer test excludes the horizon from the central chart. |
+| 4 | ST2–6 | `statement` names the triangle domain and the excess. `octant` holds the pole and one equatorial point fixed. At 65° the share is 65/720. `proof/cover` offers separate views of T, a mixed region and T′. Tests verify the total of six lunes and reject 12.4 and 12.6 for the exact question. The longer-sides counterexample remains in the tests. |
+| 5 | ES1–2, ES5 | `postulates` separates existence, uniqueness and the strict premise. `what-falls` compares the exterior angle MQS and the remote interior angle NMQ. The default sum of interior angles is 245°. `changed` scopes III.31 and `ships` distinguishes intersecting routes and arrival times. The fifth-postulate opening has a return link to the globe. |
 
 ### Reproduce the constrained point failure
 
 Load the current content and start with default positions in the spherical space. In `spherical-triangles` scene `opening` override B with `fromScene([0, longitude])`. In `euclid-on-the-sphere` scene `meridians` override Q the same way. Evaluate each integer longitude from 0 through 180 independently. At 23°, 36°, 49°, 54°, 81° and 139° the first scene gives non-finite B and area with missing ANB and no degeneracy warning. The second throws a TypeError during angle evaluation. This is an engine reproduction. Browser drag frequency is unknown.
 
-Inspect `nearest` in `src/engine/lesson/scene.ts` and `along` in `src/engine/space/curved.ts`. The current foot construction takes a midpoint between a point and its reflection. Test whether near-coincident inputs lose the tangent direction. Preserve a point already on the constraint within the space tolerance. Handle a pole with no unique projection separately. Check finite coordinates before downstream measurements. Include small displacements on both sides, exact endpoints, coincident meridians and a return to a valid state. A valid 36° must give a tenth of the sphere. Undefined cases need explicit text.
+The old foot construction took a midpoint between a point and its reflection. The spherical implementation now projects into the plane of the great circle and normalises the result. A point on the guide stays in place. A pole of the plane has no unique nearest point. Tests repeat the sweep, off-guide displacements from both sides, the pole refusal and the authored examples.
+
+**D09 pilot and route.** The equator section offers the globe and a separate face-on paper view through the existing scene choices. The paper has named directions, arrowheads and right-angle marks. The pole view uses the same movable meridians as the globe. Direct links connect the fifth-postulate question, the initial globe route and the local-angle comparisons. The full fifth-postulate review and the second route trial remain under M10.5-C.
+
+**Verification.** Types, lint, formatting, all 49 lessons, 604 tests and the production build passed. Automated cases cover the mathematical limits, proof states and SVG rendering. The local server could not bind to loopback in this environment. Browser checks of reset, keyboard focus, tilted views, greyscale and the layout matrix await a reachable preview.
 
 ## Trigonometry work packages
 

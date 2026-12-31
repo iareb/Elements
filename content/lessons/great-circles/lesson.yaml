@@ -14,6 +14,18 @@ entries:
     sources:
       - { source: mathworld-great-circle, at: { it: 'voce «Great Circle»' }, register: F-90 }
       - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
+  - id: antipodes
+    kind: definition
+    topic: figures
+    target: opposite
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
+  - id: meridian
+    kind: definition
+    topic: lines
+    target: lines
+    sources:
+      - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
 
 scenes:
   # Rome and Tokyo, where GeoNames puts them (F-89), on the Earth
@@ -43,29 +55,92 @@ scenes:
       par: { circle: { center: N, through: A }, role: auxiliary }
       s: { segment: [A, B] }
       p: { segment: [A, B], way: flat }
-      whole: { line: [A, B], role: auxiliary }
+    examples:
+      equator: { label: { it: Equatore }, points: { A: [0, 0], B: [0, 100] } }
+      north: { label: { it: A nord }, points: { A: [55, 0], B: [55, 100] } }
     degenerate:
-      - { when: { coincident: [A, B] }, response: keep-last-valid }
+      - { when: { coincident: [A, B] }, response: suspend-measures }
   # A point and the one opposite to it, with two great circles through both
   opposite:
     space: sphere
     facing: [25, 40]
-    points:
+    points: &route-points
       A: { at: [40, 10], movable: true }
       B: { at: [10, 70], movable: true }
       C: { at: [-20, 20], movable: true }
-    objects:
+    objects: &route-objects
       P: { antipode: A }
-      l: { line: [A, B] }
-      m: { line: [A, C] }
+      l: { line: [A, B], optional: true }
+      m: { line: [A, C], optional: true }
       AB: { segment: [A, B] }
       BP: { segment: [B, P] }
       AC: { segment: [A, C] }
       CP: { segment: [C, P] }
-    degenerate:
-      - { when: { coincident: [A, B] }, response: keep-last-valid }
-      - { when: { coincident: [A, C] }, response: keep-last-valid }
-      - { when: { collinear: [A, B, C] }, response: suspend-measures }
+    examples:
+      endpoint:
+        { label: { it: B all’arrivo }, points: { A: [40, 10], B: [-40, -170], C: [-20, 20] } }
+
+  crossings:
+    space: sphere
+    facing: [25, 40]
+    points: *route-points
+    objects: *route-objects
+    examples:
+      same: { label: { it: Rette coincidenti }, points: { A: [0, 0], B: [0, 60], C: [0, 120] } }
+
+  local-globe:
+    space: sphere
+    facing: [25, -5]
+    points:
+      M: { at: [0, -25] }
+      N: { at: [34, -25] }
+      E: { at: [0, 9] }
+      O: { at: [0, -59] }
+      E1: { at: [3, 5] }
+      E2: { at: [-3, 5] }
+      O1: { at: [3, -55] }
+      O2: { at: [-3, -55] }
+      N1: { at: [30, -21.5] }
+      N2: { at: [30, -28.5] }
+    objects:
+      east: { segment: [M, E] }
+      west: { segment: [M, O] }
+      north: { segment: [M, N] }
+      e1: { segment: [E, E1] }
+      e2: { segment: [E, E2] }
+      o1: { segment: [O, O1] }
+      o2: { segment: [O, O2] }
+      n1: { segment: [N, N1] }
+      n2: { segment: [N, N2] }
+      NME: { angle: [N, M, E] }
+      OMN: { angle: [O, M, N] }
+
+  tangent-paper:
+    space: euclidean
+    grid: none
+    points:
+      M: { at: [0, 0] }
+      E: { at: [2, 0] }
+      O: { at: [-2, 0] }
+      N: { at: [0, 2] }
+      E1: { at: [1.73, 0.13] }
+      E2: { at: [1.73, -0.13] }
+      O1: { at: [-1.73, 0.13] }
+      O2: { at: [-1.73, -0.13] }
+      N1: { at: [0.13, 1.73] }
+      N2: { at: [-0.13, 1.73] }
+    objects:
+      east: { segment: [M, E] }
+      west: { segment: [M, O] }
+      north: { segment: [M, N] }
+      e1: { segment: [E, E1] }
+      e2: { segment: [E, E2] }
+      o1: { segment: [O, O1] }
+      o2: { segment: [O, O2] }
+      n1: { segment: [N, N1] }
+      n2: { segment: [N, N2] }
+      NME: { angle: [N, M, E], right: true }
+      OMN: { angle: [O, M, N], right: true }
 
 views:
   # On a flat map: meridians and parallels evenly spaced straight lines
@@ -98,7 +173,7 @@ sections:
     measure:
       - { greater: [d, s] }
     questions:
-      - { id: shorter-on-map, choose: [straight, curved, same], answer: curved, reveal: figure }
+      - { id: shorter-on-map, choose: [straight, curved, same], answer: curved, reveal: measures }
     register: [V-40, V-41]
   - id: statement
     kind: statement
@@ -110,6 +185,20 @@ sections:
     sources:
       - { source: mathworld-great-circle, at: { it: 'voce «Great Circle»' }, register: F-90 }
       - { source: petrunin-2025, at: { it: 'capitolo 16, pp. 131–132' }, register: F-37 }
+  - id: local-directions
+    kind: activity
+    level: 2
+    scenes: [local-globe, tangent-paper]
+    show: [M, E, O, N, north, east, west, e1, e2, o1, o2, n1, n2, NME, OMN]
+    quiet: [E1, E2, O1, O2, N1, N2]
+    labels: { E: est, O: ovest, N: nord }
+    equal: [[NME, OMN]]
+    measure:
+      - { scene: local-globe, values: [NME, OMN] }
+      - { scene: tangent-paper, values: [NME, OMN] }
+    questions:
+      - { id: turn-north, number: { answer: 90 }, reveal: measures }
+    register: [F-204]
   - id: parallels
     kind: exploration
     level: 2
@@ -118,7 +207,7 @@ sections:
     quiet: [N]
     labels: { s: s, p: p }
     measure:
-      - { greater: [p, s] }
+      - { values: [p, s] }
     questions:
       - { id: follow-parallel, choose: [always, never, equator], answer: equator, reveal: figure }
     register: [V-41]
@@ -144,13 +233,15 @@ sections:
     parts: [[AB, BP], [AC, CP]]
     measure:
       - { sum: [AB, BP], equals: [AC, CP] }
+      - { identity: 'AB + BP = 180' }
+      - { identity: 'AC + CP = 180' }
     questions:
       - { id: how-many-ways, choose: [one, two, endless], answer: endless, reveal: figure }
     register: [V-05]
   - id: lines
     kind: exploration
     level: 4
-    scene: opposite
+    scene: crossings
     show: [l, m, A, P, B, C]
     face: P
     register: [F-37, V-08]
