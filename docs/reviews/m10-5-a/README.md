@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**31 of 49 reviewed and revised, 18 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`.
+**35 of 49 reviewed, 31 revised, 14 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -34,11 +34,21 @@
 | Spherical geometry | [Great circles](great-circles.md) | When do the endpoints determine a shortest route? |
 | Spherical geometry | [Spherical triangles](spherical-triangles.md) | Why does half a lune check the excess formula here? |
 | Spherical geometry | [Euclid on the sphere](euclid-on-the-sphere.md) | Which premise fails before we can invoke the fifth? |
+| Hyperbolic geometry | [The hyperbolic plane](hyperbolic-plane.md) | Where is the vertex of each right angle? |
+| Hyperbolic geometry | [Hyperbolic triangles](hyperbolic-triangles.md) | What does cutting prove about the defect? |
+| Hyperbolic geometry | [Two kinds of parallels](hyperbolic-parallels.md) | Which pair has a minimum distance? |
+| Hyperbolic geometry | [Euclid in the hyperbolic plane](euclid-in-the-hyperbolic-plane.md) | Which ray changes when testing V after I.29? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the work packages from Foundations through Spherical geometry, their checks and the scope of pilots D01–D09. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the work packages from Foundations through Hyperbolic geometry, their checks and the scope of pilots D01–D10. Use the sheets for baseline evidence and acceptance cases.
+
+## Open findings in Hyperbolic geometry
+
+[Five packages](implementation.md#hyperbolic-geometry-work-packages) cover 24 findings (15 high, 9 medium). [D10](disk-angles.md) compares a right angle on the rim with one inside the disk and separates the two angle selections for I.29 and V.
+
+A reduced-motion headless Chrome pass opened all 45 addresses at 375 × 812 and 1366 × 768. No horizontal page overflow or page exceptions were observed on arrival. The engine cases in the sheets were evaluated separately. Full interactive, physical device, screen reader, learner and fresh source checks remain open.
 
 ## Revisions in Spherical geometry
 

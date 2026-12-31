@@ -2,13 +2,27 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07 and D09 are limited pilots pending learner evidence. D08 is proposed for M10.5-G.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07 and D09 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. Hyperbolic geometry at `a927ac2` and D10 are open proposals.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Hyperbolic geometry work packages
+
+[Plane](hyperbolic-plane.md) · [Triangles](hyperbolic-triangles.md) · [Parallels](hyperbolic-parallels.md) · [Euclid](euclid-in-the-hyperbolic-plane.md) · [D10 design and checks](disk-angles.md)
+
+All five packages are open. Start with the direction failures that can invalidate a marked angle while leaving a plausible number on screen.
+
+| Order | Findings | Deliverable and check |
+| --- | --- | --- |
+| 1 | HP3, PA2, EH2–3 | Use oriented directions independent of the foot's location. Check Q at A, at B and beyond each point, swap A and B and reflect. Assert the selected rays, marker and reading. Test both foot orders in `upright`. |
+| 2 | HP1–2, HP4–6, PA1, PA4 | Prototype [D10](disk-angles.md) after the route prediction. Separate equal steps from halving, ideal ends from interior crossings, rays from lines and reference distance from minimum. Compare both charts at and away from the centre. |
+| 3 | HT1–4 | Test containment versus a flattening triangle. Move D to (0.35, −0.2) before constraining it in `triangle`. Expect 48.752° and 131.248° at D, and 1.418393 + 0.477322 ≈ 1.895714 in engine units. Identify the assumed theorem separately. Check ideal direction collisions and recovery. |
+| 4 | HT5–7 | Compare a paper vertex with a metric tile, define the final disk as the denominator, build a ring from its two parent counts and test the fourth-ring prediction independently. |
+| 5 | PA3, PA5, EH1, EH4–6 | Repair the post ordering, offset domain, circle continuity and hinge arguments. Revisit the two readings of the fifth, then sort failed arguments and false claims. Reconcile history and lookup with the referenced register before release. |
 
 ## Spherical geometry work packages
 
