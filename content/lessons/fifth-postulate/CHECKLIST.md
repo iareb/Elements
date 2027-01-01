@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Frasi equivalenti" opens the section that defines them |
+| 16 | Meaning before use (P12) | Review open. Predict in `situation`, test closure in `rectangle` and justify uniqueness in `proof`. Independently handle 6° on either side. [Review and task](../../../docs/reviews/m10-5-a/fifth-postulate.md) |

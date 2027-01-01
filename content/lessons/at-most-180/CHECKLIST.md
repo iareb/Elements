@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry opens the statement |
+| 16 | Meaning before use (P12) | Review open. Compare paths in `two-roads`, justify repetition in `proof/long-row` and isolate the failed equality in `sphere-step`. Independently find the first strict reversal for 12, 11 and 17. [Review and task](../../../docs/reviews/m10-5-a/at-most-180.md) |
