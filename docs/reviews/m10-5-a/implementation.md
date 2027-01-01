@@ -2,13 +2,39 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`. The fifth postulate, angle bound and relative consistency sheets use `636d888`.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`. The fifth postulate, angle bound and relative consistency sheets use `636d888`. Curvature and Hilbert use `d0f64ec`. D11 is proposed for the curvature comparison.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Curvature and Hilbert work packages
+
+[Curvature](curvature.md) · [Hilbert](hilbert.md) · [D11 comparison](curvature-comparison.md)
+
+These packages remain open. Preserve the baseline findings. Check current content and any shared precision or degeneracy work before adding a new mechanism.
+
+| Order | Findings | Deliverable and check |
+| --- | --- | --- |
+| 1 | CU2–3, CU7 | Separate length, area, signed difference, degree ratio and K. Test the tiny disk triangle, display precision at radii 1 and 10, exact plane zero and a suspended state. Keep the sky lengths visible across maps. |
+| 2 | HI1–3, HI6 | Distinguish the saved answer from the current figure. Show the vertex, overlap and coincidence exceptions. Identify the exit side only in the valid case. Test D reaching A by keyboard, moving back and crossing the line through C. Add the interior-ray return below. |
+| 3 | CU1, CU4–5 | Pilot D11 with the independent octant and the fixed-side triangle. Explain local flattening, preserve the printed route on a cylinder and limit the classification to the stated models. Verify the total curvature bridge to Euler. |
+| 4 | HI4–5, HI7 | Audit the construction inputs, the independent use of Pythagoras and the distinction between transfer, Archimedes and completeness. Match the edition and the lookup targets. Return to the model argument and identify the omitted hypothesis. |
+| 5 | CU6 | Separate the three ideal predictions from the Planck inference. Name the parameter, sign convention, data combination and uncertainty. Check that the first sentence conveys compatibility with zero. |
+
+### Hilbert as a return to earlier proofs
+
+Use the existing D02 roles and the telephone prompt. Offer three short worked links inside the relevant sections. Keep them optional and directly addressable through the existing sections. Do not require past progress or change the reader's history on arrival.
+
+| Where | Italian cue | Expected distinction |
+| --- | --- | --- |
+| `hilbert/entering` ↔ `fifth-postulate/proof/meets` | «La retta passa per P, un vertice. Possiamo applicare direttamente Pasch?» | No. Show the original vertex-free line first. Then label the interior-ray result as derived via separation. Keep the two diagrams separate and state why the intersection is on the forward ray. |
+| `hilbert/continuity` ↔ `at-most-180/proof/long-row` | «Posso aggiungere una copia. Chi mi garantisce che a un certo punto ne avrò abbastanza?» | Recall the fixed positive gain per copy, then the Archimedean threshold. Contrast this with the different question of filling every gap. |
+| `hilbert/held-together` ↔ `consistency/how-far` | «Quale regola manca nel modello? Quali altre regole hai controllato?» | Name the unique parallel and the common assumptions. A countermodel tests derivability. The separate arithmetic interpretation gives a conditional consistency result. |
+
+**Smallest interaction.** In the Pasch scene, classify the displayed construction in the engine before describing an exit. Handle an invalid triangle or direction first, then an overlapping side, a vertex crossing, and finally the valid side crossing. Preserve the original prediction and give the current figure a separate text status. Announce changes of case once, not every movement. Use the same geometry tolerances as the existing incidence checks. Retain focus and allow a single reverse movement to recover. Mark the exit with a point and side name, independent of colour. Check both crossing directions after reflection and zoom. Try the telephone task in the sheet before extending this treatment to other scenes.
 
 ## Fifth postulate and consistency work packages
 

@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**38 of 49 reviewed and revised, 11 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`. The first three lessons on the fifth postulate and curvature add 25 sections, 14 proof steps and 12 questions at `636d888`.
+**40 of 49 reviewed, 38 revised, 9 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`. The first three lessons on the fifth postulate and curvature add 25 sections, 14 proof steps and 12 questions at `636d888`. Curvature and Hilbert add 19 sections, 4 proof steps and 10 questions at `d0f64ec`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -41,15 +41,23 @@
 | Fifth postulate and curvature | [The fifth in disguise](fifth-postulate.md) | What was assumed and which implication was proved? |
 | Fifth postulate and curvature | [Never more than 180°](at-most-180.md) | Which length stops being the distance between the endpoints? |
 | Fifth postulate and curvature | [Relative consistency](consistency.md) | Which way does a contradiction travel? |
+| Fifth postulate and curvature | [Curvature](curvature.md) | Which quantity stays fixed when the sphere grows? |
+| Fifth postulate and curvature | [Hilbert’s axioms](hilbert.md) | Which hypothesis changes when the line goes through a vertex? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the work packages from Foundations through relative consistency, their checks and the scope of pilots D01–D10. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the work packages from Foundations through Hilbert, their checks and the scope of pilots D01–D11. Use the sheets for baseline evidence and acceptance cases.
+
+## Open findings on curvature and Hilbert
+
+[Five packages](implementation.md#curvature-and-hilbert-work-packages) cover 14 findings (11 high, 3 medium). [D11](curvature-comparison.md) proposes two sphere experiments. The [return to earlier proofs](implementation.md#hilbert-as-a-return-to-earlier-proofs) reuses the order, repetition and model examples.
+
+Headless Chrome with reduced motion opened all 23 addresses at 375 × 812 and 1366 × 768 without horizontal page overflow or page exceptions on arrival. Keyboard checks covered radius 1 → 2 → 10 and the Pasch entry reaching and leaving A. The sheets separate model tests from these UI observations and record selected source checks. Full source review, physical devices, screen readers and learner trials remain open.
 
 ## Revisions on the fifth postulate and consistency
 
-[Five packages](implementation.md#fifth-postulate-and-consistency-work-packages) record repairs for 19 findings (14 high, 5 medium). The [route trial](entering-curved-spaces.md#trial-after-the-disk) retains the existing preview before the globe and return after the disk. Curvature and Hilbert remain to be reviewed.
+[Five packages](implementation.md#fifth-postulate-and-consistency-work-packages) record repairs for 19 findings (14 high, 5 medium). The [route trial](entering-curved-spaces.md#trial-after-the-disk) retains the existing preview before the globe and return after the disk.
 
 The revised reader was checked at 375 × 812 and 1366 × 768 across the available layouts. The repair log records the interactive checks and separates them from the engine cases and from the pending learner trial.
 
