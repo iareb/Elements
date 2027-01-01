@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry opens the definition |
+| 16 | Meaning before use (P12) | Review open. Flatten the patch in `rolling`, compare areas in `per-area` and change radius in `growing`. Independently preserve the excess when the radius goes from 2 m to 4 m. [Review and task](../../../docs/reviews/m10-5-a/curvature.md) |
