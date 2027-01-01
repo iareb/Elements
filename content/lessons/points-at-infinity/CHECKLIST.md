@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M12 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: "Punto all’infinito di una direzione" and "Retta all’infinito" open the sections that explain them; the point at infinity of the hyperbolic plane keeps its own entry |
+| 16 | Meaning before use (P12) | Review open. Follow X in `turning`, pair the antipodes in `ball` and contrast the disk in `two-infinities`. Independently join the ideal points of a chessboard before and after a half-turn. [Review and task](../../../docs/reviews/m10-5-a/points-at-infinity.md) |
