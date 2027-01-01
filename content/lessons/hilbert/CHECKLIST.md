@@ -19,3 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry opens the five groups |
+| 16 | Meaning before use (P12) | Review open. Compare orders in `between` and check the hypotheses in `entering`. Independently repair a telephone instruction sending the line through C and distinguish existence from uniqueness. [Review and task](../../../docs/reviews/m10-5-a/hilbert.md) |
