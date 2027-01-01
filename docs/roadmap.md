@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**35 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) records repairs for 24 findings in the four hyperbolic lessons. The [D10 pilot](reviews/m10-5-a/disk-angles.md) joins D01–D07 and D09 in awaiting learner evidence. D08 is proposed for M10.5-G. Next review the fifth postulate, the angle bound and consistency, then curvature and Hilbert. There are 14 unreviewed lessons.
+**38 of 49 reviewed, 35 revised.** The [review index](reviews/m10-5-a/README.md) records 19 open findings for the fifth postulate, the upper angle bound and relative consistency. D01–D07 and D09–D10 await learner evidence. D08 is proposed for M10.5-G. Next review curvature and Hilbert. There are 11 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 
@@ -395,7 +395,7 @@ Write one sheet per lesson, grouped by stage. Keep the existing checklists and a
 
 ### M10.5-C — Map prerequisites and gaps
 
-Test the [proposed entry route](reviews/m10-5-a/entering-curved-spaces.md) from the fifth postulate to the first globe. Introduce the three-right-angle question early, compare local directions before spherical triangles and return to the full equivalence lesson after the hyperbolic plane.
+Test the [existing fifth-postulate detour and return](reviews/m10-5-a/entering-curved-spaces.md#trial-after-the-disk). Keep the early prediction before the globe and the full lesson after the disk. Check whether readers can distinguish a failed construction, a counterexample and a proof of equivalence.
 
 Compare first use with first explanation across the sheets. Include vocabulary and visual conventions that the proof graph misses. Mark missing links, circular dependencies, abrupt level changes and gaps. For each, choose a reminder, a link, a change in suggested order, a new section or a future lesson. Preserve addresses and free access.
 

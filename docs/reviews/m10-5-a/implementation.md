@@ -2,13 +2,29 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`. The fifth postulate, angle bound and relative consistency sheets use `636d888`.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Fifth postulate and consistency work packages
+
+[Equivalence](fifth-postulate.md) · [Upper bound](at-most-180.md) · [Relative consistency](consistency.md) · [Route and learner trial](entering-curved-spaces.md#trial-after-the-disk)
+
+All packages are proposals. Retain the existing early detour and the link from the disk. Use D02 and D04 to mark the role of each claim in the text. No additional reader mode is proposed.
+
+| Order | Findings | Deliverable and check |
+| --- | --- | --- |
+| 1 | FP1, FP3–4, FP6 | Check closure before measuring γ. Test both sides of the spherical collapse and a missing disk intersection. Distinguish collinear triples from nonconcurrent bisectors, fix the initial D and test the movable version separately. Repair the precision question. |
+| 2 | CO1–4 | Check both input points against the open disk in the Euclidean construction. Separate the diameter branch, preserve the valid circle when K = M, justify the candidate centre and compare both centres in the same picture. Include keyboard recovery. |
+| 3 | FP2, FP5, AM1–2, AM5 | Scope the angle bound and the equivalences in lookup and lesson. Identify which result is assumed, imported or proved. Show why the gap at C exists. Supply finite repetition and interior-ray warrants where used. Link Hilbert and check F-122, F-126–127. |
+| 4 | AM3–4, AM6 | Compare the three distances at fixed endpoints. Keep the current row count and tip height explicit. Test direct entry at three copies, adding one, changing the height and closing a 60° ring. |
+| 5 | CO5–7 | Demonstrate a legal and a blocked move. Trace the contradiction and its contrapositive, identify the imported model theorem and return to the same-side angles for V. Run the unaided trial after the local repairs. |
+
+For each repair reproduce the baseline in its sheet first. Add a regression for the mathematical condition as well as the visible result. Keep finite measurements separate from the proof. Recheck sources for new arguments and historical wording before publication.
 
 ## Hyperbolic geometry work packages
 
