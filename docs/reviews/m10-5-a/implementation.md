@@ -2,13 +2,29 @@
 
 [Review index](README.md) · [Roadmap](../../roadmap.md) · [Design](../../design.md) · [Principles](../../principles.md)
 
-**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`. The fifth postulate, angle bound and relative consistency sheets use `636d888`. Curvature and Hilbert use `d0f64ec`. D11 is proposed for the curvature comparison.
+**Scope.** The [space](space.md) and [foundations](foundations.md) sheets preserve observations at `0fa5b22`. The Triangles sheets preserve the baseline at `9976d79`, Parallels records `2d8b515`, Pythagoras records `7eb6345`, Goniometry records `e52e15e`, Similarity records `c970b7b`, Trigonometry records `b62a3f0` and Spherical geometry records `3c9e115`. The tables record the repairs. D01–D07, D09 and D10 are limited pilots pending learner evidence. D08 is proposed for M10.5-G. The Hyperbolic geometry sheets use baseline `a927ac2`. The fifth postulate, angle bound and relative consistency sheets use `636d888`. Curvature and Hilbert use `d0f64ec`. D11 is proposed for the curvature comparison. The first projective pair uses `4a61c39`. D12 is proposed for directions at infinity.
 
 ## Reading and updating this document
 
 Start from the finding ID, reproduce it on the current revision and check for work already completed. Preserve the baseline sheet. When handing back a change, record its status here, the affected addresses, the before and after behaviour and the verification evidence. Update the review index and lesson checklist for completed repairs. Keep learner observations separate from automated checks. The maintainer handles commits.
 
 For each new review, put local corrections, examples and acceptance cases in the lesson sheet. Add a proposal here when a decision affects multiple lessons or needs a prototype. Give it a stable ID, linked findings, learner goal, interaction, smallest implementation, failure cases and a criterion for adoption. Record the decision and rationale if a prototype is adopted, deferred or rejected.
+
+## Perspective and points at infinity work packages
+
+[The painter's window](perspective.md) · [Points at infinity](points-at-infinity.md) · [D12 directions and trial](directions-at-infinity.md)
+
+All five packages are proposals. Preserve the existing proof addresses and the separate disk and projective definitions. Repair the domains of the statements and the live examples before testing the comparison.
+
+| Order | Findings | Deliverable and check |
+| --- | --- | --- |
+| 1 | PE1–2, PI3 | Correct V-118's zero-denominator case, distinguish the finite pane from its plane and test all four tile families. Introduce the projection domain in lookup. Compare equal, increasing and decreasing depths. |
+| 2 | PE3–5, PI2 | Complete the two plane-intersection arguments, the limit of the rail images and the two-ideal-point join. Keep both primed endpoints visible during the concurrence check. Ask what the ideal line itself contains. |
+| 3 | PI1, PI4–5, PI8 | Protect the sphere example, resolve the duplicate renderer key and distinguish off-screen from absent X. Pilot D12 with an exact parallel, a reversed diameter and an off-centre Klein chord. Test both mathematical identity and stable labels. |
+| 4 | PE6, PI6 | Give the poles meaningful spoken names and offer the horizon relation in text. Mark the transverse construction through M before checking the known midpoint. Repeat in the far half of the road. |
+| 5 | PI7 | Inspect `normalize` in `src/engine/lesson/state.ts`. Match ASCII and typographic apostrophes consistently in indexed terms and queries without changing displayed Italian. Add the plural alias to the projective entry. Verify both point entries, the ideal line, the horizon and numbered Euclid lookup priority. |
+
+For D12 count a successful explanation only when the learner distinguishes line direction from travel sense, finite marks outside the frame from missing finite intersections, and membership in the respective space. Check all three with fresh examples. Retain the source work in the lesson sheets until the corresponding content and register are revised.
 
 ## Curvature and Hilbert work packages
 

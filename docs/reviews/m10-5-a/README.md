@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**40 of 49 reviewed, 38 revised, 9 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`. The first three lessons on the fifth postulate and curvature add 25 sections, 14 proof steps and 12 questions at `636d888`. Curvature and Hilbert add 19 sections, 4 proof steps and 10 questions at `d0f64ec`.
+**42 of 49 reviewed, 38 revised, 7 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`. The first three lessons on the fifth postulate and curvature add 25 sections, 14 proof steps and 12 questions at `636d888`. Curvature and Hilbert add 19 sections, 4 proof steps and 10 questions at `d0f64ec`. The first projective pair adds 19 sections, 11 proof steps and 6 questions at `4a61c39`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -43,11 +43,19 @@
 | Fifth postulate and curvature | [Relative consistency](consistency.md) | Which way does a contradiction travel? |
 | Fifth postulate and curvature | [Curvature](curvature.md) | Which quantity stays fixed when the sphere grows? |
 | Fifth postulate and curvature | [Hilbert’s axioms](hilbert.md) | Which hypothesis changes when the line goes through a vertex? |
+| Projective geometry | [The painter’s window](perspective.md) | Which floor direction has no finite vanishing point? |
+| Projective geometry | [Points at infinity](points-at-infinity.md) | What changes when the traveller reverses direction? |
 | Solid geometry | [Euler’s formula](euler-formula.md) | Can the learner explain what is counted twice and what survives a change of surface? |
 
 ## Development handoff
 
-The [implementation handoff](implementation.md) records the work packages from Foundations through Hilbert, their checks and the scope of pilots D01–D11. Use the sheets for baseline evidence and acceptance cases.
+The [implementation handoff](implementation.md) records the work packages from Foundations through the first projective pair, their checks and the scope of pilots D01–D12. Use the sheets for baseline evidence and acceptance cases.
+
+## Open findings on perspective and points at infinity
+
+[Five packages](implementation.md#perspective-and-points-at-infinity-work-packages) cover 14 findings (9 high, 5 medium). [D12](directions-at-infinity.md) proposes a comparison of the floor, projective direction and Klein endpoints. The preceding 14 findings on curvature and Hilbert remain open.
+
+Headless Chrome with reduced motion opened all 30 addresses at 375 × 812 and 1366 × 768 without horizontal page overflow or uncaught page exceptions. React reported duplicate `edge` keys at `points-at-infinity/ball`. Both layouts reproduced the lookup apostrophe issue and accepted the middle pole by keyboard after the question came into view. The sheets separate model tests from browser observations and record selected source checks. Physical devices, screen readers, full source review and learner trials remain open.
 
 ## Open findings on curvature and Hilbert
 
