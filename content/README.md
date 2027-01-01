@@ -155,6 +155,8 @@ On the sphere, `when: { antipodal: [A, B, C] }` catches any antipodal pair in th
 
 A `coincident` guard can also list ideal endpoints. It compares their boundary directions, so separate movable handles on the same radial ray still trigger that guard.
 
+An `outside-open-circle: [P, edge]` guard catches a point on or outside a constructed circle. An intersection can use `within: [[A, B, D]]` to accept only crossings strictly on D's side of the line AB. Use `missingPoint: { point: C, text: { it: '…' } }` in a scene to explain why an optional intersection is absent. In the Poincaré disk, `diskCentre: c` marks the Euclidean centre of the drawn circle c for comparison with its intrinsic centre.
+
 ```yaml
 objects:
   piece: { polygon: [A, H, D] }

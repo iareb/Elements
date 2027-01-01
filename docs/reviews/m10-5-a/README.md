@@ -1,6 +1,6 @@
 # M10.5-A · Lesson reviews
 
-**38 of 49 reviewed, 35 revised, 11 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`. The first three lessons on the fifth postulate and curvature add 25 sections, 14 proof steps and 12 questions at `636d888`.
+**38 of 49 reviewed and revised, 11 awaiting review.** The three sample sheets preserve the December 28, 2026 baseline at `0deb782` (30 sections, 12 proof steps and 18 questions). The maintainer approved this depth for the full review. The next two sheets cover 19 sections and 17 questions at `b64300a`. The findings in the sheets describe the baseline. Foundations adds 25 sections and 8 questions at `0fa5b22`. Triangles adds 43 sections, 33 proof steps and 19 questions at `9976d79`. Parallels adds one lesson covering I.27–I.29 at `2d8b515` (11 sections, 9 proof steps and 4 questions). I.32 is counted once. Pythagoras adds 29 sections, 18 proof steps and 15 questions at `7eb6345`. Goniometry adds 37 sections, 6 proof steps and 24 questions at `e52e15e`. Similarity adds 44 sections, 37 proof steps and 21 questions at `c970b7b`. Trigonometry adds 30 sections, 16 proof steps and 16 questions at `b62a3f0`. Spherical geometry adds 28 sections, 4 proof steps and 14 questions at `3c9e115`. Hyperbolic geometry adds 36 sections, 9 proof steps and 24 questions at `a927ac2`. The first three lessons on the fifth postulate and curvature add 25 sections, 14 proof steps and 12 questions at `636d888`.
 
 | Catalogue stage | Sheet | What to listen for with the lesson closed |
 |---|---|---|
@@ -47,11 +47,11 @@
 
 The [implementation handoff](implementation.md) records the work packages from Foundations through relative consistency, their checks and the scope of pilots D01–D10. Use the sheets for baseline evidence and acceptance cases.
 
-## Open findings on the fifth postulate and consistency
+## Revisions on the fifth postulate and consistency
 
-[Five packages](implementation.md#fifth-postulate-and-consistency-work-packages) cover 19 findings (14 high, 5 medium). The [route trial](entering-curved-spaces.md#trial-after-the-disk) retains the existing preview before the globe and return after the disk. Curvature and Hilbert remain to be reviewed.
+[Five packages](implementation.md#fifth-postulate-and-consistency-work-packages) record repairs for 19 findings (14 high, 5 medium). The [route trial](entering-curved-spaces.md#trial-after-the-disk) retains the existing preview before the globe and return after the disk. Curvature and Hilbert remain to be reviewed.
 
-Reduced-motion headless Chrome opened all 39 addresses at 375 × 812 and 1366 × 768 with no horizontal page overflow or page exceptions on arrival. Both layouts showed the three-to-four copy reversal and the link from the disk test to the fourth-angle comparison. The boundary cases in the sheets were evaluated separately in the engine. Full interaction, physical devices, screen readers, learner trials and fresh source verification remain open.
+The revised reader was checked at 375 × 812 and 1366 × 768 across the available layouts. The repair log records the interactive checks and separates them from the engine cases and from the pending learner trial.
 
 ## Revisions in Hyperbolic geometry
 

@@ -109,9 +109,16 @@ export const objectDef = z.union([
         z.strictObject({ only: z.literal(true) }),
       ])
       .optional(),
+    /** Keep crossings strictly on the reference point's side of each directed line. */
+    within: z
+      .array(z.tuple([objectName, objectName, objectName]))
+      .min(1)
+      .optional(),
     optional: z.boolean().optional(),
     role,
   }),
+  /** The Euclidean centre of a circle as drawn in the Poincaré disk. */
+  z.strictObject({ diskCentre: objectName, role }),
   z.strictObject({
     along: z
       .strictObject({
@@ -416,6 +423,8 @@ export const sceneDef = z.strictObject({
   objects: named(objectDef),
   /** Named positions for all movable points, applied together without changing the construction. */
   examples: named(z.strictObject({ label: localized, points: named(position) })).optional(),
+  /** Explain the absence of an optional constructed point. */
+  missingPoint: z.strictObject({ point: objectName, text: localized }).optional(),
   degenerate: z
     .array(
       z.union([
@@ -424,6 +433,7 @@ export const sceneDef = z.strictObject({
             z.strictObject({ coincident: z.array(objectName).min(2) }),
             z.strictObject({ collinear: z.array(objectName).length(3) }),
             z.strictObject({ antipodal: z.array(objectName).min(2) }),
+            z.strictObject({ 'outside-open-circle': z.tuple([objectName, objectName]) }),
           ]),
           response: z.enum(['keep-last-valid', 'suspend-measures']),
         }),

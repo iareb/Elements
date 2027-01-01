@@ -145,6 +145,7 @@ export type Evaluation<P> =
       figure: Figure<P>
       degenerate?: Degenerate
       blockedSide?: true
+      outsideOpenCircle?: true
       oppositeEndpoints?: true
       projectionUndefined?: true
     }
@@ -181,6 +182,7 @@ export function kindsOf(scene: SceneDef): Map<string, Value<unknown>['kind']> {
     else if ('horocycle' in def || 'equidistant' in def) kinds.set(name, 'cycle')
     else if (
       'intersection' in def ||
+      'diskCentre' in def ||
       'along' in def ||
       'pierce' in def ||
       'corner' in def ||
@@ -345,7 +347,7 @@ export function evaluate<P>(
   // Judge a configuration as soon as the points of a rule are available.
   const verdict: Pick<
     Extract<Evaluation<P>, { ok: true }>,
-    'degenerate' | 'blockedSide' | 'oppositeEndpoints' | 'projectionUndefined'
+    'degenerate' | 'blockedSide' | 'oppositeEndpoints' | 'projectionUndefined' | 'outsideOpenCircle'
   > = {}
   const halted = () => verdict.degenerate === 'keep-last-valid'
   const judged = new Set<number>()
@@ -353,6 +355,18 @@ export function evaluate<P>(
     scene.degenerate?.forEach((rule, i) => {
       const names = Object.values(rule.when)[0]! // Each rule has exactly one condition.
       if (judged.has(i)) return
+      if ('outside-open-circle' in rule.when) {
+        const [name, circleName] = rule.when['outside-open-circle']
+        const p = pointOf(name)
+        const circle = figure.get(circleName)
+        if (p === undefined || circle?.kind !== 'circle') return
+        judged.add(i)
+        if (space.distance(p, circle.center) >= circle.radius - DEGENERATE_EPSILON && !halted()) {
+          verdict.degenerate = rule.response
+          verdict.outsideOpenCircle = true
+        }
+        return
+      }
       if ('coincident' in rule.when) {
         const ends = names.map(idealOf)
         if (ends.every((p): p is Vec3 => p !== undefined)) {
@@ -589,6 +603,16 @@ export function evaluate<P>(
       } else radius = lengthOf(def.circle.radius)
       if (radius === undefined) continue
       figure.set(name, { kind: 'circle', center: c, radius, disk: def.disk })
+      judge()
+    } else if ('diskCentre' in def) {
+      const circle = figure.get(def.diskCentre)
+      if (circle?.kind !== 'circle') continue
+      const [x, y, t] = circle.center as Vec3
+      // Substituting disk coordinates in the hyperboloid circle equation and completing
+      // the squares gives the centre on the sheet, including a circle centred at the origin.
+      const scale = t + Math.cosh(circle.radius)
+      const at = space.fromScene([x / scale, y / scale])
+      figure.set(name, { kind: 'point', at })
     } else if ('intersection' in def) {
       const [n1, n2] = def.intersection
       const [c1, c2] = [curveOf(n1), curveOf(n2)]
@@ -599,10 +623,20 @@ export function evaluate<P>(
       ] as const)
         if (c.kind === 'line' && space.distance(c.a, c.b) < DEGENERATE_EPSILON)
           return { ok: false, reason: `${name}: ${n} has no length, so it has no line` }
+      const regions = (def.within ?? []).map((region) => region.map(pointOf))
+      const meetings = space.meet(c1, c2).filter((x) =>
+        regions.every(([a, b, reference]) => {
+          if (a === undefined || b === undefined || reference === undefined) return false
+          const direction = space.side(a, b, reference)
+          return (
+            Math.abs(direction) > DEGENERATE_EPSILON &&
+            Math.sign(direction) * space.side(a, b, x) > DEGENERATE_EPSILON
+          )
+        }),
+      )
       let found: P | undefined
       let where = ''
       if (def.pick && 'only' in def.pick) {
-        const meetings = space.meet(c1, c2)
         if (meetings.length === 1) found = meetings[0]
         where = ' at exactly one point'
       } else if (def.pick) {
@@ -613,12 +647,11 @@ export function evaluate<P>(
         const [p, q] = by.map(pointOf)
         if (p === undefined || q === undefined) continue
         const sign = side === 'left' ? 1 : -1
-        const meetings = space.meet(c1, c2)
         const tolerance =
           space.kind === 'spherical' && meetings.length === 1 ? DEGENERATE_EPSILON : 0
         found = meetings.find((x) => sign * space.side(p, q, x) > tolerance)
         where = ` to the ${side} of ${by.join('')}`
-      } else found = space.meet(c1, c2)[0]
+      } else found = meetings[0]
       if (found === undefined) {
         if (def.optional) continue
         return { ok: false, reason: `${name}: ${n1} and ${n2} do not meet${where}` }

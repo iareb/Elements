@@ -189,12 +189,18 @@ F-37:
 
 F-39:
   claim: >-
-    In the geometry without the fifth postulate, it is equivalent, among others, to each of
-    these: there is a line and a point with only one parallel; there is a triangle with an angle
-    sum of 180°; there is a rectangle.
+    In the neutral plane, the fifth postulate, one parallel at every external point,
+    a nondegenerate triangle with angle sum 180°, and the existence of a rectangle are
+    equivalent. The existence of just one line and external point with a unique parallel is
+    sufficient. A single triangle with angle sum 180° implies the universal equality by
+    the equivalence and Euclid I.32.
   status: checked
   sources:
-    - { source: petrunin-2025, at: 'Theorem 11.16, p. 88 (stated, not proved in the book)' }
+    - {
+        source: petrunin-2025,
+        at: 'Theorems 7.2, 7.13 and 11.16 (the last is stated without proof)',
+      }
+    - { source: heath-1908-1, at: 'I.32 and note on Postulate 5, p. 220' }
 
 F-40:
   claim: >-
@@ -919,18 +925,27 @@ F-111:
 
 F-112:
   claim: >-
-    Without the fifth postulate, the angle sum of a triangle is never more than two right angles (Legendre). The proof takes for granted that a line has no end and does not return into itself. Earlier proofs are by Saccheri and Lambert.
+    In the stated neutral plane, a nondegenerate triangle has angle sum at most two right
+    angles without using the fifth postulate. Legendre's row proof uses order along the
+    baseline and the Archimedean property to obtain a strict reversal after finitely many copies.
+    Earlier proofs are by Saccheri and Lambert.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on Postulate 5, pp. 216–217' }
     - { source: petrunin-2025, at: 'Theorem 11.10, pp. 86–87' }
+    - { source: hilbert-1902, at: 'Chapter I, §§ 3–4 and 8; Conclusion, p. 84' }
 
 F-113:
   claim: >-
-    If the angle sum of a triangle is two right angles, only one parallel to a line passes through a point. The proof builds isosceles triangles along the line, whose angle is at least halved each time; Heath gives it among the propositions of Legendre.
+    If the angle sum of every nondegenerate triangle is two right angles in the shared
+    ordered plane, each line and external point have a unique parallel. The isosceles
+    steps halve the angle exactly under this premise. Finite strict comparison uses the
+    Archimedean property. A ray strictly inside a vertex angle meets the opposite side by
+    plane separation. The perpendicular itself meets at its foot.
   status: checked
   sources:
     - { source: heath-1908-1, at: 'note on Postulate 5, pp. 218–219' }
+    - { source: hilbert-1902, at: 'Chapter I, § 4, Theorem 5, and § 8' }
 
 F-114:
   claim: >-
@@ -1968,10 +1983,13 @@ V-77:
 
 V-78:
   claim: >-
-    In a quadrilateral with three right angles the fourth is acute in the hyperbolic plane, where the last two sides may also not meet, and obtuse on the sphere.
+    In a closed convex quadrilateral with four distinct corners and three right angles, the
+    fourth is acute in the hyperbolic plane and obtuse on the sphere with short arcs.
   status: checked
   how: >-
-    Computed on 1,000 random figures in each space, with sides up to 1.5 units; follows from the angle sums (F-40, F-41), as two triangles make the quadrilateral.
+    The angle comparison follows by dividing along the diagonal and subtracting 270 degrees
+    from the sum of the two triangle sums (F-40, F-41). Lesson regressions include the
+    spherical collapse at a longitude of 130 degrees and the disjoint disk lines.
 
 V-79:
   claim: >-
@@ -2013,7 +2031,10 @@ V-84:
     In a row of equal triangles the road over the tips is never shorter than the road of the bases in the plane and in the hyperbolic plane. On the sphere, with a base of 55° and the tip at latitude 45° over the 25th degree of it, it is shorter from the fourth triangle on, when the bases pass 180°: 220° against about 217°.
   status: checked
   how: >-
-    Computed, and checked on 1,000 random figures with 2 to 8 triangles by pnpm lessons. On the sphere the road over the tips is never shorter than the shortest way between the ends.
+    Plane and disk figures check the triangle inequality. Lesson regressions check the three
+    simultaneous readings at four copies (220, 216.72 and 140 degrees), including both end
+    slopes, and the changed ordering at latitude 10 degrees. The upper route is at least the
+    direct distance between the endpoints.
 
 V-85:
   claim: >-
@@ -2028,13 +2049,19 @@ V-86:
   status: checked
   how: >-
     All 84 triples listed by a program and compared with the eight lines of the square.
+    Taking a slip that remains available corresponds to playing in an empty square. The same
+    winning and blocking conditions apply, and a full board without a win is a draw.
 
 V-87:
   claim: >-
     If R is on the ray from O through P, and OP · OR is the square of the radius of a circle about O, every circle through P and R crosses that circle at right angles, and every circle through P that crosses it at right angles passes through R.
   status: checked
   how: >-
-    With M the middle of PR, OK² − KP² = OM² − PM² = OP · OR, by I.47 twice; the angle is checked on 1,000 random figures by pnpm lessons.
+    With M the middle of PR, OK² − KP² = OM² − PM² = OP · OR, by I.47 twice or
+    directly if K = M. Conversely, for a candidate centre with projection n on OP,
+    subtracting the two squared distances gives 2pn − p² = pr, where p and r are the
+    coordinates of P and R. Thus n is the midpoint of PR. The tests verify 90 degrees at
+    the rim with and without the auxiliary angle at M.
 
 V-88:
   claim: >-

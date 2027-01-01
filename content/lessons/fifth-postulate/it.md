@@ -9,7 +9,7 @@ Nella dimostrazione la retta data passa per Q e R, PM è la perpendicolare a PQ 
 title: Frasi equivalenti
 search: equivalente; equivalenti; rettangolo; Playfair; tre punti; Legendre
 
-Due frasi sono **equivalenti** se, dati gli altri postulati, da ciascuna si può dimostrare l’altra. «Per un punto passa una sola parallela», «la somma degli angoli di un triangolo è 180°» ed «esiste un rettangolo» sono equivalenti al quinto postulato.
+Nel piano della geometria neutrale, con gli assiomi comuni di incidenza, ordine, congruenza e continuità, il quinto postulato è equivalente a ciascuna di queste affermazioni: per ogni retta e ogni punto esterno passa per quel punto una sola parallela alla retta (Playfair); esiste un triangolo con somma degli angoli di 180°; esiste un rettangolo. Due affermazioni sono equivalenti quando, con le stesse ipotesi, ciascuna implica l’altra.
 
 ## given angle-sum
 title: la somma è 180°
@@ -19,95 +19,86 @@ In ogni triangolo gli angoli fanno insieme 180°. Qui non è un teorema: è la f
 ## section situation
 title: Situazione
 
-Prendi un foglio e una squadra. Disegna un lato, e ai suoi estremi due lati perpendicolari. Su uno dei due scegli un punto, e da lì traccia un’altra perpendicolare, fino a chiudere la figura.
+Prendi un foglio e una squadra. Disegna un lato, e ai suoi estremi due lati perpendicolari. Su uno dei due scegli un punto e da lì traccia un’altra perpendicolare, fino a chiudere il quadrilatero.
 
-Hai usato la squadra tre volte. Il quarto angolo non l’hai scelto tu: viene da sé.
+Indica i tre angoli tracciati con la squadra. Quale angolo resta da giustificare?
 
 ### explain
-Prova a misurarlo: è retto, o quasi, se hai la mano ferma. Nessuno se ne stupisce. È un rettangolo, e i rettangoli sono fatti così.
+Prova a misurare il quarto angolo. Sul foglio lo leggerai vicino a 90°. Per chiamare il quadrilatero rettangolo devi sapere se anche quello è retto.
 
-Ma **perché** il quarto angolo è retto? Tu ne hai costruiti tre. Che anche l’ultimo lo sia è un’altra affermazione, e qualcuno deve garantirla. Tieni la previsione e, se sei arrivato qui dal globo, [torna alla rotta sulla sfera](#/great-circles/situation). Per confrontare subito tre modelli, vai alla prossima sezione.
+Tieni la previsione. Per confrontare i tre modelli, vai alla prossima sezione. Se sei arrivato qui dal globo, puoi [tornare alla rotta sulla sfera](#/great-circles/situation).
 
 ## section rectangle
 title: Provalo
 
-Rifai la stessa costruzione in tre spazi. Gli angoli in A, B e D sono retti per costruzione, dovunque trascini i punti. In C la figura si chiude.
+Gli angoli in A, B e D sono retti per costruzione. Segui le direzioni scelte da B e D. Si chiude un quadrilatero convesso con quattro vertici distinti? Solo se si chiude confronta γ, l’angolo in C.
 
 ### explain
-Guarda γ, l’angolo in C, mentre cambi la grandezza della figura.
+Nel piano, in ogni posizione valida, γ è retto. Nel disco γ è acuto e sulla sfera è ottuso, finché la figura si chiude con gli archi brevi indicati. Con una figura piccola, entrambi possono apparire vicini a 90°.
 
-**Nel disco** γ è acuto, e più allarghi la figura più si stringe. Se la allarghi troppo, C sparisce: le due perpendicolari non si incontrano più, e la figura non si chiude.
-
-**Sulla sfera** γ è ottuso, e cresce insieme alla figura.
-
-In tutti e due gli spazi, se la figura è piccola γ è quasi retto. Quasi: 90° esatti non li fa mai.
+Nel disco prova «Rette disgiunte». Sulla sfera confronta le tre posizioni intorno al collasso. Poi torna alla posizione iniziale. Per spiegare le tre letture, [dividi il quadrilatero lungo AC](#/fifth-postulate/diagonal).
 
 ## scene plane
 title: Piano
 
-Dovunque metti i punti, γ è 90°. È un rettangolo.
+Le perpendicolari chiudono un rettangolo in ogni posizione ammessa.
 
 ## scene disk
 title: Disco
 
-I lati sono segmenti del piano iperbolico, e qui appaiono come archi. Allontana B da A e guarda γ. A un certo punto C sparisce.
+Allontana B da A. Quando le rette tratteggiate non si incontrano nel piano iperbolico, C e il quarto angolo scompaiono.
 
 ## scene sphere
 title: Sfera
 
-I lati sono archi di cerchi massimi. Allontana B e D da A e guarda γ.
+Segui gli archi brevi. Nella posizione di collasso B e C coincidono e il lato BC ha lunghezza zero. Oltre il collasso un incontro dei cerchi massimi non chiude il quadrilatero nelle direzioni scelte. In entrambi i casi γ è sospeso.
 
 ## question fourth-angle
-always: È sempre retto, in tutti e tre
+always: È retto in tutti e tre
 only-plane: È retto solo nel piano
-never: Dipende dalla figura, anche nel piano
+never: Può essere acuto nel piano
 
-Tre angoli sono retti. E il quarto, nel piano, nel disco e sulla sfera?
+Quando la costruzione chiude un quadrilatero convesso con tre angoli retti, in quale spazio è retto anche il quarto?
 
 ### answer
-È retto solo nel piano. Nel disco è sempre acuto, sulla sfera sempre ottuso. Un quadrilatero con quattro angoli retti, lì, non esiste.
+Nel piano euclideo. Nel disco γ è acuto e sulla sfera ottuso quando i quattro vertici sono distinti e gli archi brevi chiudono la figura.
 
 ## section equivalent
 title: Una frase che vale quanto il quinto
 
-«Se tre angoli di un quadrilatero sono retti, lo è anche il quarto.» Sembra una cosa da niente. Eppure, aggiunta agli altri postulati, permette di dimostrare il quinto. E dal quinto si dimostra lei. Le due frasi si dicono **equivalenti**.
+Prima fissa il piano di lavoro. Usiamo il [quadro comune](#/hilbert/groups) della geometria neutrale: incidenza, ordine, congruenza e continuità, senza assumere il quinto postulato. In questo quadro le fonti danno, in entrambe le direzioni, le equivalenze fra il quinto e ciascuna delle seguenti frasi:
 
-Ce ne sono molte altre:
-
-- per un punto fuori da una retta passa una sola parallela;
-- c’è un triangolo in cui gli angoli fanno 180°;
-- c’è un rettangolo;
-- per tre punti che non sono in fila passa sempre un cerchio.
+- Per ogni retta e ogni punto esterno, per quel punto passa una sola parallela alla retta (Playfair).
+- Esiste almeno un triangolo con somma degli angoli di 180°.
+- Esiste almeno un rettangolo.
 
 ### explain
-**Che cosa vuol dire equivalenti.** Non che dicono la stessa cosa: una parla di rettangoli, l’altra di rette che non si incontrano. Vuol dire che, se accetti gli altri postulati, non puoi accettarne una e rifiutare l’altra. O tutte, o nessuna.
+Per dimostrare un’equivalenza servono due ragionamenti. Qui sviluppiamo [dalla somma di 180° in ogni triangolo a Playfair](#/fifth-postulate/proof). Per il ritorno dal quinto alla somma, segui [I.29](#/i27/fifth-postulate) e [I.32](#/i32/statement). L’equivalenza fra Playfair e il quinto è un risultato riportato dalle fonti.
 
-**Perché è una trappola.** Il quinto postulato di Euclide è lungo e poco evidente, e molti hanno cercato di dimostrarlo partendo da cose più semplici. Ma chi scrive «disegniamo un rettangolo» ha già usato il quinto, travestito. La sua dimostrazione gira in tondo, e non se ne accorge. Anche il foglio a quadretti è fatto di rettangoli: [che cosa c’è sotto le coordinate](#/coordinates/rectangles).
-
-**Come si smaschera.** Porta la frase nel piano iperbolico, dove gli altri postulati valgono e il quinto no. Se lì la frase è falsa, non può venire dagli altri postulati da soli.
+Il disco soddisfa le ipotesi comuni e rende false alcune delle frasi. Questo basta a escludere che quelle frasi si possano dedurre dalle sole ipotesi comuni. Per stabilire un’equivalenza il test nel disco lascia ancora da dimostrare entrambe le implicazioni.
 
 ### more
-Due di questi travestimenti li hai forse già visti: due parallele restano sempre [alla stessa distanza](#/hyperbolic-parallels/proclus), e di ogni figura ce n’è una simile [grande quanto vuoi](#/euclid-in-the-hyperbolic-plane/wallis).
+Il passaggio da **un solo** triangolo con somma 180° a **tutti** i triangoli è un risultato delle fonti. La [prova di questa lezione](#/fifth-postulate/proof) parte subito dalla premessa universale. Anche il cerchio per ogni terna non allineata figura fra le formulazioni discusse da Heath.
 
-**E la sfera?** Per smascherare una frase non è una buona prova: lì cadono anche altri postulati, non solo il quinto. Infatti sulla sfera per tre punti passa sempre un cerchio, eppure rettangoli non ce ne sono.
+Ritrovi lo stesso problema nei [binari di Proclo](#/hyperbolic-parallels/proclus), nelle [copie simili di Wallis](#/euclid-in-the-hyperbolic-plane/wallis) e nelle [coordinate a quadretti](#/coordinates/rectangles). La [sfera](#/at-most-180/sphere-step) cambia anche le regole comuni, per esempio quelle sull’ordine lungo una retta.
 
-Che queste frasi siano tutte equivalenti qui lo riportiamo dalle fonti. Di una lo dimostriamo, [più avanti](#/fifth-postulate/proof).
+## section diagonal
+title: Dividi il quadrilatero in due
+
+Segui la diagonale AC. Indica prima il triangolo ABC e poi ADC. Nel quadrilatero convesso i due triangoli ricoprono la figura e i loro angoli ricompongono la somma degli angoli del quadrilatero.
+
+### explain
+Nel piano i due triangoli sommano 360° per la [I.32](#/i32/statement). Nel disco sommano meno di 360° per il [difetto iperbolico](#/hyperbolic-triangles/statement). Sulla sfera sommano più di 360° per l’[eccesso sferico](#/spherical-triangles/statement). In ogni caso togli i tre angoli retti, 270°. Quel che resta è γ. Se il quadrilatero non si chiude, anche AC e i due triangoli scompaiono.
 
 ## section three-points
 title: Un cerchio per tre punti
 
-Prendi tre punti che non siano in fila. Il centro del cerchio deve essere lontano uguale da A e da B, quindi sta sulla retta che taglia a metà AB ad angolo retto. Deve essere lontano uguale anche da B e da C: sta anche sulla retta che taglia a metà BC.
-
-Il centro O è dove queste due rette si incontrano.
+Indica gli assi di AB e BC, le perpendicolari nei loro punti medi. Se esiste un centro O, OA = OB = OC, quindi O sta su entrambi gli assi. Viceversa, se esiste un loro punto comune, da OA = OB e OB = OC segue che il cerchio di centro O e raggio OA passa per tutti e tre.
 
 ### explain
-Nel piano prova ad appiattire il triangolo, portando B quasi in fila con A e C. Il centro scappa lontanissimo e il cerchio diventa enorme, ma c’è sempre.
+Nel piano euclideo gli assi di due lati di un triangolo non possono essere paralleli. Se fossero paralleli, per le [direzioni perpendicolari e la I.29](#/i27/fifth-postulate) anche le rette AB e BC sarebbero parallele. Invece si incontrano in B e sono distinte. Dunque gli assi hanno un incontro.
 
-Nel disco fai la stessa cosa. A un certo punto O sparisce, e il cerchio con lui: le due rette non si incontrano più.
-
-La parola nascosta era «si incontrano». Che due rette si incontrino, prima o poi, è proprio quello che promette il quinto postulato.
-
-Quel cerchio serve anche a misurare: [Il triangolo dice il diametro](#/sines/statement).
+Confronta nel disco «Assi con un incontro» e «Assi senza incontro». In entrambi i casi B è sopra AC della stessa quantità nella mappa. Poi scegli «Tre punti in fila»: la terna esce dalle ipotesi. Il cerchio euclideo serve anche per [ricavare il diametro](#/sines/statement).
 
 ## scene circle-plane
 title: Piano
@@ -117,55 +108,59 @@ Trascina B in basso, verso la linea fra A e C. Il cerchio cresce, ma non sparisc
 ## scene circle-disk
 title: Disco
 
-Trascina B in basso, un po’ alla volta. Guarda che cosa succede a O.
+Scegli le due posizioni con B fuori dalla linea AC. In quale scompare il punto O?
 
 ## question always-a-circle
 always: Sì, sempre
 not-always: No, non sempre
 
-Nel piano, per tre punti che non sono in fila, passa sempre un cerchio. E nel piano iperbolico?
+Nel piano euclideo, per tre punti che non sono in fila, passa sempre un cerchio. E nel piano iperbolico?
 
 ### answer
-Non sempre. Se i tre punti sono vicini a stare in fila, le due rette che dovrebbero dare il centro non si incontrano, e il cerchio non c’è.
+Nel piano iperbolico una terna non allineata può avere gli assi disgiunti, senza un centro comune. Un’altra terna può ammettere il cerchio anche se appare quasi allineata sulla mappa.
 
 ## section inside-an-angle
 title: Un punto dentro un angolo
 
-Ecco un angolo con il vertice in V, e un punto D al suo interno. Vuoi una linea che passi per D e tocchi tutti e due i lati.
-
-Sul foglio, con un angolo stretto come questo, ci riesci sempre: se D è lontano, basta allungare i lati. Qui sei nel piano iperbolico. X e Y scorrono sui due lati: prova a far passare XY per D.
+L’angolo in V si apre di circa 48°. Il bersaglio D è fisso. Sposta X e Y sui due lati in avanti a partire da V. Devono essere due punti distinti, entrambi diversi da V. Puoi unire X e Y con un segmento che passi per D?
 
 ### explain
-Spingi X e Y più lontano che puoi, verso il bordo. Ricorda che il bordo è infinitamente lontano, quindi di spazio ce n’è quanto ne vuoi. Poi prova con X lontano e Y vicino, e al contrario.
+Avvicina entrambi i punti al bordo. Poi provane uno lontano e l’altro vicino. Nel modello, nessun punto sul bordo è raggiungibile. Dopo la risposta, confronta [un bersaglio raggiungibile e uno sul limite](#/fifth-postulate/legendre).
 
 ## question through-d
-yes: Sì, con un po’ di pazienza
-far: Sì, ma solo con X e Y lontanissimi
-no: No, non ci si arriva
+yes: Sì, con un segmento fra due punti vicini
+far: Sì, con un segmento fra due punti molto lontani
+no: No, nessuno di questi segmenti passa per D
 
-Riesci a far passare XY per D, senza spostare D?
+Riesci a far passare il segmento XY per il bersaglio fisso D?
 
 ### answer
-No. Per quanto allontani X e Y, il segmento si avvicina a un confine e non lo supera, e D sta dall’altra parte. Ora trascina D verso V: da un certo punto in poi ci riesci.
+No. Tutti i segmenti XY restano dalla parte di V rispetto alla linea limite. D è dalla parte opposta. Nella prossima sezione puoi confrontare anche un bersaglio dalla parte di V e uno esattamente sul limite.
 
 ## section legendre
 title: Il passo di Legendre
 
-La linea tratteggiata unisce le estremità I e J dei due lati, all’infinito. È il confine: ogni segmento con un estremo su un lato e uno sull’altro resta dalla parte di V.
-
-*Storia documentata.* Adrien-Marie Legendre cercò di dimostrare che gli angoli di un triangolo non possono fare meno di 180°. A un certo punto gli serviva questo: per un punto dentro un angolo minore di 60° passa sempre una retta che incontra tutti e due i lati. Vale quanto il quinto postulato.
+Nella mappa di Klein le geodetiche appaiono come segmenti o rette. La linea tratteggiata IJ delimita il triangolo VIJ. I e J sono esclusi dal disco. I punti finiti X e Y restano entrambi dalla parte di V rispetto a IJ. Anche tutto il segmento XY resta strettamente da quella parte, per la convessità del semipiano.
 
 ### explain
-**A che cosa gli serviva.** Supponi che a un triangolo manchi un po’ per arrivare a 180°. Legendre ne costruiva uno più grande, che contenesse due copie del primo: a quello manca almeno il doppio. Poi un altro, a cui manca almeno il quadruplo. Raddoppia e raddoppia, prima o poi mancherebbero più di 180°. È assurdo, perché la somma sarebbe minore di zero.
+*Storia documentata.* Legendre voleva escludere una somma minore di 180°. Gli serviva una retta che passasse per un punto interno a un angolo minore di 60° e incontrasse entrambi i lati dell’angolo. In certe posizioni il disco mostra che questa retta manca.
 
-**Dove si rompe.** Per costruire il triangolo più grande bisogna tracciare, per un certo punto dentro l’angolo, una retta che tocchi tutti e due i lati. Nel disco hai visto che può non esserci. Il raddoppio si ferma, e l’assurdo non arriva.
+Il [difetto si somma quando dividi un triangolo](#/hyperbolic-triangles/statement) ed è non negativo per il [limite di 180°](#/at-most-180/statement). Il triangolo più grande della costruzione avrebbe due copie con difetto d, quindi un difetto almeno 2d. Se la costruzione si potesse ripetere, dopo k passi il difetto sarebbe almeno 2ᵏ·d. Per d positivo si sceglie k finito tale che 2ᵏ > 180°/d: le potenze di 2 crescono almeno quanto k + 1 e qui usiamo il [principio archimedeo](#/hilbert/continuity). Un difetto sopra 180° darebbe una somma negativa. Nel disco il passo geometrico necessario può fallire.
 
-Il ragionamento è bello e quasi tutto giusto. C’è una sola frase di troppo, e sembra la più innocua.
+## scene beyond-klein
+title: Oltre il limite
 
-### more
-Legendre conosceva questa difficoltà: nella nona edizione del suo libro abbandonò la dimostrazione e tornò a quella di Euclide. Nella dodicesima ci riprovò per un’altra strada.
+D è nella parte del disco dalla parte opposta a V rispetto a IJ.
 
-Perché il segmento XY non supera il confine? X e Y sono sui lati del triangolo VIJ, che ha due vertici all’infinito. Un segmento che unisce due punti di un triangolo resta dentro il triangolo, e il confine è il suo terzo lato.
+## scene reachable-klein
+title: Un bersaglio raggiungibile
+
+D parte sul segmento XY. Spostalo e confronta la sua posizione con la linea limite IJ. Per ritrovare il caso iniziale, usa il ripristino della figura.
+
+## scene limit-klein
+title: Sul limite
+
+D sta esattamente su IJ. Per X e Y finiti, anche il segmento più vicino al limite resta dalla parte di V.
 
 ## section proof
 title: Dalla somma alla parallela
@@ -180,18 +175,18 @@ Per riuscirci segniamo sulla retta di partenza dei punti sempre più lontani, R,
 ## step one-parallel
 title: Una parallela c’è
 
-Da P traccia PQ perpendicolare alla retta, e poi PM perpendicolare a PQ. I due angoli in P e in Q sono retti: per la I.28 la retta PM e quella per Q sono parallele.
+Da P esterno alla retta r abbassa la perpendicolare PQ con la I.12. In P erigi PM perpendicolare a PQ con la I.11. Gli angoli interni dalla stessa parte di PQ sono MPQ, fra PM e PQ, e PQR, fra QP e QR. Sono retti, quindi per la I.28 PM e r sono parallele.
 
 ### explain
-Fin qui il quinto postulato non serve: la I.28 viene prima. Quindi una parallela c’è di sicuro. La domanda è se ce ne sono altre.
+La costruzione dà l’esistenza. Ora bisogna vedere se un’altra retta per P può evitare r.
 
 ## step first-triangle
 title: Un angolo di 45°
 
-Sulla retta per Q segna R, con QR uguale a PQ. Il triangolo PQR ha due lati uguali, quindi per la I.5 anche due angoli uguali. In Q l’angolo è retto: agli altri due resta 90°, cioè 45° a testa.
+Scegli la semiretta di r che parte da Q dalla parte di M. Con la I.3 riporta su di essa PQ e chiama R il punto ottenuto. Ora QR = PQ, quindi per la I.5 gli angoli QRP e QPR sono uguali. Per l’ipotesi la somma degli angoli è 180°. Tolto il retto in Q, restano 90°, cioè 45° ciascuno.
 
 ### explain
-È il primo punto in cui usiamo la frase di partenza. Senza sapere che la somma è 180°, potremmo dire solo che i due angoli sono uguali, non quanto misurano.
+Qui usiamo per la prima volta la premessa che la somma sia 180° in ogni triangolo.
 
 ## step half
 title: La metà
@@ -204,45 +199,41 @@ Perché proprio quanto QRP? In R ci sono due angoli, uno accanto all’altro, ch
 ## step again
 title: E ancora la metà
 
-Fai lo stesso con T, prendendo ST uguale a PS: l’angolo in T è la metà di quello in S. Puoi continuare quanto vuoi. A ogni passo l’angolo si dimezza.
+Prolunga QS oltre S e riporta PS per ottenere ST = PS. Per la I.5 gli angoli alla base di PST sono uguali. Togli l’angolo PST sia dalla coppia piatta in S (I.13) sia dalla somma di 180° del triangolo (ipotesi). I due angoli uguali rimasti sommano l’angolo RSP. Ciascuno è la sua metà, 11,25°.
 
 ### explain
-45°, 22,5°, 11,25°, e così via. Dimezzando, prima o poi scendi sotto qualunque angolo, per piccolo che sia.
-
-I punti intanto si allontanano in fretta, e dopo pochi passi escono dal foglio. Non importa: la retta non finisce.
+Prolungare la retta permette di ripetere la costruzione. Per garantire che bastino **finiti** passi, fissa δ > 0. Dopo k dimezzamenti da 45° l’angolo è 45°/2ᵏ. Per il [principio archimedeo](#/hilbert/continuity) scegli un intero k maggiore di 45°/δ. Poiché 2ᵏ ≥ k + 1, l’angolo è strettamente minore di δ. Se δ = 11,25°, la figura con T dà ancora parità: serve un altro passo.
 
 ## step meets
 title: Ogni altra retta la incontra
 
-Prendi un’altra retta per P, quella più spessa, che fa con PM un angolo δ. Vai avanti sulla retta per Q finché l’angolo in T è minore di δ. Allora la retta spessa entra nel triangolo PQT, e può uscirne solo dal lato QT. Quindi incontra la retta per Q, nel punto H.
+PQ incontra r in Q. Per qualsiasi altra retta diversa da PM scegli il raggio che scende verso la base. Se scende dall’altro lato di PQ, costruisci la stessa fila da quel lato. La sua discesa rispetto alla direzione orizzontale è un angolo 0° < δ < 90°.
 
 ### explain
-Perché PH entra nel triangolo? L’angolo in Q è retto, quindi quello in P è 90° meno l’angolo in T. La retta PH fa con PQ un angolo di 90° meno δ, che è più piccolo. Dunque parte da P fra i due lati del triangolo.
+Scegli T dopo abbastanza passi perché l’angolo QTP sia strettamente minore di δ. Nel triangolo PQT, per l’ipotesi e l’angolo retto in Q, QPT = 90° − QTP. Il raggio scelto forma con PQ l’angolo QPW = 90° − δ, dunque QPW < QPT. Parte perciò strettamente fra PQ e PT.
 
-Qui δ è 16° e T basta, perché 11,25° è meno di 16°. Con un δ più piccolo servirebbe qualche passo in più. Se la retta scende dall’altra parte di PQ, si fa la stessa cosa a sinistra.
-
-Ogni retta diversa da PM incontra quella per Q: la parallela è una sola. **La frase sui triangoli conteneva già il quinto postulato.**
+Per il teorema della [semiretta interna](#/hilbert/entering), un raggio che parte da un vertice all’interno dell’angolo incontra il segmento del lato opposto. Chiama H l’incontro con QT. Nell’esempio 11,25° < 16°, quindi T basta. Ogni retta per P diversa da PM incontra r: resta una sola parallela.
 
 ### more
-Che una retta entrata in un triangolo debba uscirne sembra ovvio, e nemmeno Euclide lo dice. È una delle cose che Hilbert mise fra gli assiomi.
+La retta del raggio separa Q da T, quindi per la separazione del piano incontra il segmento QT. L’incontro è sul raggio verso la base perché tutta r sta dalla parte di Q rispetto alla parallela PM. L’assioma di Pasch riguarda invece una retta che evita i vertici e incontra già un lato.
 
-E nel piano iperbolico? Gli angoli in R, in S e in T si rimpiccioliscono anche lì, ma quello in P non arriva mai vicino a 90°: si ferma all’[angolo di parallelismo](#/hyperbolic-parallels/angle). Le rette che stanno più su non incontrano quella per Q.
+Nel disco manca l’uguaglianza usata per ricavare QPT dalla somma: guarda l’[angolo di parallelismo](#/hyperbolic-parallels/angle).
 
 ## section courtyard
 title: Dove lo ritrovi
 
-Chi traccia un cortile rettangolare misura tre angoli retti e trova retto anche il quarto. Succede ogni volta.
+Un rilievo di un cortile dà quattro angoli di 90,00°. Che differenza fra l’angolo reale e quello retto può ancora stare entro la precisione dello strumento?
 
 ### explain
-La Terra, però, è quasi una sfera. Con i lati di circa 1.000 km il quarto angolo supera 90° di più di un grado. In un cortile di 100 metri per 60 la differenza c’è ancora, ma è di circa un centomilionesimo di grado: nessuno strumento da cantiere la vede.
+Nel modello sferico della Terra, con lati di circa 1.000 km l’angolo γ dell’esempio supera 90° di oltre un grado. Per un cortile di 100 metri per 60, lo scarto nel modello è di circa un centomilionesimo di grado.
 
-È anche il motivo per cui queste frasi sembrano ovvie. Le abbiamo imparate da figure piccole, dove ogni spazio somiglia al piano. Per decidere se il nostro è davvero quello di Euclide servirebbe una figura enorme.
+Rifare il rilievo su scala più grande può rendere visibile uno scarto previsto e distinguere due previsioni entro la precisione del rilievo. Un numero finito di misure lascia aperta l’uguaglianza esatta, e il postulato riguarda tutte le configurazioni ammesse.
 
 ## question does-it-prove
-proves: Sì: il quarto angolo è retto
-too-small: No: la figura è troppo piccola
+proves: Sì, leggere 90,00° dimostra l’uguaglianza esatta
+too-small: No, anche un rilievo più grande ha una risoluzione finita
 
-Quattro angoli retti in un cortile dimostrano che lì vale il quinto postulato?
+Quattro letture di 90,00° dimostrano che vale il quinto postulato?
 
 ### answer
-No. Una misura non è mai esatta, e in una figura così piccola la differenza sarebbe invisibile. Nella figura i lati sono lunghi circa 1.000 km: guarda γ, poi avvicina B e D ad A.
+No. La misura può escludere uno scarto abbastanza grande da superare l’incertezza del rilievo. Ingrandire la figura può rendere lo scarto misurabile, ma l’uguaglianza esatta e l’enunciato generale si giustificano con un ragionamento sulle ipotesi.

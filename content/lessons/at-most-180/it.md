@@ -9,7 +9,7 @@ ABC è il primo triangolo della fila; D è la punta dopo B, E il vertice dopo C;
 title: La somma degli angoli non supera 180°
 search: somma degli angoli; mai più di 180°; Legendre; Saccheri; Lambert
 
-Senza usare il quinto postulato si dimostra che gli angoli di un triangolo, insieme, non superano mai 180°. Che facciano **proprio** 180° vale quanto il quinto postulato.
+In un piano ordinato con gli assiomi comuni di incidenza, congruenza e ordine e con l’ipotesi archimedea, la somma degli angoli di un triangolo con tre vertici distinti e non allineati non supera 180°. La dimostrazione non usa il quinto postulato. Nel piano euclideo la somma è 180°; nel piano iperbolico è minore.
 
 ## given more-than-180
 title: più di 180°
@@ -17,35 +17,30 @@ title: più di 180°
 Supponiamo che gli angoli del triangolo ABC facciano insieme più di 180°. Vogliamo arrivare a qualcosa di impossibile.
 
 ## assumption endless-line
-title: la retta non finisce
+title: ordine lungo la retta
 
-Una retta si può prolungare quanto si vuole, senza mai tornare al punto di partenza.
+La retta si prolunga senza tornare al punto di partenza. I segmenti consecutivi, disposti nell’ordine dei punti sulla retta, formano un unico segmento fra i due estremi.
+
+## assumption archimedes
+title: ipotesi archimedea
+
+Ripetendo una lunghezza positiva un numero finito di volte si supera qualunque lunghezza fissata. È la regola che garantisce che una differenza per passo, anche piccola, possa superare un costo fisso.
 
 ## section situation
 title: Situazione
 
-Ritaglia dal cartoncino tanti triangoli uguali e mettili in fila su un tavolo, con le basi una dopo l’altra sul bordo di un righello.
-
-In basso le basi fanno una linea dritta. In alto le punte sono separate da spazi vuoti, e anche loro stanno in fila.
+Ritaglia triangoli uguali e mettili con le basi una dopo l’altra lungo il righello. Tieni lo stesso orientamento: accosta la fine di una base all’inizio della successiva. Sul tavolo le punte si dispongono in fila.
 
 ### explain
-Una formica può andare da un capo all’altro della fila per due strade. Quella di sotto segue le basi. Quella di sopra sale sulla prima punta, passa di punta in punta, e scende alla fine.
-
-Quella di sotto è dritta, e sembra ovvio che sia la più corta. In questa lezione, da questa cosa ovvia ricaviamo un teorema sugli angoli. E poi troviamo un mondo in cui non è vera.
+Una formica parte dal primo estremo e arriva all’ultimo. Può seguire tutte le basi, oppure salire sulla prima punta, passare da punta a punta e scendere alla fine. Aggiungi un triangolo. Quali tratti si allungano? Quali restano dello stesso costo?
 
 ## section tips
 title: Provalo
 
-Ecco la fila. Con i due tasti accanto a «Triangoli in fila» la allunghi e la accorci, e ogni triangolo è uguale al primo. Guarda solo i primi due: AC è una base, BD è la distanza fra le loro punte.
+Guarda i primi due triangoli. La copia CDE corrisponde ad ABC nell’ordine A ↔ C, B ↔ D, C ↔ E. AC è una base; BD è il collegamento fra le punte. Dove è più corto BD?
 
 ### explain
-Trascina B in alto e in basso, e confronta AC e BD.
-
-**Nel piano** sono sempre uguali. Le punte scorrono in parallelo alle basi, come se la fila stesse fra due binari.
-
-**Nel disco** BD è più lungo: le punte si allargano a ventaglio. Più alzi B, più si allontanano.
-
-**Sulla sfera** BD è più corto. Pensa agli spicchi di un’arancia: sull’equatore sono larghi, e verso il polo si stringono.
+Muovi B e confronta le due letture. Nel piano euclideo AC e BD hanno la stessa lunghezza. Nel disco le punte si allontanano più delle basi. Sulla sfera confronti due archi minimi di cerchio massimo. BD può partire e arrivare alla stessa latitudine, ma segue un cerchio massimo, non la linea di quella latitudine.
 
 ## scene plane
 title: Piano
@@ -75,68 +70,60 @@ Sulla sfera. Nel disco succede il contrario: le punte sono più lontane.
 ## section statement
 title: Che cosa resta senza il quinto
 
-Con il quinto postulato, la somma degli angoli di un triangolo è 180°. Senza, non si può più dire quanto fa. Ma una metà della risposta resta: **non supera mai 180°**.
+In un piano ordinato con gli assiomi comuni di incidenza, congruenza e ordine e con l’ipotesi archimedea, la somma degli angoli di un triangolo con tre vertici distinti e non allineati non supera 180°. La dimostrazione non usa il quinto postulato. Nel piano euclideo la somma è 180°; nel piano iperbolico è minore.
 
 ### explain
-Per arrivare a 180° esatti bisogna escludere due possibilità: che la somma sia di più, e che sia di meno. La prima si esclude senza il quinto postulato. La seconda no: il piano iperbolico è lì a mostrarlo.
-
-Prova a trascinare i vertici nel piano e nel disco. In uno la somma sta ferma a 180°, nell’altro è sempre sotto. In nessuno dei due la vedrai passare sopra.
+Nel piano euclideo l’uguaglianza è la [I.32](#/i32/statement). Nel disco la somma è inferiore a 180° e quel che manca si chiama [difetto](#/hyperbolic-triangles/statement). La nostra prova usa l’[ordine](#/hilbert/between) e un’[ipotesi sulle ripetizioni finite](#/hilbert/continuity). La figura serve per confrontare i modelli.
 
 ### more
-**E la sfera?** Lì la somma è sempre [maggiore di 180°](#/spherical-triangles/statement). Non è un’eccezione al teorema: sulla sfera non valgono tutti gli altri postulati di Euclide, e fra poco vediamo quale manca.
+Sulla sfera i triangoli di archi brevi hanno [somma maggiore di 180°](#/spherical-triangles/statement). I cerchi massimi si chiudono: una fila di archi che prosegue sempre nello stesso verso può smettere di essere il segmento minimo fra gli estremi.
 
-*Storia documentata.* La dimostrazione che segue è di Adrien-Marie Legendre. Altre, più antiche, sono di Giovanni Saccheri e di Johann Heinrich Lambert.
+*Storia documentata.* Questa prova è di Legendre. Petrunin cita anche le prove precedenti di Saccheri e Lambert.
 
 ## section two-roads
 title: Le due strade
 
-Ora guarda la fila intera. La strada di sotto è fatta di basi, tutte lunghe quanto AC. Quella di sopra sale lungo AB, fa i passi da una punta all’altra, tutti lunghi quanto BD, e scende lungo un lato uguale a BC.
+Da A a Z, la strada di sotto usa n basi lunghe AC. Quella di sopra usa la salita AB, n − 1 collegamenti lunghi BD e l’ultima discesa, lunga BC. Con tre triangoli quante volte paghi BD? E con quattro?
 
 ### explain
-Aggiungi un triangolo alla volta. Ogni volta la strada di sotto cresce di AC, e quella di sopra di BD.
+Ogni triangolo aggiunto mette una base e un collegamento. Salita e discesa si pagano una volta sola. Nel piano euclideo e nel disco il collegamento BD è almeno lungo quanto la base. Nella figura sferica è più corto.
 
-La salita e la discesa invece si pagano una volta sola. Con pochi triangoli pesano molto, con tanti quasi niente. Alla lunga conta solo quale passo è più corto, se AC o BD.
-
-**Nel piano e nel disco** il passo di sopra non è mai più corto, quindi la strada di sopra resta la più lunga, con qualunque numero di triangoli.
-
-**Sulla sfera** il passo di sopra è più corto. Con la figura di partenza bastano quattro triangoli, e il sorpasso avviene.
+Sulla sfera, parti da tre copie e dalla latitudine iniziale della punta B, 45°. Prevedi il risultato della quarta copia. Poi abbassa B lungo la guida fino a 10° e ripeti con quattro e cinque copie.
 
 ## question shorter-above
-no: No: quella di sotto è dritta, è sempre la più corta
-yes: Sì, in uno dei tre spazi
+no: No, anche aggiungendo copie
+yes: Sì, nel caso sferico
 
-Aggiungendo triangoli, la strada di sopra può diventare più corta di quella di sotto?
+Nella posizione iniziale, con B a 45° di latitudine, la strada di sopra può diventare più corta aggiungendo copie?
 
 ### answer
-Sì, sulla sfera. Metti quattro triangoli e confronta le due lunghezze sotto la figura. Lì sono scritte in gradi, come sempre sulla sfera.
+Sulla sfera sì. Con quattro basi da 55° leggi 220° sotto e circa 216,72° sopra. Abbassando B a 10°, quattro copie danno 220,57° sopra: occorre una quinta per il sorpasso. Sono letture di queste figure.
 
 ## section proof
 title: Perché non può superare 180°
 
-Supponi che gli angoli di un triangolo facciano più di 180°. Mettendone tanti in fila, arriveremo a una strada dritta più lunga di una che gira intorno. È impossibile: quindi la somma non supera 180°.
+Supponi che un triangolo del piano ordinato abbia somma maggiore di 180°. Costruiremo una fila in cui la strada lungo le basi risulta più lunga di un giro fra gli stessi estremi. Nel piano questa conclusione è impossibile.
 
 ### explain
-Una figura in cui la somma supera 180°, nel piano, non si può disegnare: è proprio quello che stiamo per dimostrare. Per questo la figura si apre **sulla sfera**, dove la supposizione è vera e ogni passo si può guardare. Tieni d’occhio l’ultimo.
-
-Con i tasti qui sopra puoi rifare ogni passo nel piano e nel disco, e vedere che lì la supposizione non si avvera.
+La sfera illustra la supposizione sui primi triangoli, con una somma maggiore di 180°. Nell’ultimo passo controlla quale proprietà del piano le manca. Se scegli il piano euclideo, le lunghezze dei due passi AC e BD sono uguali. Nel disco il passo BD è perfino maggiore. In entrambi la supposizione iniziale non vale, mentre la dimostrazione rimane un ragionamento condizionale.
 
 ## step copy
 title: Un triangolo uguale, accanto
 
-Prolunga AC e segna E, con CE uguale ad AC. Su CE costruisci un angolo uguale a quello in A, e segna D, con CD uguale ad AB. Per la I.4 il triangolo CDE è uguale al triangolo ABC.
+Prolunga AC oltre C (secondo postulato) e riporta AC ottenendo CE = AC (I.3). Sul lato di CE che contiene B, copia BAC in DCE (I.23) e riporta AB ottenendo CD = AB. Per la I.4 i triangoli ABC e CDE sono congruenti, con A ↔ C, B ↔ D, C ↔ E.
 
 ### explain
-È lo stesso triangolo, spinto avanti di una base. Lo costruiamo pezzo per pezzo, invece di dire «spostalo», perché così usiamo solo cose già dimostrate, e tutte prima del quinto postulato.
+Ripeti la stessa costruzione a ogni nuovo estremo. In ciascun giunto il medesimo angolo fra lati corrispondenti dà, per la I.4, la stessa lunghezza del collegamento fra le due punte.
 
 ## step angle-left
 title: L’angolo che resta in C
 
-In C, sopra la retta, ci sono tre angoli in fila: ACB, poi δ, poi DCE. Per la I.13 fanno insieme 180°. DCE è uguale all’angolo in A. Quindi δ è quello che manca ad A e C per arrivare a 180°. Ma abbiamo supposto che A, B e C insieme facciano di più: allora β è maggiore di δ.
+Prolunga AC attraverso C. Per la I.16 l’angolo esterno BCE supera BAC, che abbiamo copiato come DCE. Il raggio CD sta quindi strettamente dentro BCE. L’ordine sopra la retta è CA, CB, CD, CE, con un intervallo positivo fra CB e CD.
 
 ### explain
-Prova con i numeri. Se in A e in C ci fossero 60° e 50°, per δ resterebbero 70°. E se la somma del triangolo fosse 190°, in B ce ne sarebbero 80°: più di 70°.
+Per la I.13, ACB + BCE = 180°; poiché BCE > BAC, la somma dei due angoli di base è minore di 180°. La I.13 e l’addizione degli angoli danno δ = 180° − ACB − BAC. Solo per la supposizione che la somma superi 180° otteniamo β > δ.
 
-Nel piano β e δ sono uguali, nel disco β è il più piccolo. Cambia spazio e confrontali.
+Con A = 60°, C = 50° e somma 190°, δ = 70° e β = 80°. Nelle figure confronta il verso della disuguaglianza: sulla sfera β > δ, nel piano euclideo β = δ, nel disco β < δ.
 
 ## step tips-nearer
 title: Le punte sono più vicine
@@ -149,34 +136,30 @@ La I.24 dice quello che fa un compasso. Tieni fissa la lunghezza delle due gambe
 ## step long-row
 title: Una fila abbastanza lunga
 
-Continua la fila. A ogni nuovo triangolo la strada di sotto guadagna su quella di sopra la differenza fra AC e BD. La salita e la discesa, AB e BC, si contano una volta sola. Quindi, con abbastanza triangoli, la strada di sotto diventa la più lunga.
+Con n copie, la strada di sotto è n · AC. La strada di sopra è AB + (n − 1) · BD + BC. Perché la prima superi la seconda serve che (n − 1)(AC − BD) > AB + BC − AC.
 
 ### explain
-Aggiungi triangoli e guarda le due lunghezze sotto la figura. Sulla sfera, con la figura di partenza, ne bastano quattro.
+La I.24 ci ha dato AC − BD > 0 sotto la supposizione iniziale. Il [principio archimedeo](#/hilbert/continuity) garantisce un numero finito di copie per superare la spesa fissa AB + BC − AC. Prolungare la retta consente di aggiungere copie; l’ipotesi archimedea spiega perché un certo numero basta.
 
-Se la differenza fra AC e BD fosse minuscola, ne servirebbero tantissimi. Ma sommando sempre la stessa quantità, per piccola che sia, prima o poi si supera qualunque lunghezza.
+Nell’esempio sferico partiamo da tre copie, con B a latitudine 45°. Aggiungi la quarta, poi abbassa la punta fino a 10° per vedere perché il numero necessario cambia.
 
 ## step impossible
 title: È impossibile
 
-La strada di sotto è un segmento, e quella di sopra ha gli stessi estremi. Per la I.20, un segmento è più corto di qualunque giro di segmenti fra i suoi estremi. Le due cose non possono stare insieme: gli angoli del triangolo non fanno più di 180°.
+Nel piano ordinato, A e Z sono gli estremi della fila. Le basi sono tutte sulla stessa retta e nell’ordine in cui sono state costruite: insieme fanno il segmento AZ. Applicando ripetutamente la I.20 alla strada superiore, AZ non può essere più lungo di quella strada. Nei tratti senza svolta è possibile l’uguaglianza. Questo contraddice il sorpasso stretto ottenuto dalla supposizione. La somma degli angoli è dunque al più 180°.
 
 ### explain
-La I.20 parla di un triangolo: un lato è più corto degli altri due insieme. Per una strada con tante svolte la si usa più volte, tagliando un angolo alla volta.
-
-Eppure sulla sfera, con quattro triangoli, la strada di sotto è davvero la più lunga: contali sulla figura, e leggi le due lunghezze. La dimostrazione ha dato per scontata una cosa che lì è falsa. La trovi nella prossima sezione.
+Nella figura sferica compaiono tre lunghezze con gli stessi estremi A e Z: le basi accumulate, la somma di salita, collegamenti e discesa, e il segmento diretto AZ. Con B a 45° e tre copie le basi fanno 165°, quanto AZ. Aggiungi la quarta: le basi fanno 220°, la strada alta circa 216,72°, mentre AZ è 140°. Quale uguaglianza, usata nel piano, è venuta meno?
 
 ## section sphere-step
 title: Il passo che cade sulla sfera
 
-La strada di sotto segue l’equatore da A a Z, senza mai svoltare. Il tratto più spesso è il segmento AZ, cioè la via più breve fra gli stessi due punti.
+Ritrova A e Z, gli stessi estremi del confronto con B a 45°. Qui la sfera è girata. Con tre basi la strada lungo l’equatore e il segmento AZ coincidono. Con quattro basi, da 55° ciascuna, l’arco di 220° passa dietro e il tratto evidenziato da 140° passa davanti.
 
 ### explain
-La sfera è vista dalla parte opposta rispetto a prima. Togli un triangolo: con tre, la strada di sotto e AZ coincidono, e passano dietro. Rimetti il quarto: hai superato mezzo giro, e la via più breve è diventata quella davanti.
+A mezzo giro i due estremi sono antipodi e più semicirconferenze sono minime. Fra 180° e 360° è più breve l’arco complementare. Se percorri più giri, togli prima i giri completi e poi confronta i due archi fra gli estremi.
 
-**Una linea che non svolta mai non è per forza la più breve.** Nel piano sì, perché una retta non finisce e non torna indietro. Sulla sfera torna al punto di partenza, e dopo mezzo giro conviene l’altro verso.
-
-Heath nota che questa dimostrazione lo dà per scontato, come già la I.16. È l’unico passo che cade: gli altri quattro, sulla figura, erano tutti veri.
+Il ragionamento nel piano richiede che le basi in ordine costituiscano il segmento fra gli estremi. Sulla sfera questa identificazione cade dopo il mezzo giro, mentre la strada di sopra è comunque almeno lunga quanto il segmento minimo AZ.
 
 ## question still-shortest
 yes: Sì: non svolta mai
@@ -190,28 +173,28 @@ No. Con quattro triangoli la strada di sotto è lunga 220°, ma dall’altra par
 ## section what-is-left
 title: Due possibilità, non tre
 
-Senza il quinto postulato la somma degli angoli di un triangolo può essere uguale a 180° o minore. Maggiore, mai. Decidere fra le prime due è **esattamente** il quinto postulato.
+Nello stesso quadro di ipotesi la somma è al più 180°. Resta da distinguere il caso di uguaglianza da quello di difetto positivo.
 
 ### explain
-Se è uguale a 180°, la parallela per un punto è una sola: l’abbiamo dimostrato in [Il quinto travestito](#/fifth-postulate/proof). Se è minore, siamo nel piano iperbolico.
+**Risultato delle fonti.** Se un solo triangolo ha somma 180°, la somma è 180° in tutti i triangoli dello stesso piano. Con quella premessa universale, [la prova precedente](#/fifth-postulate/proof) dimostra l’unicità di Playfair. Il [quinto postulato porta alla somma di 180°](#/i32/statement).
 
-Legendre sperava di escludere anche il «minore», e chiudere la questione. Lì però gli serviva [una frase di troppo](#/fifth-postulate/legendre). Non era un caso: quella strada non ha uscita, perché esiste un piano in cui la somma è davvero minore. E di quel piano [ci si può fidare](#/consistency).
-
-### more
-Basta un solo triangolo per decidere. Se in uno la somma è 180°, lo è in tutti; se in uno è minore, lo è in tutti. Qui lo riportiamo dalle fonti, senza dimostrarlo.
+Che il difetto possa essere positivo è un fatto del [modello iperbolico](#/consistency/argument). Una singola misura sotto 180° in un rilievo fisico, con la sua incertezza, non basta a classificare lo spazio.
 
 ## section round-the-ball
 title: Dove lo ritrovi
 
-Disegna una fila di triangoli uguali su un pallone, con le basi lungo il giro più grande. Dopo un po’ l’ultimo triangolo tocca il primo: la fila è diventata una corona.
+Questa volta la base è di 60°, anziché di 55°. Aggiungi triangoli uguali attorno all’equatore e cerca il momento in cui l’ultimo estremo torna in A.
 
 ### explain
-Sul tavolo non succede: puoi aggiungere triangoli per sempre, e la fila si allontana soltanto. Sul pallone lo spazio finisce, anche se non c’è nessun bordo.
-
-Ecco perché le punte sono più vicine delle basi. Quella corona ha tanti passi sotto quanti sopra, ma il giro di sopra è più corto.
+Con sei basi da 55° percorri 330° e rimangono 30°. Con sei basi da 60° completi il giro. La possibilità di chiudere esattamente dopo un giro dipende dalla misura della base. Quando la corona si chiude, [conta anche l’ultimo collegamento fra le punte](#/at-most-180/closing-link).
 
 ## question how-many
-Sul pallone la base di ogni triangolo copre 60° del giro più grande. Quanti triangoli servono per chiudere la corona?
+Sul pallone la base di ogni triangolo copre 60° dell’equatore. Quanti triangoli servono per chiudere la corona?
 
 ### answer
-Sei, perché 6 × 60° = 360°. Aggiungi triangoli uno alla volta, e guarda la corona chiudersi.
+Sei: 6 × 60° = 360°. La strada lungo le punte usa anch’essa sei collegamenti, contando quello dall’ultima punta alla prima.
+
+## section closing-link
+title: L’ultimo collegamento
+
+Indica L, la sesta punta, e B, la prima. Il tratto evidenziato LB chiude il cammino superiore. Su un anello chiuso ci sono sei basi e sei collegamenti fra punte. Nella fila aperta con sei triangoli avevamo cinque collegamenti, più una salita e una discesa.

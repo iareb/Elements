@@ -222,10 +222,14 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     message?.scene === sceneName
       ? message?.text
       : suspended
-        ? evaluation.oppositeEndpoints
-          ? strings.antipodalMeasuresSuspended
-          : strings.measuresSuspended
-        : undefined
+        ? evaluation.outsideOpenCircle
+          ? strings.outsideOpenCircle
+          : evaluation.oppositeEndpoints
+            ? strings.antipodalMeasuresSuspended
+            : strings.measuresSuspended
+        : figure && scene?.missingPoint && !figure.has(scene.missingPoint.point)
+          ? scene.missingPoint.text[LANG]
+          : undefined
 
   const onMove = (name: string, to: unknown) => {
     if (!scene || !space || !sceneName || !kept || !scenePositions) return
@@ -235,11 +239,13 @@ export function LessonReader({ lesson, section, step, highlight, tools }: Props)
     if (result.degenerate === 'keep-last-valid')
       return setMessage({
         scene: sceneName,
-        text: result.projectionUndefined
-          ? strings.projectionKept
-          : result.blockedSide
-            ? strings.oppositeSidesKept
-            : strings.degenerateKept,
+        text: result.outsideOpenCircle
+          ? strings.outsideOpenCircleKept
+          : result.projectionUndefined
+            ? strings.projectionKept
+            : result.blockedSide
+              ? strings.oppositeSidesKept
+              : strings.degenerateKept,
       })
     if (building && !building.on(result.figure))
       return setMessage({ scene: sceneName, text: strings.cannotConstruct })

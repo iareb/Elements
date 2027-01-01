@@ -681,6 +681,202 @@ describe('the content', () => {
   })
 })
 
+describe('M10.5 fifth postulate and consistency reviews', () => {
+  function fixture(lesson: string, scene: string) {
+    const def = load().lessons.get(lesson)!.def.scenes![scene]!
+    const space = spaceOf(def.space)
+    const at = (moves: Record<string, [number, number]> = {}, count?: number) => {
+      const positions = defaultPositions(space, def)
+      for (const [name, position] of Object.entries(moves))
+        positions[name] = space.fromScene(position)
+      const result = evaluate(
+        space,
+        count === undefined ? def : withCounts(def, { n: count }),
+        positions,
+      )
+      if (!result.ok) throw new Error(result.reason)
+      return result
+    }
+    return { at, space }
+  }
+
+  it('only measures the fourth angle of a closed quadrilateral on the selected rays', () => {
+    const sphere = fixture('fifth-postulate', 'sphere')
+    const disk = fixture('fifth-postulate', 'disk')
+    expect(disk.at().figure.get('BCD')).toMatchObject({ degrees: expect.closeTo(43.413, 3) })
+    expect(sphere.at({ B: [0, 120] }).figure.get('BCD')).toMatchObject({
+      degrees: expect.closeTo(124.393, 3),
+    })
+    const collapsed = sphere.at({ B: [0, 130] })
+    expect(collapsed.degenerate).toBe('suspend-measures')
+    for (const bad of [collapsed, sphere.at({ B: [0, 140] }), disk.at({ B: [0.65, -0.3] })]) {
+      expect(bad.figure.has('p')).toBe(true)
+      for (const name of ['C', 'AC', 'BCD', 'ABCpart', 'ADCpart'])
+        expect(bad.figure.has(name)).toBe(false)
+    }
+    expect(sphere.at().figure.has('AC')).toBe(true)
+    expect(disk.at().figure.has('AC')).toBe(true)
+  })
+
+  it('separates a missing circle from collinearity and locates the three target positions', () => {
+    const disk = fixture('fifth-postulate', 'circle-disk')
+    const three = (x: number, y: number) => disk.at({ A: [-x, 0], B: [0, y], C: [x, 0] })
+    expect(three(0.45, 0.01).figure.has('c')).toBe(false)
+    expect(three(0.02, 0.01).figure.has('c')).toBe(true)
+    expect(three(0.02, 0).degenerate).toBe('suspend-measures')
+
+    for (const [id, side] of [
+      ['inside', -1],
+      ['reachable', 1],
+      ['limit', 0],
+    ] as const) {
+      const { at, space } = fixture('fifth-postulate', id)
+      const f = at().figure
+      const d = f.get('D')
+      const v = f.get('V')
+      const boundary = f.get('s')
+      const xy = f.get('XY')
+      if (
+        d?.kind !== 'point' ||
+        v?.kind !== 'point' ||
+        boundary?.kind !== 'line' ||
+        xy?.kind !== 'segment'
+      )
+        throw new Error('incomplete angle comparison')
+      const direction = space.side(boundary.a, boundary.b, v.at)
+      expect(Math.abs(direction)).toBeGreaterThan(0.01)
+      const relative = Math.sign(direction) * space.side(boundary.a, boundary.b, d.at)
+      expect(Math.abs(relative) < 1e-8 ? 0 : Math.sign(relative)).toBe(side)
+      if (id === 'reachable') expect(space.side(xy.from, xy.to, d.at)).toBeCloseTo(0, 6)
+    }
+  })
+
+  it('uses a strict halving threshold and locates the angle gap in either orientation', () => {
+    const { at, space } = fixture('fifth-postulate', 'halving')
+    const f = at().figure
+    const vertex = (name: string) => {
+      const value = f.get(name)
+      if (value?.kind !== 'point') throw new Error(name)
+      return value.at
+    }
+    const p = vertex('P')
+    const q = vertex('Q')
+    const t = vertex('T')
+    const angleAtT = (180 * space.angle(t, q, p)) / Math.PI
+    const next = space.along(q, t, 1 + space.distance(p, t) / space.distance(q, t))
+    expect(angleAtT).toBeCloseTo(11.25, 9)
+    expect((180 * space.angle(next, q, p)) / Math.PI).toBeCloseTo(5.625, 9)
+    expect((180 * space.angle(p, q, vertex('M'))) / Math.PI).toBeCloseTo(90, 9)
+    expect(space.distance(q, vertex('H'))).toBeLessThan(space.distance(q, t))
+
+    const row = fixture('at-most-180', 'plane')
+    for (const height of [1.4, -1.4]) {
+      const figure = row.at({ A: [0, 0], B: [0.6, height], C: [2.4, 0] }).figure
+      const angle = (name: string) => {
+        const value = figure.get(name)
+        if (value?.kind !== 'angle') throw new Error(name)
+        return value.degrees
+      }
+      expect(angle('BCD')).toBeGreaterThan(0)
+      expect(angle('BCE')).toBeGreaterThan(angle('BAC'))
+      expect(angle('ACB') + angle('BCD') + angle('DCE')).toBeCloseTo(180, 9)
+      expect(angle('ABC')).toBeCloseTo(angle('BCD'), 9)
+    }
+  })
+
+  it('keeps the spherical route length separate from its endpoint distance and closes the 60° ring', () => {
+    const { at } = fixture('at-most-180', 'sphere')
+    const lengths = (n: number, latitude: number) => {
+      const f = at({ B: [latitude, 25] }, n).figure
+      const length = (id: string) => {
+        const o = f.get(id)!
+        if (o.kind !== 'road' && o.kind !== 'segment') throw new Error(id)
+        return (180 * o.length) / Math.PI
+      }
+      return [length('bases'), length('AB') + length('tips') + length('LZ'), length('AZ')]
+    }
+    for (const [n, height, bottom, top, direct] of [
+      [3, 45, 165, 178.61, 165],
+      [4, 45, 220, 216.72, 140],
+      [4, 10, 220, 220.57, 140],
+      [5, 10, 275, 274.66, 85],
+    ] as const) {
+      expect(lengths(n, height)).toEqual([
+        expect.closeTo(bottom, 5),
+        expect.closeTo(top, 2),
+        expect.closeTo(direct, 5),
+      ])
+    }
+    const open = fixture('at-most-180', 'ball').at({}, 6).figure.get('bases')
+    if (open?.kind !== 'road') throw new Error('missing bases')
+    expect(open.length).toBeCloseTo(2 * Math.PI, 10)
+    const ring = fixture('at-most-180', 'closed-ring').at().figure
+    const closing = ring.get('LB')
+    if (closing?.kind !== 'segment') throw new Error('missing closing segment')
+    expect(ring.get('B12')).toMatchObject({ length: expect.closeTo(closing.length, 9) })
+  })
+
+  it('rejects both exterior inputs and preserves the orthogonal circle when K is M', () => {
+    const { at } = fixture('consistency', 'through-two')
+    for (const moves of [{ P: [15, 0] }, { Q: [0, 15] }, { Q: [18, 3] }] as Record<
+      string,
+      [number, number]
+    >[]) {
+      expect(at(moves)).toMatchObject({ degenerate: 'keep-last-valid', outsideOpenCircle: true })
+    }
+    for (const moves of [{ P: [0, 0] }, { Q: [9.9, 2.4] }, { P: [9, 0], Q: [12, 0] }] as Record<
+      string,
+      [number, number]
+    >[]) {
+      expect(at(moves)).toMatchObject({ degenerate: 'keep-last-valid' })
+    }
+    const valid = at({ P: [9, 0], Q: [10.6, 4.8] }).figure
+    expect(valid.get('KM')).toMatchObject({ length: expect.closeTo(0, 10) })
+    expect(valid.has('OMK')).toBe(false)
+    expect(valid.has('arc')).toBe(true)
+    expect(valid.get('OVK')).toMatchObject({ degrees: expect.closeTo(90, 8) })
+    expect(at().figure.has('OMK')).toBe(true)
+  })
+
+  it('marks the Euclidean centre of the disk circle and checks all eight winning triples', () => {
+    const { at, space } = fixture('consistency', 'circles')
+    const centre = at().figure.get('S')
+    const concentric = at({ C: [0, 0] }).figure.get('S')
+    if (centre?.kind !== 'point' || concentric?.kind !== 'point') throw new Error('missing centre')
+    expect(space.toScene(centre.at)).toEqual([
+      expect.closeTo(0.39238, 5),
+      expect.closeTo(0.17439, 5),
+    ])
+    expect(space.toScene(concentric.at)).toEqual([0, 0])
+
+    const board = fixture('consistency', 'board').at().figure
+    const square = [...board].flatMap(([name, value]) => {
+      if (!name.startsWith('n') || value.kind !== 'polygon') return []
+      const [x, y] = spaceOf('euclidean').toScene(value.vertices[0])
+      return [{ n: Number(name.slice(1)), x, y }]
+    })
+    const lines = [
+      ...[0, 1, 2].map((x) => square.filter((p) => p.x === x)),
+      ...[0, 1, 2].map((y) => square.filter((p) => p.y === y)),
+      square.filter((p) => p.x === p.y),
+      square.filter((p) => p.x + p.y === 2),
+    ].map((line) =>
+      line
+        .map((p) => p.n)
+        .sort()
+        .join(''),
+    )
+    const triples = []
+    for (let a = 1; a < 10; a++) {
+      for (let b = a + 1; b < 10; b++) {
+        const c = 15 - a - b
+        if (b < c && c <= 9) triples.push(`${a}${b}${c}`)
+      }
+    }
+    expect(lines.sort()).toEqual(triples)
+  })
+})
+
 describe('M10.5 sample lesson checks', () => {
   function planeScene(lesson: string, scene: string, moves = {}) {
     const def = load().lessons.get(lesson)!.def.scenes![scene]!
@@ -1398,7 +1594,7 @@ describe('readable problems in broken content', () => {
       l.yaml.text = edit(l.yaml.text, 'AC: { segment: [A, C] }', 'AC: { segmnt: [A, C] }')
     })
     expect(problems[0]?.message).toBe(
-      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, along, pierce, crease, tiles, cast, ring, shadow, rays, solid, pieces, fan, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
+      'this value has none of the expected shapes (expected one of: segment, line, circle, intersection, diskCentre, along, pierce, crease, tiles, cast, ring, shadow, rays, solid, pieces, fan, corner, turn, carry, row, mirror, angle, wave, reached, polygon, antipode, lune, ideal, horocycle, equidistant; found: segmnt)',
     )
     expect(problems[0]?.where).toBe('scene construction › object AC')
   })

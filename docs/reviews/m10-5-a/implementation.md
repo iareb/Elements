@@ -14,17 +14,21 @@ For each new review, put local corrections, examples and acceptance cases in the
 
 [Equivalence](fifth-postulate.md) · [Upper bound](at-most-180.md) · [Relative consistency](consistency.md) · [Route and learner trial](entering-curved-spaces.md#trial-after-the-disk)
 
-All packages are proposals. Retain the existing early detour and the link from the disk. Use D02 and D04 to mark the role of each claim in the text. No additional reader mode is proposed.
+**Implemented.** The five packages cover the 19 findings and retain the early detour and the link from the disk. The three lessons distinguish the role of each claim in their own text and keep the original direct addresses.
 
-| Order | Findings | Deliverable and check |
+| Order | Findings | Changes and evidence |
 | --- | --- | --- |
-| 1 | FP1, FP3–4, FP6 | Check closure before measuring γ. Test both sides of the spherical collapse and a missing disk intersection. Distinguish collinear triples from nonconcurrent bisectors, fix the initial D and test the movable version separately. Repair the precision question. |
-| 2 | CO1–4 | Check both input points against the open disk in the Euclidean construction. Separate the diameter branch, preserve the valid circle when K = M, justify the candidate centre and compare both centres in the same picture. Include keyboard recovery. |
-| 3 | FP2, FP5, AM1–2, AM5 | Scope the angle bound and the equivalences in lookup and lesson. Identify which result is assumed, imported or proved. Show why the gap at C exists. Supply finite repetition and interior-ray warrants where used. Link Hilbert and check F-122, F-126–127. |
-| 4 | AM3–4, AM6 | Compare the three distances at fixed endpoints. Keep the current row count and tip height explicit. Test direct entry at three copies, adding one, changing the height and closing a 60° ring. |
-| 5 | CO5–7 | Demonstrate a legal and a blocked move. Trace the contradiction and its contrapositive, identify the imported model theorem and return to the same-side angles for V. Run the unaided trial after the local repairs. |
+| 1 | FP1, FP3–4, FP6 | The baseline returned γ ≈ 55.61° past the spherical collapse. Now `rectangle` suspends γ at the collapse and omits the crossing past it. At 120° the angle remains 124.39°. The disjoint disk case keeps the two supporting lines and omits γ. `diagonal` shows the two parts only when the figure closes. Both noncollinear circle fixtures and the collinear case are distinct. The first target for Legendre is fixed, with reachable and limiting targets in Klein on the next page. The courtyard question uses finite measurement precision. |
+| 2 | CO1–4 | `proof` rejects P and Q at or outside the rim in the Euclidean drawing and links to the diameter branch. When K = M the auxiliary square at M disappears, but the orthogonal crossing at V and KP = KV = 8 remain. The reverse calculation uses the projection of a candidate centre before deriving its equality to K. In `centres` the displayed Euclidean centre is approximately (0.39238, 0.17439) for the initial C and coincides with O in the concentric example. |
+| 3 | FP2, FP5, AM1–2, AM5 | Lookup states the common assumptions. The lesson distinguishes an existential triangle claim from the universal premise in the proof and marks the one-to-all result as imported. The last halving step handles the perpendicular, strict comparison and the opposite side using the separation theorem. In `angle-left`, I.16 locates CD inside BCE and I.13 justifies the positive gap. `long-row` names the Archimedean assumption separately from extension. |
+| 4 | AM3–4, AM6 | `proof/impossible` shows both routes and direct AZ at the same time. Three initial spherical copies give 165°, 178.61° and 165°. Four give 220°, 216.72° and 140°. At latitude 10° four still cost 220.57° above and the reversal takes five copies. `closing-link` marks the sixth link of the closed ring after `round-the-ball` changes the base to 60°. |
+| 5 | CO5–7 | `argument` translates a statement and its negation and takes the contrapositive explicitly. `how-far` distinguishes the cited full model theorem, the separate converse and the requirements for independence. It links the strict same-side test for V. The slip game gives legal moves, a draw, one available win and one blocked win. The tests compare the eight board lines with all winning triples. |
 
-For each repair reproduce the baseline in its sheet first. Add a regression for the mathematical condition as well as the visible result. Keep finite measurements separate from the proof. Recheck sources for new arguments and historical wording before publication.
+**Reader checks.** Keyboard selection kept the valid spherical reading, suspended it at collapse and showed the expected message beyond it. The disk disjoint position removed the reading. Adding the fourth spherical copy displayed all three path lengths. A keyboard move towards the rim in the construction kept the last valid figure and gave the rim message. The reset restored KP ≈ 11.61. The blocked game accepted the legal answer. Eight addresses opened without horizontal overflow in the three desktop layouts at 1366 × 768 and both available phone layouts at 375 × 812. Physical touch, screen readers and the unaided trial remain open.
+
+**Automated checks.** All 49 lessons validated and all 615 tests passed. Type checking, lint, formatting and the production build passed.
+
+The source checks use Petrunin 7.2, 7.13, 11.10 and 11.16 for the neutral-plane scope, Hilbert § 4 and § 8 for separation and finite repetition, and Petrunin chapter 12 for the disk model. The two edition numbers in the Legendre fold were removed. Heath's historical account remains cited beside the geometrical argument.
 
 ## Hyperbolic geometry work packages
 

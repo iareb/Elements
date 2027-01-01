@@ -53,7 +53,6 @@ scenes:
     grid: none
     points:
       O: { at: [0, 0] }
-      # So wide that P stays inside wherever the random figures put it
       U: { at: [15, 0] }
       P: { at: [9.9, 2.4], movable: true }
       Q: { at: [2.4, 9.6], movable: true }
@@ -90,19 +89,45 @@ scenes:
       KV: { segment: [K, V] }
       OPT: { angle: [O, P, T], right: true }
       OTR: { angle: [O, T, R], right: true }
-      OMK: { angle: [O, M, K], right: true }
+      OMK: { angle: [O, M, K], right: true, distinct: true }
       OVK: { angle: [O, V, K], right: true }
     degenerate:
+      - { when: { outside-open-circle: [P, edge] }, response: keep-last-valid }
+      - { when: { outside-open-circle: [Q, edge] }, response: keep-last-valid }
       - { when: { coincident: [O, P] }, response: keep-last-valid }
       - { when: { coincident: [P, Q] }, response: keep-last-valid }
       - { when: { collinear: [O, P, Q] }, response: keep-last-valid }
+    examples:
+      atMidpoint: { label: { it: 'K e M coincidono' }, points: { P: [9, 0], Q: [10.6, 4.8] } }
+  diameter:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      P: { at: [0.35, 0] }
+      Q: { at: [-0.5, 0] }
+    objects:
+      linePQ: { line: [P, Q] }
+  through-centre:
+    space: poincare-disk
+    points:
+      O: { at: [0, 0] }
+      P: { at: [0, 0] }
+      Q: { at: [0, 0.6] }
+    objects:
+      linePQ: { line: [P, Q] }
   circles:
     space: poincare-disk
     points:
       C: { at: [0.45, 0.2], movable: true }
       E: { at: [0.1, 0.05], movable: true }
+      O: { at: [0, 0] }
     objects:
       c: { circle: { center: C, through: E } }
+      S: { diskCentre: c }
+    examples:
+      concentric: { label: { it: 'C al centro del disco' }, points: { C: [0, 0], E: [0.1, 0.05] } }
+      offCentre:
+        { label: { it: 'C lontano dal centro' }, points: { C: [0.45, 0.2], E: [0.1, 0.05] } }
     degenerate:
       - { when: { coincident: [C, E] }, response: keep-last-valid }
   # Nine squares with the numbers from 1 to 9: the sum is 15 along every row, column and diagonal
@@ -156,6 +181,12 @@ sections:
     sources:
       - { source: petrunin-2025, at: { it: 'capitolo 12, pp. 91–94' }, register: F-54 }
     register: [F-51, F-100]
+  - id: diameter
+    kind: exploration
+    level: 4
+    scenes: [diameter, through-centre]
+    show: [linePQ, P, Q]
+    register: [F-51, F-54]
   - id: proof
     kind: proof
     level: 4
@@ -193,7 +224,7 @@ sections:
       - {
           id: where-centre,
           choose: [middle, nearer-edge, nearer-centre],
-          answer: nearer-edge,
+          answer: nearer-centre,
           reveal: figure,
         }
     sources:
@@ -203,6 +234,12 @@ sections:
           register: F-48,
         }
     register: [F-51, F-116]
+  - id: centres
+    kind: exploration
+    level: 4
+    scene: circles
+    show: [c, O, C, S, E]
+    register: [F-48, F-116]
   - id: argument
     kind: statement
     level: 4
@@ -230,4 +267,15 @@ sections:
     labels: { n1: '1', n2: '2', n3: '3', n4: '4', n5: '5', n6: '6', n7: '7', n8: '8', n9: '9' }
     questions:
       - { id: winning-move, touch: [n1, n3, n4, n6, n7, n8, n9], answer: n8 }
+    register: [V-86]
+  - id: blocked-game
+    kind: exploration
+    level: 2
+    scene: board
+    show: [n1, n2, n3, n4, n5, n6, n7, n8, n9]
+    quiet: [A0, A1, A2, A3, B0, B1, B2, B3, C0, C1, C2, C3, D0, D1, D2, D3]
+    parts: [[n2, n5], [n8]]
+    labels: { n1: '1', n2: '2', n3: '3', n4: '4', n5: '5', n6: '6', n7: '7', n8: '8', n9: '9' }
+    questions:
+      - { id: blocked-move, choose: ['yes', 'no'], answer: 'no' }
     register: [V-86]

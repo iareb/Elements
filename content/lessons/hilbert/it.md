@@ -213,7 +213,7 @@ Hilbert dà un esempio: un triangolo rettangolo con il lato lungo 1 e un lato co
 
 Quindi il buco della I.1 non si chiude da solo: che due cerchi si incontrino, in generale, i cinque gruppi non lo garantiscono. Se vuoi il compasso, devi aggiungere una regola che lo dica.
 
-**E l’assioma di Archimede?** L’abbiamo già usato senza nominarlo: nella [fila di triangoli](#/at-most-180/proof/long-row), quando una differenza piccolissima, sommata tante volte, superava ogni lunghezza. Max Dehn, su suggerimento di Hilbert, mostrò che quel teorema non si può dimostrare senza.
+**E l’assioma di Archimede?** L’abbiamo usato nella [fila di triangoli](#/at-most-180/proof/long-row), quando una differenza piccolissima, sommata tante volte, superava ogni lunghezza. Max Dehn, su suggerimento di Hilbert, mostrò che quel teorema non si può dimostrare senza.
 
 ### more
 Hilbert aggiunge un’osservazione a parte, l’*assioma di completezza*: ai punti, alle rette e ai piani non se ne possono aggiungere altri senza rompere qualche regola. Con questo assioma i punti di una retta corrispondono ai numeri reali, uno a uno, e non ci sono buchi.

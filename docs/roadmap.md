@@ -379,7 +379,7 @@ Approved December 28, 2026. A is under way. Use **M10.5-A** through **M10.5-H** 
 
 ### M10.5-A — Review all 49 lessons
 
-**38 of 49 reviewed, 35 revised.** The [review index](reviews/m10-5-a/README.md) records 19 open findings for the fifth postulate, the upper angle bound and relative consistency. D01–D07 and D09–D10 await learner evidence. D08 is proposed for M10.5-G. Next review curvature and Hilbert. There are 11 unreviewed lessons.
+**38 of 49 reviewed and revised.** The [review index](reviews/m10-5-a/README.md) records repairs for 19 findings on the fifth postulate, the upper angle bound and relative consistency. D01–D07 and D09–D10 await learner evidence. D08 is proposed for M10.5-G. Next review curvature and Hilbert. There are 11 unreviewed lessons.
 
 Write one sheet per lesson, grouped by stage. Keep the existing checklists and add [item 16](principles.md#checklist-for-a-finished-lesson) as each lesson is read. Start with `figures`, `i32` and `euler-formula` to compare levels and agree on the depth of a sheet before covering the rest.
 

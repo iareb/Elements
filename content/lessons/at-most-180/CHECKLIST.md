@@ -7,8 +7,8 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 1 | Concrete situation | Yes: equal triangles of card in a row along a ruler (`situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: the row on a table, the same row in three spaces, then the theorem and its proof |
 | 3 | An action before the explanation | Yes: four questions, and a row the reader makes longer or shorter |
-| 4 | What, why, what it rests on | Yes: the proof of Legendre in five steps, and the one thing it takes for granted, named as an assumption. That one triangle decides for all is stated with its source, and the lesson says it is not proved |
-| 5 | Numerical claims on random figures | Yes: on 1,000 figures each, the number of triangles drawn at random too. That on the sphere four triangles are enough is said of the starting figure only (V-84) |
+| 4 | What, why, what it rests on | Yes: the five steps name order along the line and Archimedean repetition separately. The one-to-all result is sourced before it is used |
+| 5 | Numerical claims on random figures | Yes: the triangle claims are checked by the lesson checker. The step from three to four copies, the changed tip height and the closing link have separate regressions (V-84–85) |
 | 6 | Sources and register | Yes: Heath, Petrunin. F-39, F-111 to F-114, V-83 to V-85 |
 | 7 | Departures from Euclid | Yes: the proof is not in Euclid. It uses only propositions before the fifth postulate, I.20 and I.24 among them |
 | 8 | History | Yes, marked as documented: Legendre, and before him Saccheri and Lambert |
@@ -19,4 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry opens the statement |
-| 16 | Meaning before use (P12) | Review open. Compare paths in `two-roads`, justify repetition in `proof/long-row` and isolate the failed equality in `sphere-step`. Independently find the first strict reversal for 12, 11 and 17. [Review and task](../../../docs/reviews/m10-5-a/at-most-180.md) |
+| 16 | Meaning before use (P12) | M10.5 revision complete. Learner trial pending. Compare paths in `two-roads`, justify repetition in `proof/long-row` and isolate the failed equality in `sphere-step`. Independently find the first strict reversal for 12, 11 and 17. [Review and task](../../../docs/reviews/m10-5-a/at-most-180.md) |

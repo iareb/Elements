@@ -274,6 +274,9 @@ export const strings = {
     'In questa posizione la figura si schiaccia o alcuni punti coincidono. Resta la figura di prima. Sposta il punto altrove.',
   oppositeSidesKept:
     'I due punti devono stare da parti opposte della retta. Resta la figura di prima.',
+  outsideOpenCircle: 'Il punto deve stare all’interno del cerchio, escluso il bordo.',
+  outsideOpenCircleKept:
+    'Il punto deve stare all’interno del cerchio, escluso il bordo. Resta la figura di prima.',
   projectionKept:
     'Più punti della guida sono alla stessa distanza. Resta la posizione di prima. Sposta il punto altrove.',
   measuresSuspended:

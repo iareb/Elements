@@ -665,6 +665,30 @@
                         }
                       ]
                     },
+                    "within": {
+                      "minItems": 1,
+                      "type": "array",
+                      "items": {
+                        "type": "array",
+                        "prefixItems": [
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          },
+                          {
+                            "type": "string",
+                            "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                          }
+                        ],
+                        "items": false,
+                        "minItems": 3,
+                        "maxItems": 3
+                      }
+                    },
                     "optional": {
                       "type": "boolean"
                     },
@@ -680,6 +704,28 @@
                   },
                   "required": [
                     "intersection"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "diskCentre": {
+                      "type": "string",
+                      "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                    },
+                    "role": {
+                      "type": "string",
+                      "enum": [
+                        "given",
+                        "constructed",
+                        "auxiliary",
+                        "conclusion"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "diskCentre"
                   ],
                   "additionalProperties": false
                 },
@@ -1903,6 +1949,36 @@
               "additionalProperties": false
             }
           },
+          "missingPoint": {
+            "type": "object",
+            "properties": {
+              "point": {
+                "type": "string",
+                "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+              },
+              "text": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "enum": [
+                    "it"
+                  ]
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "required": [
+                  "it"
+                ]
+              }
+            },
+            "required": [
+              "point",
+              "text"
+            ],
+            "additionalProperties": false
+          },
           "degenerate": {
             "type": "array",
             "items": {
@@ -1961,6 +2037,31 @@
                           },
                           "required": [
                             "antipodal"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "outside-open-circle": {
+                              "type": "array",
+                              "prefixItems": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                                },
+                                {
+                                  "type": "string",
+                                  "pattern": "^[A-Za-z][A-Za-z0-9′]*$"
+                                }
+                              ],
+                              "items": false,
+                              "minItems": 2,
+                              "maxItems": 2
+                            }
+                          },
+                          "required": [
+                            "outside-open-circle"
                           ],
                           "additionalProperties": false
                         }

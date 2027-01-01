@@ -271,6 +271,10 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       if ('through' in def.circle) need(p, def.circle.through, ['point'], 'the point')
       else if (typeof def.circle.radius === 'string')
         need(p, def.circle.radius, ['segment'], 'the radius')
+    } else if ('diskCentre' in def) {
+      need(p, def.diskCentre, ['circle'], 'the circle')
+      if (scene.space !== 'poincare-disk')
+        report(p, `${name}: a disk centre needs the Poincaré disk`)
     } else if ('intersection' in def) {
       def.intersection.forEach((n) =>
         need(p, n, ['circle', 'segment', 'line', 'cycle'], 'the curve'),
@@ -279,6 +283,7 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
         report(p, `${name}: ${n} is not the shorter arc, so it does not stand for its line`)
       if (def.intersection[0] === def.intersection[1])
         report(p, `${name} is where ${def.intersection[0]} meets itself: name two different curves`)
+      def.within?.flat().forEach((n) => need(p, n, ['point'], 'the point'))
       if (def.pick) {
         if (!('only' in def.pick)) {
           const by = 'left-of' in def.pick ? def.pick['left-of'] : def.pick['right-of']
@@ -340,6 +345,13 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
   }
 
   scene.degenerate?.forEach((rule, i) => {
+    const path = ['degenerate', i, 'when']
+    if ('outside-open-circle' in rule.when) {
+      const [point, circle] = rule.when['outside-open-circle']
+      need(path, point, ['point'], 'the point')
+      need(path, circle, ['circle'], 'the circle')
+      return
+    }
     const names = Object.values(rule.when)[0]! // Each rule has exactly one condition.
     if ('antipodal' in rule.when && !sphere)
       report(['degenerate', i, 'when'], 'only the sphere has antipodes')
@@ -347,6 +359,15 @@ export function checkScene(scene: SceneDef): SceneProblem[] {
       'coincident' in rule.when && kinds.get(names[0]!) === 'ideal' ? 'ideal' : 'point'
     for (const n of names) need(['degenerate', i, 'when'], n, [expected], 'the point')
   })
+  if (scene.missingPoint) {
+    const { point, text } = scene.missingPoint
+    const object = scene.objects[point]
+    if (!object || !('intersection' in object) || !object.optional)
+      report(['missingPoint', 'point'], 'name an optional intersection')
+    for (const lang of LANGUAGES) {
+      if (!text[lang]) report(['missingPoint', 'text', lang], `missing text in ${lang}`)
+    }
+  }
   const validScene = problems.length === 0
   for (const [id, example] of Object.entries(scene.examples ?? {})) {
     const path = ['examples', id]

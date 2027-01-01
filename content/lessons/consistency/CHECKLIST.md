@@ -6,8 +6,8 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 |---|---|---|
 | 1 | Concrete situation | Yes: a game with nine numbers, for two (`situation`) |
 | 2 | Concrete → pictorial → abstract | Yes: the game, one drawing told in two languages, then the first postulate translated and proved |
-| 3 | An action before the explanation | Yes: the game first; four questions; points to move |
-| 4 | What, why, what it rests on | Yes: a proof in four steps with ruler and compass. Postulates 2 and 3 are taken from the source, and the lesson says so |
+| 3 | An action before the explanation | Yes: the game first, then five questions and points to move. The final game examples differ in whether the winning square is available |
+| 4 | What, why, what it rests on | Yes: the diameter is handled separately, the reverse calculation starts with a new candidate centre and the full model theorem is cited before the consistency implication |
 | 5 | Numerical claims on random figures | Yes: on 1,000 figures each, the right angle at the edge among them |
 | 6 | Sources and register | Yes: Petrunin, Hilbert. F-48, F-51, F-54, F-61, F-100, F-115, F-116, V-86, V-87 |
 | 7 | Departures from Euclid | Yes: nothing here is in Euclid; the proof uses only propositions of Book I |
@@ -19,4 +19,4 @@ The checklist of [docs/principles.md](../../../docs/principles.md#checklist-for-
 | 13 | English text | Not due: English arrives with M7 |
 | 14 | Claims about effectiveness | None in the lesson |
 | 15 | "Consulta" and lesson agree | Yes: the entry opens the argument |
-| 16 | Meaning before use (P12) | Review open. Translate a chord in `dictionary` and trace a contradiction in `argument`. Independently test a blocked win and an incomplete interpretation. [Review and task](../../../docs/reviews/m10-5-a/consistency.md) |
+| 16 | Meaning before use (P12) | M10.5 revision complete. Learner trial pending. Translate a chord in `dictionary` and trace a contradiction in `argument`. Independently test a blocked win and an incomplete interpretation. [Review and task](../../../docs/reviews/m10-5-a/consistency.md) |
